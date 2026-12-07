@@ -1,0 +1,131 @@
+{%- liquid
+  assign s = section.settings
+  assign f_head = s.heading_font
+  assign f_card = s.card_font
+  assign fallbacks = 'cm-memory-left.jpg,cm-memory-top.jpg' | split: ','
+-%}
+{%- style -%}
+  {{ f_head | font_face: font_display: 'swap' }}
+  {{ f_card | font_face: font_display: 'swap' }}
+  #cmb-{{ section.id }} { background: {{ s.page_bg }}; color: {{ s.text_color }}; }
+  #cmb-{{ section.id }}, #cmb-{{ section.id }} * { box-sizing: border-box; }
+  #cmb-{{ section.id }} .cmb__band { background: {{ s.band_bg }}; padding: {{ s.band_padding }}px 5vw; position: relative; }
+  #cmb-{{ section.id }} .cmb__band-inner { max-width: 1536px; margin: 0 auto; text-align: center; position: relative; }
+  #cmb-{{ section.id }} h2 { font-family: {{ f_head.family }}, Georgia, serif; font-weight: {{ f_head.weight }}; font-size: {{ s.heading_size }}px; line-height: 1; letter-spacing: -.02em; margin: 0 0 12px; text-transform: none; color: {{ s.text_color }}; }
+  #cmb-{{ section.id }} .cmb__sub { font-family: {{ f_head.family }}, Georgia, serif; font-weight: {{ f_head.weight }}; font-size: {{ s.subtext_size }}px; margin: 0; color: {{ s.text_color }}; }
+  #cmb-{{ section.id }} .cmb__strip { position: absolute; right: 3%; top: -14px; z-index: 2; width: {{ s.strip_width }}px; transform: rotate(7deg); filter: drop-shadow(0 8px 10px rgba(0,0,0,.2)); }
+  #cmb-{{ section.id }} .cmb__strip img { display: block; width: 100%; height: auto; border-radius: 6px; }
+  #cmb-{{ section.id }} .cmb__body { max-width: 1536px; margin: 0 auto; padding: 28px 3vw {{ s.padding_bottom }}px; display: grid; display: block; }
+  #cmb-{{ section.id }} .cmb__list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  #cmb-{{ section.id }} .cmb__card { display: flex; align-items: center; gap: 20px; background: {{ s.card_bg }}; border: 2px solid {{ s.text_color }}; border-radius: 22px; padding: 14px; }
+  #cmb-{{ section.id }} .cmb__thumb { flex: 0 0 min(36%, 240px); aspect-ratio: 3 / 2; border-radius: 14px; overflow: hidden; }
+  #cmb-{{ section.id }} .cmb__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #cmb-{{ section.id }} .cmb__info { min-width: 0; }
+  #cmb-{{ section.id }} .cmb__name { font-family: {{ f_card.family }}, Georgia, serif; font-weight: {{ f_card.weight }}; font-size: {{ s.name_size }}px; line-height: 1.05; margin: 0 0 12px; text-transform: none; letter-spacing: -.01em; color: {{ s.text_color }}; }
+  #cmb-{{ section.id }} .cmb__btn { display: inline-block; background: {{ s.button_bg }}; color: {{ s.button_text }}; font-family: {{ f_card.family }}, Georgia, serif; font-weight: {{ f_card.weight }}; font-size: 20px; padding: .5em 1.6em; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+  @media (max-width: 900px) {
+    #cmb-{{ section.id }} .cmb__body { padding: 20px 16px 36px; }
+    #cmb-{{ section.id }} .cmb__list { grid-template-columns: 1fr; }
+    #cmb-{{ section.id }} h2 { font-size: {{ s.heading_size_mobile }}px; }
+    #cmb-{{ section.id }} .cmb__sub { font-size: {{ s.subtext_size_mobile }}px; }
+    #cmb-{{ section.id }} .cmb__band { padding: {{ s.band_padding | times: 0.75 | round }}px 16px; }
+    #cmb-{{ section.id }} .cmb__strip { width: {{ s.strip_width | times: 0.6 | round }}px; right: 8px; top: 8px; }
+    #cmb-{{ section.id }} .cmb__band { padding-right: 80px; }
+    #cmb-{{ section.id }} .cmb__thumb { flex: 0 0 40%; }
+    #cmb-{{ section.id }} .cmb__btn { font-size: 16px; padding: .5em 1.1em; }
+    #cmb-{{ section.id }} .cmb__card { gap: 14px; }
+    #cmb-{{ section.id }} .cmb__name { font-size: {{ s.name_size | times: 0.75 | round }}px; }
+  }
+{%- endstyle -%}
+
+<section id="cmb-{{ section.id }}" aria-label="{{ s.heading | escape }}">
+  <div class="cmb__band">
+    <div class="cmb__band-inner">
+      <h2>{{ s.heading }}</h2>
+      {%- if s.subtext != blank -%}<p class="cmb__sub">{{ s.subtext }}</p>{%- endif -%}
+    </div>
+    {%- if s.show_strip -%}
+      <div class="cmb__strip" aria-hidden="true"><img src="{% if s.strip_image != blank %}{{ s.strip_image | image_url: width: 400 }}{% else %}{{ 'cm-hero-strip-product.jpg' | asset_url }}{% endif %}" alt=""></div>
+    {%- endif -%}
+  </div>
+
+  <div class="cmb__body">
+    <div class="cmb__list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign href = block.settings.link
+          if href == blank and block.settings.latitude != blank and block.settings.longitude != blank
+            assign href = 'https://www.google.com/maps?q=' | append: block.settings.latitude | append: ',' | append: block.settings.longitude
+          endif
+          assign fb_idx = forloop.index0 | modulo: 2
+          assign fb = fallbacks[fb_idx]
+        -%}
+        <div class="cmb__card" {{ block.shopify_attributes }}>
+          <div class="cmb__thumb">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 600 | image_tag: alt: block.settings.name, loading: 'lazy' }}
+            {%- else -%}
+              <img src="{{ fb | asset_url }}" alt="{{ block.settings.name | escape }}" loading="lazy" style="object-position: center {% if fb_idx == 0 %}40%{% else %}55%{% endif %}">
+            {%- endif -%}
+          </div>
+          <div class="cmb__info">
+            <h3 class="cmb__name">{{ block.settings.name }}</h3>
+            {%- if href != blank -%}
+              <a class="cmb__btn" href="{{ href }}" target="_blank" rel="noopener noreferrer">{{ s.button_label }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CM Find a booth",
+  "settings": [
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find a booth near you" },
+    { "type": "text", "id": "subtext", "label": "Subtext", "default": "Pick a location to get directions." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get directions" },
+    { "type": "range", "id": "heading_size", "label": "Heading size (desktop)", "min": 28, "max": 140, "step": 2, "unit": "px", "default": 80 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Heading size (mobile)", "min": 20, "max": 70, "step": 2, "unit": "px", "default": 38 },
+    { "type": "range", "id": "subtext_size", "label": "Subtext size (desktop)", "min": 14, "max": 60, "step": 2, "unit": "px", "default": 36 },
+    { "type": "range", "id": "subtext_size_mobile", "label": "Subtext size (mobile)", "min": 12, "max": 36, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "name_size", "label": "Location name size", "min": 18, "max": 80, "step": 2, "unit": "px", "default": 48 },
+    { "type": "header", "content": "Photo strip" },
+    { "type": "checkbox", "id": "show_strip", "label": "Show photo strip in the header band", "default": true },
+    { "type": "image_picker", "id": "strip_image", "label": "Strip image", "info": "Leave empty to use the default photo strip" },
+    { "type": "range", "id": "strip_width", "label": "Strip width", "min": 60, "max": 260, "step": 10, "unit": "px", "default": 90 },
+    { "type": "header", "content": "Fonts" },
+    { "type": "font_picker", "id": "heading_font", "label": "Heading font", "default": "fraunces_n9" },
+    { "type": "font_picker", "id": "card_font", "label": "Names and buttons font", "default": "fraunces_n9" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "band_padding", "label": "Header band padding (top and bottom)", "min": 10, "max": 120, "step": 2, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 48 },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "text_color", "label": "Text and outlines", "default": "#800c2e" },
+    { "type": "color", "id": "page_bg", "label": "Page background", "default": "#fcf1de" },
+    { "type": "color", "id": "band_bg", "label": "Header band", "default": "#f6c6d4" },
+    { "type": "color", "id": "card_bg", "label": "Location cards", "default": "#fdeeba" },
+    { "type": "color", "id": "button_bg", "label": "Button background", "default": "#800c2e" },
+    { "type": "color", "id": "button_text", "label": "Button text", "default": "#fcf1de" }
+  ],
+  "blocks": [
+    {
+      "type": "location",
+      "name": "Location",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Location" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "link", "label": "Directions link", "info": "Optional. If empty, a Google Maps link is made from the coordinates." },
+        { "type": "text", "id": "latitude", "label": "Latitude" },
+        { "type": "text", "id": "longitude", "label": "Longitude" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "CM Find a booth" }]
+}
+{% endschema %}

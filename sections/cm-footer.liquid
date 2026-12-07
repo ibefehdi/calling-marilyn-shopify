@@ -1,0 +1,168 @@
+{%- liquid
+  assign s = section.settings
+  assign f = s.font
+  assign form_id = 'cm-footer-news-' | append: section.id
+  assign privacy_url = shop.privacy_policy.url | default: '/policies/privacy-policy'
+  assign terms_url = shop.terms_of_service.url | default: '/policies/terms-of-service'
+-%}
+{%- style -%}
+  {{ f | font_face: font_display: 'swap' }}
+  #cmf-{{ section.id }}, #cmf-{{ section.id }} * { box-sizing: border-box; }
+  #cmf-{{ section.id }} { font-family: {{ f.family }}, Georgia, serif; font-weight: {{ f.weight }}; color: {{ s.text_color }}; }
+  #cmf-{{ section.id }} a, #cmf-{{ section.id }} p, #cmf-{{ section.id }} li, #cmf-{{ section.id }} span, #cmf-{{ section.id }} label { color: inherit; }
+  #cmf-{{ section.id }} a { text-decoration: none; }
+  #cmf-{{ section.id }} a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  #cmf-{{ section.id }} .cmf__ribbon { background: {{ s.ribbon_bg }}; color: {{ s.ribbon_text }}; padding: 14px 3vw; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 22px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; text-align: center; }
+  #cmf-{{ section.id }} .cmf__dot { opacity: .6; }
+  #cmf-{{ section.id }} .cmf__body { background: {{ s.bg }}; padding: {{ s.padding_top }}px 4vw 0; }
+  #cmf-{{ section.id }} .cmf__main { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr .7fr .7fr 1.3fr; gap: 48px; align-items: start; }
+  #cmf-{{ section.id }} .cmf__logo img { display: block; width: min(100%, {{ s.logo_width }}px); height: auto; }
+  #cmf-{{ section.id }} .cmf__loc { margin: 16px 0 0; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+  #cmf-{{ section.id }} .cmf__title { margin: 0 0 16px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+  #cmf-{{ section.id }} .cmf__links { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 18px; }
+  #cmf-{{ section.id }} .cmf__news p { margin: 0 0 6px; font-size: 18px; line-height: 1.35; }
+  #cmf-{{ section.id }} .cmf__form { display: flex; gap: 0; margin-top: 16px; }
+  #cmf-{{ section.id }} .cmf__input { flex: 1 1 auto; min-width: 0; height: 52px; padding: 0 16px; font: inherit; font-size: 16px; color: {{ s.text_color }}; background: {{ s.input_bg }}; border: 1.5px solid {{ s.text_color }}; border-right: 0; border-radius: 0; }
+  #cmf-{{ section.id }} .cmf__input::placeholder { color: {{ s.text_color }}; opacity: .6; }
+  #cmf-{{ section.id }} .cmf__btn { height: 52px; padding: 0 26px; font: inherit; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: {{ s.button_text }}; background: {{ s.button_bg }}; border: 1.5px solid {{ s.button_bg }}; border-radius: 0; cursor: pointer; }
+  #cmf-{{ section.id }} .cmf__small { margin: 10px 0 0; font-size: 13px; opacity: .8; }
+  #cmf-{{ section.id }} .cmf__msg { margin: 10px 0 0; font-size: 15px; }
+  #cmf-{{ section.id }} .cmf__contact { max-width: 1400px; margin: 48px auto 0; padding: 28px 0; border-top: 1.5px solid {{ s.text_color }}; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 44px; font-size: 17px; }
+  #cmf-{{ section.id }} .cmf__legal { max-width: 1400px; margin: 0 auto; padding: 0 0 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; font-size: 14px; opacity: .9; }
+  #cmf-{{ section.id }} .cmf__legal nav { display: flex; gap: 24px; }
+  @media (max-width: 900px) {
+    #cmf-{{ section.id }} .cmf__main { grid-template-columns: 1fr 1fr; gap: 36px 24px; }
+    #cmf-{{ section.id }} .cmf__brand, #cmf-{{ section.id }} .cmf__news { grid-column: 1 / -1; }
+    #cmf-{{ section.id }} .cmf__ribbon { font-size: 11px; padding: 12px 16px; }
+    #cmf-{{ section.id }} .cmf__body { padding-top: {{ s.padding_top | times: 0.7 | round }}px; }
+    #cmf-{{ section.id }} .cmf__contact { gap: 10px 26px; margin-top: 36px; }
+  }
+{%- endstyle -%}
+
+<footer id="cmf-{{ section.id }}">
+  {%- if section.blocks.size > 0 -%}
+    <div class="cmf__ribbon">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.text != blank -%}
+          {%- unless forloop.first -%}<span class="cmf__dot" aria-hidden="true">·</span>{%- endunless -%}
+          <span {{ block.shopify_attributes }}>{{ block.settings.text }}</span>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <div class="cmf__body">
+    <div class="cmf__main">
+      <div class="cmf__brand">
+        <a class="cmf__logo" href="{{ routes.root_url }}">
+          {%- if s.logo != blank -%}
+            {{ s.logo | image_url: width: 900 | image_tag: alt: shop.name, loading: 'lazy' }}
+          {%- else -%}
+            <img src="{{ 'cm-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" width="1100" height="351" loading="lazy">
+          {%- endif -%}
+        </a>
+        {%- if s.location_text != blank -%}<p class="cmf__loc">{{ s.location_text }}</p>{%- endif -%}
+      </div>
+
+      <div>
+        {%- if s.shop_heading != blank -%}<p class="cmf__title">{{ s.shop_heading }}</p>{%- endif -%}
+        <ul class="cmf__links">
+          {%- for link in s.shop_menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+        </ul>
+      </div>
+
+      <div>
+        {%- if s.help_heading != blank -%}<p class="cmf__title">{{ s.help_heading }}</p>{%- endif -%}
+        <ul class="cmf__links">
+          {%- for link in s.help_menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+        </ul>
+      </div>
+
+      {%- if s.show_newsletter -%}
+        <div class="cmf__news">
+          {%- if s.news_heading != blank -%}<p class="cmf__title">{{ s.news_heading }}</p>{%- endif -%}
+          {%- if s.news_text != blank -%}<p>{{ s.news_text | escape | newline_to_br }}</p>{%- endif -%}
+          {%- form 'customer', id: form_id, class: 'cmf__form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <label class="visually-hidden" for="{{ form_id }}-email">{{ s.email_placeholder }}</label>
+            <input id="{{ form_id }}-email" class="cmf__input" type="email" name="contact[email]" placeholder="{{ s.email_placeholder | escape }}" autocomplete="email" required>
+            <button class="cmf__btn" type="submit">{{ s.button_label }}</button>
+          {%- endform -%}
+          {%- if form.posted_successfully? -%}
+            <p class="cmf__msg" role="status">{{ s.success_text }}</p>
+          {%- elsif form.errors -%}
+            <p class="cmf__msg" role="alert">{{ form.errors.messages.email }}</p>
+          {%- endif -%}
+          {%- if s.small_text != blank -%}<p class="cmf__small">{{ s.small_text }}</p>{%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="cmf__contact">
+      {%- if s.instagram_url != blank -%}<a href="{{ s.instagram_url }}" target="_blank" rel="noopener noreferrer">{{ s.instagram_label }}</a>{%- endif -%}
+      {%- if s.tiktok_url != blank -%}<a href="{{ s.tiktok_url }}" target="_blank" rel="noopener noreferrer">{{ s.tiktok_label }}</a>{%- endif -%}
+      {%- if s.email != blank -%}<a href="mailto:{{ s.email }}">{{ s.email }}</a>{%- endif -%}
+      {%- if s.phone != blank -%}<a href="tel:{{ s.phone | remove: ' ' }}">{{ s.phone }}</a>{%- endif -%}
+    </div>
+
+    <div class="cmf__legal">
+      <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+      <nav aria-label="Legal">
+        <a href="{{ privacy_url }}">Privacy</a>
+        <a href="{{ terms_url }}">Terms</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "CM Footer",
+  "settings": [
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#fcf1de" },
+    { "type": "color", "id": "text_color", "label": "Text and lines", "default": "#800c2e" },
+    { "type": "color", "id": "ribbon_bg", "label": "Ribbon background", "default": "#a3304f" },
+    { "type": "color", "id": "ribbon_text", "label": "Ribbon text", "default": "#fcf1de" },
+    { "type": "color", "id": "input_bg", "label": "Email field background", "default": "#fffaf2" },
+    { "type": "color", "id": "button_bg", "label": "Button background", "default": "#800c2e" },
+    { "type": "color", "id": "button_text", "label": "Button text", "default": "#fcf1de" },
+    { "type": "header", "content": "Font and spacing" },
+    { "type": "font_picker", "id": "font", "label": "Font", "default": "fraunces_n9" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 200, "step": 5, "unit": "px", "default": 70 },
+    { "type": "header", "content": "Brand" },
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Leave empty to use the Calling Marilyn logo" },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 120, "max": 700, "step": 10, "unit": "px", "default": 380 },
+    { "type": "text", "id": "location_text", "label": "Text under the logo", "default": "Kuwait & Beyond" },
+    { "type": "header", "content": "Link columns" },
+    { "type": "text", "id": "shop_heading", "label": "First column heading", "default": "Shop" },
+    { "type": "link_list", "id": "shop_menu", "label": "First column menu" },
+    { "type": "text", "id": "help_heading", "label": "Second column heading", "default": "Help" },
+    { "type": "link_list", "id": "help_menu", "label": "Second column menu" },
+    { "type": "header", "content": "Drop alerts signup" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show signup", "default": true },
+    { "type": "text", "id": "news_heading", "label": "Heading", "default": "Drop alerts" },
+    { "type": "textarea", "id": "news_text", "label": "Text", "default": "New booths, merch drops & news.\nBe the first to know." },
+    { "type": "text", "id": "email_placeholder", "label": "Email placeholder", "default": "Your email address" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Sign up" },
+    { "type": "text", "id": "small_text", "label": "Small text", "default": "Unsubscribe anytime." },
+    { "type": "text", "id": "success_text", "label": "Success message", "default": "You're on the list. See you at the next drop." },
+    { "type": "header", "content": "Contact row" },
+    { "type": "text", "id": "instagram_label", "label": "Instagram label", "default": "Instagram" },
+    { "type": "text", "id": "instagram_url", "label": "Instagram link", "default": "https://www.instagram.com/callingmarilyn" },
+    { "type": "text", "id": "tiktok_label", "label": "TikTok label", "default": "TikTok" },
+    { "type": "text", "id": "tiktok_url", "label": "TikTok link", "default": "https://www.tiktok.com/@callingmarilyn" },
+    { "type": "text", "id": "email", "label": "Email", "default": "hey@callingmarilyn.com" },
+    { "type": "text", "id": "phone", "label": "Phone", "default": "99219192" }
+  ],
+  "blocks": [
+    {
+      "type": "ribbon_item",
+      "name": "Ribbon text",
+      "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Calling Marilyn" } ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "CM Footer" }]
+}
+{% endschema %}

@@ -39,11 +39,56 @@
           "static": true,
           "settings": {
             "desktop_button_type": "text",
+            "image": "shopify://shop_images/menu-default.jpg",
             "show_desktop_spacer": true,
             "spacer_type": "wave"
           },
           "blocks": {
             "mega_menu_item_1": {
+              "type": "_header-mega-menu-item",
+              "settings": {
+                "heading": "Moment Magnets",
+                "image": "shopify://shop_images/menu-magnets.jpg",
+                "link": "shopify://collections/moment-magnets",
+                "submenu": "",
+                "show_image": true
+              },
+              "blocks": {}
+            },
+            "mega_menu_item_2": {
+              "type": "_header-mega-menu-item",
+              "settings": {
+                "heading": "Bookmarks",
+                "image": "shopify://shop_images/menu-bookmarks.jpg",
+                "link": "shopify://collections/bookmarks",
+                "submenu": "",
+                "show_image": true
+              },
+              "blocks": {}
+            },
+            "mega_menu_item_3": {
+              "type": "_header-mega-menu-item",
+              "settings": {
+                "heading": "Stickers",
+                "image": "shopify://shop_images/menu-stickers.jpg",
+                "link": "shopify://collections/stickers",
+                "submenu": "",
+                "show_image": true
+              },
+              "blocks": {}
+            },
+            "mega_menu_item_4": {
+              "type": "_header-mega-menu-item",
+              "settings": {
+                "heading": "Photo Albums",
+                "image": "shopify://shop_images/menu-albums.jpg",
+                "link": "shopify://collections/photo-albums",
+                "submenu": "",
+                "show_image": true
+              },
+              "blocks": {}
+            },
+            "mega_menu_item_5": {
               "type": "_header-mega-menu-item",
               "settings": {
                 "heading": "All Products",
@@ -53,31 +98,11 @@
               },
               "blocks": {}
             },
-            "mega_menu_item_2": {
+            "mega_menu_item_6": {
               "type": "_header-mega-menu-item",
               "settings": {
-                "heading": "Collections",
-                "link": "shopify://collections",
-                "submenu": "main-menu",
-                "show_image": true
-              },
-              "blocks": {}
-            },
-            "mega_menu_item_3": {
-              "type": "_header-mega-menu-item",
-              "settings": {
-                "heading": "Blog",
-                "link": "",
-                "submenu": "",
-                "show_image": true
-              },
-              "blocks": {}
-            },
-            "mega_menu_item_4": {
-              "type": "_header-mega-menu-item",
-              "settings": {
-                "heading": "Features",
-                "link": "shopify://collections/all",
+                "heading": "Contact",
+                "link": "shopify://pages/contact",
                 "submenu": "",
                 "show_image": true
               },
@@ -96,7 +121,9 @@
             "mega_menu_item_1",
             "mega_menu_item_2",
             "mega_menu_item_3",
-            "mega_menu_item_4"
+            "mega_menu_item_4",
+            "mega_menu_item_5",
+            "mega_menu_item_6"
           ]
         }
       },

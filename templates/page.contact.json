@@ -75,7 +75,7 @@
                   "type": "inline-text",
                   "static": true,
                   "settings": {
-                    "text": "customer@shopname.com",
+                    "text": "hey@callingmarilyn.com",
                     "text_type": "body",
                     "text_size": "base",
                     "text_color": "secondary"
@@ -91,7 +91,7 @@
                   "type": "subheading",
                   "static": true,
                   "settings": {
-                    "text": "Head of office",
+                    "text": "Phone",
                     "text_color": "primary"
                   }
                 },
@@ -99,7 +99,55 @@
                   "type": "inline-text",
                   "static": true,
                   "settings": {
-                    "text": "Use this space to share your office address.",
+                    "text": "99219192",
+                    "text_type": "body",
+                    "text_size": "base",
+                    "text_color": "secondary"
+                  }
+                }
+              }
+            },
+            "item_3": {
+              "type": "_contact-form-information-item",
+              "settings": {},
+              "blocks": {
+                "contact-form-information-subheading": {
+                  "type": "subheading",
+                  "static": true,
+                  "settings": {
+                    "text": "Instagram",
+                    "text_color": "primary"
+                  }
+                },
+                "contact-form-information-text": {
+                  "type": "inline-text",
+                  "static": true,
+                  "settings": {
+                    "text": "@callingmarilyn",
+                    "text_type": "body",
+                    "text_size": "base",
+                    "text_color": "secondary"
+                  }
+                }
+              }
+            },
+            "item_4": {
+              "type": "_contact-form-information-item",
+              "settings": {},
+              "blocks": {
+                "contact-form-information-subheading": {
+                  "type": "subheading",
+                  "static": true,
+                  "settings": {
+                    "text": "TikTok",
+                    "text_color": "primary"
+                  }
+                },
+                "contact-form-information-text": {
+                  "type": "inline-text",
+                  "static": true,
+                  "settings": {
+                    "text": "@callingmarilyn",
                     "text_type": "body",
                     "text_size": "base",
                     "text_color": "secondary"
@@ -110,7 +158,9 @@
           },
           "block_order": [
             "item_1",
-            "item_2"
+            "item_2",
+            "item_3",
+            "item_4"
           ]
         }
       },

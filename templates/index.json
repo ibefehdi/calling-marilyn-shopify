@@ -9,8 +9,45 @@
  */
 {
   "sections": {
+    "cm_hero": {
+      "type": "cm-hero",
+      "settings": {
+        "font": "anton_n4",
+        "custom_heading_font": false,
+        "heading_font": "fraunces_n9",
+        "custom_sub_font": false,
+        "sub_font": "fraunces_n9",
+        "custom_button_font": false,
+        "button_font": "fraunces_n9",
+        "heading": "Photos worth keeping.",
+        "heading_size": 128,
+        "heading_size_mobile": 44,
+        "subtext": "",
+        "subtext_size": 24,
+        "subtext_size_mobile": 16,
+        "text_align": "left",
+        "cta_label": "Shop keepsakes",
+        "cta_link": "",
+        "button_size": 26,
+        "button_size_mobile": 16,
+        "use_default_image": true,
+        "strip_alt": "Photo strip keepsake",
+        "image_width": 190,
+        "image_width_mobile": 90,
+        "image_rotation": 6,
+        "image_side": "right",
+        "padding_top": 150,
+        "padding_bottom": 80,
+        "padding_top_mobile": 120,
+        "padding_bottom_mobile": 50,
+        "text_color": "#06cfcc",
+        "button_bg": "#670525",
+        "button_text": "#fcf1de",
+        "bg": "#FBF6E3"
+      }
+    },
     "cm_home": {
-      "type": "cm-home",
+      "type": "cm-magnet-cards",
       "blocks": {
         "m1": {
           "type": "magnet",
@@ -49,49 +86,14 @@
         "m3"
       ],
       "settings": {
-        "font": "anton_n4",
-        "font_everywhere": false,
-        "custom_heading_font": false,
-        "heading_font": "fraunces_n9",
-        "custom_sub_font": false,
-        "sub_font": "fraunces_n9",
-        "custom_button_font": false,
-        "button_font": "fraunces_n9",
-        "custom_shop_font": false,
-        "shop_font": "fraunces_n9",
-        "custom_card_font": false,
-        "card_font": "fraunces_n9",
-        "heading": "Photos worth keeping.",
-        "heading_size": 128,
-        "heading_size_mobile": 44,
-        "subtext": "",
-        "subtext_size": 24,
-        "subtext_size_mobile": 16,
-        "text_align": "left",
-        "cta_label": "Shop keepsakes",
-        "cta_link": "",
-        "button_size": 26,
-        "button_size_mobile": 16,
-        "use_default_image": true,
-        "strip_alt": "Photo strip keepsake",
-        "image_width": 190,
-        "image_width_mobile": 90,
-        "image_rotation": 6,
-        "image_side": "right",
-        "padding_top": 150,
-        "padding_bottom": 80,
-        "padding_top_mobile": 120,
-        "padding_bottom_mobile": 50,
-        "shop_heading": "Shop Moment Magnets",
-        "shop_heading_size": 64,
-        "shop_heading_size_mobile": 34,
+        "heading": "Shop Moment Magnets",
+        "heading_size": 64,
+        "heading_size_mobile": 34,
+        "heading_font": "anton_n4",
+        "card_font": "anton_n4",
+        "bg": "#9ae1ff",
         "text_color": "#06cfcc",
-        "page_color": "#520b30",
-        "hero_bg": "#FBF6E3",
-        "shop_bg": "#9ae1ff",
         "card_bg": "#fcf1de",
-        "button_bg": "#670525",
-        "button_text": "#fcf1de",
         "card_link": "shopify://collections/moment-magnets"
       }
     },
@@ -169,12 +171,72 @@
         "padding_top": 55,
         "padding_bottom": 70
       }
+    },
+    "cm_find_booth": {
+      "type": "cm-find-booth",
+      "blocks": {
+        "loc1": {
+          "type": "location",
+          "settings": {
+            "name": "Murouj",
+            "link": "https://share.google/dFt4rg99IotL3AptY",
+            "latitude": "",
+            "longitude": ""
+          }
+        },
+        "loc2": {
+          "type": "location",
+          "settings": {
+            "name": "Marina Mall",
+            "link": "",
+            "latitude": "29.3886",
+            "longitude": "48.0046"
+          }
+        },
+        "loc3": {
+          "type": "location",
+          "settings": {
+            "name": "Thuraya Mall",
+            "link": "",
+            "latitude": "29.2997",
+            "longitude": "47.9406"
+          }
+        },
+        "loc4": {
+          "type": "location",
+          "settings": {
+            "name": "Assima Mall",
+            "link": "",
+            "latitude": "29.3759",
+            "longitude": "47.9900"
+          }
+        },
+        "loc5": {
+          "type": "location",
+          "settings": {
+            "name": "Promenade Mall",
+            "link": "",
+            "latitude": "29.3470",
+            "longitude": "48.0120"
+          }
+        }
+      },
+      "block_order": [
+        "loc1",
+        "loc2",
+        "loc3",
+        "loc4",
+        "loc5"
+      ],
+      "settings": {}
     }
   },
   "order": [
+    "cm_hero",
     "cm_home",
     "cm_bookmarks",
     "cm_stickers",
-    "cm_albums"
+    "cm_albums",
+    "cm_find_booth"
   ]
 }

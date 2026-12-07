@@ -11,123 +11,103 @@
   "type": "footer",
   "name": "t:sections.footer-group.name",
   "sections": {
-    "footer": {
-      "type": "footer",
+    "drop": {
+      "type": "cm-drop",
+      "settings": {
+        "anchor_id": "drop",
+        "eyebrow": "Drop",
+        "heading": "Drop us a line",
+        "intro": "Have a question, an idea,\nor a space for a custom booth?\nWe'd love to hear from you.",
+        "type_legend": "What are you dropping?",
+        "label_custom": "General enquiry",
+        "label_suggestion": "Suggestion",
+        "helper_custom": "Questions about orders, products or working together.",
+        "helper_suggestion": "Ideas for the brand — not a booking.",
+        "label_name": "Name",
+        "label_email": "Email",
+        "label_phone": "Phone",
+        "label_about": "About",
+        "about_placeholder": "Choose a topic",
+        "about_merch": "Merch",
+        "about_locations": "Locations",
+        "about_experience": "Booth experience",
+        "about_other": "Other",
+        "label_body_custom": "Your message",
+        "label_body_suggestion": "Your suggestion",
+        "placeholder_custom": "How can we help?",
+        "placeholder_suggestion": "Share your idea…",
+        "submit_label_custom": "Send enquiry",
+        "submit_label_suggestion": "Send suggestion",
+        "success_title_custom": "Message received",
+        "success_message_custom": "Thanks for reaching out — we’ll get back to you soon.",
+        "success_title_suggestion": "Suggestion received",
+        "success_message_suggestion": "Thanks for the idea — we’ll take a look.",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "label_role": "I am a",
+        "role_customer": "Customer",
+        "role_business": "Business",
+        "note": "A little note can start something lovely."
+      }
+    },
+    "cm_footer": {
+      "type": "cm-footer",
       "blocks": {
-        "footer-featured-logo": {
-          "type": "_footer-featured-logo",
-          "static": true,
+        "r1": {
+          "type": "ribbon_item",
           "settings": {
-            "sticker_size": 160,
-            "sticker_direction": "clockwise",
-            "sticker_image_fit": "cover"
+            "text": "Four frames. Forever."
           }
         },
-        "footer-info": {
-          "type": "_footer-info",
-          "static": true,
+        "r2": {
+          "type": "ribbon_item",
           "settings": {
-            "color_scheme": "background-5",
-            "content_alignment": "center"
-          },
-          "blocks": {
-            "heading": {
-              "type": "heading",
-              "settings": {
-                "heading": "Subscribe to Our Newsletter",
-                "heading_size": "h3",
-                "heading_tag": "div"
-              }
-            },
-            "description": {
-              "type": "description",
-              "settings": {
-                "text": "<p>Get the latest news, exclusive offers and updates in your inbox.</p>",
-                "text_size": "base",
-                "text_color": "primary"
-              }
-            },
-            "newsletter_form": {
-              "type": "_newsletter-form",
-              "settings": {
-                "privacy_policy_consent": false,
-                "button_style": "primary"
-              }
-            }
-          },
-          "block_order": ["heading", "description", "newsletter_form"]
+            "text": "An event lasts a day. A photo lasts forever."
+          }
         },
-        "footer-menu": {
-          "type": "_footer-menu",
-          "static": true,
+        "r3": {
+          "type": "ribbon_item",
           "settings": {
-            "content_alignment": "left"
-          },
-          "blocks": {
-            "footer_menu_item_1": {
-              "type": "_footer-menu-item",
-              "settings": {
-                "heading": "Shop",
-                "heading_visibility": "all",
-                "menu": "footer-shop",
-                "default_open": false
-              }
-            },
-            "footer_menu_item_2": {
-              "type": "_footer-menu-item",
-              "settings": {
-                "heading": "Help",
-                "heading_visibility": "all",
-                "menu": "footer-info",
-                "default_open": false
-              }
-            }
-          },
-          "block_order": ["footer_menu_item_1", "footer_menu_item_2"]
+            "text": "Calling Marilyn"
+          }
         },
-        "footer-bottom": {
-          "type": "_footer-bottom",
-          "static": true,
+        "r4": {
+          "type": "ribbon_item",
           "settings": {
-            "enable_border_top": true
-          },
-          "blocks": {
-            "brand_info": {
-              "type": "_footer-group",
-              "settings": {},
-              "blocks": {
-                "social_links": {
-                  "type": "_social-links",
-                  "settings": {}
-                },
-                "copyright": {
-                  "type": "_footer-copyright",
-                  "settings": {
-                    "enable_copyright_date": true,
-                    "enable_copyright_shop_name": true
-                  }
-                }
-              },
-              "block_order": ["social_links", "copyright"]
-            },
-            "follow_on_shop": {
-              "type": "_footer-follow-on-shop",
-              "settings": {}
-            },
-            "payment_icons": {
-              "type": "_footer-payment-icons",
-              "settings": {}
-            }
-          },
-          "block_order": ["brand_info", "follow_on_shop", "payment_icons"]
+            "text": "Kuwait & beyond"
+          }
+        },
+        "r5": {
+          "type": "ribbon_item",
+          "settings": {
+            "text": "Pop-ups & private nights"
+          }
+        },
+        "r6": {
+          "type": "ribbon_item",
+          "settings": {
+            "text": "Find the booth"
+          }
         }
       },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6"
+      ],
       "settings": {
-        "color_scheme": "background-1",
-        "enable_border_top": false,
-        "margin_top": "no-indent"
+        "shop_menu": "footer-shop",
+        "help_menu": "footer-info"
       }
     }
   },
-  "order": ["footer"]
+  "order": [
+    "drop",
+    "cm_footer"
+  ]
 }
+ 
+ 
