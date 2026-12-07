@@ -35,4 +35,26 @@
       background: rgb(var(--color-background));
     }
   {%- endif -%}
+  /* Calling Marilyn: Menu and Cart buttons */
+  .header .menu-button,
+  .header .header-cart__button--desktop-text,
+  .mega-menu .mega-menu__close.menu-button {
+    --primary-button-color-bg: 128, 12, 46;
+    --primary-button-color-bg-hover: 96, 8, 34;
+    --primary-button-color-label: 252, 241, 222;
+    --primary-button-color-label-hover: 252, 241, 222;
+    background-color: #800c2e;
+    color: #fcf1de;
+  }
+</style>
+
+<style>
+  /* Calling Marilyn: menu close buttons (colour only) */
+  .mega-menu .mega-menu__close:not(.menu-button),
+  .js-menu-drawer-close {
+    background-color: #800c2e;
+    color: #fcf1de;
+  }
+  .mega-menu .mega-menu__close:not(.menu-button) svg,
+  .js-menu-drawer-close svg { color: #fcf1de; stroke: currentColor; }
 </style>
