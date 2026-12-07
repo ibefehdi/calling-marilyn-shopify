@@ -91,11 +91,90 @@
         "shop_bg": "#9ae1ff",
         "card_bg": "#fcf1de",
         "button_bg": "#670525",
-        "button_text": "#fcf1de"
+        "button_text": "#fcf1de",
+        "card_link": "shopify://collections/moment-magnets"
+      }
+    },
+    "cm_bookmarks": {
+      "type": "cm-collection-row",
+      "settings": {
+        "heading": "Shop Bookmarks",
+        "collection": "bookmarks",
+        "max_products": 3,
+        "link_to_collection": true,
+        "tilt_like_magnets": true,
+        "show_info": false,
+        "button_label": "",
+        "heading_font": "anton_n4",
+        "card_font": "anton_n4",
+        "heading_size": 64,
+        "heading_size_mobile": 34,
+        "bg": "#9ae1ff",
+        "text_color": "#06cfcc",
+        "card_bg": "#fcf1de",
+        "button_bg": "#670525",
+        "button_text": "#fcf1de",
+        "card_height": 440,
+        "card_height_mobile": 320,
+        "padding_top": 55,
+        "padding_bottom": 70
+      }
+    },
+    "cm_stickers": {
+      "type": "cm-collection-row",
+      "settings": {
+        "heading": "Shop Stickers",
+        "collection": "stickers",
+        "max_products": 3,
+        "link_to_collection": true,
+        "tilt_like_magnets": true,
+        "show_info": false,
+        "button_label": "",
+        "heading_font": "anton_n4",
+        "card_font": "anton_n4",
+        "heading_size": 64,
+        "heading_size_mobile": 34,
+        "bg": "#9ae1ff",
+        "text_color": "#06cfcc",
+        "card_bg": "#fcf1de",
+        "button_bg": "#670525",
+        "button_text": "#fcf1de",
+        "card_height": 440,
+        "card_height_mobile": 320,
+        "padding_top": 55,
+        "padding_bottom": 70
+      }
+    },
+    "cm_albums": {
+      "type": "cm-collection-row",
+      "settings": {
+        "heading": "Shop Photo Albums",
+        "collection": "photo-albums",
+        "max_products": 3,
+        "link_to_collection": true,
+        "tilt_like_magnets": true,
+        "show_info": false,
+        "button_label": "",
+        "heading_font": "anton_n4",
+        "card_font": "anton_n4",
+        "heading_size": 64,
+        "heading_size_mobile": 34,
+        "bg": "#9ae1ff",
+        "text_color": "#06cfcc",
+        "card_bg": "#fcf1de",
+        "button_bg": "#670525",
+        "button_text": "#fcf1de",
+        "card_height": 440,
+        "card_height_mobile": 320,
+        "padding_top": 55,
+        "padding_bottom": 70
       }
     }
   },
   "order": [
-    "cm_home"
+    "cm_home",
+    "cm_bookmarks",
+    "cm_stickers",
+    "cm_albums"
   ]
 }

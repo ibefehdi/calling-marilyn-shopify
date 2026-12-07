@@ -24,8 +24,10 @@
   endif
 -%}
 
-{%- if logo_text != blank or logo_image != blank -%}
-  <a href="{{ routes.root_url }}" class="footer-featured-logo focus-inset" {{ block.shopify_attributes }}>
+{%- assign use_brand_logo = false -%}
+{%- if logo_text == blank and logo_image == blank -%}{%- assign use_brand_logo = true -%}{%- endif -%}
+{%- if logo_text != blank or logo_image != blank or use_brand_logo -%}
+  <a href="{{ routes.root_url }}" class="footer-featured-logo{% if use_brand_logo %} footer-featured-logo--brand{% endif %} focus-inset" {{ block.shopify_attributes }}>
     {%- if logo_text != blank -%}
       <p
         class="{{ text_class }}"
@@ -33,6 +35,8 @@
       >
         {{- logo_text | escape -}}
       </p>
+    {%- elsif use_brand_logo -%}
+      <img class="footer-featured-logo__brand" src="{{ 'cm-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" width="1100" height="351" loading="lazy">
     {%- else -%}
       {%- liquid
         # the image is the whole link to the home page, so it always names it
@@ -59,8 +63,7 @@
     {
       "type": "text",
       "id": "text",
-      "label": "t:sections.all.text.label",
-      "default": "t:sections.footer.blocks.featured_logo.settings.text.default"
+      "label": "t:sections.all.text.label"
     },
     {
       "type": "image_picker",

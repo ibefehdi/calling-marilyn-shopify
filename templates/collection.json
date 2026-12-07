@@ -62,7 +62,7 @@
               "static": true,
               "settings": {
                 "image_ratio": "square",
-                "image_fit": "cover",
+                "image_fit": "contain",
                 "image_hover_effect": "zoom_in"
               }
             },

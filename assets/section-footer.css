@@ -290,6 +290,11 @@
   max-width: none;
   white-space: nowrap;
 }
+.footer .footer-featured-logo--brand { display: flex; justify-content: center; padding-block: 3.2rem 1.6rem; }
+.footer .footer-featured-logo__brand { display: block; width: min(100%, 72rem); height: auto; }
+@media screen and (min-width: 990px) {
+  .footer .footer-featured-logo--brand { padding-block: 6rem 3.2rem; }
+}
 .footer .footer-featured-logo__image {
   display: block;
   width: 100%;
@@ -391,3 +396,16 @@
 .footer .block-newsletter-form:not(:first-child) {
   margin-top: 0.8rem;
 }
+/* Calling Marilyn footer */
+.footer, .footer [class*="color-"] {
+  --color-foreground: 128, 12, 46;
+  --color-foreground-secondary: 128, 12, 46;
+  --color-border: 128, 12, 46;
+  --primary-button-color-bg: 128, 12, 46;
+  --primary-button-color-bg-hover: 96, 8, 34;
+  --primary-button-color-label: 252, 241, 222;
+  --primary-button-color-label-hover: 252, 241, 222;
+}
+.footer { color: rgb(128, 12, 46); }
+.footer [class*="color-"] { color: rgb(128, 12, 46); }
+.footer .footer-info { background-color: #fbe48a !important; border-radius: 2.4rem; }

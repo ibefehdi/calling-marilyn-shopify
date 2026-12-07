@@ -67,18 +67,18 @@
             "footer_menu_item_1": {
               "type": "_footer-menu-item",
               "settings": {
-                "heading": "Store",
-                "heading_visibility": "mobile",
-                "menu": "footer",
+                "heading": "Shop",
+                "heading_visibility": "all",
+                "menu": "footer-shop",
                 "default_open": false
               }
             },
             "footer_menu_item_2": {
               "type": "_footer-menu-item",
               "settings": {
-                "heading": "Information",
-                "heading_visibility": "mobile",
-                "menu": "footer",
+                "heading": "Help",
+                "heading_visibility": "all",
+                "menu": "footer-info",
                 "default_open": false
               }
             }
