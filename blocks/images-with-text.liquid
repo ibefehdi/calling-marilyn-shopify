@@ -1,0 +1,241 @@
+{%- liquid
+  assign image_size = block.settings.image_size
+  assign image_size_2x = image_size | times: 2
+  assign image_size_3x = image_size | times: 3
+  assign image_size_4x = image_size | times: 4
+-%}
+{%- capture image_widths -%}{{ image_size }}, {{ image_size_2x }}, {{ image_size_3x }}, {{ image_size_4x }}{%- endcapture -%}
+{%- capture image_sizes -%}{{ image_size }}px{%- endcapture -%}
+{%- capture images_html -%}
+  {%- assign image_ids = 'image_1,image_2,image_3,image_4' | split: ',' -%}
+  {%- for image_id in image_ids -%}
+    {%- liquid
+      assign show_key = 'show_' | append: image_id
+      assign list_image = block.settings[image_id]
+      assign placeholder_name = 'collection-apparel-' | append: forloop.index
+      assign placeholder_uid = block.id | append: '-' | append: image_id
+    -%}
+    {%- if block.settings[show_key] -%}
+      {%- if list_image != blank -%}
+        {{-
+          list_image
+          | image_url: width: image_size_4x, height: image_size_4x, crop: 'center'
+          | image_tag:
+            class: 'block-images-with-text__image',
+            widths: image_widths,
+            sizes: image_sizes,
+            loading: 'lazy'
+        -}}
+      {%- else -%}
+        {%- render 'placeholder-svg',
+          name: placeholder_name,
+          uid: placeholder_uid,
+          class: 'placeholder-svg block-images-with-text__image'
+        -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- liquid
+  assign images_check = images_html | strip
+
+  assign text_color_value = 'rgb(var(--color-foreground-secondary))'
+  if block.settings.text_color == 'primary'
+    assign text_color_value = 'rgb(var(--color-foreground))'
+  elsif block.settings.text_color == 'primary_overlay'
+    assign text_color_value = 'rgba(var(--color-foreground), 0.8)'
+  endif
+-%}
+{%- if images_check != blank or block.settings.text != blank -%}
+  <div
+    class="block-images-with-text"
+    style="--images-with-text-image-size: {{ image_size }}px;"
+    {{ block.shopify_attributes }}
+  >
+    <span
+      class="badge-block block-images-with-text__inner{% if block.settings.enable_border %} badge-block--border{% endif %}{% if block.settings.enable_background %} badge-block--background{% endif %}"
+      style="color: {{ text_color_value }};"
+    >
+      {%- if images_check != blank -%}
+        <span class="block-images-with-text__images">{{ images_html }}</span>
+      {%- endif -%}
+      {%- if block.settings.text != blank -%}
+        <span class="{{ block.settings.text_type }}-font block-images-with-text__text richtext-link-inside">
+          {{- block.settings.text -}}
+        </span>
+      {%- endif -%}
+    </span>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .block-images-with-text {
+    display: flex;
+  }
+  .block-images-with-text__inner {
+    gap: 0.8rem;
+  }
+  .block-images-with-text .block-images-with-text__text {
+    color: inherit;
+  }
+  .block-images-with-text__images {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    isolation: isolate;
+  }
+  .block-images-with-text__image {
+    position: relative;
+    width: var(--images-with-text-image-size);
+    height: var(--images-with-text-image-size);
+    border: 2px solid rgb(var(--color-background));
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .block-images-with-text__image.placeholder-svg {
+    background-color: rgb(var(--color-background-secondary));
+  }
+  .block-images-with-text__image:not(:last-child) {
+    margin-inline-end: calc(var(--images-with-text-image-size) / -3);
+  }
+  .block-images-with-text__image:nth-child(1) {
+    z-index: 4;
+  }
+  .block-images-with-text__image:nth-child(2) {
+    z-index: 3;
+  }
+  .block-images-with-text__image:nth-child(3) {
+    z-index: 2;
+  }
+  .block-images-with-text__image:nth-child(4) {
+    z-index: 1;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.images_with_text.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_image_1",
+      "default": true,
+      "label": "t:blocks.images_with_text.settings.show_image_1.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "t:blocks.images_with_text.settings.image_1.label",
+      "visible_if": "{{ block.settings.show_image_1 }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image_2",
+      "default": true,
+      "label": "t:blocks.images_with_text.settings.show_image_2.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "t:blocks.images_with_text.settings.image_2.label",
+      "visible_if": "{{ block.settings.show_image_2 }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image_3",
+      "default": true,
+      "label": "t:blocks.images_with_text.settings.show_image_3.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "t:blocks.images_with_text.settings.image_3.label",
+      "visible_if": "{{ block.settings.show_image_3 }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image_4",
+      "default": true,
+      "label": "t:blocks.images_with_text.settings.show_image_4.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "t:blocks.images_with_text.settings.image_4.label",
+      "visible_if": "{{ block.settings.show_image_4 }}"
+    },
+    {
+      "type": "range",
+      "id": "image_size",
+      "min": 16,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 36,
+      "label": "t:blocks.images_with_text.settings.image_size.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:sections.all.text.label",
+      "default": "t:blocks.images_with_text.settings.text.default"
+    },
+    {
+      "type": "select",
+      "id": "text_type",
+      "options": [
+        {
+          "value": "body",
+          "label": "t:sections.all.text_type.options__1.label"
+        },
+        {
+          "value": "subheading",
+          "label": "t:sections.all.text_type.options__2.label"
+        }
+      ],
+      "default": "subheading",
+      "label": "t:sections.all.text_type.label",
+      "info": "t:sections.all.text_type.info"
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.text_color.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.text_color.options__2.label"
+        },
+        {
+          "value": "primary_overlay",
+          "label": "t:sections.all.text_color.options__3.label"
+        }
+      ],
+      "default": "secondary",
+      "label": "t:sections.all.text_color.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "default": false,
+      "label": "t:sections.all.border.enable_border.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background",
+      "default": false,
+      "label": "t:sections.all.background.enable_background.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.images_with_text.name",
+      "category": "t:blocks.categories.badges"
+    }
+  ]
+}
+{% endschema %}

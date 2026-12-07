@@ -1,0 +1,467 @@
+{{ 'section-brands.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.section_layout == 'ticker' -%}
+  <script src="{{ 'marquee-ticker.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- style -%}
+  {% render 'section-padding' %}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+{%- liquid
+  assign heading_tag = section.settings.heading_tag | default: 'h2'
+
+  assign heading_class = 'subheading-font'
+  if section.settings.heading_font == 'heading'
+    assign heading_class = section.settings.heading_size | default: 'h3'
+  elsif section.settings.heading_font == 'body'
+    assign heading_class = 'body-font'
+  endif
+
+  assign heading_left = false
+  if section.settings.section_layout == 'ticker' and section.settings.heading_position == 'left' and section.settings.heading != blank
+    assign heading_left = true
+  endif
+-%}
+
+<div class="brands color-{{ section.settings.color_scheme }} background section-{{ section.id }}-padding">
+  <div class="container">
+    <div class="brands__inner{% if heading_left %} brands__inner--heading-left{% endif %}">
+      {%- if section.settings.heading != blank -%}
+        <{{ heading_tag }} class="brands__heading richtext-link-inside {{ heading_class }}{% if section.settings.section_layout == 'grid' %} brands__heading--align-{{ section.settings.content_alignment }}{% endif %}">
+          {{- section.settings.heading -}}
+        </{{ heading_tag }}>
+      {%- endif -%}
+
+      {%- capture blocks_arr -%}
+        {%- content_for 'blocks' -%}
+      {%- endcapture -%}
+
+      {%- if section.settings.section_layout == 'ticker' -%}
+        {%- liquid
+          assign marquee_direction = 'normal'
+          if section.settings.ticker_direction == 'ltr'
+            assign marquee_direction = 'reverse'
+          endif
+        -%}
+
+        <marquee-ticker
+          class="brands__group brands__group--ticker{% if section.settings.enable_ticker_shadows %} marquee-ticker--shadows{% endif %}"
+          data-speed="{{ section.settings.ticker_speed }}"
+          data-stop-on-hover="{{ section.settings.ticker_stop_on_hover }}"
+          style="--marquee-direction: {{ marquee_direction }};"
+        >
+          <div class="marquee__wrapper">
+            <div class="marquee__content">
+              <div class="brands__blocks marquee__items">
+                {{- blocks_arr -}}
+              </div>
+            </div>
+          </div>
+        </marquee-ticker>
+      {%- else -%}
+        <div class="brands__group brands__group--grid">
+          <div class="brands__group-wrapper brands__group-wrapper--align-{{ section.settings.content_alignment }}">
+            {{- blocks_arr -}}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.brands.name",
+  "tag": "section",
+  "class": "brands-section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "blocks": [
+    {
+      "type": "_brands-logo"
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "select",
+      "id": "section_layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.all.section_layout.options__1.label"
+        },
+        {
+          "value": "ticker",
+          "label": "t:sections.all.section_layout.options__4.label"
+        }
+      ],
+      "default": "ticker",
+      "label": "t:sections.all.section_layout.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "t:sections.brands.settings.heading.default"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "options": [
+        {
+          "value": "subheading",
+          "label": "t:sections.all.heading_font.options__3.label"
+        },
+        {
+          "value": "heading",
+          "label": "t:sections.all.heading_font.options__1.label"
+        },
+        {
+          "value": "body",
+          "label": "t:sections.all.heading_font.options__2.label"
+        }
+      ],
+      "default": "subheading",
+      "label": "t:sections.all.heading_font.label",
+      "info": "t:sections.all.heading_font.info",
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_size.options__6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_size.options__5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__8.label"
+        }
+      ],
+      "default": "h3",
+      "label": "t:sections.all.heading_size.label",
+      "visible_if": "{{ section.settings.heading != blank and section.settings.heading_font == 'heading' }}"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_tag.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_tag.options__2.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_tag.options__3.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_tag.options__4.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_tag.options__5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_tag.options__6.label"
+        },
+        {
+          "value": "div",
+          "label": "t:sections.all.heading_tag.options__7.label"
+        }
+      ],
+      "default": "h2",
+      "label": "t:sections.all.heading_tag.label",
+      "info": "t:sections.all.heading_tag.info",
+      "visible_if": "{{ section.settings.heading != blank }}"
+    },
+    {
+      "type": "select",
+      "id": "heading_position",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:sections.brands.settings.heading_position.options__1.label"
+        },
+        {
+          "value": "left",
+          "label": "t:sections.brands.settings.heading_position.options__2.label"
+        }
+      ],
+      "default": "top",
+      "label": "t:sections.brands.settings.heading_position.label",
+      "visible_if": "{{ section.settings.section_layout == 'ticker' and section.settings.heading != blank }}"
+    },
+    {
+      "type": "text_alignment",
+      "id": "content_alignment",
+      "label": "t:sections.all.content_alignment.label",
+      "default": "center",
+      "visible_if": "{{ section.settings.section_layout == 'grid' }}"
+    },
+    {
+      "type": "select",
+      "id": "ticker_direction",
+      "options": [
+        {
+          "label": "t:sections.all.slider.direction.options__1.label",
+          "value": "ltr"
+        },
+        {
+          "label": "t:sections.all.slider.direction.options__2.label",
+          "value": "rtl"
+        }
+      ],
+      "default": "rtl",
+      "label": "t:sections.all.slider.direction.label",
+      "visible_if": "{{ section.settings.section_layout == 'ticker' }}"
+    },
+    {
+      "type": "range",
+      "id": "ticker_speed",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "default": 15,
+      "label": "t:sections.all.slider.speed.label",
+      "unit": "x",
+      "visible_if": "{{ section.settings.section_layout == 'ticker' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "ticker_stop_on_hover",
+      "label": "t:sections.all.slider.autoplay_pause_on_hover.label",
+      "default": false,
+      "visible_if": "{{ section.settings.section_layout == 'ticker' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_ticker_shadows",
+      "label": "t:sections.all.slider.enable_shadows.label",
+      "info": "t:sections.all.slider.enable_shadows.info",
+      "default": true,
+      "visible_if": "{{ section.settings.section_layout == 'ticker' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_top.label"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.brands.name",
+      "category": "t:sections.categories.storytelling",
+      "settings": {
+        "heading": "As Featured In",
+        "heading_position": "left",
+        "padding_top": "no-indent",
+        "padding_bottom": "no-indent"
+      },
+      "blocks": [
+        {
+          "type": "_brands-logo"
+        },
+        {
+          "type": "_brands-logo"
+        },
+        {
+          "type": "_brands-logo"
+        },
+        {
+          "type": "_brands-logo"
+        },
+        {
+          "type": "_brands-logo"
+        },
+        {
+          "type": "_brands-logo"
+        },
+        {
+          "type": "_brands-logo"
+        },
+        {
+          "type": "_brands-logo"
+        },
+        {
+          "type": "_brands-logo"
+        },
+        {
+          "type": "_brands-logo"
+        },
+        {
+          "type": "_brands-logo"
+        },
+        {
+          "type": "_brands-logo"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

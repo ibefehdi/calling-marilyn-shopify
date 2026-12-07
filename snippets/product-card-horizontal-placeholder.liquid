@@ -1,0 +1,21 @@
+{% doc %}
+  Renders a placeholder horizontal product card. Delegates to the product-card-horizontal
+  snippet without a product, so the placeholder always mirrors the real card structure.
+
+  @param {string} [media_ratio] - Product image aspect ratio (landscape, portrait, square). Default: square.
+  @param {string} [color_scheme] - Card color scheme id. Default: background-2.
+  @param {string} [parent_color_scheme] - Parent section/block scheme id; when it equals color_scheme the card drops its edge paddings.
+  @param {number} [product_number] - Index driving the product-apparel placeholder variant. Default: renders product-apparel-1.
+  @param {string} [uid] - Unique id prefix (block.id / section.id) for the placeholder artwork when the card can render inside a hideable container.
+
+  @example
+  {% render 'product-card-horizontal-placeholder', media_ratio: settings.cart_image_ratio %}
+{% enddoc %}
+
+{% render 'product-card-horizontal',
+  media_ratio: media_ratio,
+  color_scheme: color_scheme,
+  parent_color_scheme: parent_color_scheme,
+  product_number: product_number,
+  uid: uid
+%}

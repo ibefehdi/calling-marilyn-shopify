@@ -1,0 +1,69 @@
+{% doc %}
+  Renders a horizontal article card (e.g., in the predictive search modal): the article
+  image beside its title, in the color scheme of the container.
+
+  @param {object} [article_resource] - Article Liquid object
+  @param {string} [media_ratio] - Article image aspect ratio (landscape, portrait, square). Default: square.
+  @param {string} [media_fit] - Article image fit (contain, cover). Default: cover.
+
+  @example
+  {% render 'article-card-horizontal', article_resource: article, media_ratio: settings.search_article_image_ratio, media_fit: settings.search_article_image_fit %}
+{% enddoc %}
+
+{% liquid
+  assign fit = media_fit | default: 'cover'
+
+  case media_ratio
+    when 'landscape'
+      assign padding_bottom = 75
+      assign settings_aspect_ratio = 1.33
+    when 'portrait'
+      assign padding_bottom = 133.33
+      assign settings_aspect_ratio = 0.75
+    else
+      assign padding_bottom = 100
+      assign settings_aspect_ratio = 1
+  endcase
+%}
+
+<div class="article-card-horizontal">
+  {%- if article_resource.url != blank -%}
+    <a
+      href="{{ article_resource.url }}"
+      class="article-card-horizontal__link focus-inset-overlay"
+      aria-label="{{ article_resource.title | escape }}"
+    ></a>
+  {%- endif -%}
+
+  <div
+    class="article-card-horizontal__media{% if article_resource.image == blank %} article-card-horizontal__media--placeholder{% endif %}"
+    style="--padding-bottom: {{ padding_bottom }}%"
+  >
+    {%- if article_resource.image != blank -%}
+      {% liquid
+        assign calc_ratio = 1
+        if fit == 'cover' and article_resource.image.aspect_ratio > settings_aspect_ratio
+          assign calc_ratio = article_resource.image.aspect_ratio | divided_by: settings_aspect_ratio | round: 2
+        endif
+      %}
+      {%- capture img_sizes -%}(min-width: 768px) calc({{ calc_ratio }} * 160px), calc({{ calc_ratio }} * 90px){%- endcapture -%}
+      {%- capture image_styles -%}object-fit: {{ fit }};{%- endcapture -%}
+      {{
+        article_resource.image
+        | image_url: width: article_resource.image.width
+        | image_tag:
+          loading: 'lazy',
+          sizes: img_sizes,
+          widths: '90, 160, 180, 270, 320, 480, 640',
+          class: 'article-card-horizontal__image',
+          style: image_styles
+      }}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'placeholder-svg article-card-horizontal__image' }}
+    {%- endif -%}
+  </div>
+
+  <div class="article-card-horizontal__title h6">
+    <span class="article-card-horizontal__title-text">{{- article_resource.title | escape -}}</span>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+{% doc %}
+  Linked products is a custom feature similar to Combined listings. It allows displaying linked products as separate options, each leading to its own product page.
+
+  @param {object} product_resource - Product Liquid object
+  @param {object} block_obj - Liquid Block object
+
+  @example
+  {% render 'product-linked-products', product_resource: product, block_obj: block %}
+{% enddoc %}
+
+{% liquid
+  assign linked_products = product_resource.metafields.custom.linked_products.value
+  assign image_ratio = block_obj.settings.linked_products_image_ratio | default: 'square'
+%}
+
+{%- if linked_products != blank and linked_products.size > 0 -%}
+  <div class="linked-products linked-products--{{ image_ratio }}">
+    {%- if block_obj.settings.linked_products_label != blank -%}
+      <div class="linked-products__title subheading-font">
+        {{- block_obj.settings.linked_products_label -}}
+      </div>
+    {%- endif -%}
+
+    <div class="linked-products__options">
+      {% comment %}
+        Render current linked product if it is NOT already in the linked products list
+      {% endcomment %}
+      {% liquid
+        assign linked_products_has_current_product = false
+        for linked_product in linked_products
+          if linked_product.id == product_resource.id
+            assign linked_products_has_current_product = true
+          endif
+        endfor
+      %}
+      {%- if linked_products_has_current_product == false -%}
+        {% render 'product-linked-product-value',
+          linked_product: product_resource,
+          is_active_product: true,
+          image_ratio: image_ratio
+        %}
+      {%- endif -%}
+
+      {% comment %} Render linked products list {% endcomment %}
+      {%- for linked_product in linked_products -%}
+        {% liquid
+          assign is_active_product = false
+          if linked_product.id == product_resource.id
+            assign is_active_product = true
+          endif
+        %}
+        {% render 'product-linked-product-value',
+          linked_product: linked_product,
+          is_active_product: is_active_product,
+          image_ratio: image_ratio,
+          product_number: forloop.index
+        %}
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}

@@ -1,0 +1,178 @@
+{{ 'section-popup.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-popup.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign button_label_no = section.settings.button_label_no
+  if button_label_no == blank
+    assign button_label_no = 'sections.age-verification.button_label_no' | t
+  endif
+
+  assign button_label_yes = section.settings.button_label_yes
+  if button_label_yes == blank
+    assign button_label_yes = 'sections.age-verification.button_label_yes' | t
+  endif
+-%}
+
+<div
+  class="age-verification popup color-{{ section.settings.color_scheme }} background"
+  data-exit-animation="popupExitFade"
+  data-body-scroll-disable="true"
+  data-mobile-disable="false"
+  data-open-trigger="none"
+  data-id="{{ section.id }}"
+  data-limit-display="1"
+  data-limit-lifetime="30"
+  tabindex="-1"
+  role="dialog"
+  aria-modal="true"
+  {% if section.settings.heading != blank %}
+    aria-labelledby="AgeVerificationHeading-{{ section.id }}"
+  {% endif %}
+>
+  <div class="age-verification__wrapper popup-wrap">
+    <div class="container">
+      <div class="age-verification__content">
+        <div class="age-verification__question show">
+          {%- if section.settings.heading != blank -%}
+            <div
+              class="popup-heading age-verification__heading {{ section.settings.heading_size }}"
+              id="AgeVerificationHeading-{{ section.id }}"
+            >
+              {{- section.settings.heading -}}
+            </div>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <div class="rte rte--align-center rte--color-secondary rte--size-base">
+              {{- section.settings.text -}}
+            </div>
+          {%- endif -%}
+          <div class="age-verification__buttons">
+            {% render 'button',
+              btn_label: button_label_no,
+              btn_style: 'secondary',
+              type: 'button',
+              class: 'age-verification__button-no'
+            %}
+
+            {% render 'button',
+              btn_label: button_label_yes,
+              btn_style: 'primary',
+              type: 'button',
+              class: 'age-verification__popup-close'
+            %}
+          </div>
+        </div>
+
+        <div class="age-verification__declined" tabindex="-1">
+          {%- if section.settings.heading_declined != blank -%}
+            <div class="popup-heading age-verification__heading {{ section.settings.heading_size }}">
+              {{- section.settings.heading_declined -}}
+            </div>
+          {%- endif -%}
+          {%- if section.settings.text_declined != blank -%}
+            <div class="rte rte--align-center rte--color-secondary rte--size-base">
+              {{- section.settings.text_declined -}}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.overlay-group.age-verification.name",
+  "class": "age-verification-section",
+  "limit": 1,
+  "enabled_on": {
+    "groups": ["custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.overlay-group.age-verification.settings.header__question.content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.overlay-group.age-verification.settings.heading.label",
+      "default": "t:sections.overlay-group.age-verification.settings.heading.default"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_size.options__5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__1.label"
+        }
+      ],
+      "default": "h2",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.overlay-group.age-verification.settings.text.label",
+      "default": "t:sections.overlay-group.age-verification.settings.text.default"
+    },
+    {
+      "type": "text",
+      "id": "button_label_no",
+      "label": "t:sections.overlay-group.age-verification.settings.button_label_no.label",
+      "default": "t:sections.overlay-group.age-verification.settings.button_label_no.default"
+    },
+    {
+      "type": "text",
+      "id": "button_label_yes",
+      "label": "t:sections.overlay-group.age-verification.settings.button_label_yes.label",
+      "default": "t:sections.overlay-group.age-verification.settings.button_label_yes.default"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.overlay-group.age-verification.settings.header__declined.content"
+    },
+    {
+      "type": "text",
+      "id": "heading_declined",
+      "label": "t:sections.overlay-group.age-verification.settings.heading.label",
+      "default": "t:sections.overlay-group.age-verification.settings.heading_declined.default"
+    },
+    {
+      "type": "richtext",
+      "id": "text_declined",
+      "label": "t:sections.overlay-group.age-verification.settings.text.label",
+      "default": "t:sections.overlay-group.age-verification.settings.text_declined.default"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.overlay-group.age-verification.name",
+      "category": "t:sections.categories.overlay_group"
+    }
+  ]
+}
+{% endschema %}

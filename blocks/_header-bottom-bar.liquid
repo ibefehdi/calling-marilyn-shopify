@@ -1,0 +1,73 @@
+{% doc %}
+  Bottom bar of the header mega panels: a text line with an optional link, like the Announcement bar.
+  Shown on desktop only. A static block of the Mega submenu and Mega submenu cards blocks.
+
+  @example
+  {% content_for 'block', type: '_header-bottom-bar', id: 'header-bottom-bar' %}
+{% enddoc %}
+
+{%- liquid
+  assign has_link = false
+  if block.settings.link_label != blank and block.settings.link != blank
+    assign has_link = true
+  endif
+-%}
+
+{%- if block.settings.text != blank or has_link -%}
+  <div class="header-bottom-bar color-{{ block.settings.color_scheme }}" {{ block.shopify_attributes }}>
+    <div class="header-bottom-bar__inner container">
+      {%- if block.settings.text != blank -%}
+        <div class="header-bottom-bar__text body-xs">{{- block.settings.text -}}</div>
+      {%- endif -%}
+
+      {%- if has_link -%}
+        <a
+          class="header-bottom-bar__link body-xs body-weight-up hover-underlined-link focus-inset"
+          href="{{ block.settings.link }}"
+          {% if settings.links_blank and block.settings.link.type == 'external_link' %}
+            target="_blank"
+            rel="noopener noreferrer"
+          {% endif %}
+        >
+          {{- block.settings.link_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.header.blocks.bottom_bar.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.header.blocks.bottom_bar.settings.info.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-2",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:sections.all.text.label",
+      "default": "t:sections.header.blocks.bottom_bar.settings.text.default"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.announcement-bar.settings.link_label.label",
+      "default": "t:sections.all.button.button_label.default_shop_now"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.all.link.label"
+    }
+  ]
+}
+{% endschema %}

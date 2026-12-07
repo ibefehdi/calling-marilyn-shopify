@@ -1,0 +1,203 @@
+{%- if block.settings.text != blank -%}
+  {%- liquid
+    assign text_color_value = 'rgb(var(--color-foreground-secondary))'
+    if block.settings.text_color == 'primary'
+      assign text_color_value = 'rgb(var(--color-foreground))'
+    elsif block.settings.text_color == 'primary_overlay'
+      assign text_color_value = 'rgba(var(--color-foreground), 0.8)'
+    endif
+
+    assign has_icon = false
+    if block.settings.icon != blank and block.settings.icon != 'none'
+      assign has_icon = true
+    endif
+
+    assign inner_classes = 'badge-block block-subheading__inner'
+    unless has_icon
+      assign inner_classes = inner_classes | append: ' badge-block--inline-gutter'
+    endunless
+    if block.settings.enable_border
+      assign inner_classes = inner_classes | append: ' badge-block--border'
+    endif
+    if block.settings.enable_background
+      assign inner_classes = inner_classes | append: ' badge-block--background'
+    endif
+  -%}
+  <div
+    class="block-subheading"
+    {{ block.shopify_attributes }}
+  >
+    <span
+      class="{{ inner_classes }}"
+      style="color: {{ text_color_value }};"
+    >
+      {%- if has_icon -%}
+        {% render 'icon-pack-wrapper', enable_icon: true, size: 24, icon: block.settings.icon %}
+      {%- endif -%}
+      <span class="subheading-font block-subheading__text">
+        {{- block.settings.text -}}
+      </span>
+    </span>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .block-subheading {
+    display: flex;
+  }
+  .block-subheading .block-subheading__inner {
+    gap: 0.4rem;
+  }
+  .block-subheading .block-subheading__text {
+    color: inherit;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.subheading.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:sections.all.subheading.label",
+      "default": "t:sections.all.subheading.default"
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:sections.all.icon.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.icon.options__none.label"
+        },
+        {
+          "value": "alarm",
+          "label": "t:sections.all.icon.options__alarm.label"
+        },
+        {
+          "value": "check",
+          "label": "t:sections.all.icon.options__check.label"
+        },
+        {
+          "value": "close",
+          "label": "t:sections.all.icon.options__close.label"
+        },
+        {
+          "value": "cookie",
+          "label": "t:sections.all.icon.options__cookie.label"
+        },
+        {
+          "value": "fire",
+          "label": "t:sections.all.icon.options__fire.label"
+        },
+        {
+          "value": "globe",
+          "label": "t:sections.all.icon.options__globe.label"
+        },
+        {
+          "value": "gluten",
+          "label": "t:sections.all.icon.options__gluten.label"
+        },
+        {
+          "value": "ice_cream",
+          "label": "t:sections.all.icon.options__ice_cream.label"
+        },
+        {
+          "value": "laurel_left",
+          "label": "t:sections.all.icon.options__laurel_left.label"
+        },
+        {
+          "value": "laurel_right",
+          "label": "t:sections.all.icon.options__laurel_right.label"
+        },
+        {
+          "value": "minus",
+          "label": "t:sections.all.icon.options__minus.label"
+        },
+        {
+          "value": "official",
+          "label": "t:sections.all.icon.options__official.label"
+        },
+        {
+          "value": "organic",
+          "label": "t:sections.all.icon.options__organic.label"
+        },
+        {
+          "value": "plus",
+          "label": "t:sections.all.icon.options__plus.label"
+        },
+        {
+          "value": "search",
+          "label": "t:sections.all.icon.options__search.label"
+        },
+        {
+          "value": "shape_1",
+          "label": "t:sections.all.icon.options__shape_1.label"
+        },
+        {
+          "value": "shape_2",
+          "label": "t:sections.all.icon.options__shape_2.label"
+        },
+        {
+          "value": "shape_3",
+          "label": "t:sections.all.icon.options__shape_3.label"
+        },
+        {
+          "value": "sport",
+          "label": "t:sections.all.icon.options__sport.label"
+        },
+        {
+          "value": "sugar",
+          "label": "t:sections.all.icon.options__sugar.label"
+        },
+        {
+          "value": "trust",
+          "label": "t:sections.all.icon.options__trust.label"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.text_color.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.text_color.options__2.label"
+        },
+        {
+          "value": "primary_overlay",
+          "label": "t:sections.all.text_color.options__3.label"
+        }
+      ],
+      "default": "secondary",
+      "label": "t:sections.all.text_color.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "default": false,
+      "label": "t:sections.all.border.enable_border.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background",
+      "default": false,
+      "label": "t:sections.all.background.enable_background.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.subheading.name",
+      "category": "t:blocks.categories.basic"
+    }
+  ]
+}
+{% endschema %}

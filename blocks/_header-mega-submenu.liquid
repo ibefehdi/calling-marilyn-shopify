@@ -1,0 +1,163 @@
+{% doc %}
+  Mega submenu of the header: bound to a top-level item of the Header menu by its title, it slides down from
+  under the header bar on hover and keyboard focus. Items sit in the left column; the hovered item shows its
+  products or submenu in the right column. Below 1160px it opens as a level of the mobile drawer.
+  It renders once, in .header-mega-panels of sections/header.liquid: the marker it prints binds it to the
+  menu item (snippets/header-mega-entry.liquid). A dynamic block of the Header section.
+{% enddoc %}
+
+{%- capture blocks_html -%}{% content_for 'blocks' %}{%- endcapture -%}
+{%- capture button_html -%}
+  {% content_for 'block', type: 'button', id: 'header-mega-submenu-button' %}
+{%- endcapture -%}
+{%- capture bottom_bar_html -%}
+  {% content_for 'block', type: '_header-bottom-bar', id: 'header-mega-submenu-bottom-bar' %}
+{%- endcapture -%}
+
+{%- liquid
+  assign panel_id = 'HeaderMegaSubmenu-' | append: block.id
+
+  # Each item prints its content between markers: the list keeps the rows, the stage collects the contents
+  assign items_html = ''
+  assign contents_html = ''
+  assign item_parts = blocks_html | split: '<!-- mega-item-content -->'
+  for item_part in item_parts
+    if forloop.first
+      assign items_html = item_part
+    else
+      assign content_split = item_part | split: '<!-- /mega-item-content -->'
+      assign contents_html = contents_html | append: content_split[0]
+      assign items_html = items_html | append: content_split[1]
+    endif
+  endfor
+  assign items_html = items_html | strip
+  assign contents_html = contents_html | strip
+
+  assign trigger_handle = block.settings.trigger | handle
+  assign title = block.settings.trigger
+  if trigger_handle != blank and section.settings.menu != blank
+    for link in section.settings.menu.links
+      assign link_title_handle = link.title | handle
+      if link.handle == trigger_handle or link_title_handle == trigger_handle
+        assign title = link.title
+        break
+      endif
+    endfor
+  endif
+-%}
+
+{%- if trigger_handle != blank -%}
+  <!-- header-mega|{{ trigger_handle }}|submenu|{{ panel_id }} -->
+{%- endif -%}
+
+<header-mega-panel
+  id="{{ panel_id }}"
+  class="mega-panel mega-submenu color-{{ section.settings.header_color_scheme }}"
+  data-kind="submenu"
+  {{ block.shopify_attributes }}
+>
+  <div id="{{ panel_id }}-level" class="mega-panel__surface mega-level">
+    <div class="mega-level__top">
+      <button type="button" class="mega-level__back button--unstyled focus-inset" data-mega-level-back>
+        {%- render 'icon-chevron' -%}
+        <span class="mega-level__back-title menu-font">{{- title | escape -}}</span>
+      </button>
+    </div>
+
+    <div class="mega-panel__body mega-level__body has-vertical-scrollbar has-hidden-scrollbar-desktop">
+      <div class="mega-submenu__layout container">
+        <nav
+          class="mega-submenu__nav"
+          {% if title != blank %}
+            aria-label="{{ title | escape }}"
+          {% endif %}
+        >
+          {%- if items_html != blank -%}
+            <ul class="mega-submenu__list list-unstyled">
+              {{ items_html }}
+            </ul>
+          {%- endif -%}
+
+          {%- if button_html != blank -%}
+            <div class="mega-submenu__button">{{ button_html }}</div>
+          {%- endif -%}
+        </nav>
+
+        {%- if contents_html != blank -%}
+          <div class="mega-submenu__stage">
+            {{ contents_html }}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {{ bottom_bar_html }}
+  </div>
+</header-mega-panel>
+
+{% schema %}
+{
+  "name": "t:sections.header.blocks.mega_submenu.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.header.blocks.mega_submenu.settings.info.content"
+    },
+    {
+      "type": "text",
+      "id": "trigger",
+      "label": "t:sections.header.blocks.mega_submenu.settings.mega_submenu_trigger.label",
+      "info": "t:sections.header.blocks.mega_submenu.settings.mega_submenu_trigger.info"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_header-mega-submenu-item"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.header.blocks.mega_submenu.name",
+      "blocks": [
+        {
+          "type": "_header-mega-submenu-item",
+          "settings": {
+            "content_type": "submenu",
+            "submenu": "main-menu"
+          }
+        },
+        {
+          "type": "_header-mega-submenu-item",
+          "settings": {
+            "content_type": "submenu",
+            "submenu": "main-menu"
+          }
+        },
+        {
+          "type": "_header-mega-submenu-item",
+          "settings": {
+            "content_type": "submenu",
+            "submenu": "main-menu"
+          }
+        },
+        {
+          "type": "button",
+          "static": true,
+          "id": "header-mega-submenu-button",
+          "settings": {
+            "button_label": "t:sections.all.button.button_label.default_shop_all",
+            "button_link": "/collections/all",
+            "button_style": "tertiary"
+          }
+        },
+        {
+          "type": "_header-bottom-bar",
+          "static": true,
+          "id": "header-mega-submenu-bottom-bar"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

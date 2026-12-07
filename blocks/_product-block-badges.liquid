@@ -1,0 +1,170 @@
+{%- liquid
+  assign product = closest.product
+  assign current_variant = product.selected_or_first_available_variant
+
+  assign show_soldout_badge = false
+  assign show_sale_badge = false
+
+  if current_variant.available == false and block.settings.show_soldout_badge
+    assign show_soldout_badge = true
+  elsif block.settings.show_sale_badge
+    if current_variant.compare_at_price > current_variant.price and current_variant.available
+      assign show_sale_badge = true
+    endif
+  endif
+-%}
+
+{%- if block.settings.show_new_badge
+  or block.settings.show_sale_badge
+  or block.settings.show_soldout_badge
+  or block.settings.show_custom_badges
+  or block.settings.show_product_tags
+-%}
+  <div
+    class="product__badges badge-font"
+    data-id="Badges-{{ section.id }}"
+    {% if settings.quickview_show %}
+      data-show-inside-quick-view="true"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {%- if block.settings.show_new_badge -%}
+      {%- liquid
+        assign today = 'now' | date: '%s'
+        assign product_published_at = product.published_at | date: '%s'
+        assign days_difference = today | minus: product_published_at
+        assign days_difference_in_days = days_difference | divided_by: 86400
+      -%}
+
+      {%- if days_difference_in_days <= block.settings.new_badge_days %}
+        <span class="badge badge--new">
+          {{- 'products.product.new' | t -}}
+        </span>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if block.settings.show_custom_badges and product.metafields.custom.badges != blank -%}
+      {%- if product.metafields.custom.badges.list? -%}
+        {%- for badge in product.metafields.custom.badges.value -%}
+          <span class="badge badge--custom" aria-hidden="true">
+            {{- badge -}}
+          </span>
+        {%- endfor -%}
+      {%- else -%}
+        <span class="badge badge--custom" aria-hidden="true">
+          {{- product.metafields.custom.badges -}}
+        </span>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if block.settings.show_product_tags and product.tags != blank -%}
+      {%- for tag in product.tags -%}
+        <span class="badge badge--custom" aria-hidden="true">{{- tag -}}</span>
+      {%- endfor -%}
+    {%- endif -%}
+
+    {%- if block.settings.show_product_tags and product == blank -%}
+      {%- assign tags_placeholder = 'products.product.tags_placeholder' | t | split: ', ' -%}
+      {%- for tag_placeholder in tags_placeholder -%}
+        <span class="badge badge--custom" aria-hidden="true">{{- tag_placeholder -}}</span>
+      {%- endfor -%}
+    {%- endif -%}
+
+    {%- if show_soldout_badge -%}
+      <span class="badge badge--sold-out" aria-hidden="true">
+        {{- 'products.product.sold_out' | t -}}
+      </span>
+    {%- elsif show_sale_badge -%}
+      <span class="badge badge--sale" aria-hidden="true">
+        {%- if block.settings.sale_badge_type == 'sale' -%}
+          {{- 'products.product.on_sale' | t -}}
+        {%- else -%}
+          {{- 'products.product.on_sale' | t -}}
+          {%- assign sale_value = current_variant.compare_at_price
+            | minus: current_variant.price
+            | times: 100.0
+            | divided_by: current_variant.compare_at_price
+            | round
+          -%}
+          <span>
+            <bdi>-{{ sale_value }}%</bdi>
+          </span>
+        {%- endif -%}
+      </span>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-product.blocks.badges.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_sale_badge",
+      "default": true,
+      "label": "t:sections.main-product.blocks.badges.settings.show_sale_badge.label"
+    },
+    {
+      "type": "select",
+      "id": "sale_badge_type",
+      "label": "t:sections.main-product.blocks.badges.settings.sale_badge_type.label",
+      "options": [
+        {
+          "value": "sale",
+          "label": "t:sections.main-product.blocks.badges.settings.sale_badge_type.options__1.label"
+        },
+        {
+          "value": "percentage",
+          "label": "t:sections.main-product.blocks.badges.settings.sale_badge_type.options__2.label"
+        }
+      ],
+      "default": "percentage",
+      "visible_if": "{{ block.settings.show_sale_badge == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_soldout_badge",
+      "default": false,
+      "label": "t:sections.main-product.blocks.badges.settings.show_soldout_badge.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_custom_badges",
+      "default": true,
+      "label": "t:sections.main-product.blocks.badges.settings.show_custom_badges.label",
+      "info": "t:sections.main-product.blocks.badges.settings.show_custom_badges.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_new_badge",
+      "default": false,
+      "label": "t:sections.main-product.blocks.badges.settings.show_new_badge.label"
+    },
+    {
+      "type": "range",
+      "id": "new_badge_days",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 30,
+      "label": "t:sections.main-product.blocks.badges.settings.new_badge_days.label",
+      "info": "t:sections.main-product.blocks.badges.settings.new_badge_days.info",
+      "visible_if": "{{ block.settings.show_new_badge == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_tags",
+      "default": false,
+      "label": "t:sections.main-product.blocks.badges.settings.show_product_tags.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main-product.blocks.badges.name",
+      "category": "t:blocks.categories.product"
+    }
+  ]
+}
+{% endschema %}

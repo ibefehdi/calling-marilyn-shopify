@@ -1,0 +1,10 @@
+{%- comment -%}
+  Cursor-follow slider navigation: ONE shared nav button that replaces the browser cursor
+  inside its zone. initCursorArrowZone (src/js/global.js) tracks the pointer, flips the
+  button between prev/next on the zone halves and hides it over interactive elements.
+{%- endcomment -%}
+<div class="cursor-arrow-clip no-js-hidden">
+  <div class="cursor-arrow" data-cursor-arrow>
+    {% render 'slider-button-next', modifier: modifier %}
+  </div>
+</div>

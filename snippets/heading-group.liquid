@@ -1,0 +1,108 @@
+{% doc %}
+  Renders the section heading group: the nested content blocks (subheading, heading,
+  description), the optional tabs and the optional button.
+
+  Slider navigation is NOT part of the heading group — a section that needs arrows
+  renders them itself, next to its slider.
+
+  @param {object} [layout] - The block or section settings object
+  @param {string} [content_html] - nested blocks markup captured in blocks/_heading-group.liquid
+  @param {string} [content_alignment] - left | center | right, will override settings.content_alignment
+  @param {boolean} [button_show] - will override settings.heading_group_button_show
+  @param {string} [button_label] - will override settings.heading_group_button_label
+  @param {string} [button_link] - will override settings.heading_group_button_link
+  @param {string} [button_style] - will override settings.heading_group_button_style
+  @param {boolean} [enable_filter] - Section tabs can optionally be displayed in the Heading group.
+  @param {object} [filters] - The tab labels to display in the Heading group.
+  @param {object} [filters_handled] - The tab handles, index-aligned with filters.
+
+  @example
+  {% render 'heading-group', layout: block, content_html: content_html %}
+{% enddoc %}
+
+{% liquid
+  assign content_html = content_html | strip
+  assign alignment = content_alignment | default: layout.settings.content_alignment | default: 'center'
+  assign button_label = button_label | default: layout.settings.heading_group_button_label
+  assign button_link = button_link | default: layout.settings.heading_group_button_link
+  assign button_style = button_style | default: layout.settings.heading_group_button_style | default: 'tertiary'
+
+  if button_show == true or button_show == false
+    assign button_show = button_show
+  else
+    assign button_show = layout.settings.heading_group_button_show
+  endif
+
+  assign has_button = false
+  if button_show and button_label != blank
+    assign has_button = true
+  endif
+
+  assign has_tabs = false
+  if enable_filter and filters != blank
+    assign has_tabs = true
+  endif
+
+  # long content next to the button gets squeezed on mobile, so stack them instead
+  assign wrap_on_mobile = false
+  if has_button
+    assign content_text = content_html | strip_html | strip
+    if content_text.size > 30
+      assign wrap_on_mobile = true
+    endif
+  endif
+%}
+
+{%- if content_html != blank or has_button or has_tabs -%}
+  <div
+    class="heading-group heading-group--{{ alignment }}"
+    {% if layout.shopify_attributes != blank %}
+      {{ layout.shopify_attributes }}
+    {% endif %}
+  >
+    <div class="heading-group__wrapper{% if wrap_on_mobile %} heading-group__wrapper--wrap-on-mobile{% endif %}">
+      {%- if content_html != blank or has_tabs -%}
+        <div class="heading-group__content flex-column-content--horizontal-{{ alignment }}">
+          {{ content_html }}
+
+          {%- if has_tabs -%}
+            <div class="heading-group__tabs">
+              {%- for filter in filters -%}
+                {%- liquid
+                  assign is_pressed = 'false'
+                  assign active_class = ''
+                  if forloop.first
+                    assign is_pressed = 'true'
+                    assign active_class = ' tab-button--active'
+                  endif
+                  assign filter_label = filter | escape
+                -%}
+                <button
+                  class="tab-button tab-button--pill heading-group__tab{{ active_class }}"
+                  type="button"
+                  aria-pressed="{{ is_pressed }}"
+                  data-filter-target="{{ filters_handled[forloop.index0] }}"
+                >
+                  <span class="tab-button__label-wrapper">
+                    <span class="tab-button__label" data-label="{{ filter_label }}">{{- filter -}}</span>
+                  </span>
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if has_button -%}
+        <div class="heading-group__actions">
+          {% render 'button',
+            btn_label: button_label,
+            btn_link: button_link,
+            btn_style: button_style,
+            class: 'heading-group__btn'
+          %}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{% endif %}

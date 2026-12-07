@@ -1,0 +1,107 @@
+.collection-card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--border-radius-block);
+  overflow: hidden;
+  background: var(--gradient-background, rgb(var(--color-background)));
+}
+.collection-card .shaped-image--masked {
+  max-width: 60rem;
+}
+@media (hover: hover) {
+  .collection-card:hover .shaped-image__media-item {
+    transform: scale(1.03);
+  }
+  .collection-card:hover .button--tertiary .button__content::after {
+    transform: scaleX(1);
+  }
+}
+.collection-card__overlay-link,
+.collection-card > .block-overlay-link {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  border-radius: var(--border-radius-block);
+  width: 100%;
+  height: 100%;
+}
+.collection-card__overlay-link:empty,
+.collection-card > .block-overlay-link:empty {
+  display: block;
+}
+.collection-card__content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 4rem 2.4rem;
+  pointer-events: none;
+}
+@media screen and (min-width: 576px) {
+  .collection-card__content {
+    padding: 6.4rem 4rem;
+  }
+}
+.collection-card__content a,
+.collection-card__content button,
+.collection-card__content input,
+.collection-card__content select,
+.collection-card__content textarea,
+.collection-card__content summary,
+.collection-card__content iframe,
+.collection-card__content video[controls] {
+  pointer-events: auto;
+}
+.collection-card__content > .shaped-image:not(:last-child) {
+  margin-block-end: 2.4rem;
+}
+.collection-card__content > .block-button {
+  margin-block-start: auto;
+  padding-block-start: 0.8rem;
+}
+.collection-card__content > :is(.block-button, .block-button-group) .button[aria-disabled=true] {
+  pointer-events: none;
+}
+.collection-card__description > *,
+.collection-card .block-description > * {
+  max-width: 100%;
+}
+.collection-card__title a,
+.collection-card .block-heading a {
+  text-decoration: none;
+  color: inherit;
+  transition: opacity var(--duration-default) ease;
+}
+@media (hover: hover) {
+  .collection-card__title a:hover,
+  .collection-card .block-heading a:hover {
+    opacity: var(--hover-opacity);
+  }
+}
+.collection-card__title a:focus-visible,
+.collection-card .block-heading a:focus-visible {
+  outline-offset: -0.1rem;
+}
+
+.section-card-wrapper--2 .collection-card__description,
+.section-card-wrapper--2 .collection-card .block-description {
+  max-width: min(60rem, 100%);
+}
+.section-card-wrapper--2 .collection-card__title,
+.section-card-wrapper--2 .collection-card .block-heading {
+  max-width: min(60rem, 100%);
+}
+.section-card-wrapper--3 .collection-card__description,
+.section-card-wrapper--3 .collection-card .block-description {
+  max-width: min(41.5rem, 100%);
+}
+.section-card-wrapper--3 .collection-card__title,
+.section-card-wrapper--3 .collection-card .block-heading {
+  max-width: min(41.5rem, 100%);
+}

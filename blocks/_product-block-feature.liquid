@@ -1,0 +1,42 @@
+{%- doc -%}
+  Product feature: the static icon block with a short text under it. Used inside the Features block.
+{%- enddoc -%}
+
+<div class="product-features__item" {{ block.shopify_attributes }}>
+  {% content_for 'block', type: 'icon', id: 'product-feature-icon' %}
+
+  {%- if block.settings.text != blank -%}
+    <div class="product-features__text subheading-font">{{- block.settings.text -}}</div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-product.blocks.feature.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:sections.all.text.label",
+      "default": "t:sections.main-product.blocks.feature.settings.text.default"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main-product.blocks.feature.name",
+      "blocks": [
+        {
+          "type": "icon",
+          "static": true,
+          "id": "product-feature-icon",
+          "settings": {
+            "icon": "check",
+            "icon_size": 40
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

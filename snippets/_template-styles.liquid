@@ -1,0 +1,23 @@
+{%- case request.page_type -%}
+  {%- when '404' -%}
+    {{ 'section-main-404.css' | asset_url | stylesheet_tag }}
+  {%- when 'article' -%}
+    {{ 'section-main-article.css' | asset_url | stylesheet_tag }}
+  {%- when 'blog' -%}
+    {{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+  {%- when 'cart' -%}
+    {{ 'section-main-cart.css' | asset_url | stylesheet_tag }}
+  {%- when 'collection' -%}
+    {{ 'section-main-collection.css' | asset_url | stylesheet_tag }}
+  {%- when 'list-collections' -%}
+    {{ 'section-main-list-collections.css' | asset_url | stylesheet_tag }}
+  {%- when 'page' -%}
+    {{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+  {%- when 'product' -%}
+    {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+    {%- unless settings.quickview_show -%}
+      {{ 'component-product-details.css' | asset_url | stylesheet_tag }}
+    {%- endunless -%}
+  {%- when 'search' -%}
+    {{ 'section-main-search.css' | asset_url | stylesheet_tag }}
+{%- endcase -%}

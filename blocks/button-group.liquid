@@ -1,0 +1,36 @@
+<div class="block-button-group" {{ block.shopify_attributes }}>
+  {% content_for 'block', type: 'button', id: 'button-group-primary-button' %}
+  {% content_for 'block', type: 'button', id: 'button-group-secondary-button' %}
+</div>
+
+{% stylesheet %}
+  .block-button-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .block-button-group .block-button:first-child {
+    margin: 1.6rem 0 0;
+  }
+  .block-button-group .block-button:last-child {
+    margin: 1.6rem 0 0;
+  }
+  .block-button-group:first-child .block-button {
+    margin: 0 !important;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.button_group.name",
+  "tag": null,
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:blocks.button_group.name",
+      "category": "t:blocks.categories.basic"
+    }
+  ]
+}
+{% endschema %}

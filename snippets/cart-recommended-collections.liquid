@@ -1,0 +1,47 @@
+{% doc %}
+  Renders the collections picked in Theme settings > Cart > Recommended collections (up to 4) as
+  image + title tiles in a two-column grid. Shared by the empty cart drawer and the empty cart page;
+  renders nothing when no collection is picked.
+
+  @param {string} uid - Unique prefix for the placeholder artwork ids (the drawer can be hidden).
+  @param {string} [class] - Extra classes for the list.
+
+  @example
+  {% render 'cart-recommended-collections', uid: 'cart-drawer' %}
+{% enddoc %}
+
+{%- if settings.cart_recommended_collections != blank -%}
+  <ul class="cart-collections list-unstyled{% if class != blank %} {{ class }}{% endif %}">
+    {%- for collection in settings.cart_recommended_collections limit: 4 -%}
+      <li class="cart-collections__item">
+        <a href="{{ collection.url }}" class="cart-collections__link focus-inset">
+          <span class="cart-collections__media">
+            {%- if collection.featured_image -%}
+              {{
+                collection.featured_image
+                | image_url: width: 270
+                | image_tag:
+                  loading: 'lazy',
+                  widths: '90, 180, 270',
+                  sizes: '90px',
+                  alt: '',
+                  class: 'cart-collections__image'
+              }}
+            {%- else -%}
+              {%- liquid
+                assign placeholder_name = 'collection-apparel-' | append: forloop.index
+                assign placeholder_uid = uid | default: 'cart-collections' | append: '-' | append: forloop.index
+              -%}
+              {% render 'placeholder-svg',
+                name: placeholder_name,
+                uid: placeholder_uid,
+                class: 'placeholder-svg cart-collections__image'
+              %}
+            {%- endif -%}
+          </span>
+          <span class="cart-collections__title body-sm">{{ collection.title | escape }}</span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

@@ -1,0 +1,180 @@
+{% doc %}
+  Renders one list or boolean filter of the facets: a disclosure whose summary shows the label, the
+  number of selected values and the chevron, with Reset beside it while a value is selected. The values
+  are checkboxes, button-style options (with a colour swatch they take two columns) or images (two
+  columns, a 90px square image cropped to fill beside the label).
+
+  @param {object} filter - Filter Liquid object (type list or boolean).
+  @param {string} filter_index - Index of the filter, keys the re-render in facets.js.
+  @param {string} section_id - ID of the section, keeps the ids unique.
+  @param {boolean} [button_style] - Show the values as button-style options.
+  @param {boolean} [open] - Render the disclosure open.
+
+  @example
+  {% render 'facet-list', filter: filter, filter_index: forloop.index, section_id: section.id, button_style: false %}
+{% enddoc %}
+
+{%- liquid
+  assign presentation = filter.presentation | default: 'text'
+  assign active_count = filter.active_values.size
+
+  assign is_color_filter = false
+  if presentation == 'swatch'
+    for value in filter.values
+      if value.swatch.color != blank or value.swatch.image != blank
+        assign is_color_filter = true
+        break
+      endif
+    endfor
+  endif
+
+  if settings.enable_color_swatch and presentation != 'image'
+    assign color_trigger = settings.trigger_swatch | strip | newline_to_br | split: '<br />'
+    assign name_filter = filter.label | handle | strip
+    for item in color_trigger
+      assign item_temp = item | handle | strip
+      if name_filter == item_temp
+        assign is_color_filter = true
+        break
+      endif
+    endfor
+  endif
+
+  assign list_modifier = 'checkbox'
+  if presentation == 'image'
+    assign list_modifier = 'image'
+  elsif button_style and is_color_filter
+    assign list_modifier = 'swatches'
+  elsif button_style
+    assign list_modifier = 'buttons'
+  endif
+
+  assign details_id = 'Details-' | append: filter_index | append: '-' | append: section_id
+  assign display_id = 'Facet-' | append: filter_index | append: '-' | append: section_id
+-%}
+
+<div
+  class="facets__filter js-filter{% if active_count > 0 %} facets__filter--active{% endif %}"
+  data-index="{{ filter_index }}"
+>
+  <details
+    id="{{ details_id }}"
+    class="facets__disclosure"
+    {% if open %}
+      open
+    {% endif %}
+  >
+    <summary class="facets__summary focus-inset">
+      <span class="facets__summary-title subheading-font">
+        {{- filter.label | escape -}}
+        {%- if active_count > 0 %}
+          <span class="facets__summary-count">
+            {{- 'templates.collection.facets.selected_count' | t: count: active_count -}}
+          </span>
+        {%- endif -%}
+      </span>
+      {% render 'collapsible-toggle', modifier: 'collapsible-toggle--plain' %}
+    </summary>
+
+    <div id="{{ display_id }}" class="facets__display">
+      <ul
+        class="facets__list facets__list--{{ list_modifier }} list-unstyled"
+        role="list"
+      >
+        {%- for value in filter.values -%}
+          {%- liquid
+            assign input_id = 'Filter-' | append: section_id | append: '-' | append: filter_index | append: '-' | append: forloop.index
+            assign is_disabled = false
+            if value.count == 0 and value.active == false
+              assign is_disabled = true
+            endif
+
+            assign swatch_color = ''
+            if is_color_filter
+              capture swatch_color
+                render 'facet-swatch-color', value: value, presentation: presentation
+              endcapture
+            endif
+          -%}
+
+          <li class="facets__item">
+            <input
+              type="checkbox"
+              class="facets__input visually-hidden"
+              name="{{ value.param_name }}"
+              value="{{ value.value }}"
+              id="{{ input_id }}"
+              {% if value.active %}
+                checked
+              {% endif %}
+              {% if is_disabled %}
+                disabled
+              {% endif %}
+            >
+            <label
+              for="{{ input_id }}"
+              class="facet-option facet-option--{{ list_modifier }}{% if is_disabled %} facet-option--disabled{% endif %}"
+            >
+              {%- case list_modifier -%}
+                {%- when 'image' -%}
+                  <span class="facets__image-wrapper">
+                    {%- if value.image -%}
+                      {% liquid
+                        assign filter_calc_ratio = 1
+                        if value.image.aspect_ratio > 1
+                          assign filter_calc_ratio = value.image.aspect_ratio | round: 2
+                        endif
+
+                        assign image_filter_alt = value.label | escape
+                        if value.image.alt != blank
+                          assign image_filter_alt = value.image.alt | escape
+                        endif
+                      %}
+                      {%- capture image_filter_sizes -%}calc({{ filter_calc_ratio }} * 90px){%- endcapture -%}
+                      {{
+                        value.image
+                        | image_url: width: value.image.width
+                        | image_tag:
+                          class: 'facets__image',
+                          widths: '90, 180, 270, 360, 540, 720',
+                          sizes: image_filter_sizes,
+                          alt: image_filter_alt
+                      }}
+                    {%- endif -%}
+                  </span>
+                {%- when 'checkbox' -%}
+                  <span class="field__checkbox" aria-hidden="true">
+                    {%- render 'icon-selected' -%}
+                  </span>
+              {%- endcase -%}
+
+              {%- if is_color_filter and list_modifier != 'image' -%}
+                <span
+                  class="facet-option__swatch"
+                  style="--swatch-color: {{ swatch_color }};"
+                  aria-hidden="true"
+                ></span>
+              {%- endif -%}
+
+              <span class="facet-option__label">
+                {{- value.label | escape -}}
+              </span>
+            </label>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </details>
+
+  {%- if active_count > 0 -%}
+    <facet-remove class="facets__reset-wrapper">
+      <a
+        href="{{ filter.url_to_remove }}"
+        class="facets__reset underlined-link body-xs body-weight-up"
+        aria-label="{{ 'templates.collection.facets.reset_filter' | t: filter: filter.label | escape }}"
+      >
+        {{- 'templates.collection.facets.reset' | t -}}
+      </a>
+    </facet-remove>
+  {%- endif -%}
+</div>

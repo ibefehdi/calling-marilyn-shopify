@@ -1,0 +1,78 @@
+<div class="main-cart__buttons" {{ block.shopify_attributes }}>
+  {% liquid
+    assign submit_btn_label = 'general.cart.checkout_button' | t
+    assign update_btn_label = 'templates.cart.update' | t
+
+    assign submit_btn_disabled = false
+    if cart == empty
+      assign submit_btn_disabled = true
+    endif
+  %}
+
+  <noscript>
+    {%- capture update_btn_attributes -%}
+      form="MainCart-Form"
+    {%- endcapture -%}
+    {% render 'button',
+      btn_label: update_btn_label,
+      btn_style: 'primary',
+      type: 'submit',
+      class: 'main-cart__update-button',
+      btn_attributes: update_btn_attributes
+    %}
+  </noscript>
+
+  {%- capture submit_btn_attributes -%}
+    form="MainCart-Form"
+    name="checkout"
+    {% if submit_btn_disabled == true %}disabled{% endif %}
+  {%- endcapture -%}
+
+  {% render 'button',
+    btn_label: submit_btn_label,
+    btn_style: block.settings.button_style,
+    type: 'submit',
+    btn_attributes: submit_btn_attributes
+  %}
+
+  {%- if additional_checkout_buttons -%}
+    <div class="main-cart__footer-dynamic-checkout">
+      <div class="main-cart__dynamic-checkout-buttons additional-checkout-buttons">
+        {{ content_for_additional_checkout_buttons }}
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-cart.blocks.buttons.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-cart.settings.blocks_info.content"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.button.button_style.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.button.button_style.options__2.label"
+        },
+        {
+          "value": "tertiary",
+          "label": "t:sections.all.button.button_style.options__3.label"
+        }
+      ],
+      "default": "primary",
+      "label": "t:sections.all.button.button_style.label"
+    }
+  ]
+}
+{% endschema %}

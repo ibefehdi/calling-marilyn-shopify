@@ -1,0 +1,249 @@
+{%- liquid
+  assign block_index = section.blocks | find_index: 'id', block.id | default: 0
+  assign product_number = block_index | plus: 1
+
+  assign section_layout = section.settings.section_layout | default: 'ticker'
+
+  comment
+    Work in tenths to avoid float rounding issues, a remainder of 0.3 to 0.7 renders a half star.
+  endcomment
+  assign rating_tenths = block.settings.rating | times: 10 | round
+  assign stars_filled = rating_tenths | divided_by: 10
+  assign rating_remainder = rating_tenths | modulo: 10
+  assign half_star_index = 0
+
+  if rating_remainder >= 3 and rating_remainder <= 7
+    assign half_star_index = stars_filled | plus: 1
+  elsif rating_remainder > 7
+    assign stars_filled = stars_filled | plus: 1
+  endif
+
+  assign has_author = false
+  if block.settings.author_label != blank or block.settings.author_position != blank
+    assign has_author = true
+  endif
+-%}
+
+<div
+  class="testimonials-card color-{{ block.settings.color_scheme }} background{% if section_layout == 'ticker' %} testimonials-card--ticker{% else %} section-card-item{% endif %}{% if section_layout == 'slider' %} swiper-slide{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  <div class="testimonials-card__body">
+    <div class="testimonials-card__main">
+      {%- if block.settings.show_rating or block.settings.date != blank -%}
+        <div class="testimonials-card__meta">
+          {%- if block.settings.show_rating -%}
+            <span class="visually-hidden">
+              {{- 'general.rating.out_of_5' | t: rating: block.settings.rating -}}
+            </span>
+            {%- if block.settings.star_type == 'trustpilot' -%}
+              <div class="testimonials-card__rating testimonials-card__rating--trustpilot">
+                {%- render 'trustpilot-stars', rating: block.settings.rating -%}
+              </div>
+            {%- else -%}
+              <div
+                class="testimonials-card__rating"
+                style="color: {{ block.settings.rating_color }};"
+                aria-hidden="true"
+              >
+                {%- for star_index in (1..5) -%}
+                  {%- if star_index <= stars_filled -%}
+                    {%- render 'icon-rating-star', filled: true -%}
+                  {%- elsif star_index == half_star_index -%}
+                    {%- render 'icon-rating-star', half: true -%}
+                  {%- else -%}
+                    {%- render 'icon-rating-star', filled: false -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          {%- endif -%}
+
+          {%- if block.settings.date != blank -%}
+            <div class="testimonials-card__date body-xs">{{ block.settings.date }}</div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if block.settings.heading != blank or block.settings.review_text != blank -%}
+        <div class="testimonials-card__text-group">
+          {%- if block.settings.heading != blank -%}
+            <div class="testimonials-card__heading body-base body-weight-up">{{ block.settings.heading }}</div>
+          {%- endif -%}
+
+          {%- if block.settings.review_text != blank -%}
+            <div class="testimonials-card__text body-base richtext-link-inside-secondary">
+              {{- block.settings.review_text -}}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if has_author -%}
+      <div class="testimonials-card__author">
+        {%- if block.settings.author_label != blank -%}
+          <div class="testimonials-card__author-name body-base body-weight-up">
+            {{- block.settings.author_label -}}
+          </div>
+        {%- endif -%}
+        {%- if block.settings.author_position != blank -%}
+          <div class="testimonials-card__author-position body-xs">
+            {{- block.settings.author_position -}}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if block.settings.show_product -%}
+    <div class="testimonials-card__product">
+      {% render 'product-card-horizontal',
+        product_resource: block.settings.product,
+        media_ratio: block.settings.product_image_ratio,
+        media_fit: 'cover',
+        color_scheme: block.settings.product_color_scheme,
+        parent_color_scheme: block.settings.color_scheme,
+        product_number: product_number,
+        uid: block.id
+      %}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.testimonials.blocks.card.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-5",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": true,
+      "label": "t:sections.testimonials.blocks.card.settings.show_rating.label"
+    },
+    {
+      "type": "select",
+      "id": "star_type",
+      "options": [
+        {
+          "value": "standard",
+          "label": "t:sections.testimonials.blocks.card.settings.star_type.options__1.label"
+        },
+        {
+          "value": "trustpilot",
+          "label": "t:sections.testimonials.blocks.card.settings.star_type.options__2.label"
+        }
+      ],
+      "default": "standard",
+      "label": "t:sections.testimonials.blocks.card.settings.star_type.label",
+      "visible_if": "{{ block.settings.show_rating == true }}"
+    },
+    {
+      "type": "range",
+      "id": "rating",
+      "min": 1,
+      "max": 5,
+      "step": 0.1,
+      "default": 5,
+      "label": "t:sections.testimonials.blocks.card.settings.rating.label",
+      "visible_if": "{{ block.settings.show_rating == true }}"
+    },
+    {
+      "type": "color",
+      "id": "rating_color",
+      "default": "#FFAA00",
+      "label": "t:sections.testimonials.blocks.card.settings.rating_color.label",
+      "visible_if": "{{ block.settings.show_rating == true and block.settings.star_type == 'standard' }}"
+    },
+    {
+      "type": "text",
+      "id": "date",
+      "label": "t:sections.testimonials.blocks.card.settings.date.label",
+      "default": "t:sections.testimonials.blocks.card.settings.date.default"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "t:sections.testimonials.blocks.card.settings.heading.default"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "review_text",
+      "label": "t:sections.testimonials.blocks.card.settings.review_text.label",
+      "default": "t:sections.testimonials.blocks.card.settings.review_text.default"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.testimonials.blocks.card.settings.header__author.content"
+    },
+    {
+      "type": "text",
+      "id": "author_label",
+      "label": "t:sections.testimonials.blocks.card.settings.author_label.label",
+      "default": "t:sections.testimonials.blocks.card.settings.author_label.default"
+    },
+    {
+      "type": "text",
+      "id": "author_position",
+      "label": "t:sections.testimonials.blocks.card.settings.author_position.label",
+      "default": "t:sections.testimonials.blocks.card.settings.author_position.default"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.testimonials.blocks.card.settings.header__product.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product",
+      "default": true,
+      "label": "t:sections.testimonials.blocks.card.settings.show_product.label"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.testimonials.blocks.card.settings.product.label"
+    },
+    {
+      "type": "select",
+      "id": "product_image_ratio",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "t:sections.all.card.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.all.card.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.all.card.image_ratio.options__3.label"
+        }
+      ],
+      "default": "square",
+      "label": "t:sections.all.card.image_ratio.label",
+      "visible_if": "{{ block.settings.show_product == true }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "product_color_scheme",
+      "default": "background-1",
+      "label": "t:sections.testimonials.blocks.card.settings.product_color_scheme.label",
+      "visible_if": "{{ block.settings.show_product == true }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.testimonials.blocks.card.name"
+    }
+  ]
+}
+{% endschema %}

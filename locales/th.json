@@ -1,345 +1,527 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
-  "blocks": {
-    "load_video": "โหลดวิดีโอ: {{ description }}",
-    "sold_out": "ขายหมดแล้ว",
-    "email_signup": {
-      "label": "อีเมล",
-      "placeholder": "อีเมล",
-      "success": "ขอขอบคุณที่สมัครรับข้อมูล"
+  "general": {
+    "breadcrumbs": {
+      "home": "หน้าแรก",
+      "cart": "ตะกร้าสินค้า",
+      "shop": "ร้านค้า",
+      "collections": "คอลเลกชัน",
+      "search_results": "ผลการค้นหา"
     },
-    "filter": "ตัวกรอง",
-    "payment_methods": "วิธีการชำระเงิน",
-    "contact_form": {
-      "name": "ชื่อ",
-      "email": "อีเมล",
-      "phone": "โทรศัพท์",
-      "comment": "ความคิดเห็น",
-      "post_success": "ขอบคุณที่ติดต่อเรา เราจะติดต่อกลับหาคุณโดยเร็วที่สุด",
-      "error_heading": "โปรดแก้ไขข้อมูลดังต่อไปนี้"
+    "password_page": {
+      "login_form_heading": "เข้าสู่ร้านค้าโดยใช้รหัสผ่าน:",
+      "login_password_button": "เข้าโดยใช้รหัสผ่าน",
+      "login_form_password_placeholder": "รหัสผ่านร้านค้า",
+      "login_form_error": "รหัสผ่านไม่ถูกต้อง!",
+      "login_form_submit": "เข้าสู่ร้านค้า",
+      "admin_link_html": "คุณเป็นเจ้าของร้านค้าใช่ไหม? <a href=\"/admin\" class=\"{{ class }}\">เข้าสู่ระบบที่นี่</a>",
+      "powered_by_shopify_html": "ร้านค้านี้จะขับเคลื่อนโดย {{ shopify }}"
     },
-    "slider_label": "แถบเลื่อน"
-  },
-  "accessibility": {
-    "play_model": "เล่นโมเดล 3 มิติ",
-    "play_video": "เล่นวิดีโอ",
-    "unit_price": "ราคาต่อหน่วย",
-    "country_results_count": "ผลลัพธ์ {{ count }} รายการ",
-    "slideshow_pause": "หยุดสไลด์โชว์ชั่วคราว",
-    "slideshow_play": "เล่นสไลด์โชว์",
-    "remove_item": "ลบ {{ title}}",
-    "skip_to_text": "ข้ามไปยังเนื้อหา",
-    "skip_to_product_info": "ข้ามไปยังข้อมูลสินค้า",
-    "skip_to_results_list": "ข้ามไปที่รายการผลลัพธ์",
-    "new_window": "เปิดในหน้าต่างใหม่",
-    "slideshow_next": "สไลด์ถัดไป",
-    "slideshow_previous": "สไลด์ก่อนหน้า",
-    "close_dialog": "ปิดกล่องโต้ตอบ",
-    "reset_search": "รีเซ็ตการค้นหา",
-    "search_results_count": "พบผลลัพธ์การค้นหาจำนวน {{ count }} รายการสำหรับ \"{{ query }}\"",
-    "search_results_no_results": "ไม่พบผลลัพธ์สำหรับ “{{ query }}”",
-    "filters": "ตัวกรอง",
-    "filter_count": {
-      "one": "ใช้ตัวกรอง {{ count }} ตัวกรองแล้ว",
-      "other": "ใช้ตัวกรอง {{ count }} ตัวกรองแล้ว"
-    },
-    "account": "บัญชีผู้ใช้",
-    "cart": "ตะกร้าสินค้า",
-    "cart_count": "สินค้าทั้งหมดในตะกร้าสินค้า",
-    "menu": "เมนู",
-    "country_region": "ประเทศ/ภูมิภาค",
-    "slide_status": "สไลด์ที่ {{ index }} จาก {{ length }}",
-    "scroll_to": "เลื่อนไปที่ {{ title }}",
-    "loading_product_recommendations": "กำลังโหลดการแนะนำสินค้า",
-    "discount": "ใช้รหัสส่วนลด",
-    "discount_menu": "รหัสส่วนลด",
-    "discount_applied": "ใช้รหัสส่วนลดแล้ว: {{ code }}",
-    "inventory_status": "สถานะสินค้าคงคลัง",
-    "pause_video": "หยุดวิดีโอชั่วคราว",
-    "find_country": "ค้นหาประเทศ",
-    "localization_region_and_language": "ตัวเลือกภูมิภาคและภาษา",
-    "decrease_quantity": "ลดจำนวน",
-    "increase_quantity": "เพิ่มจำนวน",
-    "quantity": "จำนวน",
-    "rating": "คะแนนสำหรับสินค้านี้คือ {{ rating }} จาก 5",
-    "nested_product": "{{ product_title }} สำหรับ {{ parent_title }}",
-    "remove": "ลบ",
-    "view_pricing_info": "ดูข้อมูลการกำหนดราคา",
-    "slideshow": "สไลด์โชว์",
-    "header_navigation_label": "หลัก",
-    "home_logo_alt": "{{ store_name }} - หน้าหลัก",
-    "active_filters": "ตัวกรองที่ใช้งานอยู่:",
-    "product_details": "รายละเอียดสินค้า",
-    "show_product_details": "แสดงรายละเอียดสินค้าสำหรับ {{ product_name }}",
-    "featured_product": "สินค้าแนะนำ",
-    "search_suggestions_available": "ค้นหาคำแนะนำสำหรับ \"{{ query }}\" ที่พร้อมใช้งาน",
-    "price_filter_low": "ราคาประหยัด",
-    "price_filter_high": "ราคาแพง",
-    "view_disclosure_information_for_product": "ดูข้อมูลชี้แจงสำหรับ{{ product_title }}"
-  },
-  "actions": {
-    "add_to_cart": "เพิ่มลงในตะกร้าสินค้า",
-    "clear_all": "ล้างทั้งหมด",
-    "remove": "ลบออก",
-    "view_in_your_space": "ดูในพื้นที่ของคุณ",
-    "show_filters": "ตัวกรอง",
-    "clear": "ล้าง",
-    "continue_shopping": "เลือกซื้อสินค้าต่อ",
-    "log_in_html": "หากมีบัญชีผู้ใช้อยู่แล้ว <a href=\"{{ link }}\">เข้าสู่ระบบ</a>เพื่อชำระเงินได้รวดเร็วขึ้น",
-    "see_items": {
-      "one": "ดูสินค้า {{ count }} รายการ",
-      "other": "ดู {{ count }} รายการ"
-    },
-    "view_all": "ดูทั้งหมด",
-    "add": "เพิ่ม",
-    "choose": "เลือก",
-    "added": "เพิ่มแล้ว",
-    "show_less": "แสดงน้อยลง",
-    "show_more": "แสดงมากขึ้น",
-    "close": "ปิด",
-    "more": "เพิ่มเติม",
-    "reset": "รีเซ็ต",
-    "zoom": "ซูม",
-    "close_dialog": "ปิดกล่องโต้ตอบ",
-    "remove_discount": "ลบ {{ code }} ส่วนลด",
-    "enter_using_password": "ป้อนโดยใช้รหัสผ่าน",
-    "submit": "ส่ง",
-    "enter_password": "ป้อนรหัสผ่าน",
-    "view_store_information": "ดูข้อมูลร้านค้า",
-    "back": "ย้อนกลับ",
-    "log_in": "ลงชื่อเข้าใช้",
-    "log_out": "ออกจากระบบ",
-    "apply": "นำไปใช้",
-    "sign_in_options": "ตัวเลือกอื่นๆ ในการลงชื่อเข้าใช้",
-    "sign_up": "ลงทะเบียน",
-    "open_image_in_full_screen": "เปิดรูปภาพแบบเต็มหน้าจอ",
-    "sort": "จัดเรียง",
-    "show_all_options": "แสดงตัวเลือกทั้งหมด",
-    "open": "เปิด",
-    "back_to": "กลับไปที่ {{ title }}",
-    "zoom_media": "ซูมสื่อ {{ index }}"
-  },
-  "content": {
-    "reviews": "รีวิว",
-    "language": "ภาษา",
-    "localization_region_and_language": "ภูมิภาคและภาษา",
-    "no_results_found": "ไม่พบผลลัพธ์",
-    "cart_total": "ยอดรวมของตะกร้า",
-    "your_cart_is_empty": "ตะกร้าสินค้าของคุณว่างอยู่",
-    "product_image": "รูปภาพสินค้า",
-    "product_information": "ข้อมูลสินค้า",
-    "quantity": "จำนวน",
-    "product_total": "สินค้าทั้งหมด",
-    "cart_estimated_total": "ยอดรวมโดยประมาณ",
-    "seller_note": "คำแนะนำพิเศษ",
-    "cart_subtotal": "ยอดรวมย่อย",
-    "discounts": "ส่วนลด",
-    "discount": "ส่วนลด",
-    "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "รวมภาษีและอากรแล้ว ระบบจะคำนวณส่วนลดและ<a href=\"{{ link }}\">ค่าจัดส่ง</a>ในขั้นตอนการชำระเงิน",
-    "duties_and_taxes_included_shipping_at_checkout_without_policy": "รวมภาษีและอากรแล้ว ระบบจะคำนวณส่วนลดและค่าจัดส่งในขั้นตอนการชำระเงิน",
-    "taxes_included_shipping_at_checkout_with_policy_html": "รวมภาษีแล้ว ระบบจะคำนวณส่วนลดและ<a href=\"{{ link }}\">ค่าจัดส่ง</a>ในขั้นตอนการชำระเงิน",
-    "taxes_included_shipping_at_checkout_without_policy": "รวมภาษีแล้ว ระบบจะคำนวณส่วนลดและค่าจัดส่งในขั้นตอนการชำระเงิน",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "รวมอากรแล้ว ระบบจะคำนวณภาษี ส่วนลด และ<a href=\"{{ link }}\">ค่าจัดส่ง</a>ในขั้นตอนการชำระเงิน",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "รวมอากรแล้ว ระบบจะคำนวณภาษี ส่วนลด และค่าจัดส่งในขั้นตอนการชำระเงิน",
-    "taxes_at_checkout_shipping_at_checkout_with_policy_html": "ระบบจะคำนวณภาษี ส่วนลด และ<a href=\"{{ link }}\">ค่าจัดส่ง</a>ในขั้นตอนการชำระเงิน",
-    "taxes_at_checkout_shipping_at_checkout_without_policy": "ระบบจะคำนวณภาษี ส่วนลด และค่าจัดส่งในขั้นตอนการชำระเงิน",
-    "checkout": "ชำระเงิน",
-    "cart_title": "ตะกร้าสินค้า",
-    "price": "ราคา",
-    "price_regular": "ราคาปกติ",
-    "price_compare_at": "ราคาเปรียบเทียบ",
-    "price_sale": "ราคาโปรโมชัน",
-    "duties_and_taxes_included": "รวมภาษีและอากรแล้ว",
-    "duties_included": "รวมอากรแล้ว",
-    "shipping_policy_html": "<a href=\"{{ link }}\">ค่าจัดส่ง</a>ที่คำนวณในขั้นตอนชำระเงิน",
-    "taxes_included": "รวมภาษีแล้ว",
-    "product_badge_sold_out": "ขายหมดแล้ว",
-    "product_badge_sale": "ลดราคา",
-    "search_input_label": "การค้นหา",
-    "search_input_placeholder": "ค้นหา",
-    "search_results": "ผลลัพธ์การค้นหา",
-    "search_results_label": "ผลลัพธ์การค้นหา",
-    "search_results_no_results": "ไม่พบผลการค้นหาสำหรับ \"{{ terms }}\" ลองใช้คำค้นหาอื่น",
-    "search_results_resource_articles": "โพสต์บล็อก",
-    "search_results_resource_collections": "คอลเลกชัน",
-    "search_results_resource_pages": "หน้า",
-    "search_results_resource_products": "สินค้า",
-    "search_results_resource_queries": "คำแนะนำการค้นหา",
-    "search_results_view_all": "ดูทั้งหมด",
-    "search_results_view_all_button": "ดูทั้งหมด",
-    "search_results_resource_products_count": {
-      "one": "สินค้า {{ count }} รายการ",
-      "other": "สินค้า {{ count }} รายการ"
-    },
-    "grid_view": {
-      "default_view": "ค่าเริ่มต้น",
-      "grid_fieldset": "คอลัมน์กริด",
-      "single_item": "แบบเดี่ยว",
-      "zoom_out": "ซูมออก"
-    },
-    "recently_viewed_products": "ที่ดูครั้งล่าสุด",
-    "unavailable": "ไม่พร้อมใช้งาน",
-    "collection_placeholder": "ชื่อคอลเลกชัน",
-    "product_card_placeholder": "ชื่อสินค้า",
-    "product_count": "จำนวนสินค้า",
-    "item_count": {
-      "one": "{{ count }} รายการ",
-      "other": "{{ count }} รายการ"
-    },
-    "errors": "ข้อผิดพลาด",
-    "price_from": "จาก {{ price }}",
-    "featured_products": "สินค้าที่แนะนำ",
-    "no_products_found": "ไม่พบสินค้า",
-    "use_fewer_filters_html": "ลองใช้ตัวกรองน้อยลง หรือ<a class=\"{{ class }}\" href=\"{{ link }}\">ล้างตัวกรองทั้งหมด</a>",
-    "search": "การค้นหา",
-    "search_results_no_results_check_spelling": "ไม่พบผลลัพธ์สำหรับ “{{ terms }}” ตรวจสอบการสะกดคำหรือลองค้นหาคำหรือประโยคอื่น",
-    "filters": "ตัวกรอง",
-    "price_filter_html": "ราคาสูงสุดคือ {{ price }}",
-    "blog_details_separator": "|",
-    "discount_code": "รหัสส่วนลด",
-    "pickup_available_at_html": "รับสินค้าได้ที่ <b>{{ location }}</b>",
-    "pickup_available_in": "รับสินค้าได้เวลา {{ pickup_time }}",
-    "pickup_not_available": "ไม่สามารถรับสินค้าในขณะนี้",
-    "pickup_ready_in": "{{ pickup_time }}",
-    "read_more": "อ่านเพิ่มเติม...",
-    "wrong_password": "รหัสผ่านไม่ถูกต้อง",
-    "account_title": "บัญชีผู้ใช้",
-    "account_title_personalized": "สวัสดี {{ first_name }}",
-    "account_orders": "คำสั่งซื้อ",
-    "account_profile": "โปรไฟล์",
-    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "รวมภาษีและอากรแล้ว ค่าจัดส่งจะคำนวณในขั้นตอนชำระเงิน",
-    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts": "รวมภาษีและอากรแล้ว ค่าจัดส่งจะคำนวณในขั้นตอนชำระเงิน",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "รวมอากรแล้ว ค่าจัดส่งจะคำนวณในขั้นตอนชำระเงิน",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "รวมอากรแล้ว ค่าจัดส่งจะคำนวณในขั้นตอนชำระเงิน",
-    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "ภาษีและ<a href=\"{{ link }}\">ค่าจัดส่ง</a>ที่คำนวณในขั้นตอนการชำระเงิน",
-    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "ภาษีและค่าจัดส่งที่คิดคำนวณในระหว่างขั้นตอนการชำระเงิน",
-    "taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "รวมภาษีแล้ว ค่าจัดส่งจะคำนวณในขั้นตอนชำระเงิน",
-    "taxes_included_shipping_at_checkout_without_policy_without_discounts": "รวมภาษีแล้ว ค่าจัดส่งจะคำนวณในขั้นตอนชำระเงิน",
-    "view_more_details": "ดูรายละเอียดเพิ่มเติม",
-    "inventory_low_stock": "สต็อกสินค้าเหลือน้อย",
-    "inventory_in_stock": "มีในสต็อก",
-    "inventory_out_of_stock": "หมดสต็อก",
-    "page_placeholder_title": "ชื่อหน้า",
-    "page_placeholder_content": "เลือกหน้าที่ต้องการแสดงเนื้อหา",
-    "placeholder_image": "รูปภาพตัวยึดตำแหน่ง",
-    "inventory_low_stock_show_count": {
-      "one": "เหลือ {{ count }} รายการ",
-      "other": "เหลือ {{ count }} รายการ"
-    },
-    "shipping_discount_error": "ส่วนลดค่าจัดส่งจะปรากฏในขั้นตอนชำระเงินหลังจากเพิ่มที่อยู่",
-    "discount_code_error": "ไม่สามารถใช้รหัสส่วนลดกับตะกร้าสินค้าของคุณได้",
-    "shipping_policy": "คำนวณค่าจัดส่งในขั้นตอนการชำระเงิน",
-    "powered_by": "ร้านค้านี้จะได้รับการสนับสนุนจาก",
-    "store_owner_link_html": "หากคุณเป็นเจ้าของร้าน <a href=\"{{ link }}\">เข้าสู่ระบบที่นี่</a>",
-    "recipient_form_send_to": "ส่งถึง",
-    "recipient_form_email_label": "อีเมลผู้รับ",
-    "recipient_form_email_label_my_email": "อีเมลของฉัน",
-    "recipient_form_email_address": "ที่อยู่อีเมลผู้รับ",
-    "recipient_form_name_label": "ชื่อผู้รับ (ไม่บังคับ)",
-    "recipient_form_message": "ข้อความ (ไม่บังคับ)",
-    "recipient_form_characters_used": "ใช้ไปแล้ว {{ used_chars }}/{{ max_chars }} อักขระ",
-    "recipient_form_send_on": "ปปปป-ดด-วว",
-    "recipient_form_send_on_label": "ส่งเมื่อ (ไม่บังคับ)",
-    "recipient_form_fields_visible": "แสดงช่องข้อมูลผู้รับในแบบฟอร์มแล้ว",
-    "recipient_form_fields_hidden": "ซ่อนช่องข้อมูลผู้รับในแบบฟอร์มแล้ว",
-    "recipient_form_error": "เกิดข้อผิดพลาดในการส่งแบบฟอร์ม",
-    "product_custom_property_character_count": "ใช้ไปแล้ว {{ used_chars }}/{{ max_chars }} อักขระ",
-    "terms_and_policies": "ข้อกำหนดและนโยบาย",
     "pagination": {
-      "nav_label": "การแบ่งหน้า",
-      "previous": "ก่อนหน้า",
-      "next": "ถัดไป",
-      "page": "หน้า {{ page }}"
+      "label": "การแบ่งหน้า",
+      "page": "หน้า {{ number }}",
+      "next": "หน้าถัดไป",
+      "previous": "หน้าก่อนหน้า",
+      "load_more_button_label": "โหลดเพิ่มเติม",
+      "showing_products": {
+        "one": "แสดงสินค้า {{ shown }} จาก {{ count }} รายการ",
+        "other": "แสดงสินค้า {{ shown }} จาก {{ count }} รายการ"
+      },
+      "showing_articles": {
+        "one": "แสดงโพสต์ {{ shown }} จาก {{ count }} รายการ",
+        "other": "แสดงโพสต์ {{ shown }} จาก {{ count }} รายการ"
+      },
+      "showing_collections": {
+        "one": "แสดงคอลเลกชัน {{ shown }} จาก {{ count }} รายการ",
+        "other": "แสดงคอลเลกชัน {{ shown }} จาก {{ count }} รายการ"
+      },
+      "showing_items": {
+        "one": "แสดง {{ shown }} จาก {{ count }} รายการ",
+        "other": "แสดง {{ shown }} จาก {{ count }} รายการ"
+      }
     },
-    "volume_pricing_available": "การกำหนดราคาตามปริมาณพร้อมใช้งาน",
-    "volume_pricing": "การกำหนดราคาตามปริมาณ",
-    "at_price_each": "ในราคา {{ price }}/หน่วย",
-    "each": "{{ price }}/หน่วย",
-    "each_abbreviation": "หน่วย",
-    "price_at": "ในราคา",
-    "price_range": "ช่วงราคา",
-    "item_count_cutoff": "มากกว่า {{ count }} รายการ",
-    "cancel": "ยกเลิก",
-    "product_subtotal": "ยอดรวมย่อยสินค้า",
-    "quantity_per_item": "/หน่วย",
-    "remove_all": "ลบทั้งหมด",
-    "remove_all_items_confirmation": "ลบสินค้าทั้งหมด {{ count }} รายการออกจากตะกร้าหรือไม่",
-    "remove_one_item_confirmation": "ลบ 1 รายการออกจากตะกร้าสินค้าหรือไม่",
-    "total_items": "รายการสินค้าทั้งหมด",
-    "variant": "ตัวเลือกสินค้า",
-    "variant_total": "ยอดรวมของตัวเลือกสินค้า",
-    "view_cart": "ดูตะกร้าสินค้า",
-    "your_cart": "ตะกร้าสินค้าของคุณ",
-    "items_added_to_cart": {
-      "one": "เพิ่มสินค้า 1 รายการลงในตะกร้าแล้ว",
-      "other": "เพิ่มสินค้า {{ count }} รายการลงในตะกร้า"
+    "localization": {
+      "country_label": "สกุลเงิน",
+      "language_label": "ภาษา",
+      "apply_changes": "ใช้การเปลี่ยนแปลง"
     },
-    "quick_order_list": "รายการคำสั่งซื้อด่วน",
-    "product_disclosures": "ข้อมูลชี้แจงสินค้า"
-  },
-  "gift_cards": {
-    "issued": {
-      "how_to_use_gift_card": "ใช้รหัสบัตรของขวัญทางออนไลน์หรือใช้คิวอาร์โค้ดในร้านค้า",
-      "title": "นี่คือยอดคงเหลือในบัตรของขวัญมูลค่า {{ value }} สำหรับใช้ที่ {{ shop }}!",
-      "subtext": "บัตรของขวัญของคุณ",
-      "shop_link": "เยี่ยมชมร้านค้าออนไลน์",
-      "add_to_apple_wallet": "เพิ่มลงใน Apple Wallet",
-      "qr_image_alt": "สแกนคิวอาร์โค้ดเพื่อแลกใช้บัตรของขวัญ",
-      "copy_code": "คัดลอกรหัสบัตรของขวัญ",
-      "expiration_date": "หมดอายุเมื่อ {{ expires_on }}",
-      "copy_code_success": "คัดลอกรหัสสำเร็จ",
-      "expired": "หมดอายุแล้ว"
-    }
-  },
-  "placeholders": {
-    "password": "รหัสผ่าน",
-    "search": "การค้นหา",
-    "product_title": "ชื่อสินค้า",
-    "collection_title": "ชื่อคอลเลกชัน",
-    "blog_posts": "บล็อกโพสต์",
-    "blog_post_title": "ชื่อ",
-    "blog_post_author": "ผู้เขียน",
-    "blog_post_date": "วันที่",
-    "blog_post_description": "เนื้อหาบางส่วนจากเนื้อหาของบล็อกโพสต์"
-  },
-  "products": {
-    "product": {
-      "add_to_cart": "เพิ่มลงในตะกร้าสินค้า",
-      "added_to_cart": "เพิ่มลงในตะกร้าสินค้าแล้ว",
-      "adding_to_cart": "กำลังเพิ่ม...",
-      "add_to_cart_error": "เกิดข้อผิดพลาดขณะเพิ่มสินค้าในตะกร้า",
-      "sold_out": "ขายหมดแล้ว",
-      "unavailable": "ไม่พร้อมจำหน่าย",
-      "quantity_error_max": "สินค้านี้มีจำนวนสูงสุดที่ {{ maximum }} รายการ",
-      "quantity": "จำนวน",
-      "quantity_increments": "เพิ่มขึ้นได้ทีละ {{ increment }}",
-      "quantity_minimum": "จำนวนต่ำสุดคือ {{ minimum }}",
-      "quantity_maximum": "จำนวนสูงสุดคือ {{ maximum }}",
-      "in_cart": "ในตะกร้าสินค้า",
-      "default_title": "ชื่อเริ่มต้น",
-      "sticky_add_to_cart": "แถบเพิ่มลงในตะกร้าสินค้าแบบด่วน"
-    }
-  },
-  "fields": {
-    "separator": "ถึง"
-  },
-  "blogs": {
-    "article": {
-      "comment_author_separator": "•",
-      "comments_heading": {
+    "search": {
+      "search": "ค้นหา",
+      "reset_search": "ล้าง",
+      "queries": "คำแนะนำ",
+      "products": "สินค้า",
+      "collections": "คอลเลกชัน",
+      "articles": "บทความ",
+      "pages": "หน้า",
+      "placeholder": "ค้นหา"
+    },
+    "product_card": {
+      "quick_view_button": "ดูสินค้า",
+      "view_more_button": "รายละเอียดทั้งหมด",
+      "compact_color_swatches": "+{{ count }}"
+    },
+    "collection_card": {
+      "title_placeholder": "ชื่อคอลเลกชัน",
+      "description_placeholder": "ส่วนนี้ใช้แสดงคำอธิบายของคอลเลกชัน สไตล์ และสินค้าเด่นได้"
+    },
+    "article_card": {
+      "title_placeholder": "ชื่อบทความบล็อกจะแสดงอยู่ตรงนี้",
+      "excerpt_placeholder": "ใช้พื้นที่นี้สรุปประเด็นสำคัญของบทความ",
+      "author_placeholder": "ชื่อผู้เขียน",
+      "tag_placeholder": "แท็กหัวข้อ",
+      "comment_count": {
         "one": "{{ count }} ความคิดเห็น",
         "other": "{{ count }} ความคิดเห็น"
       }
     },
-    "comment_form": {
-      "email": "อีเมล",
-      "error": "ไม่สามารถโพสต์ความคิดเห็นได้ กรุณาแก้ไขสิ่งต่อไปนี้",
-      "heading": "แสดงความคิดเห็น",
-      "message": "ข้อความ",
-      "moderated": "โปรดทราบว่าความคิดเห็นจะต้องได้รับการอนุมัติก่อนที่จะได้รับการเผยแพร่",
+    "cart": {
+      "cart": "ตะกร้าสินค้า",
+      "notification": "การแจ้งเตือน",
+      "cart_notification_text": "เพิ่ม {{ product_title }} ลงในตะกร้าสินค้าแล้ว",
+      "cart_count": {
+        "one": "{{ count }} รายการ",
+        "other": "{{ count }} รายการ"
+      },
+      "view_cart_button": "ดูตะกร้าสินค้า",
+      "cart_error": "เกิดข้อผิดพลาดขณะอัปเดตตะกร้าสินค้า โปรดลองอีกครั้ง",
+      "cart_quantity_error_html": "คุณเพิ่มสินค้านี้ลงในตะกร้าได้เพียง {{ quantity }} ชิ้น",
+      "remove_product": "นำ {{ title }} ออก",
+      "remove_button_label": "นำออก",
+      "update": "อัปเดต",
+      "empty_cart_title": "ตะกร้าสินค้าของคุณว่างอยู่",
+      "add_order_note_button": "เพิ่มหมายเหตุคำสั่งซื้อ",
+      "edit_order_note_button": "แก้ไขหมายเหตุคำสั่งซื้อ",
+      "order_note_placeholder": "เพิ่มคำขอพิเศษหรือคำแนะนำในการจัดส่ง",
+      "order_note_submit": "บันทึกหมายเหตุ",
+      "discount_code_label": "โค้ดส่วนลด",
+      "discount_code_placeholder": "โค้ดโปรโมชัน",
+      "discount_code_submit": "ใช้",
+      "discount_code_applied": "ใช้โค้ดส่วนลดแล้ว: {{ code }}",
+      "remove_discount_code": "นำส่วนลด {{ code }} ออก",
+      "discount_code_error": "ไม่สามารถใช้โค้ดส่วนลดกับตะกร้าสินค้าของคุณได้",
+      "shipping_discount_error": "ส่วนลดค่าจัดส่งจะแสดงเมื่อชำระเงินหลังจากเพิ่มที่อยู่",
+      "headings": {
+        "product": "สินค้า",
+        "variant": "ตัวเลือกสินค้า",
+        "price": "ราคา",
+        "quantity": "จำนวน",
+        "total": "ยอดรวม"
+      },
+      "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "รวมอากรและภาษีแล้ว คำนวณ<a href=\"{{ link }}\">ค่าจัดส่ง</a>เมื่อชำระเงิน",
+      "duties_and_taxes_included_shipping_at_checkout_without_policy": "รวมอากรและภาษีแล้ว คำนวณค่าจัดส่งเมื่อชำระเงิน",
+      "taxes_included_shipping_at_checkout_with_policy_html": "รวมภาษีแล้ว คำนวณ<a href=\"{{ link }}\">ค่าจัดส่ง</a>เมื่อชำระเงิน",
+      "taxes_included_shipping_at_checkout_without_policy": "รวมภาษีแล้ว คำนวณค่าจัดส่งเมื่อชำระเงิน",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "รวมอากรแล้ว คำนวณภาษีและ<a href=\"{{ link }}\">ค่าจัดส่ง</a>เมื่อชำระเงิน",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "รวมอากรแล้ว คำนวณภาษีและค่าจัดส่งเมื่อชำระเงิน",
+      "taxes_at_checkout_shipping_at_checkout_with_policy_html": "คำนวณภาษีและ<a href=\"{{ link }}\">ค่าจัดส่ง</a>เมื่อชำระเงิน",
+      "taxes_at_checkout_shipping_at_checkout_without_policy": "คำนวณภาษีและค่าจัดส่งเมื่อชำระเงิน",
+      "empty_cart_collections_text": "คอลเลกชันเหล่านี้เหมาะสำหรับการเริ่มต้น:",
+      "checkout_button": "ไปที่หน้าชำระเงิน",
+      "order_note_label": "หมายเหตุคำสั่งซื้อ"
+    },
+    "social": {
+      "links": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "twitter": "X",
+        "threads": "Threads",
+        "youtube": "YouTube",
+        "tiktok": "TikTok",
+        "linkedin": "LinkedIn",
+        "bluesky": "Bluesky",
+        "snapchat": "Snapchat",
+        "pinterest": "Pinterest",
+        "tumblr": "Tumblr",
+        "vimeo": "Vimeo"
+      }
+    },
+    "share": {
+      "copy_to_clipboard": "คัดลอกลิงก์",
+      "links": {
+        "twitter": "แชร์บน X (Twitter)",
+        "facebook": "แชร์บน Facebook",
+        "pinterest": "แชร์บน Pinterest"
+      }
+    },
+    "rating": {
+      "out_of_5": "{{ rating }}/5",
+      "reviews_count": {
+        "one": "{{ count }} รีวิว",
+        "other": "{{ count }} รีวิว"
+      }
+    },
+    "trustpilot": {
+      "rating_excellent": "ยอดเยี่ยม",
+      "rating_great": "ดีมาก",
+      "rating_good": "ดี",
+      "rating_poor": "แย่",
+      "rating_bad": "แย่มาก",
+      "out_of_5": "{{ rating }} จาก 5",
+      "based_on": "{{ rating }} จาก 5 อ้างอิงจาก",
+      "reviews_count": {
+        "one": "{{ count }} รีวิว",
+        "other": "{{ count }} รีวิว"
+      },
+      "reviews_on": "บน"
+    }
+  },
+  "accessibility": {
+    "skip_to_text": "ข้ามไปที่เนื้อหา",
+    "skip_to_close": "ข้ามไปที่ปุ่มปิด",
+    "close": "ปิด",
+    "back": "ย้อนกลับ",
+    "scroll_to_top": "เลื่อนขึ้นด้านบน",
+    "vendor": "ผู้ขาย:",
+    "error": "ข้อผิดพลาด",
+    "refresh_page": "การเลือกตัวเลือกจะรีเฟรชหน้าทั้งหมด",
+    "link_new_window": "เปิดในหน้าต่างใหม่",
+    "link_external": "เปิดเว็บไซต์ภายนอก",
+    "loading": "กำลังโหลด...",
+    "product_link": "ลิงก์สินค้า",
+    "collection_link": "ลิงก์คอลเลกชัน",
+    "link": "ลิงก์",
+    "no_content": "ยังไม่ได้ตั้งค่าเนื้อหา",
+    "slider_navigation": "การนำทางสไลด์",
+    "go_to_slide": "ไปที่สไลด์ {{ index }}",
+    "previous_slide": "สไลด์ก่อนหน้า",
+    "next_slide": "สไลด์ถัดไป",
+    "first_slide": "นี่คือสไลด์แรก",
+    "last_slide": "นี่คือสไลด์สุดท้าย",
+    "breadcrumbs": "เส้นทางนำทาง",
+    "background_video": "วิดีโอพื้นหลัง",
+    "store_page": "หน้าร้านค้า"
+  },
+  "products": {
+    "product": {
+      "sku": "SKU",
+      "add_to_cart": "เพิ่มลงในตะกร้า",
+      "on_sale": "ลดราคา",
+      "choose_product_options": "เลือกตัวเลือกสำหรับ {{ product_name }}",
+      "product_option_label": "เลือก {{ option_name }}",
+      "product_variants": "ตัวเลือกสินค้า",
+      "inventory_in_stock": "มีสินค้า",
+      "inventory_in_stock_show_count": "มีสินค้า {{ quantity }} ชิ้น",
+      "inventory_low_stock": "สินค้าเหลือน้อย",
+      "inventory_low_stock_show_count": "เหลือเพียง {{ quantity }} ชิ้น",
+      "inventory_out_of_stock": "สินค้าหมด",
+      "inventory_out_of_stock_continue_selling": "มีสินค้า",
+      "media": {
+        "open_featured_media": "เปิดสื่อเด่นในมุมมองแกลเลอรี",
+        "open_media": "เปิดสื่อ {{ index }} ในมุมมองแกลเลอรี",
+        "play_model": "เปิดตัวแสดงผล 3D",
+        "play_video": "เล่นวิดีโอ",
+        "show_media": "แสดงสื่อ {{ index }}"
+      },
+      "quantity": {
+        "label": "จำนวน",
+        "input_label": "จำนวนของ {{ product }}",
+        "increase": "เพิ่มจำนวนของ {{ product }}",
+        "decrease": "ลดจำนวนของ {{ product }}",
+        "minimum_of": "ขั้นต่ำ {{ quantity }}",
+        "maximum_of": "สูงสุด {{ quantity }}",
+        "multiples_of": "เพิ่มทีละ {{ quantity }}"
+      },
+      "pickup_availability": {
+        "modal_window_title": "ความพร้อมในการรับสินค้า",
+        "view_store_info": "ดูข้อมูลร้านค้า",
+        "check_other_stores": "ตรวจสอบความพร้อมที่ร้านค้าอื่น",
+        "pick_up_available": "รับสินค้าได้",
+        "pick_up_unavailable": "ไม่มีสินค้า",
+        "pick_up_available_at_html": "รับสินค้าได้ที่ {{ location_name }}",
+        "pick_up_unavailable_at_html": "ขณะนี้ไม่สามารถรับสินค้าที่ {{ location_name }}",
+        "unavailable": "ไม่สามารถโหลดความพร้อมในการรับสินค้าได้",
+        "refresh": "รีเฟรช"
+      },
+      "price": {
+        "price": "ราคา",
+        "regular_price": "ราคาปกติ",
+        "sale_price": "ราคาลด",
+        "unit_price": "ราคาต่อหน่วย",
+        "min_price_label": "ตั้งแต่",
+        "max_price_label": "สูงสุด",
+        "volume_pricing": "ราคาตามปริมาณ",
+        "volume_pricing_note": "มีราคาตามปริมาณ",
+        "each": "ชิ้น",
+        "each_abbreviation": "ชิ้น"
+      },
+      "back_in_stock_alert": {
+        "modal_window_title": "แจ้งเตือนเมื่อมีสินค้า",
+        "sold_out_button_label": "แจ้งเตือนฉัน",
+        "sold_out_button_hover_text": "รับการแจ้งเตือนเมื่อสินค้ากลับมา",
+        "modal_button_label": "แจ้งเตือนฉัน",
+        "form_body_text": "โปรดแจ้งให้ฉันทราบเมื่อสินค้านี้กลับมามีสต็อก",
+        "post_success": "ขอบคุณที่ติดตามสินค้า เราจะแจ้งให้คุณทราบทันทีที่สินค้านี้กลับมามีสต็อก"
+      },
+      "sold_out": "ขายหมดแล้ว",
+      "new": "ใหม่",
+      "custom_badge_placeholder": "ราคาดีที่สุด",
+      "unavailable": "ไม่พร้อมจำหน่าย",
+      "value_unavailable": "{{ option_value }} - ไม่พร้อมจำหน่าย",
+      "variant_sold_out_or_unavailable": "ตัวเลือกสินค้าขายหมดหรือไม่พร้อมจำหน่าย",
+      "vendor_placeholder": "ชื่อแบรนด์",
+      "title_placeholder": "ชื่อสินค้า",
+      "description_placeholder": "ส่วนนี้ใช้แสดงคำอธิบายของสินค้า คุณสมบัติเด่น และประโยชน์ได้",
+      "tags_placeholder": "แท็ก 1, แท็ก 2, แท็ก 3, แท็ก 4, แท็ก 5",
+      "option_placeholder": "ขนาด",
+      "options_placeholder": "XS, S, M, L, XL",
+      "view_product": "ดูสินค้า",
+      "taxes_included": "รวมภาษีแล้ว",
+      "duties_included": "รวมอากรแล้ว",
+      "duties_and_taxes_included": "รวมอากรและภาษีแล้ว",
+      "shipping_policy": "คำนวณค่าจัดส่งเมื่อชำระเงิน",
+      "xr_button": "ดูในพื้นที่ของคุณ",
+      "xr_button_label": "ดูในพื้นที่ของคุณ โหลดสินค้าในหน้าต่างความจริงเสริม",
+      "save_percent_html": "ประหยัด <bdi>{{ percent }}%</bdi>",
+      "sold": "ขายหมด",
+      "view_full_details": "ดูรายละเอียดทั้งหมด"
+    },
+    "zoom_modal": {
+      "label": "แกลเลอรีสื่อ",
+      "hint": "ดับเบิลคลิกเพื่อซูม"
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "ไม่พบหน้า",
+      "button_label": "ไปที่หน้าแรก"
+    },
+    "cart": {
+      "subtotal": "ยอดรวมย่อย",
+      "new_subtotal": "ยอดรวมย่อยใหม่",
+      "update": "อัปเดต",
+      "empty_text": "ขณะนี้ตะกร้าสินค้าของคุณว่างอยู่"
+    },
+    "search": {
+      "page": "หน้า",
+      "title": "ผลการค้นหา",
+      "no_results": "ไม่พบผลลัพธ์สำหรับ “{{ terms }}” ตรวจสอบการสะกดหรือใช้คำหรือวลีอื่น",
+      "search_for": "ค้นหา “{{ terms }}”",
+      "results": {
+        "one": "แสดง {{ count }} ผลลัพธ์",
+        "other": "แสดง {{ count }} ผลลัพธ์"
+      },
+      "results_with_count": {
+        "one": "พบ {{ count }} ผลลัพธ์สำหรับ “{{ terms }}”",
+        "other": "พบ {{ count }} ผลลัพธ์สำหรับ “{{ terms }}”"
+      },
+      "results_count": {
+        "one": "{{ count }} ผลลัพธ์",
+        "other": "{{ count }} ผลลัพธ์"
+      },
+      "item_count": {
+        "one": "สินค้า ({{ count }})",
+        "other": "สินค้า ({{ count }})"
+      },
+      "article_count": {
+        "one": "บทความ ({{ count }})",
+        "other": "บทความ ({{ count }})"
+      },
+      "page_count": {
+        "one": "หน้า ({{ count }})",
+        "other": "หน้า ({{ count }})"
+      },
+      "results_with_count_and_term": {
+        "one": "พบ {{ count }} ผลลัพธ์สำหรับ “{{ terms }}”",
+        "other": "พบ {{ count }} ผลลัพธ์สำหรับ “{{ terms }}”"
+      },
+      "results_title": {
+        "one": "{{ count }} ผลลัพธ์สำหรับ “{{ terms }}”",
+        "other": "{{ count }} ผลลัพธ์สำหรับ “{{ terms }}”"
+      },
+      "no_results_title": "ไม่พบผลลัพธ์สำหรับ “{{ terms }}”"
+    },
+    "collection": {
+      "title": "คอลเลกชัน",
+      "all_products": "สินค้าทั้งหมด",
+      "empty_text": "ยังไม่มีสินค้าในคอลเลกชันนี้",
+      "empty_results": "ไม่พบสินค้า",
+      "results_use_fewer_filters_html": "ใช้ตัวกรองให้น้อยลงหรือ<a href=\"{{ link }}\" class=\"{{ class }}\">ล้างทั้งหมด</a>",
+      "facets": {
+        "all": "ทั้งหมด",
+        "clear": "ล้าง",
+        "clear_all": "ล้างทั้งหมด",
+        "from": "จาก",
+        "filter_and_sort": "กรองและจัดเรียง",
+        "filters": "ตัวกรอง",
+        "reset": "รีเซ็ต",
+        "sort_button": "จัดเรียง",
+        "sort_by_label": "จัดเรียงตาม",
+        "to": "ถึง",
+        "product_count": {
+          "one": "สินค้า {{ product_count }} จาก {{ count }} รายการ",
+          "other": "สินค้า {{ product_count }} จาก {{ count }} รายการ"
+        },
+        "product_count_simple": {
+          "one": "สินค้า {{ count }} รายการ",
+          "other": "สินค้า {{ count }} รายการ"
+        },
+        "filter_button": "ตัวกรอง",
+        "show_results": "แสดงผลลัพธ์",
+        "show_results_count": "แสดงผลลัพธ์ ({{ count }})",
+        "selected_count": "({{ count }})",
+        "active_filters": "ตัวกรองที่ใช้อยู่",
+        "remove_filter": "นำตัวกรองออก: {{ value }}",
+        "reset_filter": "รีเซ็ต {{ filter }}"
+      }
+    },
+    "list-collections": {
+      "empty_text": "ไม่พบคอลเลกชัน"
+    },
+    "blog": {
+      "empty_text": "ไม่พบโพสต์",
+      "all_posts": "โพสต์ทั้งหมด",
+      "tag_filter": "กรองโพสต์ตามแท็ก"
+    },
+    "article": {
+      "updated": "อัปเดตเมื่อ ",
+      "moderated": "โปรดทราบว่าความคิดเห็นต้องได้รับการอนุมัติก่อนเผยแพร่",
+      "comment_form_title": "แสดงความคิดเห็น",
       "name": "ชื่อ",
-      "post": "โพสต์ความคิดเห็น",
-      "success_moderated": "ความคิดเห็นถูกโพสต์แล้ว กำลังรอการตรวจสอบ",
-      "success": "ความคิดเห็นถูกโพสต์แล้ว"
+      "email": "อีเมล",
+      "message": "ความคิดเห็น",
+      "post_comment": "โพสต์ความคิดเห็น",
+      "share": "แชร์",
+      "success": "โพสต์ความคิดเห็นของคุณสำเร็จแล้ว! ขอบคุณ!",
+      "success_moderated": "โพสต์ความคิดเห็นของคุณสำเร็จแล้ว เราจะเผยแพร่ในอีกสักครู่ เนื่องจากบล็อกของเรามีการตรวจสอบความคิดเห็น",
+      "comments": {
+        "one": "{{ count }} ความคิดเห็น",
+        "other": "{{ count }} ความคิดเห็น"
+      }
+    },
+    "contact": {
+      "form": {
+        "heading": "ติดต่อเรา",
+        "name": "ชื่อ",
+        "name_placeholder": "ชื่อของคุณ",
+        "email": "อีเมล",
+        "email_placeholder": "อีเมล",
+        "phone": "หมายเลขโทรศัพท์",
+        "phone_placeholder": "หมายเลขโทรศัพท์",
+        "comment": "ข้อความ",
+        "comment_placeholder": "ข้อความ",
+        "send": "ส่งข้อความ",
+        "post_success": "ขอบคุณที่ติดต่อเรา เราจะติดต่อกลับโดยเร็วที่สุด",
+        "error_heading": "โปรดแก้ไขข้อมูลต่อไปนี้:",
+        "accept_terms": "ฉันยอมรับ",
+        "terms_error": "คุณต้องยอมรับข้อกำหนดและเงื่อนไขเพื่อสมัครรับข่าวสาร"
+      }
+    },
+    "page": {
+      "last_updated": "อัปเดตล่าสุด: "
+    }
+  },
+  "sections": {
+    "header": {
+      "menu": "เมนู",
+      "account_button_label": "บัญชี",
+      "login_button_label": "เข้าสู่ระบบ",
+      "open_submenu": "เปิด {{ title }}",
+      "cart_text": "ตะกร้า ({{ count }})",
+      "localization_title_both": "ภูมิภาคและภาษา",
+      "localization_title_region": "ภูมิภาค",
+      "localization_title_language": "ภาษา",
+      "view_all": "ดูทั้งหมด"
+    },
+    "newsletter": {
+      "email": "อีเมล",
+      "email_placeholder": "อีเมลของคุณ",
+      "success": "ขอบคุณที่สมัครรับข่าวสาร!",
+      "button_label": "สมัครรับข่าวสาร",
+      "accept_terms": "ฉันยอมรับ",
+      "checkbox_error": "จำเป็นต้องกรอกช่องนี้"
+    },
+    "countdown": {
+      "days": "วัน",
+      "hours": "ชั่วโมง",
+      "minutes": "นาที",
+      "seconds": "วินาที"
+    },
+    "logo-list": {
+      "placeholder": "แบรนด์"
+    },
+    "recently-viewed": {
+      "empty_message": "คุณยังไม่ได้ดูสินค้าใดเลย"
+    },
+    "before-after": {
+      "slider_label": "ลากเพื่อเปรียบเทียบรูปภาพ"
+    },
+    "quick-order-list": {
+      "product_total": "ยอดรวมย่อยของสินค้า",
+      "view_cart": "ดูตะกร้าสินค้า",
+      "variant_total": "ยอดรวมของตัวเลือกสินค้า",
+      "product_variants": "ตัวเลือกสินค้า",
+      "total_items": "จำนวนสินค้าทั้งหมด",
+      "remove_all_items_confirmation": "นำสินค้า {{ quantity }} รายการออกจากตะกร้าใช่ไหม?",
+      "remove_all": "นำออกทั้งหมด",
+      "cancel": "ยกเลิก",
+      "min_error": "สินค้านี้ต้องสั่งขั้นต่ำ {{ min }} ชิ้น",
+      "max_error": "สินค้านี้สั่งได้สูงสุด {{ max }} ชิ้น",
+      "step_error": "คุณเพิ่มสินค้านี้ได้ทีละ {{ step }} ชิ้นเท่านั้น"
+    },
+    "video-banner": {
+      "play_video": "เล่นวิดีโอ",
+      "pause_video": "หยุดวิดีโอชั่วคราว",
+      "mute_video": "ปิดเสียงวิดีโอ",
+      "unmute_video": "เปิดเสียงวิดีโอ"
+    },
+    "product-hotspots": {
+      "marker_label": "ดูจุดแสดงสินค้า"
+    },
+    "brands": {
+      "placeholder": "แบรนด์"
+    },
+    "feature-hotspots": {
+      "marker_label": "แสดงรายละเอียด"
+    },
+    "age-verification": {
+      "button_label_no": "ไม่ อายุยังไม่ถึง",
+      "button_label_yes": "ใช่ อายุถึงแล้ว"
+    },
+    "popular-products": {
+      "placeholder_tab": "แท็บ {{ index }}"
+    },
+    "comparison-table": {
+      "table_label": "ตารางเปรียบเทียบ",
+      "value_yes": "ใช่",
+      "value_no": "ไม่ใช่"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "page_title": "นี่คือยอดคงเหลือในบัตรของขวัญ {{ value }} ของคุณสำหรับ {{ shop }}!",
+      "page_description": "บัตรของขวัญของคุณ",
+      "heading": "บัตรของขวัญของคุณ",
+      "remaining_html": "คงเหลือ {{ balance }}",
+      "how_to_use_code": "ใช้รหัสนี้เมื่อชำระเงินเพื่อแลกใช้บัตรของขวัญ",
+      "scan_qr_code": "หรือสแกนคิวอาร์โค้ดนี้",
+      "visit_store": "ไปที่ร้านค้าออนไลน์",
+      "add_to_apple_wallet": "เพิ่มไปยัง Apple Wallet",
+      "qr_image_alt": "คิวอาร์โค้ด — สแกนเพื่อแลกใช้บัตรของขวัญ",
+      "copy_code": "คัดลอกรหัส",
+      "expired": "หมดอายุแล้ว",
+      "expiration_date_html": "หมดอายุ <bdi>{{ expires_on }}</bdi>",
+      "copy_code_success": "คัดลอกรหัสแล้ว",
+      "print_card": "พิมพ์บัตร"
+    },
+    "recipient_form": {
+      "checkbox": "ฉันต้องการส่งสิ่งนี้เป็นของขวัญ",
+      "email_label": "อีเมลผู้รับ",
+      "email": "อีเมล",
+      "name_label": "ชื่อผู้รับ",
+      "name": "ชื่อ",
+      "message_label": "ข้อความ",
+      "message": "ข้อความ",
+      "max_characters": "สูงสุด {{ max_chars }} อักขระ",
+      "send_on": "ปปปป-ดด-วว",
+      "send_on_label": "ส่งในวันที่"
     }
   }
 }

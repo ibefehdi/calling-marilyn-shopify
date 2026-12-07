@@ -1,0 +1,128 @@
+{% doc %}
+  Renders a horizontal (mini) product card (e.g., in the cart drawer, predictive search
+  and on the product page as complementary products). A blank product_resource renders
+  the placeholder state with the same structure.
+
+  @param {object} [product_resource] - Product Liquid object
+  @param {string} [media_ratio] - Product image aspect ratio (landscape, portrait, square). Default: square.
+  @param {string} [media_fit] - Product image fit (contain, cover). Default: cover.
+  @param {string} [color_scheme] - Card color scheme id. Default: background-2.
+  @param {string} [parent_color_scheme] - Parent section/block scheme id; when it equals color_scheme the card drops its edge paddings.
+  @param {boolean} [inherit_color_scheme] - Render in the scheme of the container (no own scheme class) with flush edges, for a host that cannot read its container's scheme (predictive search). Default: false.
+  @param {number} [product_number] - Index driving the product-apparel placeholder variant. Default: renders product-apparel-1.
+  @param {string} [uid] - Unique id prefix (block.id / section.id) for the placeholder artwork when the card can render inside a hideable container.
+
+  @example
+  {% render 'product-card-horizontal', product_resource: product, color_scheme: block.settings.color_scheme, parent_color_scheme: section.settings.color_scheme %}
+{% enddoc %}
+
+{% liquid
+  # append stringifies a color_scheme setting drop to its scheme id
+  assign card_scheme = color_scheme | append: '' | default: 'background-2'
+  assign parent_scheme = parent_color_scheme | append: ''
+  assign is_flush = false
+  if parent_scheme != blank and parent_scheme == card_scheme
+    assign is_flush = true
+  endif
+
+  assign card_scheme_class = 'color-' | append: card_scheme
+  if inherit_color_scheme == true
+    assign card_scheme_class = ''
+    assign is_flush = true
+  endif
+%}
+
+<div class="product-card-horizontal {{ card_scheme_class }}{% if is_flush %} product-card-horizontal--flush{% endif %}">
+  {%- if product_resource.url != blank -%}
+    <a
+      href="{{ product_resource.url }}"
+      class="product-card-horizontal__link focus-inset-overlay"
+      aria-label="{{ product_resource.title | escape }}"
+    ></a>
+  {%- endif -%}
+
+  {% liquid
+    assign image_ratio = '1/1'
+    assign settings_aspect_ratio = 1
+    case media_ratio
+      when 'landscape'
+        assign image_ratio = '4/3'
+        assign settings_aspect_ratio = 1.33
+      when 'portrait'
+        assign image_ratio = '3/4'
+        assign settings_aspect_ratio = 0.75
+      when 'square'
+        assign image_ratio = '1/1'
+        assign settings_aspect_ratio = 1
+    endcase
+
+    assign aspect_ratio = image_ratio | split: '/'
+    assign temp = aspect_ratio[0] | append: '.0'
+    assign padding_bottom = aspect_ratio[1] | divided_by: temp | times: 100 | round: 2
+  %}
+  <div
+    class="product-card-horizontal__media{% if product_resource != blank and product_resource.featured_media == blank %} product-card-horizontal__media--placeholder{% endif %}"
+    style="--padding-bottom: {{ padding_bottom }}%"
+  >
+    {%- if product_resource.featured_media != blank -%}
+      {% liquid
+        assign calc_ratio = 1
+        if media_fit == 'cover' and product_resource.featured_media.aspect_ratio > settings_aspect_ratio
+          assign calc_ratio = product_resource.featured_media.aspect_ratio | divided_by: settings_aspect_ratio | round: 2
+        endif
+      %}
+      {%- capture img_sizes -%}calc({{ calc_ratio }} * 90px){%- endcapture -%}
+      {%- capture image_styles -%}object-fit: {{ media_fit }};{%- endcapture -%}
+      {{
+        product_resource.featured_media
+        | image_url: width: product_resource.featured_media.width
+        | image_tag:
+          loading: 'lazy',
+          sizes: img_sizes,
+          widths: '90, 180, 270, 360, 450, 540',
+          class: 'product-card-horizontal__image',
+          style: image_styles
+      }}
+    {%- elsif product_resource == blank -%}
+      {% liquid
+        assign placeholder_number = product_number | modulo: 4 | plus: 1
+        assign placeholder_name = 'product-apparel-' | append: placeholder_number
+      %}
+      {%- if uid != blank -%}
+        {% render 'placeholder-svg',
+          name: placeholder_name,
+          uid: uid,
+          class: 'placeholder-svg product-card-horizontal__image'
+        %}
+      {%- else -%}
+        {{ placeholder_name | placeholder_svg_tag: 'placeholder-svg product-card-horizontal__image' }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'placeholder-svg product-card-horizontal__image' }}
+    {%- endif -%}
+  </div>
+
+  <div class="product-card-horizontal__information">
+    <div class="product-card-horizontal__name product-name-font product-name-font--mini">
+      {%- if product_resource != blank -%}
+        <span class="product-card-horizontal__name-text">{{- product_resource.title | escape -}}</span>
+      {%- else -%}
+        <span class="product-card-horizontal__name-text">{{- 'products.product.title_placeholder' | t -}}</span>
+      {%- endif -%}
+    </div>
+
+    {% liquid
+      assign is_placeholder_price = false
+      if product_resource == blank
+        assign is_placeholder_price = true
+      endif
+    %}
+    {% render 'price',
+      product: product_resource,
+      is_placeholder: is_placeholder_price,
+      display_mode_variant_prices: settings.display_mode_variant_prices,
+      price_class: 'price-font--mini',
+      is_product_card: true
+    %}
+  </div>
+</div>

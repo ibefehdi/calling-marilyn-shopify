@@ -1,0 +1,25 @@
+{% doc %}
+  Outputs what a placeholder product card previews, so its badge and its price agree:
+  sale (a discounted product), regular (full price) or sold-out. Cycles over four cards.
+
+  @param {number} [product_number] - The number of the product in forloop. Default: 1.
+
+  @example
+  {%- capture placeholder_state -%}
+    {% render 'product-card-placeholder-state', product_number: product_number %}
+  {%- endcapture -%}
+{% enddoc %}
+
+{%- liquid
+  # the first card must get the first state, so the cycle starts at index 0
+  assign placeholder_number = product_number | default: 1 | minus: 1 | modulo: 4 | plus: 1
+
+  case placeholder_number
+    when 2
+      echo 'regular'
+    when 4
+      echo 'sold-out'
+    else
+      echo 'sale'
+  endcase
+-%}

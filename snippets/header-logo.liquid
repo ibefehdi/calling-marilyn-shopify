@@ -1,0 +1,76 @@
+{% doc %}
+  Renders the logo image (and the overlay logo next to it), or the shop name without a logo. It reads the logo settings
+  of the section that renders it: the header, the password page header or the gift card page.
+
+  @param {object} section - Section object with the logo settings
+  @param {string} [class] - Extra class of the wrapper
+  @param {boolean} [is_h1_logo] - Wraps the logo in an h1 on the home page
+
+  @example
+  {% render 'header-logo', section: section, is_h1_logo: section.settings.h1_logo %}
+{% enddoc %}
+
+{% liquid
+  assign tag_wrapper = 'div'
+  if request.page_type == 'index' and is_h1_logo == true
+    assign tag_wrapper = 'h1'
+  endif
+  if request.page_type == 'password'
+    assign tag_wrapper = 'h2'
+  endif
+
+  assign logo_width = section.settings.logo_width
+  assign logo_width_2x = logo_width | times: 2 | at_most: 5760
+
+  # The overlay logo is rendered next to the default one; the overlay-mode styles swap them, so both share one box.
+  assign show_overlay_logo = false
+  if section.settings.enable_overlay_mode and section.settings.logo_overlay != blank
+    assign show_overlay_logo = true
+  endif
+
+  if section.settings.logo != blank and show_overlay_logo
+    assign aspect_ratio = section.settings.logo.aspect_ratio | at_most: section.settings.logo_overlay.aspect_ratio
+    assign padding_bottom = 1 | divided_by: aspect_ratio | times: 100
+  elsif section.settings.logo != blank
+    assign aspect_ratio = section.settings.logo.aspect_ratio
+    assign padding_bottom = 1 | divided_by: aspect_ratio | times: 100
+  else
+    assign padding_bottom = 0
+  endif
+%}
+<{{ tag_wrapper }} class="header-logo{% if class != blank %} {{ class }}{% endif %}">
+  <a
+    href="{{ routes.root_url }}"
+    class="header-logo__link focus-inset"
+    {% if section.settings.logo != blank %}
+      style="width: {{ logo_width }}px; --padding_bottom: {{ padding_bottom }}%; "
+    {% endif %}
+  >
+    {%- if section.settings.logo != blank -%}
+      {%- liquid
+        assign logo_alt = section.settings.logo.alt | default: shop.name
+        assign logo_overlay_alt = section.settings.logo_overlay.alt | default: shop.name
+      -%}
+      {%- capture srcset -%}{{ section.settings.logo | image_url: width: logo_width }} 1x, {{ section.settings.logo | image_url: width: logo_width_2x }} 2x{%- endcapture -%}
+      {{
+        section.settings.logo
+        | image_url: width: logo_width
+        | image_tag: class: 'header-logo__img', srcset: srcset, alt: logo_alt, loading: 'eager'
+      }}
+      {%- if show_overlay_logo -%}
+        {%- capture srcset -%}{{ section.settings.logo_overlay | image_url: width: logo_width }} 1x, {{ section.settings.logo_overlay | image_url: width: logo_width_2x }} 2x{%- endcapture -%}
+        {{
+          section.settings.logo_overlay
+          | image_url: width: logo_width
+          | image_tag:
+            class: 'header-logo__img header-logo__img--overlay',
+            srcset: srcset,
+            alt: logo_overlay_alt,
+            loading: 'eager'
+        }}
+      {%- endif -%}
+    {%- else -%}
+      <img src="{{ 'cm-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" width="{{ logo_width }}" height="{{ logo_width | divided_by: 4.808 | round }}" style="width: {{ logo_width }}px; height: auto; display: block;" loading="eager">
+    {%- endif -%}
+  </a>
+</{{ tag_wrapper }}>

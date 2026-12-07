@@ -1,0 +1,100 @@
+{% doc %}
+  Renders the active filters of a Collection or Search page as removable chips. Renders an empty
+  wrapper when nothing is active, so facets.js can fill it after a filter change.
+
+  @param {object} results - Collection or Search Liquid object.
+  @param {string} results_url - URL that clears every filter (keeps the sorting).
+  @param {string} update_key - Unique key of this row; facets.js re-renders the row by it.
+  @param {boolean} [show_clear_all] - Show Clear all after the chips.
+
+  @example
+  {% render 'active-facets', results: collection, results_url: results_url, update_key: 'active-facets-top', show_clear_all: true %}
+{% enddoc %}
+
+{%- liquid
+  assign active_facets = false
+  for filter in results.filters
+    if filter.active_values.size > 0 or filter.min_value.value != null or filter.max_value.value != null
+      assign active_facets = true
+      break
+    endif
+  endfor
+-%}
+
+<div
+  class="active-facets{% if active_facets %} active-facets--visible{% endif %}"
+  data-facets-update="{{ update_key }}"
+>
+  {%- if active_facets -%}
+    <ul
+      class="active-facets__list list-unstyled"
+      role="list"
+      aria-label="{{ 'templates.collection.facets.active_filters' | t }}"
+    >
+      {%- for filter in results.filters -%}
+        {%- for value in filter.active_values -%}
+          {%- assign remove_label = 'templates.collection.facets.remove_filter' | t: value: value.label | escape -%}
+          <li class="active-facets__item">
+            <facet-remove>
+              <a
+                href="{{ value.url_to_remove }}"
+                class="active-facets__button focus-inset"
+                aria-label="{{ remove_label }}"
+              >
+                <span class="active-facets__label body-xs">{{ value.label | escape }}</span>
+                {% render 'icon-close' %}
+              </a>
+            </facet-remove>
+          </li>
+        {%- endfor -%}
+
+        {%- if filter.type == 'price_range' -%}
+          {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+            {%- capture price_label -%}
+              {%- if filter.min_value.value -%}
+                {{- filter.min_value.value | money -}}
+              {%- else -%}
+                {{- 0 | money -}}
+              {%- endif -%}
+              {{ ' – ' }}
+              {%- if filter.max_value.value -%}
+                {{- filter.max_value.value | money -}}
+              {%- else -%}
+                {{- filter.range_max | money -}}
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- assign price_text = price_label | strip_html | strip -%}
+            {%- assign remove_label = 'templates.collection.facets.remove_filter' | t: value: price_text -%}
+            <li class="active-facets__item">
+              <facet-remove>
+                <a
+                  href="{{ filter.url_to_remove }}"
+                  class="active-facets__button focus-inset"
+                  aria-label="{{ remove_label | escape }}"
+                >
+                  <span class="active-facets__label body-xs"
+                    ><bdi>{{ price_label }}</bdi></span
+                  >
+                  {% render 'icon-close' %}
+                </a>
+              </facet-remove>
+            </li>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if show_clear_all -%}
+        <li class="active-facets__item active-facets__item--clear">
+          <facet-remove>
+            <a
+              href="{{ results_url }}"
+              class="active-facets__clear underlined-link body-xs body-weight-up"
+            >
+              {{- 'templates.collection.facets.clear_all' | t -}}
+            </a>
+          </facet-remove>
+        </li>
+      {%- endif -%}
+    </ul>
+  {%- endif -%}
+</div>

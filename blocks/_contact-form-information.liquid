@@ -1,0 +1,36 @@
+{%- doc -%}
+  Static block under the contact form: the contact details, one nested Item block per entry.
+
+  @example
+  {% content_for 'block', type: '_contact-form-information', id: 'contact-form-information' %}
+{%- enddoc -%}
+
+{%- capture items_html -%}{% content_for 'blocks' %}{%- endcapture -%}
+{%- assign items_html = items_html | strip -%}
+
+<div
+  class="contact-form-information contact-form-information--align-{{ block.settings.content_alignment | default: 'center' }}{% if items_html == blank %} contact-form-information--empty{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  {{ items_html }}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.contact-form.blocks.information.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_contact-form-information-item"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text_alignment",
+      "id": "content_alignment",
+      "default": "center",
+      "label": "t:sections.all.content_alignment.label"
+    }
+  ]
+}
+{% endschema %}

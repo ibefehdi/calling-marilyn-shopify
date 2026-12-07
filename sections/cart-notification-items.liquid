@@ -1,0 +1,68 @@
+{% comment %}
+  This section is used for the Section Rendering API in the cart.js file in the CartNotification classs to find the last product added to the cart.
+{% endcomment %}
+{%- if cart != empty -%}
+  {%- for item in cart.items -%}
+    <div
+      class="cart-notification__item"
+      id="CartNotification-Item-{{ item.key }}"
+      data-index="{{ item.index | plus: 1 }}"
+    >
+      {% liquid
+        assign image_ratio = '1/1'
+        assign settings_aspect_ratio = 1
+        case settings.cart_image_ratio
+          when 'landscape'
+            assign image_ratio = '4/3'
+            assign settings_aspect_ratio = 1.33
+          when 'portrait'
+            assign image_ratio = '3/4'
+            assign settings_aspect_ratio = 0.75
+          when 'square'
+            assign image_ratio = '1/1'
+            assign settings_aspect_ratio = 1
+        endcase
+
+        assign aspect_ratio = image_ratio | split: '/'
+        assign temp = aspect_ratio[0] | append: '.0'
+        assign padding_bottom = aspect_ratio[1] | divided_by: temp | times: 100 | round: 2
+      %}
+      <div
+        class="cart-item__media{% if item.image == blank %} cart-item__media--placeholder{% endif %}"
+        style="--padding-bottom: {{ padding_bottom }}%"
+      >
+        <a
+          href="{{ item.url }}"
+          class="cart-item__link focus-inset-overlay"
+          aria-label="{{ 'accessibility.product_link' | t }}"
+        ></a>
+        {%- if item.image -%}
+          {% liquid
+            assign calc_ratio = 1
+            if settings.cart_image_fit == 'cover' and item.image.aspect_ratio > settings_aspect_ratio
+              assign calc_ratio = item.image.aspect_ratio | divided_by: settings_aspect_ratio | round: 2
+            endif
+          %}
+          {%- capture img_sizes -%}(min-width: 576px) calc({{ calc_ratio }} * 84px), calc({{ calc_ratio }} * 64px){%- endcapture -%}
+          {%- capture image_styles -%}object-fit: {{ settings.cart_image_fit }};{%- endcapture -%}
+          {{
+            item.image
+            | image_url: width: item.image.width
+            | image_tag:
+              loading: 'lazy',
+              widths: '84, 168, 252, 336, 420, 504',
+              sizes: img_sizes,
+              class: 'cart-item__image',
+              style: image_styles
+          }}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'placeholder-svg cart-item__image' }}
+        {% endif -%}
+      </div>
+
+      <span class="cart-notification__text body-sm">
+        {{- 'general.cart.cart_notification_text' | t: product_title: item.product.title -}}
+      </span>
+    </div>
+  {%- endfor -%}
+{%- endif -%}

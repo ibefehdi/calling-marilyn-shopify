@@ -1,0 +1,80 @@
+{% doc %}
+  Renders the desktop header menu with its standard dropdowns. Every top-level item is a link; an item with a
+  dropdown or a mega submenu opens it on hover and keyboard focus (src/js/header.js). A mega submenu renders once
+  in .header-mega-panels (sections/header.liquid) and is bound to its item by aria-controls.
+
+  @param {object} section - Header section object
+  @param {string} [mega_index] - Mega submenus bound to menu items, built by sections/header.liquid
+
+  @example
+  {% render 'header-inline-menu', section: section, mega_index: mega_index %}
+{% enddoc %}
+
+<nav class="header-inline-menu" aria-label="{{ section.settings.menu.title | escape }}">
+  {%- if section.settings.menu != blank -%}
+    <ul class="header-inline-menu__list list-unstyled">
+      {%- for link in section.settings.menu.links -%}
+        {%- capture mega_entry -%}
+          {% render 'header-mega-entry', link: link, mega_index: mega_index %}
+        {%- endcapture -%}
+        {% liquid
+          assign submenu_id = 'HeaderSubmenu-' | append: section.id | append: '-' | append: forloop.index
+
+          assign mega_panel_id = ''
+          assign mega_entry = mega_entry | strip
+          if mega_entry != blank
+            assign mega_panel_id = mega_entry | split: '|' | last
+          endif
+
+          assign item_modifier = ''
+          if mega_panel_id != blank
+            assign item_modifier = ' header-inline-menu__item--megasubmenu'
+          elsif link.links != blank
+            assign item_modifier = ' header-inline-menu__item--submenu'
+          endif
+
+          assign is_current = false
+          if link.current and link.url != routes.root_url
+            assign is_current = true
+          endif
+        %}
+
+        <li
+          class="header-inline-menu__item{{ item_modifier }}"
+          {% if section.settings.enable_overlay_mode %}
+            data-show-on-hover="true"
+          {% endif %}
+        >
+          {% comment %} Documented menu link `type`: `http_link` = an external URL or a product type / vendor collection {% endcomment %}
+          <a
+            href="{{ link.url }}"
+            {% if settings.links_blank and link.type == 'http_link' %}
+              {% unless link.url contains shop.domain %}
+                target="_blank"
+              {% endunless %}
+            {% endif %}
+            class="header-inline-menu__link focus-inset{% if is_current %} is-active{% endif %}"
+            {% if is_current %}
+              aria-current="page"
+            {% endif %}
+            {% if mega_panel_id != blank %}
+              aria-expanded="false"
+              aria-controls="{{ mega_panel_id }}"
+            {% elsif link.links != blank %}
+              aria-expanded="false"
+              aria-controls="{{ submenu_id }}"
+            {% endif %}
+          >
+            <span class="header-inline-menu__link-title menu-font">
+              <span class="menu-underline">{{- link.title | escape -}}</span>
+            </span>
+          </a>
+
+          {%- if mega_panel_id == blank and link.links != blank -%}
+            {% render 'header-inline-submenu', link: link, section: section, submenu_id: submenu_id %}
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</nav>

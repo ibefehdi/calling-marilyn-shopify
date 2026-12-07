@@ -1,0 +1,153 @@
+{%- doc -%}
+  The Heading block with decorative stickers: the same heading effects, wrapped in a
+  positioning context so the nested Decor sticker blocks can be placed over it.
+
+  @example
+  {% comment %} listed in a section schema "blocks" array {% endcomment %}
+  { "type": "_featured-heading" }
+{%- enddoc -%}
+
+{%- capture stickers_html -%}{% content_for 'blocks' %}{%- endcapture -%}
+
+<div class="featured-heading" {{ block.shopify_attributes }}>
+  {% render 'heading-block',
+    heading: block.settings.heading,
+    heading_size: block.settings.heading_size,
+    heading_tag: block.settings.heading_tag,
+    enable_accent: block.settings.enable_accent_highlight,
+    animate_accent: block.settings.animate_accent_highlight,
+    enable_appearance: block.settings.enable_creative_appearance
+  %}
+  {{ stickers_html }}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.featured_heading.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_decor-sticker"
+    }
+  ],
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "info": "t:sections.all.heading.info",
+      "default": "t:sections.all.heading.default"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_size.options__6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_size.options__5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__8.label"
+        }
+      ],
+      "default": "h2",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_tag.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_tag.options__2.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_tag.options__3.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_tag.options__4.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_tag.options__5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_tag.options__6.label"
+        },
+        {
+          "value": "div",
+          "label": "t:sections.all.heading_tag.options__7.label"
+        }
+      ],
+      "default": "h2",
+      "label": "t:sections.all.heading_tag.label",
+      "info": "t:sections.all.heading_tag.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_accent_highlight",
+      "default": false,
+      "label": "t:blocks.heading.settings.enable_accent_highlight.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "animate_accent_highlight",
+      "default": false,
+      "label": "t:blocks.heading.settings.animate_accent_highlight.label",
+      "visible_if": "{{ block.settings.enable_accent_highlight }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_creative_appearance",
+      "default": false,
+      "label": "t:blocks.heading.settings.enable_creative_appearance.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.featured_heading.name",
+      "category": "t:blocks.categories.basic",
+      "blocks": [
+        {
+          "type": "_decor-sticker",
+          "settings": {
+            "color_type": "type-1",
+            "form_type": "cloud",
+            "position_x": 0,
+            "position_y": 26,
+            "angle": -12
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

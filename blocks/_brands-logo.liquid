@@ -1,0 +1,82 @@
+<div
+  class="logo-card"
+  {{ block.shopify_attributes }}
+>
+  {%- if block.settings.logo_link != blank -%}
+    {%- assign logo_link_title = block.settings.image_1.alt -%}
+    <a
+      class="logo-card__link focus-inset-overlay"
+      href="{{ block.settings.logo_link }}"
+      {% if settings.links_blank and block.settings.logo_link.type == 'external_link' %}
+        target="_blank"
+      {% endif %}
+      aria-label="{% render 'link-aria-label', link: block.settings.logo_link, title: logo_link_title %}"
+    ></a>
+  {%- endif -%}
+
+  <div class="logo-card__inner">
+    {%- if block.settings.image_1 != blank -%}
+      {% liquid
+        assign image_loading = 'lazy'
+
+        if section.index == 1
+          assign image_loading = 'eager'
+        endif
+
+        assign widths = '50, 100, 150, 250, 500, 750, 1000, 1500'
+
+        # the logo never exceeds its share of the 140px box, so that is the widest it renders
+        assign logo_width = block.settings.image_width | times: 1.4 | round
+      %}
+
+      {%- capture image_sizes -%}{{ logo_width }}px{%- endcapture -%}
+
+      <div
+        class="logo-card__image-wrapper"
+        style="--logo-width: {{ block.settings.image_width }}%;"
+      >
+        {{
+          block.settings.image_1
+          | image_url: width: block.settings.image_1.width
+          | image_tag: sizes: image_sizes, widths: widths, class: 'logo-card__image', loading: image_loading
+        }}
+      </div>
+    {% else %}
+      <span class="logo-card__placeholder subheading-font">{{- 'sections.brands.placeholder' | t -}}</span>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.brands.blocks.logo.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "t:sections.all.image.label"
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 65,
+      "unit": "%",
+      "label": "t:sections.all.image_width.label"
+    },
+    {
+      "type": "url",
+      "id": "logo_link",
+      "label": "t:sections.all.link.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.brands.blocks.logo.name"
+    }
+  ]
+}
+{% endschema %}

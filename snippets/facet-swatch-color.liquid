@@ -1,0 +1,52 @@
+{% doc %}
+  Outputs the CSS background of a filter value's colour swatch: the swatch image or colour of a
+  swatch filter, else the value name as a colour, overridden by Theme settings > Custom colors.
+  Outputs nothing for a value that has no swatch. Capture it and pass it on as `--swatch-color`.
+
+  @param {object} value - Filter value Liquid object.
+  @param {string} presentation - The filter presentation: 'swatch', 'text' or 'image'.
+
+  @example
+  {%- capture swatch_color -%}{% render 'facet-swatch-color', value: value, presentation: presentation %}{%- endcapture -%}
+{% enddoc %}
+
+{%- liquid
+  assign color_value = ''
+
+  if presentation == 'swatch'
+    assign init_color_value = value.label | handle | strip
+    if value.swatch.image != blank
+      assign color_image = value.swatch.image | image_url: width: 120
+      assign color_value = 'url(' | append: color_image | append: ') no-repeat center/cover'
+    elsif value.swatch.color != blank
+      assign color_value = 'rgb(' | append: value.swatch.color.rgb | append: ')'
+    endif
+  else
+    assign init_color_value = value.value | handle | strip
+    assign color_value = init_color_value | remove: '-'
+  endif
+
+  if settings.custom_colors != blank
+    assign custom_colors_string = settings.custom_colors | strip
+    assign custom_colors_obj = custom_colors_string | newline_to_br | split: '<br />'
+
+    for obj in custom_colors_obj
+      assign obj_strip = obj | strip
+      assign obj_key = obj_strip | split: ':' | first
+      assign obj_value = obj_strip | split: ':' | last
+      assign obj_color_name = obj_key | handle | strip
+
+      if init_color_value == obj_color_name
+        assign obj_color_value = obj_value | strip
+        if obj_color_value contains 'gradient'
+          assign color_value = obj_color_value
+        else
+          assign color_value = obj_color_value | remove: '-'
+        endif
+        break
+      endif
+    endfor
+  endif
+
+  echo color_value
+-%}

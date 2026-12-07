@@ -1,0 +1,15 @@
+{%- liquid
+  assign button_classes = 'slider-nav-button slider-nav-button--prev focus-inset no-js-hidden'
+  if modifier != blank
+    assign button_classes = button_classes | append: ' ' | append: modifier
+  endif
+-%}
+<button class="{{ button_classes }}">
+  <span class="slider-nav-button__icon-wrapper">
+    <span class="slider-nav-button__icons">
+      <span class="slider-nav-button__icon">{% render 'icon-arrow-slider' %}</span>
+      <span class="slider-nav-button__icon" aria-hidden="true">{% render 'icon-arrow-slider' %}</span>
+    </span>
+    <span class="animated-button-circle" aria-hidden="true"></span>
+  </span>
+</button>

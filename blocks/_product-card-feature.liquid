@@ -1,0 +1,48 @@
+{%- doc -%}
+  Product card feature: an icon with a short inline text, built from the
+  static icon and inline-text blocks.
+
+  @example
+  {% content_for 'block', type: '_product-card-feature', id: 'product-card-feature' %}
+{%- enddoc -%}
+
+<div class="product-card__feature" {{ block.shopify_attributes }}>
+  {% content_for 'block', type: 'icon', id: 'product-card-feature-icon' %}
+  {% content_for 'block', type: 'inline-text', id: 'product-card-feature-text' %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.product_card_feature.name",
+  "tag": null,
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:blocks.product_card_feature.name",
+      "category": "t:blocks.categories.product",
+      "blocks": [
+        {
+          "type": "icon",
+          "static": true,
+          "id": "product-card-feature-icon",
+          "settings": {
+            "icon_size": 20,
+            "icon": "check"
+          }
+        },
+        {
+          "type": "inline-text",
+          "static": true,
+          "id": "product-card-feature-text",
+          "settings": {
+            "text": "t:sections.all.text.default",
+            "text_type": "body",
+            "text_size": "sm",
+            "text_color": "secondary"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

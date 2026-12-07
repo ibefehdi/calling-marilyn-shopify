@@ -1,0 +1,16 @@
+{% doc %}
+  Renders the shared collapsible toggle — the chevron control every accordion in the
+  theme uses (collapsible content rows, product accordions, footer menus, cart note).
+  Size rides on `--collapsible-toggle-size`; the host flips the chevron from its own open state.
+
+  @param {string} [modifier] - extra class appended to the control (e.g. `collapsible-toggle--plain`)
+
+  @example
+  {% render 'collapsible-toggle' %}
+{% enddoc %}
+
+<span class="collapsible-toggle{% if modifier != blank %} {{ modifier }}{% endif %}" aria-hidden="true">
+  <span class="collapsible-toggle__glyph">
+    {%- render 'icon-chevron' -%}
+  </span>
+</span>

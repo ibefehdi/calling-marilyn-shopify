@@ -1,0 +1,266 @@
+{% doc %}
+  Mega menu of the header: the Menu button at the start of the desktop header opens a full-screen dialog with large
+  Item links on the side and an image beside them (the hovered item's image, else the block image), divided by an
+  optional vertical spacer shape. Social links sit at the bottom on desktop. Below 1160px the items join the top
+  of the mobile drawer menu. The block prints its parts between markers that sections/header.liquid places:
+  the trigger (<!-- mega-menu-trigger -->), the drawer rows (<!-- mega-menu-mobile -->) and the dialog.
+  A static block of the Header section.
+
+  @example
+  {% content_for 'block', type: '_header-mega-menu', id: 'header-mega-menu' %}
+{% enddoc %}
+
+{%- capture items_raw -%}{% content_for 'blocks' %}{%- endcapture -%}
+{%- capture social_html -%}
+  {% content_for 'block', type: '_social-links', id: 'header-mega-menu-social' %}
+{%- endcapture -%}
+
+{%- liquid
+  assign dialog_id = 'HeaderMegaMenu-' | append: block.id
+  assign menu_label = 'sections.header.menu' | t
+  assign close_label = 'accessibility.close' | t
+
+  # Every item prints its row, then optionally its image, then its drawer row
+  assign items_html = ''
+  assign media_html = ''
+  assign mobile_html = ''
+  assign media_parts = items_raw | split: '<!-- mega-menu-media -->'
+  for media_part in media_parts
+    if forloop.first
+      assign rest = media_part
+    else
+      assign media_split = media_part | split: '<!-- /mega-menu-media -->'
+      assign media_html = media_html | append: media_split[0]
+      assign rest = media_split[1]
+    endif
+
+    assign mobile_parts = rest | split: '<!-- mega-menu-mobile -->'
+    for mobile_part in mobile_parts
+      if forloop.first
+        assign items_html = items_html | append: mobile_part
+      else
+        assign mobile_split = mobile_part | split: '<!-- /mega-menu-mobile -->'
+        assign mobile_html = mobile_html | append: mobile_split[0]
+        assign items_html = items_html | append: mobile_split[1]
+      endif
+    endfor
+  endfor
+  assign items_html = items_html | strip
+  assign mobile_html = mobile_html | strip
+  # the drawer copy drops the theme editor attributes, so selecting an item targets its dialog row
+  assign mobile_html = mobile_html | replace: 'data-shopify-editor-block=', 'data-shopify-editor-block-copy='
+
+  # Items without an image take the placeholder set in order, after the one of the block image
+  if media_html contains '<!-- mega-menu-placeholder -->'
+    assign placeholder_parts = media_html | split: '<!-- mega-menu-placeholder -->'
+    capture numbered_media_html
+      for placeholder_part in placeholder_parts
+        echo placeholder_part
+        unless forloop.last
+          assign placeholder_index = forloop.index | modulo: 3 | plus: 1
+          assign placeholder_name = 'hero-apparel-' | append: placeholder_index
+          assign placeholder_uid = block.id | append: '-' | append: forloop.index
+          render 'placeholder-svg', name: placeholder_name, uid: placeholder_uid, class: 'placeholder-svg mega-menu__media-img'
+        endunless
+      endfor
+    endcapture
+    assign media_html = numbered_media_html
+  endif
+
+  assign show_spacer = false
+  if block.settings.show_desktop_spacer
+    assign show_spacer = true
+  endif
+-%}
+
+{%- capture spacer_path -%}
+  {%- if show_spacer -%}
+    {% render 'section-spacer-path', type: block.settings.spacer_type %}
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign spacer_path = spacer_path | strip -%}
+
+{% comment %} Without an Item the Mega menu has nothing to open: neither the Menu button nor the dialog render {% endcomment %}
+{%- if items_html != blank -%}
+  <!-- mega-menu-trigger -->
+  <button
+    type="button"
+    class="mega-menu-trigger{% if block.settings.desktop_button_type == 'text' %} menu-button{% else %} mega-menu-trigger--icon header-button{% endif %} focus-inset"
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls="{{ dialog_id }}"
+    {% if block.settings.desktop_button_type == 'icon' %}
+      aria-label="{{ menu_label }}"
+    {% endif %}
+    data-mega-menu-open
+  >
+    {%- if block.settings.desktop_button_type == 'text' -%}
+      <span class="menu-button__label-wrapper">
+        <span class="menu-button__label" data-label="{{ menu_label }}">{{ menu_label }}</span>
+      </span>
+      <span class="animated-button-circle"></span>
+    {%- else -%}
+      {% render 'icon-hamburger' %}
+    {%- endif -%}
+  </button>
+  <!-- /mega-menu-trigger -->
+
+  {%- if mobile_html != blank -%}
+    <!-- mega-menu-mobile -->
+    {{- mobile_html -}}
+    <!-- /mega-menu-mobile -->
+  {%- endif -%}
+
+  <header-mega-menu
+    id="{{ dialog_id }}"
+    class="mega-menu"
+    role="dialog"
+    aria-modal="true"
+    aria-label="{{ menu_label }}"
+    tabindex="-1"
+    {{ block.shopify_attributes }}
+  >
+    <div class="mega-menu__nav-side color-{{ section.settings.header_color_scheme }}">
+      <div class="mega-menu__nav-inner has-hidden-scrollbar">
+        <div class="mega-menu__top">
+          {%- if block.settings.desktop_button_type == 'text' -%}
+            <button type="button" class="mega-menu__close menu-button focus-inset">
+              <span class="menu-button__label-wrapper">
+                <span class="menu-button__label" data-label="{{ close_label }}">{{ close_label }}</span>
+              </span>
+              <span class="animated-button-circle"></span>
+            </button>
+          {%- else -%}
+            {% render 'modal-close-button', class: 'mega-menu__close' %}
+          {%- endif -%}
+        </div>
+
+        <nav class="mega-menu__nav" aria-label="{{ menu_label }}">
+          {%- if items_html != blank -%}
+            <ul class="mega-menu__list list-unstyled">
+              {{ items_html }}
+            </ul>
+          {%- endif -%}
+        </nav>
+
+        {%- if social_html != blank -%}
+          <div class="mega-menu__social">{{ social_html }}</div>
+        {%- endif -%}
+      </div>
+
+      {%- if spacer_path != blank -%}
+        <div class="mega-menu__spacer" aria-hidden="true">
+          <svg
+            class="mega-menu__spacer-shape"
+            viewBox="0 0 111 1920"
+            preserveAspectRatio="none"
+            focusable="false"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path transform="matrix(0 -1 -1 0 111 1920)" d="{{ spacer_path }}" />
+          </svg>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="mega-menu__media color-{{ section.settings.header_color_scheme }}">
+      <div class="mega-menu__media-item mega-menu__media-item--default is-active" data-media-for="default">
+        {%- if block.settings.image != blank -%}
+          {{
+            block.settings.image
+            | image_url: width: 2400
+            | image_tag:
+              loading: 'lazy',
+              class: 'mega-menu__media-img',
+              widths: '720, 990, 1200, 1600, 2000, 2400',
+              sizes: '(min-width: 1160px) calc(100vw - 600px), 1px',
+              alt: block.settings.image.alt
+          }}
+        {%- else -%}
+          {%- assign default_placeholder_uid = block.id | append: '-default' -%}
+          {% render 'placeholder-svg',
+            name: 'hero-apparel-1',
+            uid: default_placeholder_uid,
+            class: 'placeholder-svg mega-menu__media-img'
+          %}
+        {%- endif -%}
+      </div>
+      {{ media_html }}
+    </div>
+  </header-mega-menu>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.header.blocks.mega_menu.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.header.blocks.mega_menu.settings.info.content"
+    },
+    {
+      "type": "select",
+      "id": "desktop_button_type",
+      "options": [
+        {
+          "value": "text",
+          "label": "t:sections.header.settings.button_type.options__1.label"
+        },
+        {
+          "value": "icon",
+          "label": "t:sections.header.settings.button_type.options__2.label"
+        }
+      ],
+      "default": "text",
+      "label": "t:sections.header.settings.desktop_button_type.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.all.image.label",
+      "info": "t:sections.header.blocks.mega_menu.settings.image.info"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.header.blocks.mega_menu.settings.image_desktop_only.content"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-spacer.header.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_desktop_spacer",
+      "default": true,
+      "label": "t:sections.header.blocks.mega_menu.settings.show_desktop_spacer.label"
+    },
+    {
+      "type": "select",
+      "id": "spacer_type",
+      "options": [
+        {
+          "value": "wave",
+          "label": "t:sections.all.section-spacer.type_options__2.label"
+        },
+        {
+          "value": "wave-2",
+          "label": "t:sections.all.section-spacer.type_options__3.label"
+        },
+        {
+          "value": "bubbles",
+          "label": "t:sections.all.section-spacer.type_options__4.label"
+        }
+      ],
+      "default": "wave",
+      "label": "t:sections.header.blocks.mega_menu.settings.spacer_type.label",
+      "visible_if": "{{ block.settings.show_desktop_spacer }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_header-mega-menu-item"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,439 @@
+{{ 'component-article-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-featured-blog.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  {% render 'section-padding' %}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+{% liquid
+  assign posts_count = section.settings.posts_count
+  assign cards_per_row = section.settings.cards_per_row
+
+  # on an article page with nothing picked, the article's own blog, so visitors never get placeholder cards
+  assign source_blog = section.settings.blog
+  if source_blog == blank and section.settings.featured_articles == blank and request.page_type == 'article'
+    assign source_blog = blog
+  endif
+
+  assign selected_articles_list = blank
+  assign selected_articles_count = 0
+  assign selected_blog = blank
+  if section.settings.featured_articles != blank
+    assign selected_articles_list = section.settings.featured_articles
+    assign selected_articles_count = selected_articles_list.count
+  elsif source_blog != blank
+    assign selected_articles_list = source_blog.articles
+    assign selected_articles_count = source_blog.articles_count
+    assign selected_blog = source_blog
+  endif
+
+  assign has_slider = false
+  if section.settings.section_layout == 'slider'
+    if selected_articles_count > 1
+      assign has_slider = true
+    endif
+
+    # show slider placeholder if blog has no articles:
+    if selected_articles_count == 0
+      assign has_slider = true
+    endif
+
+    # show slider placeholder if no blog and articles are selected:
+    if section.settings.featured_articles == blank and source_blog == blank
+      assign has_slider = true
+    endif
+  endif
+
+  assign slides_count = posts_count
+  if source_blog != blank and selected_articles_count < posts_count
+    assign slides_count = selected_articles_count
+  endif
+
+  assign show_navigation = false
+  if has_slider and section.settings.enable_navigation
+    assign show_navigation = true
+  endif
+%}
+
+<div
+  class="featured-blog color-{{ section.settings.color_scheme }} background section-{{ section.id }}-padding"
+  {% if has_slider -%}
+    data-section-has-card-slider="true"
+  {%- endif %}
+>
+  <div class="container">
+    {% comment %} render heading group block {% endcomment %}
+    {% content_for 'block', type: '_heading-group', id: 'featured-blog-heading-group' %}
+
+    {% comment %} render main content {% endcomment %}
+    <div class="section-card-container">
+      <div class="section-card-container-inner">
+        <div
+          class="section-card-slider{% if has_slider %} swiper js-section-card-slider{% endif %}"
+          {% if has_slider %}
+            data-slides-per-row="{{ cards_per_row }}"
+            data-navigation="{{ section.settings.enable_navigation }}"
+            data-pagination="{{ section.settings.enable_pagination }}"
+          {% endif %}
+        >
+          <div class="section-card-wrapper section-card-wrapper--{{ cards_per_row }} section-card-wrapper--{{ section.settings.section_layout }}{% if has_slider %} swiper-wrapper{% endif %}">
+            {%- liquid
+              assign rendered_count = 0
+              assign max_posts = posts_count
+
+              # hide article card if this section is rendered on article page
+              if request.page_type == 'article' and article != blank and section.settings.featured_articles == blank
+                assign max_posts = posts_count | plus: 1
+              endif
+            -%}
+
+            {%- for article_item in selected_articles_list limit: max_posts -%}
+              {% comment %} hide article card if this section is rendered on article page {% endcomment %}
+              {%- if request.page_type == 'article' and article != blank and article_item.id == article.id -%}
+                {%- continue -%}
+              {%- endif -%}
+
+              {%- if rendered_count >= posts_count -%}
+                {%- break -%}
+              {%- endif -%}
+
+              <div class="section-card-item{% if has_slider %} swiper-slide{% endif %}">
+                {% content_for 'block',
+                  type: '_article-card',
+                  id: 'featured-blog-article-card',
+                  closest.article: article_item,
+                  article_blog: selected_blog,
+                  cards_per_row: cards_per_row,
+                  card_index: rendered_count
+                %}
+              </div>
+
+              {%- assign rendered_count = rendered_count | plus: 1 -%}
+            {%- else -%}
+              {%- for i in (1..posts_count) -%}
+                <div class="section-card-item{% if has_slider %} swiper-slide{% endif %}">
+                  {% # theme-check-disable UniqueStaticBlockId %}
+                  {% content_for 'block',
+                    type: '_article-card',
+                    id: 'featured-blog-article-card',
+                    closest.article: null,
+                    card_index: forloop.index,
+                    cards_per_row: cards_per_row
+                  %}
+                  {% # theme-check-enable UniqueStaticBlockId %}
+                </div>
+              {%- endfor -%}
+            {%- endfor -%}
+          </div>
+        </div>
+
+        {%- if show_navigation -%}
+          <div class="slider-navigation slider-navigation--absolute no-js-hidden">
+            {% render 'slider-buttons' %}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if has_slider and section.settings.enable_pagination -%}
+        {%- comment -%} the cards actually rendered: the current article and picked ones leave fewer {%- endcomment -%}
+        {%- if rendered_count > 0 -%}
+          {%- assign slides_count = rendered_count -%}
+        {%- endif -%}
+        {% render 'slider-bullets', slides_count: slides_count, slides_per_row: cards_per_row %}
+      {%- endif -%}
+    </div>
+
+    {% comment %} render @theme blocks (optional) {% endcomment %}
+    {%- if section.blocks.size > 0 -%}
+      <div class="section-blocks-bottom">
+        {% content_for 'blocks' %}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.featured-blog.name",
+  "tag": "section",
+  "class": "section-featured-blog",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "blocks": [
+    {
+      "type": "@theme"
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "t:sections.featured-blog.settings.blog.label"
+    },
+    {
+      "type": "article_list",
+      "id": "featured_articles",
+      "label": "t:sections.featured-blog.settings.featured_articles.label",
+      "info": "t:sections.featured-blog.settings.featured_articles.info",
+      "limit": 12
+    },
+    {
+      "type": "range",
+      "id": "posts_count",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6,
+      "label": "t:sections.featured-blog.settings.posts_count.label"
+    },
+    {
+      "type": "range",
+      "id": "cards_per_row",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "t:sections.all.cards_per_row.label"
+    },
+    {
+      "type": "select",
+      "id": "section_layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.all.section_layout.options__1.label"
+        },
+        {
+          "value": "slider",
+          "label": "t:sections.all.section_layout.options__2.label"
+        }
+      ],
+      "default": "slider",
+      "label": "t:sections.all.section_layout.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_pagination",
+      "default": true,
+      "label": "t:sections.all.slider.enable_pagination.label",
+      "visible_if": "{{ section.settings.section_layout == 'slider' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_navigation",
+      "default": true,
+      "label": "t:sections.all.slider.enable_navigation.label",
+      "info": "t:sections.all.slider.enable_navigation.info_on_hover",
+      "visible_if": "{{ section.settings.section_layout == 'slider' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_top.label"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.featured-blog.name",
+      "category": "t:sections.categories.storytelling",
+      "settings": {
+        "color_scheme": "background-1",
+        "section_layout": "slider",
+        "cards_per_row": 3,
+        "posts_count": 6,
+        "enable_navigation": true,
+        "enable_pagination": true,
+        "padding_top": "xl",
+        "padding_bottom": "xl"
+      },
+      "blocks": [
+        {
+          "type": "_heading-group",
+          "static": true,
+          "id": "featured-blog-heading-group",
+          "settings": {
+            "content_alignment": "center",
+            "heading_group_button_show": false,
+            "heading_group_button_label": "t:sections.all.button.button_label.default_view_more",
+            "heading_group_button_style": "tertiary"
+          },
+          "blocks": [
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "t:sections.featured-blog.settings.heading_group_heading.default",
+                "heading_size": "h2",
+                "heading_tag": "h2"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_article-card",
+          "static": true,
+          "id": "featured-blog-article-card",
+          "settings": {
+            "heading_size": "h5",
+            "heading_tag": "h3",
+            "show_image": true,
+            "image_ratio": "square",
+            "show_date": false,
+            "show_tags": true,
+            "show_first_tag_only": true,
+            "show_author": false,
+            "show_comment_count": false,
+            "show_excerpt": true,
+            "content_alignment": "center"
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "button_label": "t:sections.all.button.button_label.default_view_blog",
+            "button_style": "primary"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

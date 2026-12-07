@@ -1,0 +1,84 @@
+{% doc %}
+  Renders the header localization button (from 1160px) and its modal: a title that names what can be changed
+  (region, language or both), the custom selects and the Apply button that submits them together.
+  Below 1160px the selects live in the mobile drawer.
+
+  @param {object} section - Header section object
+
+  @example
+  {% render 'header-localization', section: section %}
+{% enddoc %}
+
+{%- liquid
+  assign has_country_selector = false
+  if section.settings.enable_country_selector and localization.available_countries.size > 1
+    assign has_country_selector = true
+  endif
+
+  assign has_language_selector = false
+  if section.settings.enable_language_selector and localization.available_languages.size > 1
+    assign has_language_selector = true
+  endif
+
+  if has_country_selector and has_language_selector
+    assign localization_title = 'sections.header.localization_title_both' | t
+  elsif has_country_selector
+    assign localization_title = 'sections.header.localization_title_region' | t
+  else
+    assign localization_title = 'sections.header.localization_title_language' | t
+  endif
+
+  assign modal_id = 'HeaderLocalizationModal-' | append: section.id
+  assign title_id = 'HeaderLocalizationTitle-' | append: section.id
+  assign form_id = 'HeaderLocalizationForm-' | append: section.id
+  assign apply_label = 'general.localization.apply_changes' | t
+-%}
+
+{%- if has_country_selector or has_language_selector -%}
+  <header-dropdown class="header-localization header-dropdown no-js-hidden">
+    <button
+      type="button"
+      class="header-button js-dropdown-trigger focus-inset"
+      aria-label="{{ localization_title }}"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="{{ modal_id }}"
+    >
+      {% render 'icon-localization' %}
+    </button>
+
+    <div class="header-dropdown__overlay" aria-hidden="true"></div>
+
+    <div
+      id="{{ modal_id }}"
+      class="header-dropdown__modal color-{{ section.settings.header_color_scheme }}"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="{{ title_id }}"
+      tabindex="-1"
+      data-lenis-prevent
+    >
+      {% render 'modal-close-button', class: 'modal-close-button--corner js-dropdown-close-trigger' %}
+
+      {%- form 'localization', id: form_id, class: 'header-dropdown__inner' -%}
+        <div id="{{ title_id }}" class="header-dropdown__title h5">{{ localization_title }}</div>
+
+        <div class="header-dropdown__selects">
+          {%- if has_language_selector -%}
+            {% render 'localization-select-language', unique_id: 'HeaderLanguage', inside_form: true %}
+          {%- endif -%}
+
+          {%- if has_country_selector -%}
+            {% render 'localization-select-region',
+              unique_id: 'HeaderCountry',
+              show_country_flag: section.settings.show_country_flag,
+              inside_form: true
+            %}
+          {%- endif -%}
+        </div>
+
+        {% render 'button', btn_label: apply_label, type: 'submit', class: 'header-dropdown__submit' %}
+      {%- endform -%}
+    </div>
+  </header-dropdown>
+{%- endif -%}

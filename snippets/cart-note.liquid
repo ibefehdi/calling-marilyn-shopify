@@ -1,0 +1,93 @@
+{% doc %}
+  Renders a cart note field. With a submit button (the cart drawer panel) the note is saved by Save Note,
+  which shows a success icon for a moment and leaves the panel open; without it (the cart page) it is
+  saved while the customer types.
+
+  @param {object} cart - Cart Liquid object.
+  @param {string} [form_id] - ID of the form element.
+  @param {boolean} [has_label] - Show label for inner modal inside cart drawer.
+  @param {string} [label_class] - Type class of the visible label, defaults to 'h5'.
+  @param {boolean} [has_submit] - Save the note with a submit button instead of on input.
+  @param {boolean} [has_close_button] - Render the inner modal close button beside the label.
+
+  @example
+  {% render 'cart-note', cart: cart, form_id: 'MainCart-Form' %}
+{% enddoc %}
+
+{%- capture cart_note_label -%}
+  <label
+    for="CartNote"
+    class="{% if has_label == true %}cart-note__label {{ label_class | default: 'h5' }}{% else %}hidden{% endif %}"
+  >
+    {{- 'general.cart.order_note_label' | t -}}
+  </label>
+{%- endcapture -%}
+
+{%- assign cart_note_headline = cart_note_label -%}
+{%- if has_close_button == true -%}
+  {%- capture cart_note_headline -%}
+    <div class="cart-note__headline">
+      {{ cart_note_label }}
+      {% render 'modal-close-button', class: 'cart-drawer-inner-modal__close' %}
+    </div>
+  {%- endcapture -%}
+{%- endif -%}
+
+{%- capture cart_note_field -%}
+  <div class="cart-note__field field">
+    <textarea
+      class="text-area field__input"
+      name="note"
+      id="CartNote"
+      placeholder="{{- 'general.cart.order_note_placeholder' | t -}}"
+      {% if form_id != blank and has_submit != true %}
+        form="{{ form_id }}"
+      {% endif %}
+    >{{ cart.note }}</textarea>
+
+    {%- unless has_submit == true -%}
+      <span class="cart-note__loading">
+        {% render 'icon-loading' %}
+      </span>
+      <span class="cart-note__success">
+        {% render 'icon-success' %}
+      </span>
+    {%- endunless -%}
+  </div>
+{%- endcapture -%}
+
+<cart-note class="cart-note">
+  {%- if has_submit == true -%}
+    <form action="{{ routes.cart_url }}" method="post" class="cart-note__form">
+      {{ cart_note_headline }}
+
+      {{ cart_note_field }}
+
+      {% comment %} A saved note shows the success icon over the button for a moment; the panel stays open {% endcomment %}
+      <div class="cart-note__actions">
+        {% assign submit_btn_label = 'general.cart.order_note_submit' | t %}
+        {% render 'button',
+          btn_label: submit_btn_label,
+          btn_style: 'primary',
+          type: 'submit',
+          class: 'cart-note__submit',
+          has_button_loader: true
+        %}
+        <span class="cart-note__submit-success" aria-hidden="true">
+          {%- render 'icon-success' -%}
+        </span>
+      </div>
+    </form>
+  {%- else -%}
+    {{ cart_note_headline }}
+
+    {{ cart_note_field }}
+  {%- endif -%}
+
+  <span class="hidden" aria-hidden="true" data-cart-note-add-label>
+    {{- 'general.cart.add_order_note_button' | t -}}
+  </span>
+  <span class="hidden" aria-hidden="true" data-cart-note-edit-label>
+    {{- 'general.cart.edit_order_note_button' | t -}}
+  </span>
+</cart-note>

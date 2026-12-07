@@ -1,0 +1,225 @@
+{%- liquid
+  assign rating_half = block.settings.rating | times: 2 | round
+  assign reviews_total = block.settings.reviews_count | default: 0
+
+  assign rating_word_key = 'general.trustpilot.rating_bad'
+  if rating_half >= 9
+    assign rating_word_key = 'general.trustpilot.rating_excellent'
+  elsif rating_half >= 7
+    assign rating_word_key = 'general.trustpilot.rating_great'
+  elsif rating_half >= 5
+    assign rating_word_key = 'general.trustpilot.rating_good'
+  elsif rating_half >= 3
+    assign rating_word_key = 'general.trustpilot.rating_poor'
+  endif
+
+  assign rating_word = rating_word_key | t
+  assign rating_out_of = 'general.trustpilot.out_of_5' | t: rating: block.settings.rating
+  assign rating_based_on = 'general.trustpilot.based_on' | t: rating: block.settings.rating
+  assign reviews_label = 'general.trustpilot.reviews_count' | t: count: reviews_total
+  assign reviews_on = 'general.trustpilot.reviews_on' | t
+
+  assign icon_size = 'small'
+  assign linked_label = rating_out_of
+  if block.settings.type == 'row'
+    assign icon_size = 'large'
+    assign linked_label = reviews_label
+  elsif block.settings.type == 'column'
+    assign linked_label = reviews_label
+  endif
+
+  assign has_link = false
+  if block.settings.link != blank
+    assign has_link = true
+  endif
+-%}
+
+{%- capture linked_text -%}
+  {%- if has_link -%}
+    <a
+      class="block-trustpilot__link underlined-link"
+      href="{{ block.settings.link }}"
+      {% if settings.links_blank and block.settings.link.type == 'external_link' %}
+        target="_blank"
+        rel="noopener noreferrer"
+      {% endif %}
+    >{{- linked_label -}}</a>
+  {%- else -%}
+    {{- linked_label -}}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture trustpilot_icon -%}
+  {%- if has_link -%}
+    <a
+      class="block-trustpilot__icon-link"
+      href="{{ block.settings.link }}"
+      {% if settings.links_blank and block.settings.link.type == 'external_link' %}
+        target="_blank"
+        rel="noopener noreferrer"
+      {% endif %}
+    >{%- render 'icon-trustpilot', size: icon_size -%}</a>
+  {%- else -%}
+    {%- render 'icon-trustpilot', size: icon_size -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+<div
+  class="block-trustpilot"
+  {{ block.shopify_attributes }}
+>
+  <div class="badge-block badge-block--inline-gutter block-trustpilot__inner block-trustpilot__inner--{{ block.settings.type }}{% if block.settings.enable_border %} badge-block--border{% endif %}{% if block.settings.enable_background %} badge-block--background{% endif %}">
+    {%- if block.settings.type == 'row' -%}
+      <span class="{{ block.settings.text_type }}-font block-trustpilot__text">{{ rating_word }}</span>
+      {%- render 'trustpilot-stars', rating: block.settings.rating -%}
+      <span class="{{ block.settings.text_type }}-font block-trustpilot__text">
+        {{ linked_text }}
+        {{ reviews_on }}
+      </span>
+      {{ trustpilot_icon }}
+    {%- elsif block.settings.type == 'column' -%}
+      <span class="block-trustpilot__row">
+        {{ trustpilot_icon }}
+        {%- render 'trustpilot-stars', rating: block.settings.rating -%}
+      </span>
+      <span class="{{ block.settings.text_type }}-font block-trustpilot__text">
+        {{ rating_based_on }}
+        {{ linked_text }}
+      </span>
+    {%- else -%}
+      <span class="{{ block.settings.text_type }}-font block-trustpilot__text">{{ rating_word }}</span>
+      <span class="{{ block.settings.text_type }}-font block-trustpilot__text">{{ linked_text }}</span>
+      {{ trustpilot_icon }}
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .block-trustpilot {
+    display: flex;
+    color: rgb(var(--color-foreground));
+  }
+  .block-trustpilot__inner {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .block-trustpilot__inner--column {
+    flex-direction: column;
+    align-items: center;
+  }
+  .block-trustpilot__row {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.6rem;
+  }
+  .block-trustpilot .block-trustpilot__text,
+  .block-trustpilot .block-trustpilot__link {
+    color: inherit;
+  }
+  .block-trustpilot__icon-link {
+    display: flex;
+    flex-shrink: 0;
+    color: inherit;
+  }
+  .block-trustpilot .trustpilot-stars {
+    display: block;
+    flex-shrink: 0;
+    width: 10.8rem;
+    height: 2rem;
+  }
+  .block-trustpilot .icon-trustpilot {
+    display: block;
+    flex-shrink: 0;
+    width: 10.6rem;
+    height: 3.9rem;
+  }
+  .block-trustpilot .icon-trustpilot--large {
+    width: 12.5rem;
+    height: 2.4rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.trustpilot.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "type",
+      "label": "t:blocks.trustpilot.settings.type.label",
+      "options": [
+        {
+          "value": "simple",
+          "label": "t:blocks.trustpilot.settings.type.options__1.label"
+        },
+        {
+          "value": "row",
+          "label": "t:blocks.trustpilot.settings.type.options__2.label"
+        },
+        {
+          "value": "column",
+          "label": "t:blocks.trustpilot.settings.type.options__3.label"
+        }
+      ],
+      "default": "simple"
+    },
+    {
+      "type": "range",
+      "id": "rating",
+      "min": 1,
+      "max": 5,
+      "step": 0.1,
+      "default": 4.8,
+      "label": "t:blocks.trustpilot.settings.rating.label"
+    },
+    {
+      "type": "number",
+      "id": "reviews_count",
+      "default": 100,
+      "label": "t:blocks.trustpilot.settings.reviews_count.label",
+      "visible_if": "{{ block.settings.type != 'simple' }}"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.all.link.label"
+    },
+    {
+      "type": "select",
+      "id": "text_type",
+      "options": [
+        {
+          "value": "body",
+          "label": "t:sections.all.text_type.options__1.label"
+        },
+        {
+          "value": "subheading",
+          "label": "t:sections.all.text_type.options__2.label"
+        }
+      ],
+      "default": "subheading",
+      "label": "t:sections.all.text_type.label",
+      "info": "t:sections.all.text_type.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "default": false,
+      "label": "t:sections.all.border.enable_border.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background",
+      "default": false,
+      "label": "t:sections.all.background.enable_background.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.trustpilot.name",
+      "category": "t:blocks.categories.badges"
+    }
+  ]
+}
+{% endschema %}

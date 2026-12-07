@@ -1,0 +1,209 @@
+{% doc %}
+  Renders a blog post card for a given blog.
+
+  @param {object} article_resource - Article Liquid object.
+  @param {object} blog - Blog Liquid object.
+  @param {object} settings - Block or Section Settings Liquid object.
+  @param {number} [cards_per_row] - The number of columns to display.
+  @param {string} [uid] - Unique id prefix for the placeholder artwork. Pass it whenever the card can render inside a hidden container.
+  @param {string} [block_attributes] - block.shopify_attributes.
+
+  @example
+  {% render 'article-card', article_resource: article, blog: blog, settings: block.settings %}
+{% enddoc %}
+
+{% liquid
+  assign media_fit = settings.image_fit | default: 'cover'
+
+  case settings.image_ratio
+    when 'landscape'
+      assign padding_bottom = '75%'
+      assign settings_aspect_ratio = 1.33
+    when 'portrait'
+      assign padding_bottom = '133.33%'
+      assign settings_aspect_ratio = 0.75
+    when 'square'
+      assign padding_bottom = '100%'
+      assign settings_aspect_ratio = 1
+    else
+      assign padding_bottom = '100%'
+      assign settings_aspect_ratio = 1
+  endcase
+
+  assign columns_number = cards_per_row | default: 1
+
+  assign article_image = article_resource.image
+  assign article_alternative_image = article_resource.metafields.custom.article_card_alternative_image
+  if article_alternative_image != blank and article_alternative_image.value.media_type == 'image'
+    assign article_image = article_alternative_image.value
+  endif
+
+  assign has_tags = false
+  if settings.show_tags and article_resource.tags.size > 0
+    assign has_tags = true
+  endif
+
+  assign tags_limit = article_resource.tags.size
+  if settings.show_first_tag_only
+    assign tags_limit = 1
+  endif
+
+  # outside a blog page the blog URL is the article URL minus its own handle
+  assign tags_blog_url = blog.url
+  if tags_blog_url == blank and article_resource.url != blank
+    assign article_url_end = article_resource.url | split: '/' | last | prepend: '/'
+    assign tags_blog_url = article_resource.url | remove_last: article_url_end
+  endif
+%}
+
+{%- capture card_tags -%}
+  {%- if has_tags -%}
+    <ul class="article-card__tags list-unstyled">
+      {%- for tag in article_resource.tags limit: tags_limit -%}
+        <li class="article-card__tag badge-font">
+          {% liquid
+            assign tag_handled = tag | handle
+            assign blog_filter_url = tags_blog_url | append: '/tagged/' | append: tag_handled
+          %}
+          <a
+            class="focus-inset"
+            href="{{ blog_filter_url }}"
+            aria-label="{{ tag | escape }}"
+          >
+            {{- tag | escape -}}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+{%- endcapture -%}
+
+<article
+  class="article-card"
+  {% if block_attributes != blank %}
+    {{ block_attributes }}
+  {% endif %}
+>
+  {%- if article_resource.url != blank -%}
+    {% comment %} Pointer-only twin of the title link, so the card is one Tab stop {% endcomment %}
+    <a
+      href="{{ article_resource.url }}"
+      class="article-card__overlay-link focus-inset-overlay"
+      tabindex="-1"
+      aria-hidden="true"
+    ></a>
+  {% endif %}
+
+  {%- if settings.show_image -%}
+    <div
+      class="article-card__media"
+      style="--padding-bottom: {{ padding_bottom }};"
+    >
+      {%- if article_image != blank -%}
+        {% liquid
+          assign calc_ratio = 1
+          if article_image.aspect_ratio > settings_aspect_ratio
+            assign calc_ratio = article_image.aspect_ratio | divided_by: settings_aspect_ratio | round: 2
+          endif
+
+          assign media_alt = article_resource.title
+          if article_image.alt != blank
+            assign media_alt = article_image.alt
+          endif
+        %}
+
+        {%- capture media_style -%}object-fit: {{ media_fit | default: 'cover' }};{%- endcapture -%}
+
+        {%- capture media_sizes -%}
+            {%- if columns_number == 4 -%}
+              (min-width: 1200px) calc({{ calc_ratio }} * (100vw - 40px) / 4),
+            {%- endif -%}
+            {%- if columns_number >= 3 -%}
+              (min-width: 990px) calc({{ calc_ratio }} * (100vw - 40px) / 3),
+            {%- endif -%}
+            {%- if columns_number >= 2 -%}
+              (min-width: 576px) calc({{ calc_ratio }} * (100vw - 40px) / 2),
+            {%- endif -%}
+            calc({{ calc_ratio }} * (100vw - 40px))
+          {%- endcapture -%}
+
+        {{
+          article_image
+          | image_url: width: article_image.width
+          | image_tag:
+            loading: 'lazy',
+            class: 'article-card__media-item',
+            widths: '360, 540, 720, 990, 1200, 1600, 2000, 2400, 2800, 3200',
+            sizes: media_sizes,
+            style: media_style,
+            alt: media_alt
+        }}
+      {%- else -%}
+        {% render 'placeholder-svg',
+          name: 'blog-apparel-1',
+          uid: uid,
+          class: 'placeholder-svg article-card__media-item'
+        %}
+      {%- endif -%}
+
+      {%- if has_tags -%}
+        <div class="article-card__media-tags">
+          {{ card_tags }}
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="article-card__content article-card__content--align-{{ settings.content_alignment | default: 'center' }}">
+    {%- unless settings.show_image -%}
+      {{ card_tags }}
+    {%- endunless -%}
+
+    <{{ settings.heading_tag | default: 'h3' }}
+      class="article-card__title {{ settings.heading_size }}"
+    >
+      <a
+        class="focus-inset"
+        href="{{ article_resource.url | default: '#' }}"
+        aria-label="{{- article_resource.title | escape -}}"
+      >
+        {{- article_resource.title | escape -}}
+      </a>
+    </{{ settings.heading_tag | default: 'h3' }}>
+
+    {%- if settings.show_excerpt and article_resource.excerpt_or_content.size > 0 -%}
+      <p class="article-card__excerpt body-sm">
+        {{- article_resource.excerpt_or_content | strip_html | truncate: 120 -}}
+      </p>
+    {%- endif -%}
+
+    {% liquid
+      assign has_comment_count = false
+      if settings.show_comment_count and article_resource.comments_count > 0
+        assign has_comment_count = true
+      endif
+    %}
+
+    {%- if settings.show_author or settings.show_date or has_comment_count -%}
+      <div class="article-card__meta">
+        {%- if settings.show_author -%}
+          <span class="article-card__author subheading-font">
+            {{- article_resource.author -}}
+          </span>
+        {%- endif -%}
+
+        {%- if settings.show_date -%}
+          <span class="article-card__date subheading-font">
+            {{- article_resource.published_at | time_tag: '%b %d, %Y', datetime: '%Y-%m-%d' -}}
+          </span>
+        {%- endif -%}
+
+        {%- if has_comment_count -%}
+          <span class="article-card__comment-count subheading-font">
+            {{- 'general.article_card.comment_count' | t: count: article_resource.comments_count -}}
+          </span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>

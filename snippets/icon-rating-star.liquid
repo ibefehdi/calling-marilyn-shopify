@@ -1,0 +1,27 @@
+{% doc %}
+  Renders a rating star icon, filled, half filled or outline.
+
+  @param {boolean} [filled] - renders the filled star when true, the outline star otherwise
+  @param {boolean} [half] - renders the star filled up to its half, on top of the outline star
+
+  @example
+  {% render 'icon-rating-star', filled: true, half: false %}
+{% enddoc %}
+<svg
+  aria-hidden="true"
+  class="icon icon-rating-star{% if half and filled != true %} icon-rating-star--half{% endif %}"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  {%- if filled -%}
+    <path d="M12 1.64502L14.7357 8.22234L21.8364 8.7916L16.4264 13.4259L18.0793 20.355L12 16.6418L5.92076 20.355L7.57361 13.4259L2.16357 8.7916L9.26434 8.22234L12 1.64502Z" fill="currentColor"/>
+  {%- else -%}
+    {%- if half -%}
+      <path d="M12 1.64502L9.26434 8.22234L2.16357 8.7916L7.57361 13.4259L5.92076 20.355L12 16.6418L12 1.64502Z" fill="currentColor"/>
+    {%- endif -%}
+    <path d="M15.1613 7.63634L21.8362 8.79155L17.115 13.6497L18.079 20.355L11.9999 17.366L5.92085 20.355L6.88479 13.6497L2.16357 8.79155L8.83855 7.63634L11.9999 1.64502L15.1613 7.63634ZM9.6857 8.80228L4.79783 9.64754L8.25526 13.2041L7.54888 18.1134L11.9999 15.9248L16.4503 18.1134L15.7446 13.2041L19.2014 9.64754L14.3141 8.80228L11.9999 4.415L9.6857 8.80228Z" fill="currentColor"/>
+  {%- endif -%}
+</svg>

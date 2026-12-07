@@ -1,0 +1,22 @@
+{% doc %}
+  Renders the infinite scroll loader that appends the next page to the `.load-more-grid` list when it comes into view (load-more.js).
+
+  @param {string} next_url - URL of the next page (paginate.next.url).
+  @param {number} count_pages - Total number of pages (paginate.pages).
+  @param {number} current_page - Number of the current page (paginate.current_page).
+
+  @example
+  {% render 'infinite-scroll', next_url: paginate.next.url, count_pages: paginate.pages, current_page: paginate.current_page %}
+{% enddoc %}
+
+<div class="infinite-scroll__data visibility-hidden">
+  <input type="hidden" value="{{ next_url }}" data-next-url>
+  <input type="hidden" value="{{ count_pages }}" data-total-pages>
+  <input type="hidden" value="{{ current_page }}" data-current-page>
+</div>
+
+<div class="infinite-scroll__loader js-infinite-scroll loading">
+  <div class="infinite-scroll__spinner">
+    {%- render 'icon-loading' -%}
+  </div>
+</div>

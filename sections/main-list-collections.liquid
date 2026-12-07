@@ -1,0 +1,230 @@
+{% comment %}
+  Main section styles load in <head> of theme.liquid via _template-styles.liquid
+{% endcomment %}
+
+{{ 'component-collection-card.css' | asset_url | stylesheet_tag }}
+
+{%- if settings.pagination_type != 'standard' -%}
+  <script src="{{ 'load-more.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- style -%}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+<div class="main-list-collections">
+  <div class="container">
+    {% content_for 'block', type: '_list-collections-hero', id: 'list-collections-hero' %}
+
+    {%- liquid
+      case section.settings.sort
+        when 'products_high', 'products_low'
+          assign collections = collections | sort: 'all_products_count'
+        when 'date', 'date_reversed'
+          assign collections = collections | sort: 'published_at'
+        when 'alphabetical', 'alphabetical_reversed'
+          assign collections = collections | sort: 'title'
+      endcase
+
+      if section.settings.sort == 'products_high' or section.settings.sort == 'date_reversed' or section.settings.sort == 'alphabetical_reversed'
+        assign collections = collections | reverse
+      endif
+
+      assign paginate_by = section.settings.collections_per_page
+    -%}
+
+    {%- paginate collections by paginate_by -%}
+      {% liquid
+        if paginate.current_page == 1
+          assign items_first = 1
+        else
+          assign items_first = paginate.current_page | times: paginate_by | minus: paginate_by | plus: 1
+        endif
+        assign items_last = paginate.current_page | times: paginate_by
+        assign page_items_count = 0
+      %}
+
+      <div class="main-list-collections__wrapper">
+        {%- if collections.size > 0 -%}
+          <ul
+            class="section-card-wrapper section-card-wrapper--{{ section.settings.cards_per_row }} section-card-wrapper--grid main-list-collections__list load-more-grid list-unstyled"
+          >
+            {%- for collection in collections -%}
+              {%- if forloop.index >= items_first and forloop.index <= items_last -%}
+                {%- assign page_items_count = page_items_count | plus: 1 -%}
+                <li class="section-card-item">
+                  {% content_for 'block',
+                    type: '_collection-card',
+                    id: 'main-list-collections-card',
+                    closest.collection: collection,
+                    cards_per_row: section.settings.cards_per_row,
+                    card_index: forloop.index
+                  %}
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+
+          {%- if paginate.pages > 1 -%}
+            {%- if settings.pagination_type == 'load_more' -%}
+              {% render 'load-more',
+                next_url: paginate.next.url,
+                count_pages: paginate.pages,
+                current_page: paginate.current_page,
+                total_items: paginate.items,
+                item_count: page_items_count,
+                item_type: 'collection'
+              %}
+              <div class="js-hidden">
+                {% render 'pagination', paginate: paginate %}
+              </div>
+            {%- elsif settings.pagination_type == 'infinite_scroll' -%}
+              {% render 'infinite-scroll',
+                next_url: paginate.next.url,
+                count_pages: paginate.pages,
+                current_page: paginate.current_page
+              %}
+              <div class="js-hidden">
+                {% render 'pagination', paginate: paginate %}
+              </div>
+            {% else %}
+              {% render 'pagination', paginate: paginate %}
+            {%- endif -%}
+          {%- endif -%}
+        {%- else -%}
+          <p class="main-list-collections__empty">
+            {{- 'templates.list-collections.empty_text' | t -}}
+          </p>
+        {%- endif -%}
+      </div>
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-list-collections.name",
+  "tag": "section",
+  "class": "list-collections-section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "collections_per_page",
+      "min": 2,
+      "max": 50,
+      "step": 1,
+      "default": 6,
+      "label": "t:sections.main-list-collections.settings.collections_per_page.label"
+    },
+    {
+      "type": "range",
+      "id": "cards_per_row",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 3,
+      "label": "t:sections.all.cards_per_row.label"
+    },
+    {
+      "type": "select",
+      "id": "sort",
+      "options": [
+        {
+          "value": "alphabetical",
+          "label": "t:sections.main-list-collections.settings.sort.options__1.label"
+        },
+        {
+          "value": "alphabetical_reversed",
+          "label": "t:sections.main-list-collections.settings.sort.options__2.label"
+        },
+        {
+          "value": "date_reversed",
+          "label": "t:sections.main-list-collections.settings.sort.options__3.label"
+        },
+        {
+          "value": "date",
+          "label": "t:sections.main-list-collections.settings.sort.options__4.label"
+        },
+        {
+          "value": "products_high",
+          "label": "t:sections.main-list-collections.settings.sort.options__5.label"
+        },
+        {
+          "value": "products_low",
+          "label": "t:sections.main-list-collections.settings.sort.options__6.label"
+        }
+      ],
+      "default": "alphabetical",
+      "label": "t:sections.main-list-collections.settings.sort.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "xl",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    }
+  ]
+}
+{% endschema %}

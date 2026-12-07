@@ -1,0 +1,92 @@
+{%- liquid
+  # A text longer than 120 characters (typically the connected product description) is cut
+  # as plain text; spaces go in at the block ends first so stripping the tags never joins
+  # two paragraphs or list items into one word.
+  assign description_html = block.settings.text
+  assign description_text = description_html | replace: '</p>', ' </p>' | replace: '</li>', ' </li>' | replace: '</h', ' </h' | replace: '</div>', ' </div>' | replace: '<br', ' <br' | strip_html | split: ' ' | join: ' '
+-%}
+
+{%- if description_html != blank -%}
+  <div
+    class="block-description product-card__description rte rte--color-{{ block.settings.text_color }} rte--size-{{ block.settings.text_size }}"
+    {{ block.shopify_attributes }}
+  >
+    {%- if description_text.size > 120 -%}
+      <p>{{- description_text | truncate: 120 -}}</p>
+    {%- else -%}
+      {{- description_html -}}
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.product_card_description.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.all.description.label",
+      "info": "t:blocks.product_card_description.settings.text.info"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "options": [
+        {
+          "value": "xs",
+          "label": "t:sections.all.text_size.options__4.label"
+        },
+        {
+          "value": "sm",
+          "label": "t:sections.all.text_size.options__1.label"
+        },
+        {
+          "value": "base",
+          "label": "t:sections.all.text_size.options__2.label"
+        },
+        {
+          "value": "lg",
+          "label": "t:sections.all.text_size.options__3.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.text_size.options__5.label"
+        }
+      ],
+      "default": "sm",
+      "label": "t:sections.all.text_size.label"
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.text_color.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.text_color.options__2.label"
+        },
+        {
+          "value": "primary_overlay",
+          "label": "t:sections.all.text_color.options__3.label"
+        }
+      ],
+      "default": "secondary",
+      "label": "t:sections.all.text_color.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.product_card_description.name",
+      "category": "t:blocks.categories.product",
+      "settings": {
+        "text": "{{ closest.product.description }}"
+      }
+    }
+  ]
+}
+{% endschema %}

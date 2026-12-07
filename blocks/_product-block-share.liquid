@@ -1,0 +1,48 @@
+{%- assign product = closest.product -%}
+
+<div
+  class="product__share"
+  {{ block.shopify_attributes }}
+>
+  {% render 'share-buttons', settings: block.settings, item: product %}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-product.blocks.share.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_share_twitter",
+      "default": true,
+      "label": "t:sections.all.share.show_share_twitter.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share_facebook",
+      "default": true,
+      "label": "t:sections.all.share.show_share_facebook.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share_pinterest",
+      "default": true,
+      "label": "t:sections.all.share.show_share_pinterest.label",
+      "info": "t:sections.all.share.show_share_pinterest.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share_copy",
+      "default": true,
+      "label": "t:sections.all.share.show_share_copy.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main-product.blocks.share.name",
+      "category": "t:blocks.categories.product"
+    }
+  ]
+}
+{% endschema %}

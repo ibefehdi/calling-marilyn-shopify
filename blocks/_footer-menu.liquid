@@ -1,0 +1,43 @@
+{%- liquid
+  # four lists read better as 2 + 2 than as 3 + 1
+  assign menu_columns = block.blocks.size
+  if menu_columns == 4
+    assign menu_columns = 2
+  elsif menu_columns > 3
+    assign menu_columns = 3
+  endif
+
+  # full footer width (no information card): up to six in a row, the rows balanced (7 → 4 + 3)
+  assign menu_rows_wide = block.blocks.size | plus: 5 | divided_by: 6 | at_least: 1
+  assign menu_columns_wide = block.blocks.size | plus: menu_rows_wide | minus: 1 | divided_by: menu_rows_wide
+-%}
+
+{%- if block.blocks.size > 0 -%}
+  <div
+    class="footer__menu footer__menu--alignment-{{ block.settings.content_alignment }}"
+    style="--footer-menu-columns: {{ menu_columns }}; --footer-menu-columns-wide: {{ menu_columns_wide }};"
+    {{ block.shopify_attributes }}
+  >
+    {%- content_for 'blocks' -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.footer.blocks.menu.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_footer-menu-item"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text_alignment",
+      "id": "content_alignment",
+      "label": "t:sections.all.content_alignment.label",
+      "default": "left"
+    }
+  ]
+}
+{% endschema %}

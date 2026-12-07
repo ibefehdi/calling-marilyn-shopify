@@ -1,0 +1,53 @@
+{% doc %}
+  Renders a product card placeholder. Delegates to the product-card snippet without a
+  product, so the placeholder always mirrors the real card structure and functionality.
+
+  @param {object} [section_obj] - Section Liquid object
+  @param {string} [layout] - Card layout (standard, overlay). Default: standard.
+  @param {string} [color_scheme] - Card color scheme id. Default: background-2.
+  @param {string} [content_alignment] - The content alignment. Default: left.
+  @param {boolean} [quick_view] - Show quick view button. Default: true.
+  @param {string} [quick_view_position] - Quick view button position (info, image). Default: info.
+  @param {boolean} [quick_view_on_hover] - Show quick view on hover only (image position, fine pointer). Default: false.
+  @param {boolean} [quick_view_mobile] - Show quick view on mobile. Default: true.
+  @param {boolean} [show_color_swatches] - Show color swatches over the image. Default: true.
+  @param {boolean} [color_swatches_on_hover] - Reveal the color swatches on hover only (fine pointer). Default: false.
+  @param {string} [media_ratio] - Fallback media ratio when no media block HTML is passed. Default: square.
+  @param {string} [media_hover_effect] - Fallback media hover effect. Default: zoom_in.
+  @param {string} [card_heading_tag] - Fallback card heading tag. Default: h3.
+  @param {number} [product_number] - The number of the product in forloop.
+  @param {string} [uid] - Unique id prefix for the placeholder artwork. Pass it whenever the card can render inside a hidden container.
+  @param {string} [columns_mobile] - The number of columns to display on mobile. Default: "1".
+  @param {string} [media_html] - HTML of the _product-card-media static block.
+  @param {string} [badges_html] - HTML of the _product-card-badge static block.
+  @param {string} [info_blocks_html] - HTML of the card info blocks.
+  @param {boolean} [from_blocks] - The card is built from theme blocks (see product-card). Default: false.
+  @param {string} [block_attributes] - block.shopify_attributes.
+
+  @example
+  {% render 'product-card-placeholder' %}
+{% enddoc %}
+
+{% render 'product-card',
+  section_obj: section_obj,
+  layout: layout,
+  color_scheme: color_scheme,
+  content_alignment: content_alignment,
+  quick_view: quick_view,
+  quick_view_position: quick_view_position,
+  quick_view_on_hover: quick_view_on_hover,
+  quick_view_mobile: quick_view_mobile,
+  show_color_swatches: show_color_swatches,
+  color_swatches_on_hover: color_swatches_on_hover,
+  media_ratio: media_ratio,
+  media_hover_effect: media_hover_effect,
+  card_heading_tag: card_heading_tag,
+  product_number: product_number,
+  uid: uid,
+  columns_mobile: columns_mobile,
+  media_html: media_html,
+  badges_html: badges_html,
+  info_blocks_html: info_blocks_html,
+  from_blocks: from_blocks,
+  block_attributes: block_attributes
+%}

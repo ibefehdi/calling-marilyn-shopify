@@ -1,0 +1,150 @@
+{%- doc -%}
+  Image block with an optional mask shape: the image the merchant picks, else the placeholder artwork. It never reads
+  closest.collection, which on a collection page is the page's collection — a collection card has its own
+  _collection-shaped-image.
+
+  @param {number} [cards_per_row] - Number of cards per row (used to calc optimal image size)
+  @param {number} [card_index] - Number index for the placeholder artwork
+  @param {string} [placeholder] - placeholder_svg_tag name, for hosts outside the card grid
+  @param {string} [uid] - Unique id prefix for the placeholder artwork. Defaults to block.id; pass the host block/section id when the same static block id repeats on a page.
+
+  @example
+  {% content_for 'block', type: '_shaped-image', id: 'banner-grid-card-shaped-image' %}
+{%- enddoc -%}
+
+{% liquid
+  assign image = block.settings.image
+  assign media_alt = image.alt
+
+  assign columns = cards_per_row | default: section.settings.cards_per_row | default: 3
+
+  assign placeholder_index = card_index | default: 1 | modulo: 4 | plus: 1
+  assign placeholder_name = 'collection-apparel-' | append: placeholder_index
+  if placeholder != blank
+    assign placeholder_name = placeholder
+  endif
+
+  # the same static block id repeats across a card loop, so the artwork uid also carries the card index
+  assign placeholder_uid = uid | default: block.id
+  assign uid_index = card_index | default: 1
+  assign placeholder_uid = placeholder_uid | append: '-' | append: uid_index
+%}
+
+{% render 'shaped-image',
+  image: image,
+  enable_shape: block.settings.enable_shape,
+  shape: block.settings.shape,
+  image_ratio: block.settings.image_ratio,
+  image_fit: block.settings.image_fit,
+  columns: columns,
+  placeholder_name: placeholder_name,
+  uid: placeholder_uid,
+  media_alt: media_alt,
+  block_attributes: block.shopify_attributes
+%}
+
+{% schema %}
+{
+  "name": "t:blocks.shaped_image.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.all.image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_shape",
+      "default": true,
+      "label": "t:blocks.shaped_image.settings.enable_shape.label"
+    },
+    {
+      "type": "select",
+      "id": "shape",
+      "options": [
+        {
+          "value": "stacked-ovals",
+          "label": "t:blocks.shaped_image.settings.shape.options__1.label"
+        },
+        {
+          "value": "tilted-ovals",
+          "label": "t:blocks.shaped_image.settings.shape.options__2.label"
+        },
+        {
+          "value": "pebble",
+          "label": "t:blocks.shaped_image.settings.shape.options__3.label"
+        },
+        {
+          "value": "cloud",
+          "label": "t:blocks.shaped_image.settings.shape.options__4.label"
+        },
+        {
+          "value": "flower",
+          "label": "t:blocks.shaped_image.settings.shape.options__5.label"
+        },
+        {
+          "value": "scallop",
+          "label": "t:blocks.shaped_image.settings.shape.options__6.label"
+        },
+        {
+          "value": "butterfly",
+          "label": "t:blocks.shaped_image.settings.shape.options__7.label"
+        },
+        {
+          "value": "wavy-square",
+          "label": "t:blocks.shaped_image.settings.shape.options__8.label"
+        },
+        {
+          "value": "cushion",
+          "label": "t:blocks.shaped_image.settings.shape.options__9.label"
+        },
+        {
+          "value": "clover",
+          "label": "t:blocks.shaped_image.settings.shape.options__10.label"
+        }
+      ],
+      "default": "stacked-ovals",
+      "label": "t:blocks.shaped_image.settings.shape.label",
+      "visible_if": "{{ block.settings.enable_shape == true }}"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "t:sections.all.card.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.all.card.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.all.card.image_ratio.options__3.label"
+        }
+      ],
+      "default": "square",
+      "label": "t:sections.all.card.image_ratio.label"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "t:sections.all.card.image_fit.options__1.label"
+        },
+        {
+          "value": "cover",
+          "label": "t:sections.all.card.image_fit.options__2.label"
+        }
+      ],
+      "default": "cover",
+      "label": "t:sections.all.card.image_fit.label",
+      "visible_if": "{{ block.settings.enable_shape == false }}"
+    }
+  ]
+}
+{% endschema %}

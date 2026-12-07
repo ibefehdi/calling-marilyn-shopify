@@ -1,0 +1,38 @@
+{%- assign product = closest.product -%}
+
+{%- if product != blank -%}
+  {%- if product.vendor != blank -%}
+    <div
+      class="product__vendor subheading-font"
+      {% if settings.quickview_show %}
+        data-show-inside-quick-view="true"
+      {% endif %}
+      {{ block.shopify_attributes }}
+    >
+      {%- if settings.enable_vendor_link -%}
+        {{- product.vendor | link_to_vendor: class: 'focus-inset' -}}
+      {%- else -%}
+        {{- product.vendor | strip_html -}}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- else -%}
+  {% comment %} PLACEHOLDER WHEN NO PRODUCT IS SELECTED {% endcomment %}
+  <div class="product__vendor subheading-font" {{ block.shopify_attributes }}>
+    {{- 'products.product.vendor_placeholder' | t -}}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-product.blocks.vendor.name",
+  "tag": null,
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:sections.main-product.blocks.vendor.name",
+      "category": "t:blocks.categories.product"
+    }
+  ]
+}
+{% endschema %}

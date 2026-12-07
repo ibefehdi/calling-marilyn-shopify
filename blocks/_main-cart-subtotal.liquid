@@ -1,0 +1,41 @@
+<div class="main-cart__totals js-contents-totals" {{ block.shopify_attributes }}>
+  {% render 'cart-totals',
+    cart: cart,
+    currency_code_enabled: settings.currency_code_enabled_cart_page_total,
+    show_tax_info: block.settings.show_tax_info
+  %}
+
+  {%- if block.settings.show_installments -%}
+    <div class="main-cart__installments body-xs richtext-link-inside">
+      {% form 'cart', cart %}
+        {{ form | payment_terms }}
+      {% endform %}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-cart.blocks.subtotal.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-cart.settings.blocks_info.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tax_info",
+      "default": true,
+      "label": "t:sections.main-cart.blocks.subtotal.settings.show_tax_info.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_installments",
+      "default": false,
+      "label": "t:sections.main-cart.blocks.subtotal.settings.show_installments.label",
+      "info": "t:sections.main-cart.blocks.subtotal.settings.show_installments.info"
+    }
+  ]
+}
+{% endschema %}

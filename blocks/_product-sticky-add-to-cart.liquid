@@ -1,0 +1,30 @@
+{% comment %} Static block that is rendered in main-product.liquid {% endcomment %}
+
+{{ 'component-product-sticky-bar.css' | asset_url | stylesheet_tag }}
+{%- assign product = closest.product -%}
+{% render 'product-sticky-add-bar', product: product, section_obj: section, block_obj: block %}
+
+{% schema %}
+{
+  "name": "t:sections.main-product.blocks.sticky_add_to_cart_bar.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-product.blocks.sticky_add_to_cart_bar.settings.paragraph__1.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "default": true,
+      "label": "t:sections.main-product.blocks.sticky_add_to_cart_bar.settings.show_on_mobile.label"
+    }
+  ]
+}
+{% endschema %}

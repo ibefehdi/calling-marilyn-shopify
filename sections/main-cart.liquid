@@ -1,227 +1,327 @@
-{% liquid
-  assign custom_color = false
-  if section.settings.background_color != blank or section.settings.text_color != blank
-    assign custom_color = true
-    render 'contrast-override', background_color: section.settings.background_color, text_color: section.settings.text_color, section_id: section.id
+{% comment %}
+  Main section styles load in <head> of theme.liquid via _template-styles.liquid
+{% endcomment %}
+
+{%- if settings.enable_cart_drawer == false and settings.enable_cart_notification == false -%}
+  {{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- style -%}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+{%- liquid
+  assign heading_tag = section.settings.heading_tag | default: 'h1'
+  assign heading_size = section.settings.heading_size | default: 'h2'
+  assign heading_text = 'general.cart.cart' | t
+
+  assign empty_title = 'templates.cart.empty_text' | t
+  assign empty_text = ''
+  if settings.cart_recommended_collections != blank
+    assign empty_text = 'general.cart.empty_cart_collections_text' | t
   endif
-%}
 
-{% capture cart_page_more_blocks_content %}
-  <div class="cart-page__more-blocks">
-    {%- content_for 'blocks' -%}
-  </div>
-{% endcapture %}
+  assign empty_button_link = settings.button_link_empty_cart
+  assign empty_button_label = settings.button_label_empty_cart
+-%}
 
-{% capture cart_items_children %}
-  <template id="empty-cart-template">
-    <div class="section-background{% if custom_color %} color-custom-{{ section.id }}{% endif %}"></div>
-    <div
-      class="section{% if custom_color %} color-custom-{{ section.id }}{% endif %} section--{{ section.settings.section_width }}"
-    >
-      <div
-        class="cart-page spacing-style{% if cart.empty? %} cart-page--empty{% endif %}"
-        style="{% render 'spacing-style', settings: section.settings %}"
-      >
-        <div class="cart-page__title">
-          {%- content_for 'block', id: 'cart-page-title', type: '_cart-title', force_empty: true %}
+<div class="main-cart">
+  <div class="container">
+    <div id="main-cart-header" data-id="{{ section.id }}">
+      <div class="js-contents-heading">
+        <div class="main-cart__header{% if cart == empty %} main-cart__header--empty{% endif %}">
+          <{{ heading_tag }} class="main-cart__title {{ heading_size }}{% if cart != empty %} main-cart__title--has-count{% endif %}">
+            <span class="main-cart__title-text">{{ heading_text }}</span>
+            {%- if cart != empty -%}
+              <span class="main-cart__count" aria-hidden="true">{{ cart.item_count }}</span>
+              <span class="visually-hidden">{{ 'general.cart.cart_count' | t: count: cart.item_count }}</span>
+            {%- endif -%}
+          </{{ heading_tag }}>
+
+          {%- if cart == empty -%}
+            <div class="main-cart__empty">
+              <p class="main-cart__empty-text body-base">
+                <span class="main-cart__empty-line">{{ empty_title }}</span>
+                {%- if empty_text != blank -%}
+                  <span class="main-cart__empty-line">{{ empty_text }}</span>
+                {%- endif -%}
+              </p>
+
+              {% render 'cart-recommended-collections', uid: 'cart-page', class: 'main-cart__collections' %}
+
+              {%- if empty_button_label != blank and empty_button_link != blank -%}
+                {% render 'button',
+                  btn_label: empty_button_label,
+                  btn_style: 'primary',
+                  btn_link: empty_button_link,
+                  class: 'main-cart__empty-button'
+                %}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
         </div>
-        <div class="cart-page__items">
-          {%- content_for 'block', id: 'cart-page-items', type: '_cart-products', force_empty: true %}
-        </div>
-        {{ cart_page_more_blocks_content }}
       </div>
     </div>
-  </template>
 
-  <div class="section-background{% if custom_color %} color-custom-{{ section.id }}{% endif %}"></div>
-  <div
-    class="section{% if custom_color %} color-custom-{{ section.id }}{% endif %} section--{{ section.settings.section_width }}"
-  >
-    <div
-      class="cart-page spacing-style{% if cart.empty? %} cart-page--empty{% endif %}"
-      style="{% render 'spacing-style', settings: section.settings %}"
-    >
-      <div class="cart-page__title">
-        {%- content_for 'block', id: 'cart-page-title', type: '_cart-title' %}
-      </div>
+    <div class="main-cart__wrapper{% if cart == empty %} is-empty{% endif %}">
+      <div class="main-cart__inner">
+        <cart-items class="main-cart__items{% if cart == empty %} is-empty{% endif %}">
+          <form action="{{ routes.cart_url }}" id="MainCart-Form" class="main-cart__form" method="post">
+            <div id="main-cart-items" data-id="{{ section.id }}">
+              <div class="js-contents">
+                {%- if cart != empty -%}
+                  <div class="cart-table">
+                    <div class="cart-table__head" aria-hidden="true">
+                      <span class="cart-table__head-cell subheading-font">
+                        {{- 'general.cart.headings.product' | t -}}
+                      </span>
+                      <span class="cart-table__head-cell subheading-font">
+                        {{- 'general.cart.headings.price' | t -}}
+                      </span>
+                      <span class="cart-table__head-cell subheading-font">
+                        {{- 'general.cart.headings.quantity' | t -}}
+                      </span>
+                      <span class="cart-table__head-cell cart-table__head-cell--total subheading-font">
+                        {{- 'general.cart.headings.total' | t -}}
+                      </span>
+                    </div>
 
-      <div class="cart-page__items">
-        {%- content_for 'block', id: 'cart-page-items', type: '_cart-products' %}
-      </div>
+                    <div class="cart-table__body">
+                      {%- for item in cart.items -%}
+                        {% render 'cart-table-item', item: item %}
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
 
-      {%- unless cart.empty? -%}
-        <div class="cart-page__summary">
-          {%- content_for 'block', id: 'cart-page-summary', type: '_cart-summary' -%}
+            <p class="visually-hidden" id="cart-live-region-text" aria-live="polite" role="status"></p>
+            <p
+              class="visually-hidden"
+              id="shopping-cart-line-item-status"
+              aria-live="polite"
+              aria-hidden="true"
+              role="status"
+            >
+              {{ 'accessibility.loading' | t }}
+            </p>
+          </form>
+
+          <div class="main-cart__errors body-sm" id="cart-errors" role="alert"></div>
+        </cart-items>
+
+        {%- capture summary_goal -%}
+          {%- content_for 'block', type: '_main-cart-shipping-goal', id: 'cart-page-shipping-goal' -%}
+        {%- endcapture -%}
+
+        {%- capture summary_fields -%}
+          {%- content_for 'block', type: '_main-cart-note', id: 'cart-page-order-note' -%}
+          {%- content_for 'block', type: '_main-cart-discount-code', id: 'cart-page-discount-code' -%}
+        {%- endcapture -%}
+
+        {%- capture summary_checkout -%}
+          {%- content_for 'block', type: '_main-cart-subtotal', id: 'cart-page-subtotal' -%}
+          {%- content_for 'block', type: '_main-cart-buttons', id: 'cart-page-buttons' -%}
+        {%- endcapture -%}
+
+        {% comment %} Dynamic area for @app and @theme blocks only, under the summary {% endcomment %}
+        {%- capture dynamic_blocks -%}
+          {%- content_for 'blocks' -%}
+        {%- endcapture -%}
+
+        {%- liquid
+          # Hidden static blocks render nothing, so their wrapper is skipped instead of leaving an empty gap.
+          assign has_summary = false
+          if summary_goal != blank or summary_fields != blank or summary_checkout != blank
+            assign has_summary = true
+          endif
+        -%}
+
+        <div class="main-cart__footer" id="main-cart-footer" data-id="{{ section.id }}">
+          {%- if has_summary -%}
+            <div class="main-cart__summary color-{{ section.settings.summary_color_scheme }}">
+              {{- summary_goal -}}
+
+              {%- if summary_fields != blank -%}
+                <div class="main-cart__fields">
+                  {{- summary_fields -}}
+                </div>
+              {%- endif -%}
+
+              {%- if summary_checkout != blank -%}
+                <div class="main-cart__checkout">
+                  {{- summary_checkout -}}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {{- dynamic_blocks -}}
         </div>
-      {%- endunless -%}
-
-      {{ cart_page_more_blocks_content }}
+      </div>
     </div>
   </div>
-{% endcapture %}
-{% render 'cart-items-component', children: cart_items_children, section_id: section.id %}
-
-{% stylesheet %}
-  .cart-page {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0 var(--padding-5xl);
-  }
-
-  .cart-page--empty {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .cart-page--empty .cart-page__title,
-  .cart-page--empty .cart-page__more-blocks {
-    margin-top: var(--margin-6xl);
-  }
-
-  .cart-page__more-blocks {
-    width: 100%;
-  }
-
-  .cart-page--empty .cart-title {
-    text-align: center;
-  }
-
-  .cart-page__main {
-    grid-column: 1;
-  }
-
-  .cart-page__summary {
-    padding-top: var(--padding-xl);
-  }
-
-  .cart-page__title + .cart-page__items {
-    margin-block-start: var(--margin-lg);
-  }
-
-  @media screen and (min-width: 750px) {
-    .cart-page {
-      grid-template-columns: 1fr min(50vw, var(--sidebar-width));
-      grid-template-rows: min-content min-content 1fr;
-    }
-
-    .cart-page__summary {
-      display: grid;
-      height: 100%;
-      grid-column: 2;
-      grid-row: 1 / -1;
-      align-self: stretch;
-      grid-template-rows: subgrid;
-      padding-top: 0;
-
-      /* needed to support blurred effect from hero section */
-      position: relative;
-    }
-
-    .section--page-width .cart-page:has(.cart-summary--extend) {
-      grid-column: 2 / 4;
-      grid-template-columns: 1fr minmax(
-          var(--sidebar-width),
-          calc((100vw - var(--page-width)) / 2 + var(--sidebar-width))
-        );
-    }
-  }
-
-  @media screen and (min-width: 1400px) {
-    .cart-page {
-      grid-template-columns: 1fr var(--sidebar-width);
-    }
-  }
-{% endstylesheet %}
+</div>
 
 {% schema %}
 {
-  "name": "t:names.cart",
-  "disabled_on": {
-    "groups": ["header", "footer"]
-  },
+  "name": "t:sections.main-cart.name",
+  "tag": "section",
+  "limit": 1,
+  "class": "cart-section",
   "blocks": [
-    {
-      "type": "@theme"
-    },
     {
       "type": "@app"
     },
     {
-      "type": "text"
-    },
-    {
-      "type": "icon"
-    },
-    {
-      "type": "image"
-    },
-    {
-      "type": "button"
-    },
-    {
-      "type": "video"
-    },
-    {
-      "type": "group"
-    },
-    {
-      "type": "spacer"
+      "type": "@theme"
     }
   ],
   "settings": [
     {
       "type": "select",
-      "id": "section_width",
-      "label": "t:settings.width",
+      "id": "heading_size",
       "options": [
         {
-          "value": "page-width",
-          "label": "t:options.page"
+          "value": "h6",
+          "label": "t:sections.all.heading_size.options__6.label"
         },
         {
-          "value": "full-width",
-          "label": "t:options.full"
+          "value": "h5",
+          "label": "t:sections.all.heading_size.options__5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__1.label"
         }
       ],
-      "default": "page-width"
+      "default": "h2",
+      "label": "t:sections.all.heading_size.label"
     },
     {
-      "type": "color",
-      "id": "background_color",
-      "label": "t:settings.background_color",
-      "placeholder": "t:settings.default"
+      "type": "select",
+      "id": "heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_tag.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_tag.options__2.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_tag.options__3.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_tag.options__4.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_tag.options__5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_tag.options__6.label"
+        },
+        {
+          "value": "div",
+          "label": "t:sections.all.heading_tag.options__7.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_tag.label",
+      "info": "t:sections.all.heading_tag.info"
     },
     {
-      "type": "color",
-      "id": "text_color",
-      "label": "t:settings.text_color",
-      "placeholder": "t:settings.default"
+      "type": "color_scheme",
+      "id": "summary_color_scheme",
+      "default": "background-2",
+      "label": "t:sections.main-cart.settings.summary_color_scheme.label"
     },
     {
       "type": "header",
-      "content": "t:content.padding"
+      "content": "t:sections.all.section-margin.header.content"
     },
     {
-      "type": "range",
-      "id": "padding-block-start",
-      "label": "t:settings.top",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "s",
+      "label": "t:sections.all.section-margin.margin_top.label"
     },
     {
-      "type": "range",
-      "id": "padding-block-end",
-      "label": "t:settings.bottom",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
     }
   ]
 }

@@ -1,0 +1,99 @@
+{% doc %}
+  Renders icon pack wrapper.
+
+  @param {boolean} enable_icon - checkbox in section/block settings
+  @param {number} size - icon box size in px; pack icons scale to it, custom icons are re-requested for it
+  @param {string} icon - string from select settings
+  @param {boolean} [enable_icon_custom_color] - checkbox in section/block settings
+  @param {string} [custom_color] - string in HEX from settings
+  @param {object} [custom_icon] - custom image from section/block settings
+  @param {string} [custom_icon_fit] - custom image fit from section/block settings
+  @param {string} [custom_icon_shape] - custom image shape from section/block settings
+
+  @example
+  {% render 'icon-pack-wrapper', enable_icon: true, size: block.settings.icon_size, icon: block.settings.icon %}
+{% enddoc %}
+
+{%- liquid
+  # Size the icon-pack SVGs are drawn at — the fallback when no numeric size is passed.
+  assign icon_base_size = 24
+
+  assign has_icon = false
+  assign has_custom_icon = false
+  if enable_icon
+    if icon != 'none' and icon != 'custom'
+      assign has_icon = true
+    elsif icon == 'custom'
+      if custom_icon != blank
+        assign has_icon = true
+        assign has_custom_icon = true
+      endif
+    endif
+  endif
+
+  assign icon_size_px = size | times: 1
+  if icon_size_px < 1
+    assign icon_size_px = icon_base_size
+  endif
+-%}
+
+{%- if has_icon -%}
+  <div
+    class="icon-pack-wrapper"
+    style="--icon-pack-size: {{ icon_size_px }}px;{% if enable_icon_custom_color and custom_color != blank %} --custom-color-icon-pack: {{ custom_color }};{% endif %}{% if custom_icon_shape == 'circle' %} border-radius: 50%;{% endif %}"
+  >
+    {%- if icon != 'none' and icon != 'custom' -%}
+      {% render 'icon-pack', icon: icon %}
+    {%- elsif icon == 'custom' and has_custom_icon -%}
+      {%- liquid
+        # A `cover` icon wider than the square box is cropped, so it needs a wider source than the box.
+        assign calc_ratio = 1
+        if custom_icon_fit == 'cover'
+          if custom_icon.aspect_ratio > calc_ratio
+            assign calc_ratio = custom_icon.aspect_ratio | round: 2
+          endif
+        endif
+
+        assign custom_icon_width = icon_size_px | times: calc_ratio | round
+        assign custom_icon_width_2x = custom_icon_width | times: 2
+        assign custom_icon_width_3x = custom_icon_width | times: 3
+        assign custom_icon_width_4x = custom_icon_width | times: 4
+      -%}
+      {%- capture custom_icon_widths -%}{{ custom_icon_width }}, {{ custom_icon_width_2x }}, {{ custom_icon_width_3x }}, {{ custom_icon_width_4x }}{%- endcapture -%}
+      {%- capture custom_icon_sizes -%}{{ custom_icon_width }}px{%- endcapture -%}
+      {%- capture custom_icon_style -%}object-fit: {{ custom_icon_fit | default: 'cover' }};{%- endcapture -%}
+      {% assign height = icon_size_px | divided_by: custom_icon.aspect_ratio | round: 2 %}
+      {{
+        custom_icon
+        | image_url: width: custom_icon.width
+        | image_tag:
+          height: height,
+          width: icon_size_px,
+          widths: custom_icon_widths,
+          sizes: custom_icon_sizes,
+          style: custom_icon_style,
+          class: 'icon-pack-image'
+      }}
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .icon-pack-wrapper {
+    flex-shrink: 0;
+    width: var(--icon-pack-size, 2.4rem);
+    height: var(--icon-pack-size, 2.4rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .icon-pack-wrapper .icon,
+  .icon-pack-wrapper .icon-pack-image {
+    width: 100%;
+    height: 100%;
+  }
+  .icon-pack-wrapper .icon {
+    color: var(--custom-color-icon-pack, rgb(var(--color-foreground)));
+  }
+{% endstylesheet %}

@@ -1,0 +1,157 @@
+{%- liquid
+  comment
+    currentColor keeps the wreaths on the text colour until the merchant overrides it.
+  endcomment
+  assign laurel_icon_color = 'currentColor'
+  if block.settings.enable_icon_custom_color
+    if block.settings.icon_custom_color != blank
+      assign laurel_icon_color = block.settings.icon_custom_color
+    endif
+  endif
+
+  assign text_color_value = 'rgb(var(--color-foreground-secondary))'
+  if block.settings.text_color == 'primary'
+    assign text_color_value = 'rgb(var(--color-foreground))'
+  elsif block.settings.text_color == 'primary_overlay'
+    assign text_color_value = 'rgba(var(--color-foreground), 0.8)'
+  endif
+-%}
+<div
+  class="block-laurel"
+  style="--laurel-icon-size: {{ block.settings.icon_size }}px; --laurel-icon-color: {{ laurel_icon_color }};"
+  {{ block.shopify_attributes }}
+>
+  <span
+    class="badge-block block-laurel__inner{% if block.settings.enable_border %} badge-block--border{% endif %}{% if block.settings.enable_background %} badge-block--background{% endif %}"
+    style="color: {{ text_color_value }};"
+  >
+    {%- render 'icon-laurel-left' -%}
+    {%- if block.settings.text != blank -%}
+      <span class="{{ block.settings.text_type }}-font block-laurel__text richtext-link-inside{% if block.settings.text_color == 'secondary' %}-secondary{% endif %}">
+        {{- block.settings.text -}}
+      </span>
+    {%- endif -%}
+    {%- render 'icon-laurel-right' -%}
+  </span>
+</div>
+
+{% stylesheet %}
+  .block-laurel {
+    display: flex;
+  }
+  .block-laurel__inner {
+    gap: 0.4rem;
+  }
+  .block-laurel .block-laurel__text {
+    color: inherit;
+  }
+  .block-laurel .icon-laurel {
+    flex-shrink: 0;
+    width: var(--laurel-icon-size);
+    height: var(--laurel-icon-size);
+    color: var(--laurel-icon-color);
+  }
+  /* RTL swaps the two wreaths over, so each has to be mirrored as well — otherwise they
+     curve away from the text instead of framing it. */
+  [dir='rtl'] .block-laurel .icon-laurel {
+    transform: scaleX(-1);
+  }
+  .block-laurel__text {
+    min-width: 0;
+    text-align: center;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.laurel.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "range",
+      "id": "icon_size",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 24,
+      "label": "t:sections.all.icon_size.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_icon_custom_color",
+      "default": false,
+      "label": "t:blocks.laurel.settings.enable_icon_custom_color.label",
+      "info": "t:blocks.laurel.settings.enable_icon_custom_color.info"
+    },
+    {
+      "type": "color",
+      "id": "icon_custom_color",
+      "default": "#FFBB00",
+      "label": "t:blocks.laurel.settings.icon_custom_color.label",
+      "visible_if": "{{ block.settings.enable_icon_custom_color }}"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:sections.all.text.label",
+      "default": "t:blocks.laurel.settings.text.default"
+    },
+    {
+      "type": "select",
+      "id": "text_type",
+      "options": [
+        {
+          "value": "body",
+          "label": "t:sections.all.text_type.options__1.label"
+        },
+        {
+          "value": "subheading",
+          "label": "t:sections.all.text_type.options__2.label"
+        }
+      ],
+      "default": "subheading",
+      "label": "t:sections.all.text_type.label",
+      "info": "t:sections.all.text_type.info"
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.text_color.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.text_color.options__2.label"
+        },
+        {
+          "value": "primary_overlay",
+          "label": "t:sections.all.text_color.options__3.label"
+        }
+      ],
+      "default": "secondary",
+      "label": "t:sections.all.text_color.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "default": false,
+      "label": "t:sections.all.border.enable_border.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background",
+      "default": false,
+      "label": "t:sections.all.background.enable_background.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.laurel.name",
+      "category": "t:blocks.categories.badges"
+    }
+  ]
+}
+{% endschema %}

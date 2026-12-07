@@ -1,0 +1,32 @@
+{%- if shop.policies != blank -%}
+  <ul class="footer-policies body-xs list-unstyled" {{ block.shopify_attributes }}>
+    {%- for policy in shop.policies -%}
+      <li class="footer-policies__item">
+        <a
+          href="{{ policy.url }}"
+          class="footer-policies__link focus-inset body-xs underlined-link-secondary"
+        >
+          {{- policy.title -}}
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.footer.blocks.policy_links.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.footer.settings.show_policy.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.footer.blocks.policy_links.name"
+    }
+  ]
+}
+{% endschema %}

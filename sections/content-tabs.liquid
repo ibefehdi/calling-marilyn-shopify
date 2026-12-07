@@ -1,0 +1,203 @@
+{{ 'section-content-tabs.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-content-tabs.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  {% render 'section-padding' %}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+<content-tabs class="content-tabs section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} background">
+  <div class="container">
+    {% comment %} render heading group block {% endcomment %}
+    {% content_for 'block', type: '_heading-group', id: 'content-tabs-heading-group' %}
+
+    {%- if section.blocks.size > 0 -%}
+      {% comment %} capture all blocks output, then split into tabs + content parts {% endcomment %}
+      {%- capture section_blocks -%}
+        {%- content_for 'blocks' -%}
+      {%- endcapture -%}
+
+      {%- assign blocks_array = section_blocks | strip | split: '<!-- @content-tabs-divider -->' -%}
+
+      {% comment %} render tab buttons — even elements (index 0, 2, 4, …) {% endcomment %}
+      <div class="content-tabs__nav" role="tablist">
+        <div class="content-tabs__nav-inner">
+          {%- for item in blocks_array -%}
+            {%- assign mod = forloop.index0 | modulo: 2 -%}
+            {%- if mod == 0 -%}
+              {{ item }}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {% comment %} render tab panels — odd elements (index 1, 3, 5, …) {% endcomment %}
+      <div class="content-tabs__panels">
+        {%- for item in blocks_array -%}
+          {%- assign mod = forloop.index0 | modulo: 2 -%}
+          {%- if mod == 1 -%}
+            {{ item }}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</content-tabs>
+
+{% schema %}
+{
+  "name": "t:sections.content-tabs.name",
+  "tag": "section",
+  "class": "content-tabs-section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "blocks": [
+    {
+      "type": "_content-tabs-tab"
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_top.label",
+      "options": [
+        { "value": "no-indent", "label": "t:sections.all.section-padding.options__1.label" },
+        { "value": "xs", "label": "t:sections.all.section-padding.options__2.label" },
+        { "value": "s", "label": "t:sections.all.section-padding.options__3.label" },
+        { "value": "m", "label": "t:sections.all.section-padding.options__4.label" },
+        { "value": "l", "label": "t:sections.all.section-padding.options__5.label" },
+        { "value": "xl", "label": "t:sections.all.section-padding.options__6.label" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_bottom.label",
+      "options": [
+        { "value": "no-indent", "label": "t:sections.all.section-padding.options__1.label" },
+        { "value": "xs", "label": "t:sections.all.section-padding.options__2.label" },
+        { "value": "s", "label": "t:sections.all.section-padding.options__3.label" },
+        { "value": "m", "label": "t:sections.all.section-padding.options__4.label" },
+        { "value": "l", "label": "t:sections.all.section-padding.options__5.label" },
+        { "value": "xl", "label": "t:sections.all.section-padding.options__6.label" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label",
+      "options": [
+        { "value": "no-indent", "label": "t:sections.all.section-margin.options__1.label" },
+        { "value": "xs", "label": "t:sections.all.section-margin.options__2.label" },
+        { "value": "s", "label": "t:sections.all.section-margin.options__3.label" },
+        { "value": "m", "label": "t:sections.all.section-margin.options__4.label" },
+        { "value": "l", "label": "t:sections.all.section-margin.options__5.label" },
+        { "value": "xl", "label": "t:sections.all.section-margin.options__6.label" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_bottom.label",
+      "options": [
+        { "value": "no-indent", "label": "t:sections.all.section-margin.options__1.label" },
+        { "value": "xs", "label": "t:sections.all.section-margin.options__2.label" },
+        { "value": "s", "label": "t:sections.all.section-margin.options__3.label" },
+        { "value": "m", "label": "t:sections.all.section-margin.options__4.label" },
+        { "value": "l", "label": "t:sections.all.section-margin.options__5.label" },
+        { "value": "xl", "label": "t:sections.all.section-margin.options__6.label" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.content-tabs.name",
+      "category": "t:sections.categories.storytelling",
+      "blocks": [
+        {
+          "type": "_heading-group",
+          "static": true,
+          "id": "content-tabs-heading-group",
+          "settings": {
+            "heading_group_button_show": false
+          },
+          "blocks": [
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "t:sections.content-tabs.settings.heading.default",
+                "heading_size": "h3",
+                "heading_tag": "h2"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_content-tabs-tab",
+          "settings": {
+            "tab_name": "t:sections.content-tabs.blocks.tab.settings.tab_name.default"
+          },
+          "blocks": [
+            {
+              "type": "description",
+              "settings": {
+                "text": "t:sections.content-tabs.blocks.tab.settings.description.default"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_content-tabs-tab",
+          "settings": {
+            "tab_name": "t:sections.content-tabs.blocks.tab.settings.tab_name.default"
+          },
+          "blocks": [
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "t:sections.content-tabs.blocks.tab.settings.heading.default",
+                "heading_size": "h4",
+                "heading_tag": "h3"
+              }
+            },
+            {
+              "type": "description"
+            },
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "t:sections.content-tabs.blocks.tab.settings.heading.default",
+                "heading_size": "h4",
+                "heading_tag": "h3"
+              }
+            },
+            {
+              "type": "description"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

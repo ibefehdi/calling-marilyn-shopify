@@ -1,0 +1,123 @@
+{%- doc -%}
+  Marquee row of Inline text items, built on the shared <marquee-ticker> element.
+  Private to the Call to action section.
+
+  @example
+  {% comment %} listed in the section schema "blocks" array {% endcomment %}
+  { "type": "_ticker" }
+{%- enddoc -%}
+
+{%- liquid
+  assign marquee_direction = 'normal'
+  if block.settings.ticker_direction == 'ltr'
+    assign marquee_direction = 'reverse'
+  endif
+-%}
+
+<div class="call-to-action-ticker" {{ block.shopify_attributes }}>
+  <marquee-ticker
+    class="call-to-action-ticker__track{% if block.settings.enable_ticker_shadows %} marquee-ticker--shadows{% endif %}"
+    data-speed="{{ block.settings.ticker_speed }}"
+    data-stop-on-hover="{{ block.settings.ticker_stop_on_hover }}"
+    style="--marquee-direction: {{ marquee_direction }};"
+  >
+    <div class="marquee__wrapper">
+      <div class="marquee__content">
+        <div class="call-to-action-ticker__items marquee__items">
+          {%- content_for 'blocks' -%}
+        </div>
+      </div>
+    </div>
+  </marquee-ticker>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.call_to_action_ticker.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "inline-text"
+    }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "ticker_direction",
+      "options": [
+        {
+          "label": "t:sections.all.slider.direction.options__1.label",
+          "value": "ltr"
+        },
+        {
+          "label": "t:sections.all.slider.direction.options__2.label",
+          "value": "rtl"
+        }
+      ],
+      "default": "rtl",
+      "label": "t:sections.all.slider.direction.label"
+    },
+    {
+      "type": "range",
+      "id": "ticker_speed",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "default": 15,
+      "unit": "x",
+      "label": "t:sections.all.slider.speed.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "ticker_stop_on_hover",
+      "default": true,
+      "label": "t:sections.all.slider.autoplay_pause_on_hover.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_ticker_shadows",
+      "default": true,
+      "label": "t:sections.all.slider.enable_shadows.label",
+      "info": "t:sections.all.slider.enable_shadows.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.call_to_action_ticker.name",
+      "category": "t:blocks.categories.basic",
+      "settings": {
+        "ticker_direction": "rtl",
+        "ticker_speed": 15,
+        "ticker_stop_on_hover": true,
+        "enable_ticker_shadows": true
+      },
+      "blocks": [
+        {
+          "type": "inline-text",
+          "settings": {
+            "text": "t:sections.call-to-action.settings.ticker_item.default__1",
+            "text_type": "body",
+            "text_size": "sm"
+          }
+        },
+        {
+          "type": "inline-text",
+          "settings": {
+            "text": "t:sections.call-to-action.settings.ticker_item.default__2",
+            "text_type": "body",
+            "text_size": "sm"
+          }
+        },
+        {
+          "type": "inline-text",
+          "settings": {
+            "text": "t:sections.call-to-action.settings.ticker_item.default__3",
+            "text_type": "body",
+            "text_size": "sm"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

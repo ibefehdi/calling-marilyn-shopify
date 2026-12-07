@@ -1,0 +1,23 @@
+{% doc %}
+  Renders the shared hotspot marker — the round toggle every hotspots section places over its
+  media. Size, skin and states live in src/scss/base/components/hotspots.scss; the open state is
+  driven by window.initHotspotLayer through the `data-hotspot-toggle` hook.
+
+  @param {string} card_id - id of the card the marker controls
+  @param {string} label - visually hidden button label
+  @param {string} [modifier] - extra classes appended to the control (e.g. the card color scheme)
+
+  @example
+  {% render 'hotspot-marker', card_id: card_id, label: marker_label, modifier: marker_scheme %}
+{% enddoc %}
+
+<button
+  class="hotspot__marker button--unstyled focus-inset{% if modifier != blank %} {{ modifier }}{% endif %}"
+  type="button"
+  aria-expanded="false"
+  aria-controls="{{ card_id }}"
+  data-hotspot-toggle
+>
+  <span class="visually-hidden">{{ label }}</span>
+  <span class="hotspot__marker-dot" aria-hidden="true"></span>
+</button>

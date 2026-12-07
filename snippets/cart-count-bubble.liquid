@@ -1,0 +1,46 @@
+{% doc %}
+  Renders the content of the header cart button, also re-rendered alone by the cart-icon-bubble section after a
+  cart change. It holds both looks, and from 1160px the header picks one (header-cart__button--desktop-*; below 1160px
+  always the icon): the text label "Cart (N)", or the cart icon with the count in brackets beside it, hidden for an
+  empty cart.
+
+  @example
+  {% render 'cart-count-bubble' %}
+{% enddoc %}
+
+{%- liquid
+  assign cart_count = cart.item_count
+  if cart.item_count > 99
+    assign cart_count = '99+'
+  endif
+
+  # The count reads left to right in an RTL page too ("99+", never "+99"): <bdi> in the text, the isolate
+  # characters in the data-label copy, where markup cannot go
+  assign cart_count_bdi = '<bdi>' | append: cart_count | append: '</bdi>'
+  assign cart_count_isolated = '&#x2066;' | append: cart_count | append: '&#x2069;'
+  assign cart_text = 'sections.header.cart_text' | t: count: '__count__'
+  assign cart_text_label = cart_text | replace: '__count__', cart_count_isolated
+  assign cart_text = cart_text | replace: '__count__', cart_count_bdi
+-%}
+
+<span class="cart-count-bubble{% if cart.item_count == 0 %} is-empty{% endif %}">
+  <span class="header-cart__text" aria-hidden="true">
+    <span class="menu-button__label-wrapper">
+      <span class="menu-button__label" data-label="{{ cart_text_label }}">{{ cart_text }}</span>
+    </span>
+    <span class="animated-button-circle"></span>
+  </span>
+  <span class="header-cart__icon" aria-hidden="true">
+    {%- render 'icon-cart' -%}
+    {%- if cart.item_count > 0 -%}
+      <span class="header-cart__count menu-font">
+        {{- '(' -}}
+        <bdi>{{ cart_count }}</bdi>
+        {{- ')' -}}
+      </span>
+    {%- endif -%}
+  </span>
+  <span class="visually-hidden">
+    {{- 'general.cart.cart_count' | t: count: cart.item_count -}}
+  </span>
+</span>

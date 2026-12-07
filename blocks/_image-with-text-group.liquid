@@ -1,0 +1,292 @@
+{%- doc -%}
+  One media + content pair of the Image with text section, rendered as a full-bleed band with
+  its own colour scheme and the section's inner padding. The media comes from the static
+  Shaped image block and the decorative Circular sticker; the copy comes from the nested
+  dynamic blocks. Two or more groups turn the section into a scroll-driven horizontal track.
+
+  @example
+  {% comment %} listed in the section schema "blocks" array {% endcomment %}
+  { "type": "_image-with-text-group" }
+{%- enddoc -%}
+
+{%- capture media_html -%}
+  {% content_for 'block',
+    type: '_shaped-image',
+    id: 'image-with-text-shaped-image',
+    placeholder: 'hero-apparel-1',
+    cards_per_row: 2,
+    uid: block.id
+  %}
+{%- endcapture -%}
+
+{%- capture sticker_html -%}
+  {% content_for 'block', type: '_circular-sticker', id: 'image-with-text-circular-sticker' %}
+{%- endcapture -%}
+
+{%- capture content_html -%}{% content_for 'blocks' %}{%- endcapture -%}
+
+{% liquid
+  assign media_html = media_html | strip
+  assign sticker_html = sticker_html | strip
+  assign content_html = content_html | strip
+
+  # Every group is its own full-bleed band: it carries the colour scheme and the section's
+  # inner padding, so a multi-group section reads as one band per group.
+  assign group_classes = 'image-with-text__group color-' | append: block.settings.color_scheme
+  assign group_classes = group_classes | append: ' background section-' | append: section.id | append: '-padding'
+  if block.settings.desktop_order == 'content_first'
+    assign group_classes = group_classes | append: ' image-with-text__group--desktop-content-first'
+  endif
+  if block.settings.mobile_order == 'content_first'
+    assign group_classes = group_classes | append: ' image-with-text__group--mobile-content-first'
+  endif
+
+  # The Creative heading appearance follows the active group, so the scope is only declared
+  # once the section actually switches between groups.
+  assign is_reveal_scope = false
+  if section.blocks.size > 1
+    assign is_reveal_scope = true
+  endif
+%}
+
+{%- comment -%}
+  The section spacers paint this group's scheme, so they only exist while the group is the
+  whole section: a pinned multi-group track would carry them sideways with the first band.
+{%- endcomment -%}
+{%- if section.blocks.size == 1 -%}
+  {%- assign spacer_scheme = block.settings.color_scheme.id -%}
+  {% render 'section-spacer',
+    spacer_top_type: section.settings.spacer_top_type,
+    spacer_top_direction: section.settings.spacer_top_direction,
+    spacer_bottom_type: section.settings.spacer_bottom_type,
+    spacer_bottom_direction: section.settings.spacer_bottom_direction,
+    color_scheme: spacer_scheme
+  %}
+{%- endif -%}
+
+<div
+  class="{{ group_classes }}"
+  data-decor-sticker-frame
+  {% if is_reveal_scope %}
+    data-heading-reveal-scope
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  {% render 'image-with-text-layout',
+    media_html: media_html,
+    sticker_html: sticker_html,
+    content_html: content_html,
+    sticker_position: block.settings.sticker_position,
+    horizontal_alignment: block.settings.horizontal_content_alignment,
+    vertical_alignment: block.settings.vertical_content_alignment
+  %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.image_with_text_group.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "flag-with-text"
+    },
+    {
+      "type": "subheading"
+    },
+    {
+      "type": "heading"
+    },
+    {
+      "type": "_featured-heading"
+    },
+    {
+      "type": "inline-text"
+    },
+    {
+      "type": "description"
+    },
+    {
+      "type": "button"
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-5",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "select",
+      "id": "desktop_order",
+      "label": "t:sections.all.content_order.desktop.label",
+      "options": [
+        {
+          "value": "content_first",
+          "label": "t:sections.all.content_order.options__1.label"
+        },
+        {
+          "value": "media_first",
+          "label": "t:sections.all.content_order.options__2.label"
+        }
+      ],
+      "default": "media_first"
+    },
+    {
+      "type": "select",
+      "id": "mobile_order",
+      "label": "t:sections.all.content_order.mobile.label",
+      "options": [
+        {
+          "value": "content_first",
+          "label": "t:sections.all.content_order.options__1.label"
+        },
+        {
+          "value": "media_first",
+          "label": "t:sections.all.content_order.options__2.label"
+        }
+      ],
+      "default": "media_first"
+    },
+    {
+      "type": "select",
+      "id": "sticker_position",
+      "label": "t:blocks.image_with_text_group.settings.sticker_position.label",
+      "info": "t:blocks.image_with_text_group.settings.sticker_position.info",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "t:blocks.image_with_text_group.settings.sticker_position.options__1.label"
+        },
+        {
+          "value": "top-right",
+          "label": "t:blocks.image_with_text_group.settings.sticker_position.options__2.label"
+        },
+        {
+          "value": "bottom-left",
+          "label": "t:blocks.image_with_text_group.settings.sticker_position.options__3.label"
+        },
+        {
+          "value": "bottom-right",
+          "label": "t:blocks.image_with_text_group.settings.sticker_position.options__4.label"
+        }
+      ],
+      "default": "top-right"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.all.circular_sticker_mobile_size.content"
+    },
+    {
+      "type": "text_alignment",
+      "id": "horizontal_content_alignment",
+      "label": "t:sections.all.horizontal_content_alignment.label",
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "vertical_content_alignment",
+      "label": "t:sections.all.vertical_content_alignment.label",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:sections.all.vertical_content_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.all.vertical_content_alignment.options__2.label"
+        },
+        {
+          "value": "bottom",
+          "label": "t:sections.all.vertical_content_alignment.options__3.label"
+        }
+      ],
+      "default": "center"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.image_with_text_group.name",
+      "category": "t:blocks.categories.basic",
+      "settings": {
+        "color_scheme": "background-5"
+      },
+      "blocks": [
+        {
+          "type": "_shaped-image",
+          "static": true,
+          "id": "image-with-text-shaped-image",
+          "settings": {
+            "enable_shape": true,
+            "shape": "stacked-ovals",
+            "image_ratio": "square"
+          }
+        },
+        {
+          "type": "_circular-sticker",
+          "static": true,
+          "id": "image-with-text-circular-sticker",
+          "settings": {
+            "size": 160,
+            "direction": "clockwise",
+            "image_fit": "contain"
+          }
+        },
+        {
+          "type": "subheading",
+          "settings": {
+            "text": "t:sections.all.subheading.default",
+            "text_color": "primary"
+          }
+        },
+        {
+          "type": "_featured-heading",
+          "settings": {
+            "heading": "t:sections.image-with-text.settings.heading.default",
+            "heading_size": "h1",
+            "heading_tag": "h2"
+          },
+          "blocks": [
+            {
+              "type": "_decor-sticker",
+              "settings": {
+                "color_type": "type-1",
+                "form_type": "cloud",
+                "position_x": 12,
+                "position_y": 54,
+                "angle": -14
+              }
+            },
+            {
+              "type": "_decor-sticker",
+              "settings": {
+                "color_type": "type-2",
+                "form_type": "ellipse",
+                "position_x": 88,
+                "position_y": 100,
+                "angle": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "inline-text",
+          "settings": {
+            "text": "t:sections.all.text.default",
+            "text_type": "heading",
+            "heading_size": "h5",
+            "text_color": "primary"
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "button_label": "t:sections.all.button.button_label.default_shop_collection",
+            "button_style": "primary"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

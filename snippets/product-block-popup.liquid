@@ -1,0 +1,87 @@
+{% doc %}
+  Renders a popup on the product page: the opener button and the shared theme modal (snippets/theme-modal.liquid,
+  the host loads theme-modal.js). The Size guide of the variant picker renders it too.
+
+  @param {object} block_obj - Block Liquid object
+  @param {boolean} [has_attributes] - Whether to include shopify_attributes
+  @param {string} [class] - Custom CSS class
+
+  @example
+  {% render 'product-block-popup', block_obj: block %}
+{% enddoc %}
+
+{% liquid
+  assign popup_heading = block_obj.settings.popup_heading | default: block_obj.settings.popup_open_button_label
+  assign open_button_label = block_obj.settings.popup_open_button_label
+  assign open_button_style = block_obj.settings.popup_open_button_style | default: 'tertiary'
+  assign popup_heading_size = block_obj.settings.popup_heading_size | default: 'h5'
+  assign modal_id = 'ProductPopup-' | append: block_obj.id
+  assign modal_modifier = 'product-popup-modal'
+  if class != blank
+    assign modal_modifier = modal_modifier | append: ' ' | append: class
+  endif
+%}
+
+{%- if open_button_label != blank -%}
+  <div
+    class="product-popup no-js-hidden"
+    {% if has_attributes -%}
+      {{ block_obj.shopify_attributes }}
+    {%- endif %}
+  >
+    <button
+      id="ProductPopupOpener-{{ block_obj.id }}"
+      class="product-popup__button button button--{{ open_button_style }} focus-inset"
+      type="button"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="{{ modal_id }}"
+      data-theme-modal-open="{{ modal_id }}"
+    >
+      <span class="button__content">
+        <span class="button__label-wrapper">
+          <span class="button__label" data-label="{{- open_button_label | escape -}}">
+            {{- open_button_label -}}
+          </span>
+        </span>
+      </span>
+      {%- if open_button_style == 'primary' or open_button_style == 'secondary' -%}
+        <span class="animated-button-circle" aria-hidden="true"></span>
+      {%- endif -%}
+    </button>
+
+    {%- capture modal_title -%}
+      <span class="product-popup-modal__heading {{ popup_heading_size }}">{{- popup_heading -}}</span>
+    {%- endcapture -%}
+
+    {%- capture modal_body -%}
+      <div class="product-popup-modal__content">
+        {%- if block_obj.settings.popup_content_text != blank or block_obj.settings.popup_page_content != blank -%}
+          {%- if block_obj.settings.popup_content_text != blank -%}
+            <div class="product-popup-modal__text rte body-xs">
+              {{- block_obj.settings.popup_content_text -}}
+            </div>
+          {%- endif -%}
+
+          {%- if block_obj.settings.popup_page_content != blank -%}
+            <div class="product-popup-modal__page rte body-xs">
+              {{- block_obj.settings.popup_page_content.content -}}
+            </div>
+          {%- endif -%}
+        {%- else -%}
+          <div class="product-popup-modal__text rte body-xs">
+            {{- 'accessibility.no_content' | t -}}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endcapture -%}
+
+    {% render 'theme-modal',
+      id: modal_id,
+      title_html: modal_title,
+      content: modal_body,
+      modifier: modal_modifier,
+      color_scheme: block_obj.settings.popup_color_scheme
+    %}
+  </div>
+{%- endif -%}

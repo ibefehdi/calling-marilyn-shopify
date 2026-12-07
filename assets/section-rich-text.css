@@ -1,0 +1,36 @@
+.rich-text {
+  --rich-text-block-gap: 2.4rem;
+  --rich-text-block-gap-tight: 1.6rem;
+}
+@media (min-width: 990px) {
+  .rich-text {
+    --rich-text-block-gap: 4rem;
+    --rich-text-block-gap-tight: 2.4rem;
+  }
+}
+.rich-text__blocks {
+  width: 100%;
+  gap: var(--rich-text-block-gap);
+}
+.rich-text .block-subheading + * {
+  margin-top: calc(var(--rich-text-block-gap-tight) - var(--rich-text-block-gap));
+}
+.rich-text .block-button:not(:first-child) {
+  margin-top: 0;
+}
+.rich-text .block-heading {
+  max-width: 100%;
+}
+@media (min-width: 990px) {
+  .rich-text .block-heading {
+    max-width: 112rem;
+  }
+}
+.rich-text .block-heading.h0 {
+  max-width: 100%;
+}
+.rich-text .block-subheading,
+.rich-text .block-description,
+.rich-text .block-inline-text {
+  max-width: 53rem;
+}

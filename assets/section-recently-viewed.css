@@ -1,0 +1,46 @@
+.recently-viewed__wrapper {
+  position: relative;
+  min-height: 8.8rem;
+}
+.recently-viewed__empty {
+  display: none;
+  width: 100%;
+  padding-top: 3.2rem;
+  padding-bottom: 3.2rem;
+}
+.recently-viewed__empty span {
+  max-width: 550px;
+  text-align: center;
+}
+.recently-viewed .loading-overlay {
+  inset: 0;
+  z-index: 6;
+  display: none;
+  width: 100%;
+  padding: 0 3.2rem;
+}
+.recently-viewed--empty .recently-viewed__empty {
+  display: flex;
+}
+.recently-viewed--empty .recently-viewed__layout {
+  display: none;
+}
+.recently-viewed--empty[data-hide-if-no-results=true] {
+  display: none !important;
+}
+.recently-viewed--loading .loading-overlay {
+  display: block;
+}
+.recently-viewed--loading .loading-overlay .loading-overlay__spinner {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.recently-viewed--empty .slider-pagination,
+.recently-viewed--empty .slider-navigation, .recently-viewed--loading .slider-pagination,
+.recently-viewed--loading .slider-navigation {
+  opacity: 0;
+}
+
+.recently-viewed-section:has(.recently-viewed--empty[data-hide-if-no-results=true]) {
+  display: none !important;
+}

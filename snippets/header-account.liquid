@@ -1,0 +1,41 @@
+{% doc %}
+  Renders the header account button: the Shopify account component, or a link to the login or account page.
+
+  @param {object} section - Header section object
+
+  @example
+  {% render 'header-account', section: section %}
+{% enddoc %}
+
+{%- if shop.customer_accounts_enabled and section.settings.enable_account_button -%}
+  <div class="header-account color-{{ section.settings.header_color_scheme }}">
+    {% if section.settings.enable_account_modal_component %}
+      <shopify-account
+        menu="{{ section.settings.customer_account_menu | default: "customer-account-main-menu" }}"
+        style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;"
+      >
+        <div slot="signed-out-avatar">
+          <div class="header-button header-button--account focus-inset">
+            {% render 'icon-account' %}
+          </div>
+        </div>
+      </shopify-account>
+    {%- else -%}
+      {% liquid
+        assign btn_link = routes.account_profile_url
+        if customer
+          assign btn_aria = 'sections.header.account_button_label' | t
+        else
+          assign btn_aria = 'sections.header.login_button_label' | t
+        endif
+      %}
+      <a
+        href="{{ btn_link }}"
+        class="header-button header-button--account focus-inset"
+        aria-label="{{- btn_aria -}}"
+      >
+        {% render 'icon-account' %}
+      </a>
+    {%- endif -%}
+  </div>
+{%- endif -%}

@@ -1,0 +1,94 @@
+{% doc %}
+  Renders a linked product value: the product image (or the "Linked product color" fill) with the
+  "Linked product option" label under it. Use in conjunction with `product-linked-products` snippet.
+
+  @param {object} linked_product - Product Liquid object
+  @param {boolean} [is_active_product] - Indicates if the linked product is the active product
+  @param {string} [image_ratio] - Tile ratio (landscape, portrait, square). Default: square.
+  @param {number} [product_number] - Position in the list, picks the placeholder artwork
+
+  @example
+  {% render 'product-linked-product-value', linked_product: product, image_ratio: 'square' %}
+{% enddoc %}
+
+{% liquid
+  assign linked_product_color = linked_product.metafields.custom.linked_product_color.value
+  assign linked_product_option = linked_product.metafields.custom.linked_product_option.value
+  assign linked_product_image = linked_product.featured_image
+
+  case image_ratio
+    when 'portrait'
+      assign settings_aspect_ratio = 0.75
+    when 'landscape'
+      assign settings_aspect_ratio = 1.33
+    else
+      assign settings_aspect_ratio = 1
+  endcase
+
+  assign calc_ratio = 1
+  if linked_product_image != blank and linked_product_image.aspect_ratio > settings_aspect_ratio
+    assign calc_ratio = linked_product_image.aspect_ratio | divided_by: settings_aspect_ratio | round: 2
+  endif
+
+  assign placeholder_index = product_number | default: 1 | modulo: 4 | plus: 1
+  assign placeholder_name = 'product-apparel-' | append: placeholder_index
+
+  # Active product is rendered as non-clickable element
+  assign option_tag = 'a'
+  if is_active_product
+    assign option_tag = 'div'
+  endif
+
+  assign option_classes = 'linked-products__option'
+  if is_active_product
+    assign option_classes = option_classes | append: ' active'
+  endif
+  if linked_product.available == false
+    assign option_classes = option_classes | append: ' linked-products__option--sold-out'
+  endif
+%}
+
+{%- if linked_product != blank -%}
+  <{{ option_tag | default: 'a' }}
+    {% if option_tag == 'a' %}
+      href="{{ linked_product.url }}"
+      class="{{ option_classes }} focus-inset"
+    {% else %}
+      class="{{ option_classes }}"
+      aria-current="true"
+    {% endif %}
+    {% if linked_product_option == blank %}
+      aria-label="{{ linked_product.title | escape }}"
+    {% endif %}
+  >
+    <span class="linked-products__option-media" aria-hidden="true">
+      {%- if linked_product_color != blank -%}
+        <span class="linked-products__option-color" style="background: {{ linked_product_color }};"></span>
+      {%- elsif linked_product_image != blank -%}
+        {%- capture image_sizes -%}
+          (min-width: 990px) calc(15rem * {{ calc_ratio }}), calc((100vw - 5.6rem) / 4 * {{ calc_ratio }})
+        {%- endcapture -%}
+        {{-
+          linked_product_image
+          | image_url: width: 450
+          | image_tag:
+            widths: '100, 150, 200, 300, 450',
+            sizes: image_sizes,
+            loading: 'lazy',
+            alt: '',
+            class: 'linked-products__option-image'
+        -}}
+      {%- else -%}
+        {{ placeholder_name | placeholder_svg_tag: 'placeholder-svg linked-products__option-image' }}
+      {%- endif -%}
+    </span>
+
+    {%- if linked_product_option != blank -%}
+      <span class="linked-products__option-label body-xs">{{- linked_product_option -}}</span>
+    {%- endif -%}
+
+    {%- if linked_product.available == false -%}
+      <span class="visually-hidden">{{- 'products.product.sold_out' | t -}}</span>
+    {%- endif -%}
+  </{{ option_tag | default: 'a' }}>
+{%- endif -%}

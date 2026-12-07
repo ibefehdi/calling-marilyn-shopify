@@ -1,359 +1,527 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
-  "blocks": {
-    "load_video": "Načítať video: {{ description }}",
-    "sold_out": "Vypredané",
-    "email_signup": {
-      "label": "E-mail",
-      "placeholder": "E-mailová adresa",
-      "success": "Ďakujeme, že ste sa prihlásili na odber správ."
+  "general": {
+    "breadcrumbs": {
+      "home": "Domov",
+      "cart": "Nákupný košík",
+      "shop": "Obchod",
+      "collections": "Kolekcie",
+      "search_results": "Výsledky vyhľadávania"
     },
-    "filter": "Filtrovať",
-    "payment_methods": "Spôsoby platby",
-    "contact_form": {
-      "name": "Meno",
-      "email": "E-mail",
-      "phone": "Telefón",
-      "comment": "Komentár",
-      "post_success": "Ďakujeme, že ste nás kontaktovali. Budeme sa vám venovať čo najskôr.",
-      "error_heading": "Upravte tieto údaje:"
+    "password_page": {
+      "login_form_heading": "Vstúpte do obchodu pomocou hesla:",
+      "login_password_button": "Vstúpiť pomocou hesla",
+      "login_form_password_placeholder": "Heslo obchodu",
+      "login_form_error": "Nesprávne heslo!",
+      "login_form_submit": "Vstúpiť",
+      "admin_link_html": "Ste vlastníkom obchodu? <a href=\"/admin\" class=\"{{ class }}\">Prihláste sa tu</a>",
+      "powered_by_shopify_html": "Tento obchod bude využívať platformu {{ shopify }}"
     },
-    "slider_label": "Jazdec"
-  },
-  "accessibility": {
-    "play_model": "Prehrať 3D model",
-    "play_video": "Prehrať video",
-    "unit_price": "Jednotková cena",
-    "country_results_count": "Počet výsledkov: {{ count }}",
-    "slideshow_pause": "Pozastaviť prezentáciu",
-    "slideshow_play": "Prehrať prezentáciu",
-    "remove_item": "Odstrániť štítok {{ title}}",
-    "skip_to_text": "Prejsť na obsah",
-    "skip_to_product_info": "Prejsť na informácie o produkte",
-    "skip_to_results_list": "Prejsť na zoznam výsledkov",
-    "new_window": "Otvorí sa v novom okne.",
-    "slideshow_next": "Nasledujúca snímka",
-    "slideshow_previous": "Predchádzajúca snímka",
-    "close_dialog": "Zavrieť dialógové okno",
-    "reset_search": "Resetovať vyhľadávanie",
-    "search_results_count": "{{ count }} nájdené výsledky vyhľadávania pre „{{ query }}“",
-    "search_results_no_results": "Pre výraz „{{ query }}“ sa nenašli žiadne výsledky",
-    "filters": "Filtre",
-    "filter_count": {
-      "one": "{{ count }} použitý filter",
-      "other": "Použité filtre: {{ count }}",
-      "few": "Použité filtre: {{ count }}",
-      "many": "Použité filtre: {{ count }}"
-    },
-    "account": "Konto",
-    "cart": "Košík",
-    "cart_count": "Celkový počet položiek v košíku",
-    "menu": "Ponuka",
-    "country_region": "Krajina/oblasť",
-    "slide_status": "Snímka {{ index }} z {{ length }}",
-    "scroll_to": "Posunúť sa na {{ title }}",
-    "loading_product_recommendations": "Načítavajú sa odporúčané produkty",
-    "discount": "Použiť zľavový kód",
-    "discount_applied": "Použitý zľavový kód: {{ code }}",
-    "inventory_status": "Stav zásob",
-    "pause_video": "Pozastaviť video",
-    "find_country": "Nájsť krajinu",
-    "localization_region_and_language": "Výber oblasti a jazyka",
-    "decrease_quantity": "Znížiť množstvo",
-    "increase_quantity": "Zvýšiť množstvo",
-    "rating": "Hodnotenie tohto produktu je {{ rating }} z 5",
-    "quantity": "Množstvo",
-    "nested_product": "{{ product_title }} pre {{ parent_title }}",
-    "discount_menu": "Zľavové kódy",
-    "remove": "Odstrániť",
-    "view_pricing_info": "Zobraziť informácie o cenách",
-    "slideshow": "Prezentácia",
-    "header_navigation_label": "Primárna",
-    "home_logo_alt": "{{ store_name }} - Domovská stránka",
-    "active_filters": "Aktívne filtre:",
-    "product_details": "Detaily produktu",
-    "show_product_details": "Zobraziť detaily produktu {{ product_name }}",
-    "featured_product": "Odporúčaný produkt",
-    "search_suggestions_available": "Návrhy vyhľadávania dostupné pre „{{ query }}“",
-    "price_filter_low": "Nízka cena",
-    "price_filter_high": "Vysoká cena",
-    "view_disclosure_information_for_product": "Zobraziť zverejnené informácie o produkte {{ product_title }}"
-  },
-  "actions": {
-    "add_to_cart": "Pridať do košíka",
-    "clear_all": "Vymazať všetko",
-    "remove": "Odstrániť",
-    "view_in_your_space": "Zobraziť vo vašom priestore",
-    "show_filters": "Filtrovať",
-    "clear": "Vymazať",
-    "continue_shopping": "Pokračovať v nákupe",
-    "log_in_html": "Máte konto? <a href=\"{{ link }}\">Prihláste</a> sa a prejdite pokladňou rýchlejšie.",
-    "see_items": {
-      "one": "Zobraziť {{ count }} položku",
-      "other": "Zobraziť {{ count }} položiek",
-      "few": "Zobraziť {{ count }} položiek",
-      "many": "Zobraziť {{ count }} položiek"
-    },
-    "view_all": "Zobraziť všetko",
-    "add": "Pridať",
-    "choose": "Vybrať",
-    "added": "Pridané",
-    "show_less": "Zobraziť menej",
-    "show_more": "Zobraziť viac",
-    "close": "Zavrieť",
-    "more": "Viac",
-    "zoom": "Priblíženie",
-    "close_dialog": "Zavrieť dialógové okno",
-    "reset": "Resetovať",
-    "enter_using_password": "Zadajte s použitím hesla",
-    "submit": "Odoslať",
-    "enter_password": "Zadajte heslo",
-    "remove_discount": "Odobrať zľavový {{ code }}",
-    "view_store_information": "Zobraziť informácie o obchode",
-    "back": "Späť",
-    "log_in": "Prihlásiť sa",
-    "log_out": "Odhlásiť sa",
-    "apply": "Použiť",
-    "sign_in_options": "Ďalšie možnosti prihlásenia",
-    "sign_up": "Zaregistrovať sa",
-    "open_image_in_full_screen": "Otvoriť obrázok na celú obrazovku",
-    "sort": "Zoradiť",
-    "show_all_options": "Zobraziť všetky možnosti",
-    "open": "Otvoriť",
-    "back_to": "Späť na: {{ title }}",
-    "zoom_media": "Nástroj na priblíženie {{ index }}"
-  },
-  "content": {
-    "reviews": "recenz.",
-    "no_results_found": "Nenašli sa žiadne výsledky",
-    "language": "Jazyk",
-    "localization_region_and_language": "Oblasť a jazyk",
-    "cart_total": "Celková suma v košíku",
-    "your_cart_is_empty": "Váš košík je prázdny",
-    "product_image": "Obrázok produktu",
-    "product_information": "Informácie o produkte",
-    "quantity": "Množstvo",
-    "product_total": "Celková suma za tento produkt",
-    "cart_estimated_total": "Odhadovaná celková suma",
-    "seller_note": "Špeciálne pokyny",
-    "cart_subtotal": "Medzisúčet",
-    "discounts": "Zľavy",
-    "discount": "Zľava",
-    "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Vrátane ciel a daní. Zľavy a <a href=\"{{ link }}\">doprava</a> sa vypočítajú pri platbe.",
-    "duties_and_taxes_included_shipping_at_checkout_without_policy": "Vrátane ciel a daní. Zľavy a doprava sa vypočítajú pri platbe.",
-    "taxes_included_shipping_at_checkout_with_policy_html": "Vrátane daní. Zľavy a <a href=\"{{ link }}\">doprava</a> sa vypočítajú pri platbe.",
-    "taxes_included_shipping_at_checkout_without_policy": "Vrátane daní. Zľavy a doprava sa vypočítajú pri platbe.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "Vrátane ciel. Dane, zľavy a <a href=\"{{ link }}\">doprava</a> sa vypočítajú pri platbe.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Vrátane ciel. Dane, zľavy a doprava sa vypočítajú pri platbe.",
-    "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Dane, zľavy a <a href=\"{{ link }}\">doprava</a> sa vypočítajú pri platbe.",
-    "taxes_at_checkout_shipping_at_checkout_without_policy": "Dane, zľavy a doprava sa vypočítajú pri platbe.",
-    "cart_title": "Košík",
-    "price": "Cena",
-    "price_regular": "Normálna cena",
-    "price_compare_at": "Porovnať podľa ceny",
-    "price_sale": "Cena po zľave",
-    "checkout": "Platba",
-    "duties_and_taxes_included": "Vrátane ciel a daní.",
-    "duties_included": "Vrátane ciel.",
-    "shipping_policy_html": "<a href=\"{{ link }}\">Doprava</a> sa vypočíta v pokladni.",
-    "taxes_included": "Vrátane daní.",
-    "product_badge_sold_out": "Vypredané",
-    "product_badge_sale": "Zľava",
-    "search_input_label": "Vyhľadať",
-    "search_input_placeholder": "Vyhľadať",
-    "search_results": "Výsledky vyhľadávania",
-    "search_results_label": "Výsledky vyhľadávania",
-    "search_results_no_results": "Pre „{{ terms }}“ sa nenašli žiadne výsledky. Vyskúšať iné hľadanie.",
-    "search_results_resource_articles": "Blogový príspevok",
-    "search_results_resource_collections": "Kolekcie",
-    "search_results_resource_pages": "Stránky",
-    "search_results_resource_products": "Produkty",
-    "search_results_resource_queries": "Návrhy na vyhľadávanie",
-    "search_results_view_all": "Zobraziť všetko",
-    "search_results_view_all_button": "Zobraziť všetko",
-    "search_results_resource_products_count": {
-      "one": "{{ count }} produkt",
-      "other": "{{ count }} produkty",
-      "few": "{{ count }} produkty",
-      "many": "{{ count }} produkty"
-    },
-    "grid_view": {
-      "default_view": "Predvolený",
-      "grid_fieldset": "Stĺpcová mriežka",
-      "single_item": "Jeden",
-      "zoom_out": "Oddialiť"
-    },
-    "recently_viewed_products": "Nedávno zobrazené",
-    "unavailable": "Nedostupné",
-    "collection_placeholder": "Názov kolekcie",
-    "product_card_placeholder": "Názov produktu",
-    "product_count": "Počet produktov",
-    "item_count": {
-      "one": "{{ count }} položka",
-      "other": "Položky: {{ count }}",
-      "few": "Položky: {{ count }}",
-      "many": "Položky: {{ count }}"
-    },
-    "errors": "Chyby",
-    "price_from": "Od {{ price }}",
-    "search": "Hľadať",
-    "search_results_no_results_check_spelling": "Pre výraz „{{ terms }}“ sa nenašli žiadne výsledky. Skontrolujte pravopis alebo použite iné slovo či slovné spojenie.",
-    "featured_products": "Odporúčané produkty",
-    "no_products_found": "Nenašli sa žiadne produkty.",
-    "use_fewer_filters_html": "Skúste použiť menej filtrov alebo <a class=\"{{ class }}\" href=\"{{ link }}\">vymazať všetky filtre</a>.",
-    "filters": "Filtre",
-    "price_filter_html": "Najvyššia cena je {{ price }}",
-    "blog_details_separator": "|",
-    "read_more": "Prečítať si viac...",
-    "wrong_password": "Heslo je nesprávne",
-    "discount_code": "Zľavový kód",
-    "pickup_available_at_html": "K dispozícii na vyzdvihnutie na adrese <b>{{ location }}</b>",
-    "pickup_available_in": "K dispozícii na vyzdvihnutie o {{ pickup_time }}",
-    "pickup_not_available": "Aktuálne nedostupné na vyzdvihnutie",
-    "pickup_ready_in": "{{ pickup_time }}",
-    "account_title": "Konto",
-    "account_title_personalized": "Dobrý deň, {{ first_name }},",
-    "account_orders": "Objednávky",
-    "account_profile": "Profil",
-    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Vrátane ciel a daní. Doprava sa vypočíta pri platbe.",
-    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts": "Vrátane ciel a daní. Doprava sa vypočíta pri platbe.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "Vrátane ciel. Doprava sa vypočíta pri platbe.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "Vrátane ciel. Doprava sa vypočíta pri platbe.",
-    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "Dane a <a href=\"{{ link }}\">doprava</a> sa vypočítajú pri platbe.",
-    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "Dane a doprava sa vypočítajú pri platbe.",
-    "taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Vrátane daní. Doprava sa vypočíta pri platbe.",
-    "taxes_included_shipping_at_checkout_without_policy_without_discounts": "Vrátane daní. Doprava sa vypočíta pri platbe.",
-    "view_more_details": "Zobraziť ďalšie podrobnosti",
-    "inventory_low_stock": "Nízky stav zásob",
-    "inventory_in_stock": "Skladom",
-    "inventory_out_of_stock": "Vypredané",
-    "inventory_low_stock_show_count": {
-      "one": "Zostáva {{ count }}",
-      "other": "Zostáva {{ count }}",
-      "few": "Zostáva {{ count }}",
-      "many": "Zostáva {{ count }}"
-    },
-    "powered_by": "Tento obchod bude prevádzkovať",
-    "store_owner_link_html": "Ste vlastníkom obchodu? <a href=\"{{ link }}\">Prihláste sa tu</a>",
-    "shipping_discount_error": "Zľavy na dopravu sa zobrazia pri platbe po pridaní adresy",
-    "discount_code_error": "Zľavový kód nie je vo vašom košíku možné použiť",
-    "page_placeholder_title": "Názov stránky",
-    "page_placeholder_content": "Výberom stránky zobrazíte jej obsah.",
-    "placeholder_image": "Obrázok zástupného objektu",
-    "shipping_policy": "Doprava sa vypočíta v pokladni.",
-    "recipient_form_send_to": "Odoslať na",
-    "recipient_form_email_label": "E-mail príjemcu",
-    "recipient_form_email_label_my_email": "Môj e-mail",
-    "recipient_form_email_address": "E-mailová adresa príjemcu",
-    "recipient_form_name_label": "Meno príjemcu (voliteľné)",
-    "recipient_form_message": "Správa (voliteľné)",
-    "recipient_form_characters_used": "Použitých {{ used_chars }} znakov z {{ max_chars }}",
-    "recipient_form_send_on": "RRRR-MM-DD",
-    "recipient_form_send_on_label": "Dátum odoslania (voliteľné)",
-    "recipient_form_fields_visible": "Polia formulára príjemcu sú teraz viditeľné",
-    "recipient_form_fields_hidden": "Polia formulára príjemcu sú teraz skryté",
-    "recipient_form_error": "There was an error with the form submission",
-    "product_custom_property_character_count": "Počet použitých znakov: {{ used_chars }} z {{ max_chars }}",
-    "terms_and_policies": "Pravidlá a podmienky",
     "pagination": {
-      "nav_label": "Stránkovanie",
-      "previous": "Predchádzajúce",
-      "next": "Nasledujúce",
-      "page": "Stránka {{ page }}"
-    },
-    "volume_pricing_available": "Dostupné objemové ceny",
-    "volume_pricing": "Objemové ceny",
-    "at_price_each": "{{ price }}/kus",
-    "each": "{{ price }}/kus",
-    "each_abbreviation": "kus",
-    "price_at": "za",
-    "price_range": "Rozsah cien",
-    "cancel": "Zrušiť",
-    "product_subtotal": "Medzisúčet produktov",
-    "quantity_per_item": "/kus",
-    "remove_all": "Odstrániť všetko",
-    "remove_all_items_confirmation": "Chcete z košíka odobrať všetky položky ({{ count }})?",
-    "remove_one_item_confirmation": "Chcete z košíka odobrať 1 položku?",
-    "total_items": "Celkový počet položiek",
-    "variant": "Variant",
-    "variant_total": "Celková suma variantov",
-    "view_cart": "Zobraziť košík",
-    "your_cart": "Váš košík",
-    "items_added_to_cart": {
-      "one": "1 položka sa pridala do košíka",
-      "other": "Počet položiek pridaných do košíka: {{ count }}",
-      "few": "Počet položiek pridaných do košíka: {{ count }}",
-      "many": "Počet položiek pridaných do košíka: {{ count }}"
-    },
-    "item_count_cutoff": "Viac ako {{ count }} položky/položiek",
-    "quick_order_list": "Rýchly zoznam objednávok",
-    "product_disclosures": "Zverejnené informácie o produkte"
-  },
-  "gift_cards": {
-    "issued": {
-      "how_to_use_gift_card": "Použite online kód darčekového poukazu alebo QR kód v obchode",
-      "title": "Váš darčekový poukaz v hodnote {{ value }} do obchodu {{ shop }}!",
-      "subtext": "Váš darčekový poukaz",
-      "shop_link": "Navštíviť online obchod",
-      "add_to_apple_wallet": "Pridať do aplikácie Apple Wallet",
-      "qr_image_alt": "QR kód – naskenujte ho a uplatnite si darčekový poukaz",
-      "copy_code": "Kopírovať kód darčekového poukazu",
-      "expiration_date": "Platnosť skončí {{ expires_on }}",
-      "copy_code_success": "Kód sa úspešne skopíroval",
-      "expired": "Platnosť uplynula"
-    }
-  },
-  "blogs": {
-    "article": {
-      "comment_author_separator": "•",
-      "comments_heading": {
-        "one": "{{ count }} komentár",
-        "other": "{{ count }} komentárov",
-        "few": "{{ count }} komentárov",
-        "many": "{{ count }} komentárov"
+      "label": "Stránkovanie",
+      "page": "Stránka {{ number }}",
+      "next": "Ďalšia stránka",
+      "previous": "Predchádzajúca stránka",
+      "load_more_button_label": "Načítať ďalšie",
+      "showing_products": {
+        "one": "Zobrazené {{ shown }} z {{ count }} produktu",
+        "other": "Zobrazené {{ shown }} z {{ count }} produktov"
+      },
+      "showing_articles": {
+        "one": "Zobrazené {{ shown }} z {{ count }} príspevku",
+        "other": "Zobrazené {{ shown }} z {{ count }} príspevkov"
+      },
+      "showing_collections": {
+        "one": "Zobrazené {{ shown }} z {{ count }} kolekcie",
+        "other": "Zobrazené {{ shown }} z {{ count }} kolekcií"
+      },
+      "showing_items": {
+        "one": "Zobrazené {{ shown }} z {{ count }} položky",
+        "other": "Zobrazené {{ shown }} z {{ count }} položiek"
       }
     },
-    "comment_form": {
-      "email": "E-mail",
-      "error": "Komentár sa nepodarilo uverejniť, opravte nasledujúce chyby:",
-      "heading": "Pridať komentár",
-      "message": "Správa",
-      "moderated": "Upozorňujeme, že komentáre musia byť pred publikovaním schválené.",
-      "name": "Meno",
-      "post": "Uverejniť komentár",
-      "success_moderated": "Komentár zverejnený, čaká na schválenie",
-      "success": "Komentár zverejnený"
+    "localization": {
+      "country_label": "Mena",
+      "language_label": "Jazyk",
+      "apply_changes": "Použiť zmeny"
+    },
+    "search": {
+      "search": "Hľadať",
+      "reset_search": "Vymazať",
+      "queries": "Návrhy",
+      "products": "Produkty",
+      "collections": "Kolekcie",
+      "articles": "Články",
+      "pages": "Stránky",
+      "placeholder": "Hľadať"
+    },
+    "product_card": {
+      "quick_view_button": "Zobraziť produkt",
+      "view_more_button": "Všetky podrobnosti",
+      "compact_color_swatches": "+{{ count }}"
+    },
+    "collection_card": {
+      "title_placeholder": "Názov kolekcie",
+      "description_placeholder": "Tu môže byť popis kolekcie, jej štýlu a vybraných produktov."
+    },
+    "article_card": {
+      "title_placeholder": "Tu bude názov príspevku na blogu",
+      "excerpt_placeholder": "Toto miesto využite na zhrnutie hlavnej myšlienky článku.",
+      "author_placeholder": "Meno autora",
+      "tag_placeholder": "Štítok témy",
+      "comment_count": {
+        "one": "{{ count }} komentár",
+        "other": "Komentáre: {{ count }}"
+      }
+    },
+    "cart": {
+      "cart": "Košík",
+      "notification": "Oznámenie",
+      "cart_notification_text": "Pridané do košíka: {{ product_title }}",
+      "cart_count": {
+        "one": "{{ count }} ks",
+        "other": "{{ count }} ks"
+      },
+      "view_cart_button": "Zobraziť košík",
+      "cart_error": "Pri aktualizácii košíka sa vyskytla chyba. Skúste to znova.",
+      "cart_quantity_error_html": "Do košíka môžete pridať iba {{ quantity }} ks tejto položky.",
+      "remove_product": "Odstrániť {{ title }}",
+      "remove_button_label": "Odstrániť",
+      "update": "Aktualizovať",
+      "empty_cart_title": "Váš košík je prázdny",
+      "add_order_note_button": "Pridať poznámku",
+      "edit_order_note_button": "Upraviť poznámku",
+      "order_note_placeholder": "Pridajte špeciálne požiadavky alebo pokyny k doručeniu",
+      "order_note_submit": "Uložiť poznámku",
+      "discount_code_label": "Zľavový kód",
+      "discount_code_placeholder": "Promo kód",
+      "discount_code_submit": "Použiť",
+      "discount_code_applied": "Použitý zľavový kód: {{ code }}",
+      "remove_discount_code": "Odstrániť zľavu {{ code }}",
+      "discount_code_error": "Zľavový kód nie je možné použiť na váš košík.",
+      "shipping_discount_error": "Zľavy na dopravu sa zobrazia pri pokladni po zadaní adresy.",
+      "headings": {
+        "product": "Produkt",
+        "variant": "Variant",
+        "price": "Cena",
+        "quantity": "Množstvo",
+        "total": "Spolu"
+      },
+      "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Vrátane cla a daní. <a href=\"{{ link }}\">Doprava</a> sa vypočíta pri pokladni.",
+      "duties_and_taxes_included_shipping_at_checkout_without_policy": "Vrátane cla a daní. Doprava sa vypočíta pri pokladni.",
+      "taxes_included_shipping_at_checkout_with_policy_html": "Vrátane daní. <a href=\"{{ link }}\">Doprava</a> sa vypočíta pri pokladni.",
+      "taxes_included_shipping_at_checkout_without_policy": "Vrátane daní. Doprava sa vypočíta pri pokladni.",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "Vrátane cla. Dane a <a href=\"{{ link }}\">doprava</a> sa vypočítajú pri pokladni.",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Vrátane cla. Dane a doprava sa vypočítajú pri pokladni.",
+      "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Dane a <a href=\"{{ link }}\">doprava</a> sa vypočítajú pri pokladni.",
+      "taxes_at_checkout_shipping_at_checkout_without_policy": "Dane a doprava sa vypočítajú pri pokladni.",
+      "empty_cart_collections_text": "Na začiatok odporúčame tieto kolekcie:",
+      "checkout_button": "Prejsť k pokladni",
+      "order_note_label": "Poznámka k objednávke"
+    },
+    "social": {
+      "links": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "twitter": "X",
+        "threads": "Threads",
+        "youtube": "YouTube",
+        "tiktok": "TikTok",
+        "linkedin": "LinkedIn",
+        "bluesky": "Bluesky",
+        "snapchat": "Snapchat",
+        "pinterest": "Pinterest",
+        "tumblr": "Tumblr",
+        "vimeo": "Vimeo"
+      }
+    },
+    "share": {
+      "copy_to_clipboard": "Kopírovať odkaz",
+      "links": {
+        "twitter": "Zdieľať na X (Twitter)",
+        "facebook": "Zdieľať na Facebooku",
+        "pinterest": "Zdieľať na Pintereste"
+      }
+    },
+    "rating": {
+      "out_of_5": "{{ rating }}/5",
+      "reviews_count": {
+        "one": "{{ count }} recenzia",
+        "other": "{{ count }} recenzií"
+      }
+    },
+    "trustpilot": {
+      "rating_excellent": "Vynikajúce",
+      "rating_great": "Veľmi dobré",
+      "rating_good": "Dobré",
+      "rating_poor": "Slabé",
+      "rating_bad": "Zlé",
+      "out_of_5": "{{ rating }} z 5",
+      "based_on": "{{ rating }} z 5 na základe",
+      "reviews_count": {
+        "one": "{{ count }} recenzia",
+        "other": "{{ count }} recenzií"
+      },
+      "reviews_on": "na"
     }
   },
-  "fields": {
-    "separator": "do"
-  },
-  "placeholders": {
-    "password": "Heslo",
-    "search": "Vyhľadať",
-    "product_title": "Názov produktu",
-    "collection_title": "Názov kolekcie",
-    "blog_posts": "Blogové príspevky",
-    "blog_post_title": "Názov",
-    "blog_post_author": "Autor",
-    "blog_post_date": "Dátum",
-    "blog_post_description": "Úryvok obsahu vášho blogového príspevku"
+  "accessibility": {
+    "skip_to_text": "Preskočiť na obsah",
+    "skip_to_close": "Preskočiť na zatvorenie",
+    "close": "Zavrieť",
+    "back": "Späť",
+    "scroll_to_top": "Posunúť nahor",
+    "vendor": "Dodávateľ:",
+    "error": "Chyba",
+    "refresh_page": "Výberom možnosti sa obnoví celá stránka.",
+    "link_new_window": "Otvorí sa v novom okne.",
+    "link_external": "Otvorí externý web.",
+    "loading": "Načítava sa...",
+    "product_link": "Odkaz na produkt",
+    "collection_link": "Odkaz na kolekciu",
+    "link": "Odkaz",
+    "no_content": "Obsah zatiaľ nebol nastavený.",
+    "slider_navigation": "Navigácia snímok",
+    "go_to_slide": "Prejsť na snímku {{ index }}",
+    "previous_slide": "Predchádzajúca snímka",
+    "next_slide": "Ďalšia snímka",
+    "first_slide": "Toto je prvá snímka",
+    "last_slide": "Toto je posledná snímka",
+    "breadcrumbs": "Navigačná cesta",
+    "background_video": "Video na pozadí",
+    "store_page": "Stránka obchodu"
   },
   "products": {
     "product": {
+      "sku": "Kód produktu",
       "add_to_cart": "Pridať do košíka",
-      "adding_to_cart": "Pridávanie...",
-      "added_to_cart": "Pridané do košíka",
-      "add_to_cart_error": "Chyba pri pridávaní do košíka",
-      "quantity_error_max": "Maximálne množstvo tejto položky je {{ maximum }}",
+      "on_sale": "Zľava",
+      "choose_product_options": "Vyberte možnosti pre {{ product_name }}",
+      "product_option_label": "Vyberte: {{ option_name }}",
+      "product_variants": "Varianty produktu",
+      "inventory_in_stock": "Na sklade",
+      "inventory_in_stock_show_count": "Na sklade {{ quantity }} ks",
+      "inventory_low_stock": "Nízka zásoba",
+      "inventory_low_stock_show_count": "Zostáva len {{ quantity }} ks",
+      "inventory_out_of_stock": "Nie je na sklade",
+      "inventory_out_of_stock_continue_selling": "Na sklade",
+      "media": {
+        "open_featured_media": "Otvoriť hlavné médium v zobrazení galérie",
+        "open_media": "Otvoriť médium {{ index }} v zobrazení galérie",
+        "play_model": "Spustiť 3D prehliadač",
+        "play_video": "Prehrať video",
+        "show_media": "Zobraziť médium {{ index }}"
+      },
+      "quantity": {
+        "label": "Množstvo",
+        "input_label": "Množstvo pre {{ product }}",
+        "increase": "Zvýšiť množstvo pre {{ product }}",
+        "decrease": "Znížiť množstvo pre {{ product }}",
+        "minimum_of": "Minimálne {{ quantity }}",
+        "maximum_of": "Maximálne {{ quantity }}",
+        "multiples_of": "V násobkoch {{ quantity }}"
+      },
+      "pickup_availability": {
+        "modal_window_title": "Dostupnosť vyzdvihnutia",
+        "view_store_info": "Zobraziť informácie o obchode",
+        "check_other_stores": "Skontrolovať dostupnosť v iných obchodoch",
+        "pick_up_available": "Vyzdvihnutie je možné",
+        "pick_up_unavailable": "Nie je na sklade",
+        "pick_up_available_at_html": "Vyzdvihnutie je možné na mieste {{ location_name }}",
+        "pick_up_unavailable_at_html": "Vyzdvihnutie na mieste {{ location_name }} momentálne nie je možné",
+        "unavailable": "Dostupnosť vyzdvihnutia sa nepodarilo načítať",
+        "refresh": "Obnoviť"
+      },
+      "price": {
+        "price": "Cena",
+        "regular_price": "Bežná cena",
+        "sale_price": "Zľavnená cena",
+        "unit_price": "Jednotková cena",
+        "min_price_label": "Od",
+        "max_price_label": "Do",
+        "volume_pricing": "Množstevné ceny",
+        "volume_pricing_note": "K dispozícii sú množstevné ceny.",
+        "each": "za kus",
+        "each_abbreviation": "ks"
+      },
+      "back_in_stock_alert": {
+        "modal_window_title": "Upozorniť na dostupnosť",
+        "sold_out_button_label": "Upozorniť ma",
+        "sold_out_button_hover_text": "Dajte mi vedieť, keď bude tovar na sklade",
+        "modal_button_label": "Upozorniť ma",
+        "form_body_text": "Upozornite ma, keď bude tento produkt opäť na sklade.",
+        "post_success": "Ďakujeme za prihlásenie na odber. Hneď ako bude produkt na sklade, dáme vám vedieť."
+      },
       "sold_out": "Vypredané",
+      "new": "Novinka",
+      "custom_badge_placeholder": "Najlepšia cena",
       "unavailable": "Nedostupné",
-      "quantity": "Množstvo",
-      "quantity_increments": "Prírastky po {{ increment }}",
-      "quantity_minimum": "Minimálne {{ minimum }} ks",
-      "quantity_maximum": "Maximálne {{ maximum }} ks",
-      "in_cart": "v košíku",
-      "default_title": "Predvolený názov",
-      "sticky_add_to_cart": "Panel rýchleho pridania do košíka"
+      "value_unavailable": "{{ option_value }} – nedostupné",
+      "variant_sold_out_or_unavailable": "Variant je vypredaný alebo nedostupný",
+      "vendor_placeholder": "Názov značky",
+      "title_placeholder": "Názov produktu",
+      "description_placeholder": "Tu môže byť popis produktu, jeho hlavných vlastností a výhod.",
+      "tags_placeholder": "Štítok 1, Štítok 2, Štítok 3, Štítok 4, Štítok 5",
+      "option_placeholder": "Veľkosť",
+      "options_placeholder": "XS, S, M, L, XL",
+      "view_product": "Zobraziť produkt",
+      "taxes_included": "Vrátane daní.",
+      "duties_included": "Vrátane cla.",
+      "duties_and_taxes_included": "Vrátane cla a daní.",
+      "shipping_policy": "Doprava sa vypočíta pri pokladni.",
+      "xr_button": "Zobraziť vo vašom priestore",
+      "xr_button_label": "Zobraziť vo vašom priestore (načíta položku v okne rozšírenej reality)",
+      "save_percent_html": "Ušetríte <bdi>{{ percent }}%</bdi>",
+      "sold": "Vypredané",
+      "view_full_details": "Zobraziť všetky podrobnosti"
+    },
+    "zoom_modal": {
+      "label": "Galéria médií",
+      "hint": "Dvojitým kliknutím priblížite"
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "Stránka sa nenašla",
+      "button_label": "Na úvodnú stránku"
+    },
+    "cart": {
+      "subtotal": "Medzisúčet",
+      "new_subtotal": "Nový medzisúčet",
+      "update": "Aktualizovať",
+      "empty_text": "Váš košík je momentálne prázdny."
+    },
+    "search": {
+      "page": "Stránka",
+      "title": "Výsledky vyhľadávania",
+      "no_results": "Pre „{{ terms }}“ sa nenašli žiadne výsledky. Skontrolujte pravopis alebo použite iné slovo či frázu.",
+      "search_for": "Hľadať „{{ terms }}“",
+      "results": {
+        "one": "Zobrazený {{ count }} výsledok",
+        "other": "Zobrazené výsledky: {{ count }}"
+      },
+      "results_with_count": {
+        "one": "{{ count }} výsledok pre „{{ terms }}“",
+        "other": "Výsledky pre „{{ terms }}“: {{ count }}"
+      },
+      "results_count": {
+        "one": "{{ count }} výsledok",
+        "other": "Výsledky: {{ count }}"
+      },
+      "item_count": {
+        "one": "Produkty ({{ count }})",
+        "other": "Produkty ({{ count }})"
+      },
+      "article_count": {
+        "one": "Články ({{ count }})",
+        "other": "Články ({{ count }})"
+      },
+      "page_count": {
+        "one": "Stránky ({{ count }})",
+        "other": "Stránky ({{ count }})"
+      },
+      "results_with_count_and_term": {
+        "one": "{{ count }} výsledok pre „{{ terms }}“",
+        "other": "Výsledky pre „{{ terms }}“: {{ count }}"
+      },
+      "results_title": {
+        "one": "{{ count }} výsledok pre „{{ terms }}“",
+        "other": "Výsledky pre „{{ terms }}“: {{ count }}"
+      },
+      "no_results_title": "Žiadne výsledky pre „{{ terms }}“"
+    },
+    "collection": {
+      "title": "Kolekcia",
+      "all_products": "Všetky produkty",
+      "empty_text": "V tejto kolekcii zatiaľ nie sú žiadne produkty",
+      "empty_results": "Nenašli sa žiadne produkty",
+      "results_use_fewer_filters_html": "Použite menej filtrov alebo <a href=\"{{ link }}\" class=\"{{ class }}\">odstráňte všetky</a>",
+      "facets": {
+        "all": "Všetko",
+        "clear": "Vymazať",
+        "clear_all": "Vymazať všetko",
+        "from": "Od",
+        "filter_and_sort": "Filtrovať a zoradiť",
+        "filters": "Filtre",
+        "reset": "Resetovať",
+        "sort_button": "Zoradiť",
+        "sort_by_label": "Zoradiť podľa",
+        "to": "Do",
+        "product_count": {
+          "one": "{{ product_count }} z {{ count }} produktu",
+          "other": "{{ product_count }} z {{ count }} produktov"
+        },
+        "product_count_simple": {
+          "one": "{{ count }} produkt",
+          "other": "Produkty: {{ count }}"
+        },
+        "filter_button": "Filtrovať",
+        "show_results": "Zobraziť výsledky",
+        "show_results_count": "Zobraziť výsledky ({{ count }})",
+        "selected_count": "({{ count }})",
+        "active_filters": "Aktívne filtre",
+        "remove_filter": "Odstrániť filter: {{ value }}",
+        "reset_filter": "Resetovať: {{ filter }}"
+      }
+    },
+    "list-collections": {
+      "empty_text": "Nenašli sa žiadne kolekcie."
+    },
+    "blog": {
+      "empty_text": "Nenašli sa žiadne príspevky.",
+      "all_posts": "Všetky príspevky",
+      "tag_filter": "Filtrovať podľa štítka"
+    },
+    "article": {
+      "updated": "Aktualizované ",
+      "moderated": "Upozorňujeme, že komentáre musia byť pred zverejnením schválené.",
+      "comment_form_title": "Napíšte komentár",
+      "name": "Meno",
+      "email": "E-mail",
+      "message": "Komentár",
+      "post_comment": "Odoslať komentár",
+      "share": "Zdieľať",
+      "success": "Váš komentár bol úspešne odoslaný! Ďakujeme!",
+      "success_moderated": "Váš komentár bol úspešne odoslaný. Zverejníme ho o chvíľu, pretože náš blog je moderovaný.",
+      "comments": {
+        "one": "{{ count }} komentár",
+        "other": "Komentáre: {{ count }}"
+      }
+    },
+    "contact": {
+      "form": {
+        "heading": "Kontaktujte nás",
+        "name": "Meno",
+        "name_placeholder": "Vaše meno",
+        "email": "E-mail",
+        "email_placeholder": "E-mail",
+        "phone": "Telefónne číslo",
+        "phone_placeholder": "Telefónne číslo",
+        "comment": "Správa",
+        "comment_placeholder": "Správa",
+        "send": "Odoslať správu",
+        "post_success": "Ďakujeme, že ste nás kontaktovali. Ozveme sa vám čo najskôr.",
+        "error_heading": "Upravte, prosím, nasledujúce:",
+        "accept_terms": "Prijímam",
+        "terms_error": "Na prihlásenie na odber musíte prijať podmienky."
+      }
+    },
+    "page": {
+      "last_updated": "Naposledy aktualizované: "
+    }
+  },
+  "sections": {
+    "header": {
+      "menu": "Menu",
+      "account_button_label": "Účet",
+      "login_button_label": "Prihlásiť sa",
+      "open_submenu": "Otvoriť {{ title }}",
+      "cart_text": "Košík ({{ count }})",
+      "localization_title_both": "Oblasť a jazyk",
+      "localization_title_region": "Oblasť",
+      "localization_title_language": "Jazyk",
+      "view_all": "Zobraziť všetko"
+    },
+    "newsletter": {
+      "email": "E-mail",
+      "email_placeholder": "Váš e-mail",
+      "success": "Ďakujeme za prihlásenie na odber!",
+      "button_label": "Odoberať",
+      "accept_terms": "Prijímam",
+      "checkbox_error": "Toto pole je povinné."
+    },
+    "countdown": {
+      "days": "Dni",
+      "hours": "Hod.",
+      "minutes": "Min.",
+      "seconds": "Sek."
+    },
+    "logo-list": {
+      "placeholder": "Značka"
+    },
+    "recently-viewed": {
+      "empty_message": "Zatiaľ ste si neprezreli žiadne produkty."
+    },
+    "before-after": {
+      "slider_label": "Potiahnutím porovnajte obrázky"
+    },
+    "quick-order-list": {
+      "product_total": "Medzisúčet produktu",
+      "view_cart": "Zobraziť košík",
+      "variant_total": "Spolu za variant",
+      "product_variants": "Varianty produktu",
+      "total_items": "Spolu kusov",
+      "remove_all_items_confirmation": "Odstrániť z košíka {{ quantity }} ks?",
+      "remove_all": "Odstrániť všetko",
+      "cancel": "Zrušiť",
+      "min_error": "Minimálne množstvo tejto položky je {{ min }}",
+      "max_error": "Maximálne množstvo tejto položky je {{ max }}",
+      "step_error": "Túto položku možno pridávať len v násobkoch {{ step }}"
+    },
+    "video-banner": {
+      "play_video": "Prehrať video",
+      "pause_video": "Pozastaviť video",
+      "mute_video": "Stlmiť video",
+      "unmute_video": "Zapnúť zvuk videa"
+    },
+    "product-hotspots": {
+      "marker_label": "Zobraziť produkt v tomto bode"
+    },
+    "brands": {
+      "placeholder": "Značka"
+    },
+    "feature-hotspots": {
+      "marker_label": "Zobraziť podrobnosti"
+    },
+    "age-verification": {
+      "button_label_no": "Nie, nie som",
+      "button_label_yes": "Áno, som"
+    },
+    "popular-products": {
+      "placeholder_tab": "Karta {{ index }}"
+    },
+    "comparison-table": {
+      "table_label": "Porovnávacia tabuľka",
+      "value_yes": "Áno",
+      "value_no": "Nie"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "page_title": "Zostatok vašej darčekovej karty ({{ value }}) v obchode {{ shop }}!",
+      "page_description": "Vaša darčeková karta",
+      "heading": "Vaša darčeková karta",
+      "remaining_html": "Zostáva {{ balance }}",
+      "how_to_use_code": "Zadajte tento kód pri pokladni a uplatnite darčekovú kartu.",
+      "scan_qr_code": "Alebo naskenujte tento QR kód",
+      "visit_store": "Navštíviť online obchod",
+      "add_to_apple_wallet": "Pridať do Apple Wallet",
+      "qr_image_alt": "QR kód – naskenovaním uplatníte darčekovú kartu",
+      "copy_code": "Kopírovať kód",
+      "expired": "Platnosť vypršala",
+      "expiration_date_html": "Platí do <bdi>{{ expires_on }}</bdi>",
+      "copy_code_success": "Kód skopírovaný",
+      "print_card": "Vytlačiť kartu"
+    },
+    "recipient_form": {
+      "checkbox": "Chcem to poslať ako darček",
+      "email_label": "E-mail príjemcu",
+      "email": "E-mail",
+      "name_label": "Meno príjemcu",
+      "name": "Meno",
+      "message_label": "Správa",
+      "message": "Správa",
+      "max_characters": "Max. počet znakov: {{ max_chars }}",
+      "send_on": "RRRR-MM-DD",
+      "send_on_label": "Dátum odoslania"
     }
   }
 }

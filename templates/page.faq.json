@@ -1,0 +1,250 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collapsible_content": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible-content-heading-group": {
+          "type": "_heading-group",
+          "static": true,
+          "settings": {
+            "content_alignment": "center",
+            "heading_group_button_show": false
+          },
+          "blocks": {
+            "featured_heading": {
+              "type": "_featured-heading",
+              "settings": {
+                "heading": "Frequently Asked Questions",
+                "heading_size": "h2",
+                "heading_tag": "h1",
+                "enable_accent_highlight": false,
+                "animate_accent_highlight": false,
+                "enable_creative_appearance": false
+              },
+              "blocks": {
+                "decor_sticker": {
+                  "type": "_decor-sticker",
+                  "settings": {
+                    "text": "FAQs",
+                    "color_type": "type-1",
+                    "form_type": "cloud",
+                    "position_x": 50,
+                    "position_y": 0,
+                    "angle": 7
+                  }
+                }
+              },
+              "block_order": ["decor_sticker"]
+            }
+          },
+          "block_order": ["featured_heading"]
+        },
+        "item_1": {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "Here can be a commonly asked question",
+            "question_size": "h5",
+            "question_tag": "h2",
+            "answer": "<p>Use this space to provide a more detailed and informative response, clearly explaining the topic in simple terms while addressing the main ideas, offering helpful context, and ensuring customers gain a complete understanding of what they need to know.</p>",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": true
+          }
+        },
+        "item_2": {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "Here can be a commonly asked question",
+            "question_size": "h5",
+            "question_tag": "h2",
+            "answer": "<p>Use this space to provide a more detailed and informative response, clearly explaining the topic in simple terms while addressing the main ideas, offering helpful context, and ensuring customers gain a complete understanding of what they need to know.</p>",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": false
+          }
+        },
+        "item_3": {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "Here can be a commonly asked question",
+            "question_size": "h5",
+            "question_tag": "h2",
+            "answer": "<p>Use this space to provide a more detailed and informative response, clearly explaining the topic in simple terms while addressing the main ideas, offering helpful context, and ensuring customers gain a complete understanding of what they need to know.</p>",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": false
+          }
+        },
+        "item_4": {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "Here can be a commonly asked question",
+            "question_size": "h5",
+            "question_tag": "h2",
+            "answer": "<p>Use this space to provide a more detailed and informative response, clearly explaining the topic in simple terms while addressing the main ideas, offering helpful context, and ensuring customers gain a complete understanding of what they need to know.</p>",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": false
+          }
+        },
+        "item_5": {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "Here can be a commonly asked question",
+            "question_size": "h5",
+            "question_tag": "h2",
+            "answer": "<p>Use this space to provide a more detailed and informative response, clearly explaining the topic in simple terms while addressing the main ideas, offering helpful context, and ensuring customers gain a complete understanding of what they need to know.</p>",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": false
+          }
+        }
+      },
+      "block_order": ["item_1", "item_2", "item_3", "item_4", "item_5"],
+      "settings": {
+        "color_scheme": "background-1",
+        "padding_top": "xl",
+        "padding_bottom": "xl",
+        "margin_top": "no-indent",
+        "margin_bottom": "no-indent"
+      }
+    },
+    "multicolumn": {
+      "type": "multicolumn",
+      "blocks": {
+        "multicolumn-heading-group": {
+          "type": "_heading-group",
+          "static": true,
+          "settings": {
+            "content_alignment": "center",
+            "heading_group_button_show": false,
+            "heading_group_button_label": "Learn More",
+            "heading_group_button_link": "",
+            "heading_group_button_style": "tertiary"
+          }
+        },
+        "multicolumn_card_1": {
+          "type": "_multicolumn-card",
+          "settings": {
+            "horizontal_content_alignment": "center"
+          },
+          "blocks": {
+            "icon": {
+              "type": "icon",
+              "settings": {
+                "icon": "shape_1",
+                "icon_size": 80
+              }
+            },
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "Safe Payment",
+                "heading_size": "h5",
+                "heading_tag": "h2"
+              }
+            },
+            "description": {
+              "type": "description",
+              "settings": {
+                "text": "<p>Use this space to describe the purpose of this block, such as showcasing craftsmanship, product benefits, or an exclusive offer.</p>",
+                "text_size": "sm",
+                "text_color": "secondary"
+              }
+            }
+          },
+          "block_order": ["icon", "heading", "description"]
+        },
+        "multicolumn_card_2": {
+          "type": "_multicolumn-card",
+          "settings": {
+            "horizontal_content_alignment": "center"
+          },
+          "blocks": {
+            "icon": {
+              "type": "icon",
+              "settings": {
+                "icon": "shape_2",
+                "icon_size": 80
+              }
+            },
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "Worldwide Shipping",
+                "heading_size": "h5",
+                "heading_tag": "h2"
+              }
+            },
+            "description": {
+              "type": "description",
+              "settings": {
+                "text": "<p>Use this space to describe the purpose of this block, such as showcasing craftsmanship, product benefits, or an exclusive offer.</p>",
+                "text_size": "sm",
+                "text_color": "secondary"
+              }
+            }
+          },
+          "block_order": ["icon", "heading", "description"]
+        },
+        "multicolumn_card_3": {
+          "type": "_multicolumn-card",
+          "settings": {
+            "horizontal_content_alignment": "center"
+          },
+          "blocks": {
+            "icon": {
+              "type": "icon",
+              "settings": {
+                "icon": "shape_3",
+                "icon_size": 80
+              }
+            },
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "24/7 Customer Support",
+                "heading_size": "h5",
+                "heading_tag": "h2"
+              }
+            },
+            "description": {
+              "type": "description",
+              "settings": {
+                "text": "<p>Use this space to describe the purpose of this block, such as showcasing craftsmanship, product benefits, or an exclusive offer.</p>",
+                "text_size": "sm",
+                "text_color": "secondary"
+              }
+            }
+          },
+          "block_order": ["icon", "heading", "description"]
+        }
+      },
+      "block_order": [
+        "multicolumn_card_1",
+        "multicolumn_card_2",
+        "multicolumn_card_3"
+      ],
+      "settings": {
+        "color_scheme": "background-1",
+        "cards_per_row": 3,
+        "padding_top": "no-indent",
+        "padding_bottom": "no-indent",
+        "margin_top": "no-indent",
+        "margin_bottom": "no-indent",
+        "spacer_top_type": "none",
+        "spacer_bottom_type": "none"
+      }
+    }
+  },
+  "order": ["collapsible_content", "multicolumn"]
+}

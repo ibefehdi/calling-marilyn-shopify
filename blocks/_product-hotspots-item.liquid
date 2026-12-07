@@ -1,0 +1,79 @@
+{%- liquid
+  assign card_id = 'ProductHotspotsCard-' | append: block.id
+  assign marker_label = 'sections.product-hotspots.marker_label' | t
+  assign marker_modifier = 'color-' | append: block.settings.color_scheme
+  assign product_number = section.blocks | find_index: 'id', block.id | plus: 1
+-%}
+
+<div
+  class="hotspot product-hotspots__item"
+  style="--hotspot-x: {{ block.settings.position_x }}%; --hotspot-y: {{ block.settings.position_y }}%;"
+  data-hotspot-item
+  {{ block.shopify_attributes }}
+>
+  {% render 'hotspot-marker', card_id: card_id, label: marker_label, modifier: marker_modifier %}
+
+  <div
+    id="{{ card_id }}"
+    class="hotspot__card product-hotspots__card"
+    aria-hidden="true"
+    data-hotspot-card
+  >
+    {% render 'product-card-horizontal',
+      product_resource: block.settings.product,
+      media_ratio: section.settings.card_image_ratio,
+      media_fit: 'cover',
+      color_scheme: block.settings.color_scheme,
+      product_number: product_number,
+      uid: block.id
+    %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.product-hotspots.blocks.item.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.product-hotspots.blocks.item.settings.product.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "range",
+      "id": "position_x",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50,
+      "label": "t:sections.product-hotspots.blocks.item.settings.position_x.label"
+    },
+    {
+      "type": "range",
+      "id": "position_y",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50,
+      "label": "t:sections.product-hotspots.blocks.item.settings.position_y.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product-hotspots.blocks.item.name",
+      "settings": {
+        "color_scheme": "background-1"
+      }
+    }
+  ]
+}
+{% endschema %}

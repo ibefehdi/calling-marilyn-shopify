@@ -1,0 +1,308 @@
+{{ 'section-countdown-timer.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  {% render 'section-padding' %}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+{%- capture sticker_html -%}
+  {% content_for 'block', type: '_circular-sticker', id: 'countdown-timer-circular-sticker' %}
+{%- endcapture -%}
+
+{%- liquid
+  assign sticker_html = sticker_html | strip
+-%}
+
+<div class="countdown-timer-section__body section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} background">
+  <div class="container">
+    <div class="countdown-timer-section__wrapper">
+      <div class="countdown-timer-section__inner color-{{ section.settings.content_color_scheme }} background">
+        {% content_for 'block', type: '_countdown-timer-content', id: 'countdown-timer-content' %}
+        {% content_for 'block', type: '_countdown-timer-media', id: 'countdown-timer-media' %}
+      </div>
+
+      {%- if sticker_html != blank -%}
+        <div class="countdown-timer-section__sticker">{{ sticker_html }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.countdown-timer.name",
+  "tag": "section",
+  "class": "countdown-timer-section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "content_color_scheme",
+      "default": "background-5",
+      "label": "t:sections.countdown-timer.settings.content_color_scheme.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_top.label"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.countdown-timer.name",
+      "category": "t:sections.categories.banners",
+      "settings": {
+        "color_scheme": "background-1",
+        "content_color_scheme": "background-5",
+        "padding_top": "xl",
+        "padding_bottom": "xl"
+      },
+      "blocks": [
+        {
+          "type": "_countdown-timer-content",
+          "static": true,
+          "id": "countdown-timer-content",
+          "settings": {
+            "content_alignment": "center"
+          },
+          "blocks": [
+            {
+              "type": "subheading",
+              "settings": {
+                "text": "t:sections.all.subheading.default",
+                "text_color": "primary"
+              }
+            },
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "t:sections.countdown-timer.settings.heading.default",
+                "heading_size": "h4",
+                "heading_tag": "h2"
+              }
+            },
+            {
+              "type": "countdown-timer",
+              "settings": {
+                "enable_mock_timer": true,
+                "mock_end_day": "2",
+                "mock_end_hour": "3",
+                "timer_font_size": "h2",
+                "show_timer_units": true
+              }
+            },
+            {
+              "type": "button",
+              "settings": {
+                "button_label": "t:sections.all.button.button_label.default_view_products",
+                "button_style": "primary"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_countdown-timer-media",
+          "static": true,
+          "id": "countdown-timer-media",
+          "settings": {
+            "images_count": 3
+          },
+          "blocks": [
+            {
+              "type": "_shaped-image",
+              "static": true,
+              "id": "countdown-timer-image-1",
+              "settings": {
+                "enable_shape": true,
+                "shape": "clover",
+                "image_ratio": "square"
+              }
+            },
+            {
+              "type": "_shaped-image",
+              "static": true,
+              "id": "countdown-timer-image-2",
+              "settings": {
+                "enable_shape": true,
+                "shape": "scallop",
+                "image_ratio": "square"
+              }
+            },
+            {
+              "type": "_shaped-image",
+              "static": true,
+              "id": "countdown-timer-image-3",
+              "settings": {
+                "enable_shape": true,
+                "shape": "clover",
+                "image_ratio": "square"
+              }
+            },
+            {
+              "type": "_decor-sticker",
+              "static": true,
+              "id": "countdown-timer-decor-sticker",
+              "settings": {
+                "color_type": "type-1",
+                "form_type": "cloud",
+                "position_x": 38,
+                "position_y": 12,
+                "angle": -14
+              }
+            }
+          ]
+        },
+        {
+          "type": "_circular-sticker",
+          "static": true,
+          "id": "countdown-timer-circular-sticker",
+          "settings": {
+            "size": 160,
+            "direction": "clockwise",
+            "image_fit": "contain"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

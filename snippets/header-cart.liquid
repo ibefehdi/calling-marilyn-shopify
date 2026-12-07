@@ -1,0 +1,29 @@
+{% doc %}
+  Renders the header cart button. From 1160px its look comes from the Header setting Desktop button type: the
+  elliptical text button, or the cart icon with the count beside it. Below 1160px it is always the icon.
+
+  @param {object} section - Header section object
+  @param {string} [cart_link_id] - Id of the button, re-rendered by the cart-icon-bubble section
+
+  @example
+  {% render 'header-cart', section: section %}
+{% enddoc %}
+
+{% liquid
+  assign cart_link_id = cart_link_id | default: 'cart-icon-bubble'
+  assign desktop_type = section.settings.cart_desktop_type | default: 'text'
+%}
+
+<div class="header-cart{% if request.page_type == 'cart' %} header-cart--page{% endif %}">
+  <a
+    href="{{ routes.cart_url }}"
+    class="header-cart__button header-cart__button--desktop-{{ desktop_type }} focus-inset{% if settings.enable_cart_drawer %} js-trigger-cart-drawer{% endif %}"
+    id="{{ cart_link_id }}"
+    aria-label="{{- 'general.cart.view_cart_button' | t -}}"
+    {% if settings.enable_cart_drawer and request.page_type != 'cart' %}
+      role="button"
+    {% endif %}
+  >
+    {% render 'cart-count-bubble' %}
+  </a>
+</div>

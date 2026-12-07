@@ -1,0 +1,113 @@
+{%- doc -%}
+  Dynamic card block for the Banner grid section. It renders the shared collection
+  card shell, but every piece of content is authored by hand: a shaped image plus
+  the nested theme blocks (heading, description, button).
+{%- enddoc -%}
+
+{%- liquid
+  assign block_index = section.blocks | find_index: 'id', block.id | default: 0
+  assign card_index = block_index | plus: 1
+
+  assign has_slider = false
+  if section.settings.section_layout == 'slider' and section.blocks.size > 1
+    assign has_slider = true
+  endif
+-%}
+
+{%- capture overlay_html -%}
+  {% content_for 'block', type: '_overlay-link', id: 'banner-grid-card-overlay-link' %}
+{%- endcapture -%}
+
+{%- capture blocks_html -%}
+  {% content_for 'block',
+    type: '_shaped-image',
+    id: 'banner-grid-card-shaped-image',
+    cards_per_row: section.settings.cards_per_row,
+    card_index: card_index,
+    uid: block.id
+  %}
+  {% content_for 'blocks' %}
+{%- endcapture -%}
+
+<div
+  class="section-card-item{% if has_slider %} swiper-slide{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  {% render 'collection-card', settings: block.settings, blocks_html: blocks_html, overlay_html: overlay_html %}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.banner-grid.blocks.card.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-5",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "text_alignment",
+      "id": "content_alignment",
+      "default": "center",
+      "label": "t:sections.all.content_alignment.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.banner-grid.blocks.card.name",
+      "settings": {
+        "color_scheme": "background-5",
+        "content_alignment": "center"
+      },
+      "blocks": [
+        {
+          "type": "_shaped-image",
+          "static": true,
+          "id": "banner-grid-card-shaped-image",
+          "settings": {
+            "enable_shape": true,
+            "shape": "flower",
+            "image_ratio": "square",
+            "image_fit": "cover"
+          }
+        },
+        {
+          "type": "heading",
+          "settings": {
+            "heading": "t:sections.banner-grid.blocks.card.settings.heading.default",
+            "heading_size": "h4",
+            "heading_tag": "h3"
+          }
+        },
+        {
+          "type": "description",
+          "settings": {
+            "text": "t:sections.all.description.default",
+            "text_size": "base",
+            "text_color": "primary"
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "button_label": "t:sections.all.button.button_label.default_view_more",
+            "button_style": "tertiary"
+          }
+        },
+        {
+          "type": "_overlay-link",
+          "static": true,
+          "id": "banner-grid-card-overlay-link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

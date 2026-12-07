@@ -1,0 +1,198 @@
+{% doc %}
+  Renders a set of links for paginated results.
+  Must be used within {% paginate %} tag.
+
+  @param {object} paginate - Paginate Liquid object.
+  @param {string} [anchor] - Anchor tag for page reload.
+  @param {string} [class] - CSS class for the container element.
+
+  @example
+  {% render 'pagination', paginate: paginate %}
+{% enddoc %}
+
+{%- if paginate.parts.size > 0 -%}
+  {{ 'component-pagination.css' | asset_url | stylesheet_tag }}
+
+  <div
+    class="pagination-wrapper{% if class != blank %} {{ class }}{% endif %}"
+    data-page="{{ paginate.current_page }}"
+  >
+    <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+      <ul class="pagination__list list-unstyled">
+        <li class="pagination__edge pagination__edge--prev">
+          {%- if paginate.previous != blank -%}
+            <a
+              href="{{ paginate.previous.url }}{{ anchor }}"
+              class="pagination__arrow pagination__arrow--prev focus-inset"
+              aria-label="{{ 'general.pagination.previous' | t }}"
+            >
+              {%- render 'icon-chevron' -%}
+            </a>
+          {%- else -%}
+            {% comment %} The edge arrow keeps its box so the page numbers never shift {% endcomment %}
+            <span class="pagination__arrow pagination__arrow--prev pagination__arrow--disabled" aria-hidden="true">
+              {%- render 'icon-chevron' -%}
+            </span>
+          {%- endif -%}
+        </li>
+
+        {%- liquid
+          # One row that never wraps: a wide row shows Shopify's window (paginate.parts), a narrower one a subset
+          # of it (component-pagination.scss picks it by the row width) — "s": the first, the current and the last
+          # page, plus the second / last-but-one page on the first / last page; "m": the current page's neighbours too. A single hidden page next to the first or the last one
+          # stays visible (an ellipsis would only replace one number), and a hidden run with no Shopify gap beside
+          # it gets an ellipsis of its own that shows only in that window.
+          assign current_page = paginate.current_page
+          assign last_page = paginate.pages
+          assign prev_shown_s = 0
+          assign prev_shown_m = 0
+          assign gap_since_s = false
+          assign gap_since_m = false
+          assign last_but_one = last_page | minus: 1
+          assign last_but_two = last_page | minus: 2
+          assign last_but_three = last_page | minus: 3
+        -%}
+        {%- for part in paginate.parts -%}
+          {%- liquid
+            assign page_number = part.title | plus: 0
+            assign is_page = false
+            if part.is_link or page_number == current_page
+              if page_number > 0
+                assign is_page = true
+              endif
+            endif
+
+            if is_page
+              assign distance = page_number | minus: current_page | abs
+
+              assign shown_s = false
+              if page_number == 1 or page_number == last_page or distance == 0
+                assign shown_s = true
+              elsif page_number == 2 and current_page == 3
+                assign shown_s = true
+              elsif page_number == last_but_one and current_page == last_but_two
+                assign shown_s = true
+              elsif page_number == 2 and current_page == 1
+                assign shown_s = true
+              elsif page_number == last_but_one and current_page == last_page
+                assign shown_s = true
+              endif
+
+              assign shown_m = false
+              if page_number == 1 or page_number == last_page or distance <= 1
+                assign shown_m = true
+              elsif page_number == 2 and current_page == 4
+                assign shown_m = true
+              elsif page_number == last_but_one and current_page == last_but_three
+                assign shown_m = true
+              endif
+
+              assign extra_gap_s = false
+              if shown_s and prev_shown_s > 0 and gap_since_s == false
+                assign step_s = page_number | minus: prev_shown_s
+                if step_s > 1
+                  assign extra_gap_s = true
+                endif
+              endif
+
+              assign extra_gap_m = false
+              if shown_m and prev_shown_m > 0 and gap_since_m == false
+                assign step_m = page_number | minus: prev_shown_m
+                if step_m > 1
+                  assign extra_gap_m = true
+                endif
+              endif
+
+              assign li_class = ''
+              unless shown_s
+                assign li_class = li_class | append: ' pagination__li--hidden-s'
+              endunless
+              unless shown_m
+                assign li_class = li_class | append: ' pagination__li--hidden-m'
+              endunless
+            endif
+          -%}
+
+          {%- if is_page -%}
+            {%- if extra_gap_s or extra_gap_m -%}
+              <li
+                class="pagination__li--extra{% if extra_gap_s %} pagination__li--show-s{% endif %}{% if extra_gap_m %} pagination__li--show-m{% endif %}"
+                aria-hidden="true"
+              >
+                <span class="pagination__gap body-sm">&hellip;</span>
+              </li>
+            {%- endif -%}
+
+            <li
+              {% if li_class != blank %}
+                class="{{ li_class | strip }}"
+              {% endif %}
+            >
+              {%- if part.is_link -%}
+                <a
+                  href="{{ part.url }}{{ anchor }}"
+                  class="pagination__item pagination__item--link tab-button focus-inset"
+                  aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
+                >
+                  <span class="tab-button__label-wrapper">
+                    <span class="tab-button__label" data-label="{{ part.title | escape }}">
+                      {{- part.title -}}
+                    </span>
+                  </span>
+                </a>
+              {%- else -%}
+                <span
+                  class="pagination__item pagination__item--current tab-button tab-button--active"
+                  aria-current="page"
+                >
+                  <span class="tab-button__label-wrapper">
+                    <span class="tab-button__label" data-label="{{ part.title | escape }}">
+                      {{- part.title -}}
+                    </span>
+                  </span>
+                </span>
+              {%- endif -%}
+            </li>
+
+            {%- liquid
+              if shown_s
+                assign prev_shown_s = page_number
+                assign gap_since_s = false
+              endif
+              if shown_m
+                assign prev_shown_m = page_number
+                assign gap_since_m = false
+              endif
+            -%}
+          {%- else -%}
+            {%- liquid
+              assign gap_since_s = true
+              assign gap_since_m = true
+            -%}
+            <li>
+              <span class="pagination__gap body-sm">
+                {{- part.title -}}
+              </span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+
+        <li class="pagination__edge pagination__edge--next">
+          {%- if paginate.next != blank -%}
+            <a
+              href="{{ paginate.next.url }}{{ anchor }}"
+              class="pagination__arrow pagination__arrow--next focus-inset"
+              aria-label="{{ 'general.pagination.next' | t }}"
+            >
+              {%- render 'icon-chevron' -%}
+            </a>
+          {%- else -%}
+            <span class="pagination__arrow pagination__arrow--next pagination__arrow--disabled" aria-hidden="true">
+              {%- render 'icon-chevron' -%}
+            </span>
+          {%- endif -%}
+        </li>
+      </ul>
+    </nav>
+  </div>
+{%- endif -%}

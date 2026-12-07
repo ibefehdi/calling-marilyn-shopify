@@ -1,0 +1,47 @@
+{%- doc -%}
+  Manually entered price for a Promo banner slide whose content is assembled from theme
+  blocks. It mirrors the product card price typography; the value is typed with its currency.
+
+  @example
+  {% comment %} listed in the _promo-banner-slide schema "blocks" array {% endcomment %}
+  { "type": "_promo-banner-price" }
+{%- enddoc -%}
+
+{%- if block.settings.price != blank or block.settings.label != blank -%}
+  <div class="block-promo-banner-price" {{ block.shopify_attributes }}>
+    <div class="promo-banner-price">
+      {%- if block.settings.label != blank -%}
+        <span class="promo-banner-price__label price-font price-font--from">{{ block.settings.label }}</span>
+      {%- endif -%}
+      {%- if block.settings.price != blank -%}
+        <span class="price-item price-item--regular price-font">{{ block.settings.price }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.promo-banner.blocks.price.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:sections.promo-banner.blocks.price.settings.label.label",
+      "default": "t:sections.promo-banner.blocks.price.settings.label.default"
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "t:sections.promo-banner.blocks.price.settings.price.label",
+      "default": "$25,00"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.promo-banner.blocks.price.name"
+    }
+  ]
+}
+{% endschema %}

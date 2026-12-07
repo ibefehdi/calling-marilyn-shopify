@@ -1,0 +1,106 @@
+{% render 'product-block-popup', block_obj: block, has_attributes: true %}
+
+{% schema %}
+{
+  "name": "t:sections.main-product.blocks.popup.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "popup_color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-product.blocks.popup.settings.header__open_button.content"
+    },
+    {
+      "type": "text",
+      "id": "popup_open_button_label",
+      "label": "t:sections.all.button.button_label.label",
+      "default": "t:sections.main-product.blocks.popup.settings.open_button_label.default"
+    },
+    {
+      "type": "select",
+      "id": "popup_open_button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.button.button_style.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.button.button_style.options__2.label"
+        },
+        {
+          "value": "tertiary",
+          "label": "t:sections.all.button.button_style.options__3.label"
+        }
+      ],
+      "default": "tertiary",
+      "label": "t:sections.all.button.button_style.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-product.blocks.popup.settings.header__popup_content.content"
+    },
+    {
+      "type": "text",
+      "id": "popup_heading",
+      "label": "t:sections.all.heading.label",
+      "default": "t:sections.main-product.blocks.popup.settings.heading.default"
+    },
+    {
+      "type": "select",
+      "id": "popup_heading_size",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_size.options__6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_size.options__5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__1.label"
+        }
+      ],
+      "default": "h5",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "richtext",
+      "id": "popup_content_text",
+      "label": "t:sections.main-product.blocks.popup.settings.text.label",
+      "default": "t:sections.main-product.blocks.popup.settings.text.default"
+    },
+    {
+      "type": "page",
+      "id": "popup_page_content",
+      "label": "t:sections.main-product.blocks.popup.settings.page.label",
+      "info": "t:sections.main-product.blocks.popup.settings.page.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main-product.blocks.popup.name",
+      "category": "t:blocks.categories.product"
+    }
+  ]
+}
+{% endschema %}

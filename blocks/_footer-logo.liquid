@@ -1,0 +1,49 @@
+<div class="footer-logo" {{ block.shopify_attributes }}>
+  <a href="{{ routes.root_url }}" class="focus-inset">
+    {%- if block.settings.logo != blank -%}
+      {%- liquid
+        assign logo_alt = block.settings.logo.alt | default: shop.name
+        assign logo_width = block.settings.logo_width
+        assign logo_width_2x = logo_width | times: 2 | at_most: 5760
+      -%}
+      {%- capture srcset -%}{{ block.settings.logo | image_url: width: logo_width }}, {{ block.settings.logo | image_url: width: logo_width_2x }} 2x{%- endcapture -%}
+      {{
+        block.settings.logo
+        | image_url: width: logo_width
+        | image_tag: class: 'footer-logo__image', srcset: srcset, alt: logo_alt, loading: 'lazy'
+      }}
+    {%- else -%}
+      <p class="menu-font">{{- shop.name -}}</p>
+    {%- endif -%}
+  </a>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.footer.blocks.logo.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:sections.footer.blocks.logo.settings.logo.label"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 16,
+      "max": 400,
+      "step": 4,
+      "default": 100,
+      "unit": "px",
+      "label": "t:sections.footer.blocks.logo.settings.logo_width.label",
+      "visible_if": "{{ block.settings.logo != blank }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.footer.blocks.logo.name"
+    }
+  ]
+}
+{% endschema %}

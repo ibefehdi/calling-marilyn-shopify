@@ -1,0 +1,47 @@
+{%- doc -%}
+  One contact detail of the Contact information block: a static Subheading over a static Inline text.
+
+  @example
+  {% comment %} listed in the "blocks" array of blocks/_contact-form-information.liquid {% endcomment %}
+  { "type": "_contact-form-information-item" }
+{%- enddoc -%}
+
+<div class="contact-form-information__item" {{ block.shopify_attributes }}>
+  {% content_for 'block', type: 'subheading', id: 'contact-form-information-subheading' %}
+  {% content_for 'block', type: 'inline-text', id: 'contact-form-information-text' %}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.contact-form.blocks.information_item.name",
+  "tag": null,
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:sections.contact-form.blocks.information_item.name",
+      "blocks": [
+        {
+          "type": "subheading",
+          "static": true,
+          "id": "contact-form-information-subheading",
+          "settings": {
+            "text": "t:sections.contact-form.blocks.information_item.subheading_email",
+            "text_color": "primary"
+          }
+        },
+        {
+          "type": "inline-text",
+          "static": true,
+          "id": "contact-form-information-text",
+          "settings": {
+            "text": "t:sections.contact-form.blocks.information_item.text_default",
+            "text_type": "body",
+            "text_size": "base",
+            "text_color": "secondary"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

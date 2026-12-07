@@ -1,0 +1,269 @@
+{% doc %}
+  Renders the product card media (featured image, optional second image, placeholder), or a
+  slider over every product media with arrows revealed on card hover. The arrows render as
+  a sibling of the media box.
+
+  @param {object} [product_resource] - Product Liquid object (blank renders the placeholder state)
+  @param {string} [media_ratio] - Product image aspect ratio (landscape, portrait, square). Default: square.
+  @param {string} [media_fit] - Product image fit (contain, cover). Default: cover.
+  @param {string} [media_hover_effect] - Product image hover effect (none, zoom_in, show_second_image). Default: zoom_in.
+  @param {string} [media_type] - Media type (standard, slider). Default: standard.
+  @param {number} [columns] - The number of columns to display. Default: 1.
+  @param {number} [columns_mobile] - The number of columns on mobile. Default: 1.
+  @param {number} [product_number] - The number of the product in forloop.
+  @param {string} [uid] - Unique id prefix for the placeholder artwork. Pass it whenever the card can render inside a hidden container.
+  @param {string} [block_attributes] - block.shopify_attributes.
+  @param {boolean} [pointer_only_link] - The media link duplicates a title link that is the Tab stop: keep it out of the Tab order and the accessibility tree.
+
+  @example
+  {% render 'product-card-media', product_resource: product %}
+{% enddoc %}
+
+{% liquid
+  assign media_hover_effect = media_hover_effect | default: 'zoom_in'
+  assign media_fit = media_fit | default: 'cover'
+
+  case media_ratio
+    when 'landscape'
+      assign padding_bottom = '75%'
+      assign settings_aspect_ratio = 1.33
+    when 'portrait'
+      assign padding_bottom = '133.33%'
+      assign settings_aspect_ratio = 0.75
+    when 'square'
+      assign padding_bottom = '100%'
+      assign settings_aspect_ratio = 1
+    else
+      assign padding_bottom = '100%'
+      assign settings_aspect_ratio = 1
+  endcase
+
+  assign columns_number = columns | default: 1
+  assign columns_mobile_number = columns_mobile | default: 1 | plus: 0
+  assign product_number = product_number | default: 1
+  # the first card must get the first placeholder, so the cycle starts at index 0
+  assign placeholder_number = product_number | minus: 1 | modulo: 4 | plus: 1
+
+  # the slides own the hover, so the image hover effects stay off for the whole slider card
+  assign has_slider = false
+  if media_type == 'slider'
+    assign media_hover_effect = 'none'
+    if product_resource == blank or product_resource.media.size > 1
+      assign has_slider = true
+    endif
+  endif
+%}
+
+{%- capture media_style -%}object-fit: {{ media_fit }};{%- endcapture -%}
+
+{%- capture media_link -%}
+  {%- if product_resource.url != blank -%}
+    <a
+      class="product-card__media-link focus-inset-overlay"
+      href="{{ product_resource.url }}"
+      {% if pointer_only_link %}
+        tabindex="-1"
+        aria-hidden="true"
+      {% else %}
+        aria-label="{{- product_resource.title | escape -}}"
+      {% endif %}
+    >
+      <span class="visually-hidden">{{ product_resource.title | escape }}</span>
+    </a>
+  {%- endif -%}
+{%- endcapture -%}
+
+<div
+  class="product-card__media product-card__media--hover-{{ media_hover_effect }}{% if product_resource.featured_media == blank %} product-card__media--placeholder{% endif %}"
+  style="--padding-bottom: {{ padding_bottom }};"
+  {% if block_attributes != blank %}
+    {{ block_attributes }}
+  {% endif %}
+>
+  {%- if has_slider -%}
+    {% comment %} The link sits inside the slider, so a swipe that starts on it still drives the slides. {% endcomment %}
+    <div class="product-card__slider swiper">
+      <div class="swiper-wrapper">
+        {%- if product_resource != blank -%}
+          {%- for media in product_resource.media -%}
+            {%- assign slide_image = media.preview_image -%}
+            {%- if slide_image == blank -%}
+              {%- continue -%}
+            {%- endif -%}
+
+            {% liquid
+              assign calc_ratio = 1
+              if media_fit == 'cover' and slide_image.aspect_ratio > settings_aspect_ratio
+                assign calc_ratio = slide_image.aspect_ratio | divided_by: settings_aspect_ratio | round: 2
+              endif
+
+              assign media_alt = product_resource.title
+              if media.alt != blank
+                assign media_alt = media.alt
+              endif
+            %}
+
+            {% # white-space: normal %}
+            {%- capture media_sizes -%}
+              {%- if columns_number == 4 -%}
+                (min-width: 1200px) calc({{ calc_ratio }} * (100vw - 40px) / 4),
+              {%- endif -%}
+              {%- if columns_number >= 3 -%}
+                (min-width: 990px) calc({{ calc_ratio }} * (100vw - 40px) / 3),
+              {%- endif -%}
+              {%- if columns_number >= 2 -%}
+                (min-width: 576px) calc({{ calc_ratio }} * (100vw - 40px) / 2),
+              {%- endif -%}
+              {%- if columns_mobile_number == 2 -%}
+                calc({{ calc_ratio }} * (100vw - 40px) / 2)
+              {%- else -%}
+                calc({{ calc_ratio }} * (100vw - 40px))
+              {%- endif -%}
+            {%- endcapture -%}
+
+            <div class="swiper-slide" data-media-id="{{ media.id }}">
+              {{
+                slide_image
+                | image_url: width: slide_image.width
+                | image_tag:
+                  loading: 'lazy',
+                  class: 'product-card__media-item',
+                  widths: '360, 540, 720, 990, 1200, 1600, 2000, 2400, 2800, 3200',
+                  sizes: media_sizes,
+                  style: media_style,
+                  alt: media_alt
+              }}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (0..2) -%}
+            {%- liquid
+              assign slide_placeholder_number = placeholder_number | minus: 1 | plus: i | modulo: 4 | plus: 1
+              assign placeholder_name = 'product-apparel-' | append: slide_placeholder_number
+              assign slide_uid = uid | append: '-' | append: forloop.index
+            -%}
+            <div class="swiper-slide">
+              {% render 'placeholder-svg',
+                name: placeholder_name,
+                uid: slide_uid,
+                class: 'placeholder-svg product-card__media-item'
+              %}
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      {{ media_link }}
+    </div>
+  {%- elsif product_resource.featured_media != blank -%}
+    {% liquid
+      assign calc_ratio = 1
+      if media_fit == 'cover' and product_resource.featured_media.aspect_ratio > settings_aspect_ratio
+        assign calc_ratio = product_resource.featured_media.aspect_ratio | divided_by: settings_aspect_ratio | round: 2
+      endif
+
+      assign media_alt = product_resource.title
+      if product_resource.featured_media.alt != blank
+        assign media_alt = product_resource.featured_media.alt
+      endif
+    %}
+
+    {% # white-space: normal %}
+    {%- capture media_sizes -%}
+      {%- if columns_number == 4 -%}
+        (min-width: 1200px) calc({{ calc_ratio }} * (100vw - 40px) / 4),
+      {%- endif -%}
+      {%- if columns_number >= 3 -%}
+        (min-width: 990px) calc({{ calc_ratio }} * (100vw - 40px) / 3),
+      {%- endif -%}
+      {%- if columns_number >= 2 -%}
+        (min-width: 576px) calc({{ calc_ratio }} * (100vw - 40px) / 2),
+      {%- endif -%}
+      {%- if columns_mobile_number == 2 -%}
+        calc({{ calc_ratio }} * (100vw - 40px) / 2)
+      {%- else -%}
+        calc({{ calc_ratio }} * (100vw - 40px))
+      {%- endif -%}
+    {%- endcapture -%}
+
+    {{
+      product_resource.featured_media
+      | image_url: width: product_resource.featured_media.width
+      | image_tag:
+        loading: 'lazy',
+        class: 'product-card__media-item',
+        widths: '360, 540, 720, 990, 1200, 1600, 2000, 2400, 2800, 3200',
+        sizes: media_sizes,
+        style: media_style,
+        alt: media_alt
+    }}
+
+    {%- if media_hover_effect == 'show_second_image' -%}
+      {%- assign secondary_image = product_resource.media[1].preview_image -%}
+
+      {%- if secondary_image != blank -%}
+        {% liquid
+          assign calc_ratio_2 = 1
+          if media_fit == 'cover' and secondary_image.aspect_ratio > settings_aspect_ratio
+            assign calc_ratio_2 = secondary_image.aspect_ratio | divided_by: settings_aspect_ratio | round: 2
+          endif
+
+          # the hover image repeats the product the first image already names
+          assign media_alt_2 = ''
+          if secondary_image.alt != blank
+            assign media_alt_2 = secondary_image.alt
+          endif
+        %}
+        {% # white-space: normal %}
+        {%- capture media_sizes_2 -%}
+          {%- if columns_number == 4 -%}
+            (min-width: 1200px) calc({{ calc_ratio_2 }} * (100vw - 40px) / 4),
+          {%- endif -%}
+          {%- if columns_number >= 3 -%}
+            (min-width: 990px) calc({{ calc_ratio_2 }} * (100vw - 40px) / 3),
+          {%- endif -%}
+          {%- if columns_number >= 2 -%}
+            (min-width: 576px) calc({{ calc_ratio_2 }} * (100vw - 40px) / 2),
+          {%- endif -%}
+          {%- if columns_mobile_number == 2 -%}
+            calc({{ calc_ratio_2 }} * (100vw - 40px) / 2)
+          {%- else -%}
+            calc({{ calc_ratio_2 }} * (100vw - 40px))
+          {%- endif -%}
+        {%- endcapture -%}
+        {{
+          secondary_image
+          | image_url: width: secondary_image.width
+          | image_tag:
+            loading: 'lazy',
+            class: 'product-card__media-item product-card__media-item--second',
+            widths: '360, 540, 720, 990, 1200, 1600, 2000, 2400, 2800, 3200',
+            sizes: media_sizes_2,
+            style: media_style,
+            alt: media_alt_2
+        }}
+      {%- endif -%}
+    {%- endif -%}
+  {%- elsif product_resource != blank -%}
+    {{ 'image' | placeholder_svg_tag: 'placeholder-svg product-card__media-item' }}
+  {%- else -%}
+    {%- liquid
+      assign placeholder_name = 'product-apparel-' | append: placeholder_number
+    -%}
+    {% render 'placeholder-svg', name: placeholder_name, uid: uid, class: 'placeholder-svg product-card__media-item' %}
+  {%- endif -%}
+
+  {%- unless has_slider -%}
+    {{ media_link }}
+  {%- endunless -%}
+</div>
+
+{% comment %}
+  Outside the media box, so the overlay card layout can place the arrows above its content.
+  The arrows sit on the image, so they take the image buttons scheme.
+{% endcomment %}
+{%- if has_slider -%}
+  <div class="product-card__slider-nav{% if settings.card_image_buttons_color_scheme != blank %} color-{{ settings.card_image_buttons_color_scheme.id }}{% endif %} no-js-hidden">
+    {% render 'slider-buttons', modifier: 'slider-nav-button--card' %}
+  </div>
+{%- endif -%}

@@ -1,0 +1,30 @@
+{% assign organization_logo = section.settings.logo | default: shop.brand.logo %}
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    {% if organization_logo -%}
+      "logo": {{ organization_logo | image_url: organization_logo.width | prepend: "https:" | json }},
+    {%- endif %}
+    {%- if shop.brand.short_description != blank -%}
+      "description": {{ shop.brand.short_description | json }},
+    {%- endif -%}
+    {%- if shop.brand.slogan != blank -%}
+      "slogan": {{ shop.brand.slogan | json }},
+    {%- endif -%}
+    "sameAs": [
+      {{ settings.social_instagram_link | default: shop.brand.metafields.social_links.instagram.value | default: '' | json }},
+      {{ settings.social_facebook_link | default: shop.brand.metafields.social_links.facebook.value | default: '' | json }},
+      {{ settings.social_twitter_link | default: shop.brand.metafields.social_links.twitter.value | default: '' | json }},
+      {{ settings.social_pinterest_link | default: shop.brand.metafields.social_links.pinterest.value | default: '' | json }},
+      {{ settings.social_tiktok_link | default: shop.brand.metafields.social_links.tiktok.value | default: '' | json }},
+      {{ settings.social_tumblr_link | default: shop.brand.metafields.social_links.tumblr.value | default: '' | json }},
+      {{ settings.social_snapchat_link | default: shop.brand.metafields.social_links.snapchat.value | default: '' | json }},
+      {{ settings.social_youtube_link | default: shop.brand.metafields.social_links.youtube.value | default: '' | json }},
+      {{ settings.social_vimeo_link | default: shop.brand.metafields.social_links.vimeo.value | default: '' | json }}
+    ],
+    "url": {{ shop.url | append: page.url | json }}
+  }
+</script>

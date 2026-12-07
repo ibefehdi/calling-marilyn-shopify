@@ -1,273 +1,265 @@
-<script
-  src="{{ 'results-list.js' | asset_url }}"
-  type="module"
-  fetchpriority="low"
-></script>
+{% comment %}
+  Main section styles load in <head> of theme.liquid via _template-styles.liquid
+{% endcomment %}
 
-{% javascript %}
-  const url = new URL(window.location.href);
-  if (url.hash) {
-    document.addEventListener(
-      'DOMContentLoaded',
-      () => {
-        const card = document.getElementById(url.hash.slice(1));
-        if (card) {
-          card.scrollIntoView({ behavior: 'instant' });
-        }
-      },
-      { once: true }
-    );
-  }
-{% endjavascript %}
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
 
-{% comment %} We always render this full-width, as the child blocks have width: page/full settings {% endcomment %}
-{% liquid
-  if section.settings.background_color != blank
-    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
-  endif
-%}
+{%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+  {{ 'component-facets.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'theme-modal.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
 
-{% render 'collection-wrapper-styles' %}
+{%- if settings.pagination_type != 'standard' -%}
+  <script src="{{ 'load-more.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
 
-<div
-  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
-></div>
-{% # theme-check-disable-next-line UnknownFilter %}
-<collection-component view-event-payload="{{ collection | standard_event_data: 'view' | escape }}">
-  <results-list
-    class="section product-grid-container{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
-    style="--padding-block-start: {{ section.settings.padding-block-start }}px; --padding-block-end: {{ section.settings.padding-block-end }}px;"
-    section-id="{{ section.id }}"
-    infinite-scroll="{{ section.settings.enable_infinite_scroll }}"
-  >
-    {% render 'skip-to-content-link', href: '#ResultsList', text: 'accessibility.skip_to_results_list' %}
+{%- style -%}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+{% content_for 'block', type: '_collection-hero', id: 'collection-hero', closest.collection: collection %}
+
+<div class="main-collection">
+  <div class="main-collection__wrapper container">
+    {%- if collection.all_products_count > 0 -%}
+      {% render 'facets', results: collection, section_obj: section %}
+    {%- endif -%}
 
     <div
-      class="collection-wrapper grid gap-style{% if section.settings.product_grid_width == 'full-width' %} collection-wrapper--grid-full-width{% endif %}"
+      id="ProductGridContainer"
+      class="main-collection__inner{% if collection.all_products_count > 0 and section.settings.enable_filtering and section.settings.desktop_filter_type == 'standard' %} main-collection__inner--with-standard-filters{% endif %}"
     >
-      {% content_for 'block',
-        type: 'filters',
-        id: 'filters',
-        results: collection,
-        results_size: collection.products_count
-      %}
+      {%- paginate collection.products by section.settings.products_per_page -%}
+        {%- if collection.products.size == 0 -%}
+          <div
+            id="product-grid"
+            data-id="{{ section.id }}"
+            class="collection collection--empty"
+          >
+            <div class="loading-overlay no-js-hidden">
+              <div class="loading-overlay__spinner">
+                {% render 'icon-loading' %}
+              </div>
+            </div>
 
-      {% assign products_per_page = 24 %}
+            <div class="title-wrapper">
+              <h2 class="h4">
+                {%- if collection.all_products_count == 0 -%}
+                  {{- 'templates.collection.empty_text' | t -}}
+                {%- else -%}
+                  {{- 'templates.collection.empty_results' | t -}}
+                  <br>
+                  {{-
+                    'templates.collection.results_use_fewer_filters_html'
+                    | t: link: collection.url, class: 'underlined-link'
+                  -}}
+                {%- endif -%}
+              </h2>
+            </div>
+          </div>
+        {%- else -%}
+          <div class="collection">
+            <div class="loading-overlay no-js-hidden">
+              <div class="loading-overlay__spinner">
+                {% render 'icon-loading' %}
+              </div>
+            </div>
 
-      {% if section.settings.enable_infinite_scroll == false %}
-        {% assign products_per_page = section.settings.products_per_page %}
-      {% endif %}
-
-      {% paginate collection.products by products_per_page %}
-        {% capture children %}
-          {% for product in collection.products %}
-            <li
-              id="{{ section.id }}-{{ product.id }}"
-              class="product-grid__item product-grid__item--{{ forloop.index0 }}"
-              data-page="{{ paginate.current_page }}"
-              data-product-id="{{ product.id }}"
-              ref="cards[]"
+            <ul
+              id="product-grid"
+              data-id="{{ section.id }}"
+              class="main-collection__list main-collection__list--{{ section.settings.cards_per_row }}-items load-more-grid list-unstyled"
             >
-              {% content_for 'block',
-                type: '_product-card',
-                id: 'product-card',
-                closest.product: product,
-                product_view_context: 'collection'
-              %}
-            </li>
-          {% endfor %}
-        {% endcapture %}
+              {%- for product in collection.products -%}
+                <li class="collection-product-card">
+                  {% content_for 'block',
+                    type: '_product-card',
+                    id: 'collection-product-card',
+                    closest.product: product,
+                    products_per_row: section.settings.cards_per_row,
+                    products_per_row_mobile: 1
+                  %}
+                </li>
+              {%- endfor -%}
+            </ul>
 
-        {% render 'product-grid',
-          section: section,
-          children: children,
-          products: collection.products,
-          paginate: paginate,
-          enable_infinite_scroll: section.settings.enable_infinite_scroll
-        %}
-      {% endpaginate %}
+            {%- if paginate.pages > 1 -%}
+              {%- if settings.pagination_type == 'load_more' -%}
+                {% render 'load-more',
+                  next_url: paginate.next.url,
+                  count_pages: paginate.pages,
+                  current_page: paginate.current_page,
+                  total_items: paginate.items,
+                  item_count: collection.products.size,
+                  item_type: 'product'
+                %}
+                <div class="js-hidden">
+                  {% render 'pagination', paginate: paginate %}
+                </div>
+              {%- elsif settings.pagination_type == 'infinite_scroll' -%}
+                {% render 'infinite-scroll',
+                  next_url: paginate.next.url,
+                  count_pages: paginate.pages,
+                  current_page: paginate.current_page
+                %}
+                <div class="js-hidden">
+                  {% render 'pagination', paginate: paginate %}
+                </div>
+              {% else %}
+                {% render 'pagination', paginate: paginate %}
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endpaginate -%}
     </div>
-  </results-list>
-</collection-component>
+  </div>
+</div>
 
 {% schema %}
 {
-  "name": "t:names.collection_container",
-  "enabled_on": {
-    "templates": ["collection"]
-  },
+  "name": "t:sections.main-collection.name",
+  "tag": "section",
+  "limit": 1,
+  "class": "collection-section",
   "settings": [
-    {
-      "type": "select",
-      "id": "layout_type",
-      "label": "t:settings.type",
-      "options": [
-        {
-          "value": "grid",
-          "label": "t:options.grid"
-        },
-        {
-          "value": "organic",
-          "label": "t:options.editorial"
-        }
-      ],
-      "default": "grid"
-    },
-    {
-      "type": "select",
-      "id": "product_card_size",
-      "label": "t:settings.card_size",
-      "options": [
-        {
-          "value": "small",
-          "label": "t:options.small"
-        },
-        {
-          "value": "medium",
-          "label": "t:options.medium"
-        },
-        {
-          "value": "large",
-          "label": "t:options.large"
-        },
-        {
-          "value": "extra-large",
-          "label": "t:options.extra_large"
-        }
-      ],
-      "default": "medium",
-      "visible_if": "{{ section.settings.layout_type == 'grid' }}"
-    },
-    {
-      "type": "select",
-      "id": "mobile_product_card_size",
-      "label": "t:settings.mobile_card_size",
-      "options": [
-        {
-          "value": "small",
-          "label": "t:options.small"
-        },
-        {
-          "value": "large",
-          "label": "t:options.large"
-        }
-      ],
-      "default": "small"
-    },
-    {
-      "type": "checkbox",
-      "id": "enable_infinite_scroll",
-      "label": "t:settings.auto_load_products",
-      "default": true
-    },
     {
       "type": "range",
       "id": "products_per_page",
-      "label": "t:settings.products_per_page",
-      "min": 8,
-      "max": 36,
-      "step": 4,
-      "default": 24,
-      "visible_if": "{{ section.settings.enable_infinite_scroll == false }}"
+      "min": 2,
+      "max": 50,
+      "step": 1,
+      "default": 12,
+      "label": "t:sections.main-collection.settings.products_per_page.label"
+    },
+    {
+      "type": "range",
+      "id": "cards_per_row",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3,
+      "label": "t:sections.all.cards_per_row.label"
     },
     {
       "type": "header",
-      "content": "t:content.layout"
-    },
-    {
-      "type": "select",
-      "id": "product_grid_width",
-      "label": "t:settings.width",
-      "options": [
-        {
-          "value": "centered",
-          "label": "t:options.page"
-        },
-        {
-          "value": "full-width",
-          "label": "t:options.full"
-        }
-      ],
-      "default": "centered"
+      "content": "t:sections.main-collection.settings.header__filters.content"
     },
     {
       "type": "checkbox",
-      "id": "full_width_on_mobile",
-      "label": "t:settings.full_width_on_mobile",
+      "id": "enable_filtering",
       "default": true,
-      "visible_if": "{{ section.settings.product_grid_width != 'full-width' }}"
+      "label": "t:sections.main-collection.settings.enable_filtering.label",
+      "info": "t:sections.main-collection.settings.enable_filtering.info"
     },
     {
-      "type": "range",
-      "id": "columns_gap_horizontal",
-      "label": "t:settings.horizontal_gap",
-      "min": 0,
-      "max": 50,
-      "step": 1,
-      "unit": "px",
-      "default": 16
+      "type": "select",
+      "id": "desktop_filter_type",
+      "options": [
+        {
+          "value": "standard",
+          "label": "t:sections.main-collection.settings.desktop_filter_type.options__1.label"
+        },
+        {
+          "value": "drawer",
+          "label": "t:sections.main-collection.settings.desktop_filter_type.options__2.label"
+        }
+      ],
+      "default": "drawer",
+      "label": "t:sections.main-collection.settings.desktop_filter_type.label",
+      "info": "t:sections.main-collection.settings.desktop_filter_type.info",
+      "visible_if": "{{ section.settings.enable_filtering }}"
     },
     {
-      "type": "range",
-      "id": "columns_gap_vertical",
-      "label": "t:settings.vertical_gap",
-      "min": 0,
-      "max": 50,
-      "step": 1,
-      "unit": "px",
-      "default": 16
+      "type": "checkbox",
+      "id": "enable_default_open",
+      "default": false,
+      "label": "t:sections.main-collection.settings.enable_default_open.label",
+      "visible_if": "{{ section.settings.enable_filtering }}"
     },
     {
-      "type": "range",
-      "id": "padding-inline-start",
-      "label": "t:settings.left_padding",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "type": "textarea",
+      "id": "button_style_filters",
+      "default": "t:sections.main-collection.settings.button_style_filters.default",
+      "label": "t:sections.main-collection.settings.button_style_filters.label",
+      "info": "t:sections.main-collection.settings.button_style_filters.info",
+      "visible_if": "{{ section.settings.enable_filtering }}"
     },
     {
-      "type": "range",
-      "id": "padding-inline-end",
-      "label": "t:settings.right_padding",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "t:sections.main-collection.settings.enable_sorting.label"
     },
     {
       "type": "header",
-      "content": "t:content.section_layout"
+      "content": "t:sections.all.section-margin.header.content"
     },
     {
-      "type": "color",
-      "id": "background_color",
-      "label": "t:settings.background_color",
-      "placeholder": "t:settings.default"
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label"
     },
     {
-      "type": "range",
-      "id": "padding-block-start",
-      "label": "t:settings.top_padding",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 8
-    },
-    {
-      "type": "range",
-      "id": "padding-block-end",
-      "label": "t:settings.bottom_padding",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 8
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "xl",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
     }
-  ],
-  "presets": []
+  ]
 }
 {% endschema %}

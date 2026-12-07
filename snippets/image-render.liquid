@@ -1,0 +1,63 @@
+{% doc %}
+  Renders a merchant image object, a theme-asset filename, or a placeholder SVG — whichever is provided.
+
+  @param {object} [image] - A merchant image object (settings/resource). Rendered with srcset.
+  @param {string} [asset] - A theme-asset filename. Rendered as a literal <img> (no srcset — a theme asset cannot be resized on the CDN).
+  @param {string} [placeholder] - placeholder_svg_tag name when neither image nor asset is set. Default: 'image'.
+  @param {string} [uid] - Unique id prefix for the placeholder artwork. Pass it whenever the media can render inside a hidden container.
+  @param {string} [class] - CSS classes applied to the <img>/placeholder.
+  @param {string} [alt] - Alt text.
+  @param {string} [sizes] - sizes attribute. Default: '100vw'.
+  @param {string} [widths] - srcset widths for a merchant image. Default: '360, 540, 720, 990, 1200, 1600, 2000, 2400, 2800, 3200'.
+  @param {string} [loading] - loading attribute. Default: 'lazy'.
+  @param {string} [fetchpriority] - fetchpriority attribute. Default: 'auto'.
+  @param {number} [width] - Intrinsic width, for the `asset` path only (Liquid cannot read it from a theme asset).
+  @param {number} [height] - Intrinsic height, for the `asset` path only.
+
+  @example
+  {% render 'image-render', image: section.settings.image, placeholder: 'hero-apparel-1', class: 'hero__media-image', sizes: '100vw' %}
+{% enddoc %}
+{%- liquid
+  assign ph = placeholder | default: 'image'
+  assign cls = class | default: ''
+  assign sz = sizes | default: '100vw'
+  assign ld = loading | default: 'lazy'
+  assign fp = fetchpriority | default: 'auto'
+  assign w = widths | default: '360, 540, 720, 990, 1200, 1600, 2000, 2400, 2800, 3200'
+  assign alt = alt | default: image.alt
+-%}
+{%- if image != blank -%}
+  {{
+    image
+    | image_url: width: image.width
+    | image_tag: loading: ld, fetchpriority: fp, class: cls, widths: w, sizes: sz, alt: alt
+  }}
+{%- elsif asset != blank -%}
+  {%- comment -%}
+    `asset_url | image_tag` is not supported — asset_url returns a plain string and image_tag
+    needs the metadata image_url produces, so a theme asset is authored as a literal <img>.
+    Liquid cannot read a theme asset's intrinsic size, so width/height come from the caller.
+  {%- endcomment -%}
+  {% # theme-check-disable ImgWidthAndHeight %}
+  <img
+    src="{{ asset | asset_url }}"
+    alt="{{ alt | escape }}"
+    class="{{ cls }}"
+    {% if width != blank %}
+      width="{{ width }}"
+    {% endif %}
+    {% if height != blank %}
+      height="{{ height }}"
+    {% endif %}
+    loading="{{ ld }}"
+    fetchpriority="{{ fp }}"
+  >
+  {% # theme-check-enable ImgWidthAndHeight %}
+{%- else -%}
+  {%- assign phcls = 'placeholder-svg ' | append: cls -%}
+  {%- if uid != blank -%}
+    {% render 'placeholder-svg', name: ph, uid: uid, class: phcls %}
+  {%- else -%}
+    {{ ph | placeholder_svg_tag: phcls }}
+  {%- endif -%}
+{%- endif -%}

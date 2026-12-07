@@ -1,194 +1,216 @@
 {%- doc -%}
-  @param {string} [product_view_context] - Context value passed through to the card snippet.
+  Static block for product cards. The badge and media render as static child blocks,
+  the card info (vendor, title, price, features, basic blocks) as dynamic child blocks.
+
+  @param {number} [product_number] - Number of the product in forloop (Used for unique input IDs when needed, such as when the same products repeat across different tabs within a section)
+  @param {number} [products_per_row] - Number of products per row (used to calc optimal image size)
+  @param {number} [products_per_row_mobile] - Number of products per row on mobile
+
+  @example
+  {% content_for 'block', type: '_product-card', id: 'collection-product-card' %}
 {%- enddoc -%}
 
 {% liquid
-  assign product = closest.product
+  # these variables pass from parent section:
+  assign product_resource = closest.product
+  assign product_number = product_number | default: 1
+  assign products_per_row = products_per_row | default: 4
+  assign products_per_row_mobile = products_per_row_mobile | default: 1
+
+  # the same static block id repeats across the product loop, so the artwork uid also carries the product number
+  assign card_uid = block.id | append: '-' | append: product_number
 -%}
 
-{% capture children %}
-  {% content_for 'blocks', closest.product: product %}
-{% endcapture %}
+{%- capture badges_html -%}
+  {% content_for 'block', type: '_product-card-badge', id: 'product-card-badge', product_number: product_number %}
+{%- endcapture -%}
 
-{% render 'product-card', children: children, product: product, product_view_context: product_view_context %}
-{% render 'quantity-selector-styles' %}
-{% render 'buy-buttons-styles' %}
-{% render 'gift-card-recipient-form-styles' %}
-{% render 'quick-add-styles' %}
-{% render 'quick-add-modal-styles' %}
-{% render 'swatch-styles' %}
-{% render 'variant-picker-styles' %}
-{% render 'product-badges-styles' %}
+{%- capture media_html -%}
+  {% content_for 'block',
+    type: '_product-card-media',
+    id: 'product-card-media',
+    product_number: product_number,
+    products_per_row: products_per_row,
+    products_per_row_mobile: products_per_row_mobile
+  %}
+{%- endcapture -%}
+
+{% comment %} The fallback title and price render when the card has no info blocks. {% endcomment %}
+{% if block.blocks.size > 0 %}
+  {% capture info_blocks_html %}
+    {%- content_for 'blocks' -%}
+  {% endcapture %}
+{% endif %}
+
+{%- if product_resource != blank -%}
+  {% render 'product-card',
+    product_resource: product_resource,
+    section_obj: section,
+    layout: block.settings.layout,
+    color_scheme: block.settings.color_scheme,
+    content_alignment: block.settings.content_alignment,
+    quick_view: block.settings.show_quick_view,
+    quick_view_position: block.settings.quick_view_position,
+    quick_view_on_hover: block.settings.quick_view_on_hover,
+    quick_view_mobile: block.settings.quick_view_on_mobile,
+    show_color_swatches: block.settings.show_color_swatches,
+    color_swatches_on_hover: block.settings.color_swatches_on_hover,
+    media_html: media_html,
+    badges_html: badges_html,
+    info_blocks_html: info_blocks_html,
+    from_blocks: true,
+    product_number: product_number,
+    uid: card_uid,
+    columns: products_per_row,
+    columns_mobile: products_per_row_mobile,
+    block_attributes: block.shopify_attributes
+  %}
+{%- else -%}
+  {% render 'product-card-placeholder',
+    section_obj: section,
+    layout: block.settings.layout,
+    color_scheme: block.settings.color_scheme,
+    content_alignment: block.settings.content_alignment,
+    quick_view: block.settings.show_quick_view,
+    quick_view_position: block.settings.quick_view_position,
+    quick_view_on_hover: block.settings.quick_view_on_hover,
+    quick_view_mobile: block.settings.quick_view_on_mobile,
+    show_color_swatches: block.settings.show_color_swatches,
+    color_swatches_on_hover: block.settings.color_swatches_on_hover,
+    media_html: media_html,
+    badges_html: badges_html,
+    info_blocks_html: info_blocks_html,
+    from_blocks: true,
+    product_number: product_number,
+    uid: card_uid,
+    columns_mobile: products_per_row_mobile,
+    block_attributes: block.shopify_attributes
+  %}
+{%- endif -%}
 
 {% schema %}
 {
-  "name": "t:names.product_card",
+  "name": "t:blocks.product_card.name",
+  "tag": null,
   "blocks": [
     {
-      "type": "_product-card-group"
-    },
-    {
-      "type": "text"
-    },
-    {
-      "type": "image"
-    },
-    {
-      "type": "buy-buttons"
-    },
-    {
-      "type": "price"
-    },
-    {
-      "type": "review"
-    },
-    {
-      "type": "sku"
-    },
-    {
-      "type": "swatches"
-    },
-    {
-      "type": "_product-card-gallery"
-    },
-    {
-      "type": "product-title"
-    },
-    {
-      "type": "custom-liquid"
+      "type": "@theme"
     },
     {
       "type": "@app"
+    },
+    {
+      "type": "_product-card-vendor"
+    },
+    {
+      "type": "_product-card-title"
+    },
+    {
+      "type": "_product-card-description"
+    },
+    {
+      "type": "_product-card-price"
+    },
+    {
+      "type": "_product-card-feature"
+    },
+    {
+      "type": "_product-card-feature-group"
     }
   ],
-  "tag": null,
   "settings": [
     {
-      "type": "paragraph",
-      "content": "t:content.resource_reference_product_card"
-    },
-    {
-      "type": "range",
-      "id": "product_card_gap",
-      "label": "t:settings.vertical_gap",
-      "min": 0,
-      "max": 50,
-      "step": 1,
-      "unit": "px",
-      "default": 16
-    },
-    {
-      "type": "header",
-      "content": "t:content.appearance"
-    },
-    {
-      "type": "color",
-      "id": "background_color",
-      "label": "t:settings.background_color",
-      "placeholder": "t:settings.default"
-    },
-    {
-      "type": "header",
-      "content": "t:content.borders"
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-2",
+      "label": "t:sections.all.color_scheme.label"
     },
     {
       "type": "select",
-      "id": "border",
-      "label": "t:settings.style",
+      "id": "layout",
       "options": [
         {
-          "value": "none",
-          "label": "t:options.none"
+          "value": "standard",
+          "label": "t:blocks.product_card.settings.layout.options__1.label"
         },
         {
-          "value": "solid",
-          "label": "t:options.solid"
+          "value": "overlay",
+          "label": "t:blocks.product_card.settings.layout.options__2.label"
         }
       ],
-      "default": "none"
+      "default": "standard",
+      "label": "t:blocks.product_card.settings.layout.label"
     },
     {
-      "type": "range",
-      "id": "border_width",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "label": "t:settings.thickness",
-      "default": 1,
-      "visible_if": "{{ block.settings.border != 'none' }}"
-    },
-    {
-      "type": "range",
-      "id": "border_opacity",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "label": "t:settings.opacity",
-      "default": 100,
-      "visible_if": "{{ block.settings.border != 'none' }}"
-    },
-    {
-      "type": "color",
-      "id": "border_color",
-      "label": "t:settings.color",
-      "placeholder": "t:settings.default",
-      "visible_if": "{{ block.settings.border != 'none' }}"
-    },
-    {
-      "type": "range",
-      "id": "border_radius",
-      "label": "t:settings.border_radius",
-      "min": 0,
-      "max": 32,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "type": "text_alignment",
+      "id": "content_alignment",
+      "default": "left",
+      "label": "t:sections.all.content_alignment.label"
     },
     {
       "type": "header",
-      "content": "t:content.padding"
+      "content": "t:blocks.product_card.settings.header__swatches.content",
+      "visible_if": "{{ settings.enable_color_swatch == true and settings.card_color_swatches_mode != 'none' }}"
     },
     {
-      "type": "range",
-      "id": "padding-block-start",
-      "label": "t:settings.top",
-      "min": 0,
-      "max": 50,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "type": "checkbox",
+      "id": "show_color_swatches",
+      "default": true,
+      "label": "t:blocks.product_card.settings.show_color_swatches.label",
+      "info": "t:blocks.product_card.settings.show_color_swatches.info",
+      "visible_if": "{{ settings.enable_color_swatch == true and settings.card_color_swatches_mode != 'none' }}"
     },
     {
-      "type": "range",
-      "id": "padding-block-end",
-      "label": "t:settings.bottom",
-      "min": 0,
-      "max": 50,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "type": "checkbox",
+      "id": "color_swatches_on_hover",
+      "default": true,
+      "label": "t:blocks.product_card.settings.color_swatches_on_hover.label",
+      "info": "t:blocks.product_card.settings.color_swatches_on_hover.info",
+      "visible_if": "{{ settings.enable_color_swatch == true and settings.card_color_swatches_mode != 'none' and block.settings.show_color_swatches == true }}"
     },
     {
-      "type": "range",
-      "id": "padding-inline-start",
-      "label": "t:settings.left",
-      "min": 0,
-      "max": 50,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "type": "header",
+      "content": "t:settings_schema.product_card.settings.header__quickview.content"
     },
     {
-      "type": "range",
-      "id": "padding-inline-end",
-      "label": "t:settings.right",
-      "min": 0,
-      "max": 50,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "type": "checkbox",
+      "id": "show_quick_view",
+      "default": true,
+      "label": "t:sections.all.card.show_quick_view.label",
+      "info": "t:sections.all.card.show_quick_view.info",
+      "visible_if": "{{ settings.quickview_show == true }}"
+    },
+    {
+      "type": "select",
+      "id": "quick_view_position",
+      "options": [
+        {
+          "value": "info",
+          "label": "t:blocks.product_card.settings.quick_view_position.options__1.label"
+        },
+        {
+          "value": "image",
+          "label": "t:blocks.product_card.settings.quick_view_position.options__2.label"
+        }
+      ],
+      "default": "info",
+      "label": "t:blocks.product_card.settings.quick_view_position.label",
+      "visible_if": "{{ settings.quickview_show == true and block.settings.show_quick_view == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "quick_view_on_hover",
+      "default": true,
+      "label": "t:blocks.product_card.settings.quick_view_on_hover.label",
+      "info": "t:blocks.product_card.settings.quick_view_on_hover.info",
+      "visible_if": "{{ settings.quickview_show == true and block.settings.show_quick_view == true and block.settings.quick_view_position == 'image' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "quick_view_on_mobile",
+      "default": true,
+      "label": "t:settings_schema.product_card.settings.quickview_show_on_mobile.label",
+      "visible_if": "{{ settings.quickview_show == true and block.settings.show_quick_view == true }}"
     }
   ]
 }

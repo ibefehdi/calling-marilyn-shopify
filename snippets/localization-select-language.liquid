@@ -1,0 +1,80 @@
+{% doc %}
+  Renders the language select.
+
+  @param {string} unique_id - Unique ID for the localization form
+  @param {boolean} [show_label] - Whether to show the label
+  @param {boolean} [inside_form] - Rendered inside a shared localization form: picking an option only selects it, the form's submit button applies it
+
+  @example
+  {% render 'localization-select-language', unique_id: 'HeaderLanguage' %}
+{% enddoc %}
+
+{% liquid
+  assign form_id = unique_id | append: 'Form' | default: 'LocalizationLangForm'
+  assign list_id = unique_id | append: 'List' | default: 'LocalizationLangList'
+  assign label_id = unique_id | append: 'Label' | default: 'LocalizationLangLabel'
+%}
+
+<div class="localization-select localization-select--language">
+  {%- if show_label -%}
+    <div class="subheading-font" id="{{ label_id }}">
+      {{- 'general.localization.language_label' | t -}}
+    </div>
+  {%- endif -%}
+
+  <localization-form
+    class="no-js-hidden"
+    {% if inside_form %}
+      data-submit="manual"
+    {% endif %}
+  >
+    {%- capture select_content -%}
+      <button
+        type="button"
+        class="localization-select__button focus-inset"
+        aria-expanded="false"
+        aria-controls="{{ list_id }}"
+      >
+        <span class="body-base localization-select__value">
+          {{- localization.language.endonym_name | capitalize }}
+        </span>
+        {% render 'icon-chevron' -%}
+      </button>
+      <ul
+        id="{{ list_id }}"
+        class="localization-select__list list-unstyled has-vertical-scrollbar"
+        data-lenis-prevent
+        hidden
+      >
+        {%- for language in localization.available_languages -%}
+          <li class="localization-select__item" tabindex="-1">
+            <a
+              class="localization-select__link {% if language.iso_code == localization.language.iso_code %} localization-select__link--active{% endif %} focus-inset"
+              href="#"
+              hreflang="{{ language.iso_code }}"
+              lang="{{ language.iso_code }}"
+              {% if language.iso_code == localization.language.iso_code %}
+                aria-current="true"
+              {% endif %}
+              data-value="{{ language.iso_code }}"
+            >
+              <span class="body-base localization-select__label">
+                {{- language.endonym_name | capitalize -}}
+              </span>
+              {% render 'icon-check' %}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <input type="hidden" name="locale_code" value="{{ localization.language.iso_code }}">
+    {%- endcapture -%}
+
+    {%- if inside_form -%}
+      <div class="localization-select__form">{{ select_content }}</div>
+    {%- else -%}
+      {%- form 'localization', id: form_id, class: 'localization-select__form' -%}
+        {{ select_content }}
+      {%- endform -%}
+    {%- endif -%}
+  </localization-form>
+</div>

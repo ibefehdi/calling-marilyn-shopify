@@ -1,0 +1,23 @@
+{%- if shop.features.follow_on_shop? -%}
+  <div class="footer-follow-on-shop" {{ block.shopify_attributes }}>
+    {{ shop | login_button: action: 'follow' }}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.footer.blocks.follow_on_shop.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.footer.blocks.follow_on_shop.settings.paragraph.content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.footer.blocks.follow_on_shop.name"
+    }
+  ]
+}
+{% endschema %}

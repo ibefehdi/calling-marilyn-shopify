@@ -1,0 +1,25 @@
+{% doc %}
+  Renders a link that covers a whole card or slide. Its accessible name comes from link-aria-label.
+
+  @param {object} overlay_link - The `url` setting value; nothing renders when it is blank
+  @param {boolean} [open_in_new_tab] - Opens the link in a new tab
+  @param {object} [block_obj] - Block whose shopify_attributes go on the link
+  @param {string} [link_title] - Text that names the link, e.g. the card heading; falls back to the linked resource title
+
+  @example
+  {% render 'overlay-link', overlay_link: block.settings.overlay_link, open_in_new_tab: block.settings.open_in_new_tab, block_obj: block %}
+{% enddoc %}
+
+{%- if overlay_link != blank -%}
+  <a
+    class="block-overlay-link focus-inset-overlay"
+    href="{{ overlay_link }}"
+    aria-label="{% render 'link-aria-label', link: overlay_link, title: link_title %}"
+    {% if open_in_new_tab %}
+      target="_blank" rel="noopener noreferrer"
+    {% endif %}
+    {% if block_obj != blank %}
+      {{ block_obj.shopify_attributes }}
+    {% endif %}
+  ></a>
+{%- endif -%}

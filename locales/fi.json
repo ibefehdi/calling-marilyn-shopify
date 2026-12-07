@@ -1,345 +1,527 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
-  "blocks": {
-    "load_video": "Lataa video: {{ description }}",
-    "sold_out": "Loppuunmyyty",
-    "email_signup": {
-      "label": "Sähköposti",
-      "placeholder": "Sähköpostiosoite",
-      "success": "Kiitos tilauksesta!"
+  "general": {
+    "breadcrumbs": {
+      "home": "Etusivu",
+      "cart": "Ostoskori",
+      "shop": "Kauppa",
+      "collections": "Kokoelmat",
+      "search_results": "Hakutulokset"
     },
-    "filter": "Suodata",
-    "payment_methods": "Maksutavat",
-    "contact_form": {
-      "name": "Nimi",
-      "email": "Sähköpostiosoite",
-      "phone": "Puhelinnumero",
-      "comment": "Kommentti",
-      "post_success": "Kiitos yhteydenotostasi. Vastaamme sinulle mahdollisimman pian.",
-      "error_heading": "Muokkaa seuraavia:"
+    "password_page": {
+      "login_form_heading": "Siirry kauppaan salasanalla:",
+      "login_password_button": "Siirry salasanalla",
+      "login_form_password_placeholder": "Kaupan salasana",
+      "login_form_error": "Väärä salasana!",
+      "login_form_submit": "Siirry",
+      "admin_link_html": "Oletko kaupan omistaja? <a href=\"/admin\" class=\"{{ class }}\">Kirjaudu sisään tästä</a>",
+      "powered_by_shopify_html": "Tämän kaupan alustana toimii {{ shopify }}"
     },
-    "slider_label": "Liukusäädin"
-  },
-  "accessibility": {
-    "play_model": "Toista 3D-malli",
-    "play_video": "Toista video",
-    "unit_price": "Yksikköhinta",
-    "country_results_count": "{{ count }} tulosta",
-    "slideshow_pause": "Keskeytä diaesitys",
-    "slideshow_play": "Toista diaesitys",
-    "remove_item": "Poista {{ title}}",
-    "skip_to_text": "Ohita ja siirry sisältöön",
-    "skip_to_product_info": "Siirry tuotetietoihin",
-    "skip_to_results_list": "Siirry tulosluetteloon",
-    "new_window": "Avautuu uuteen ikkunaan.",
-    "slideshow_next": "Seuraava dia",
-    "slideshow_previous": "Edellinen dia",
-    "close_dialog": "Sulje valintaikkuna",
-    "reset_search": "Nollaa haku",
-    "search_results_count": "{{ count }} hakutulosta haulla {{ query }}",
-    "search_results_no_results": "Ei tuloksia haulla {{ query }}",
-    "filters": "Suodattimet",
-    "filter_count": {
-      "one": "{{ count }} suodatin käytössä",
-      "other": "{{ count }} suodatinta käytössä"
-    },
-    "account": "Tili",
-    "cart": "Ostoskori",
-    "cart_count": "Tuotteita ostoskorissa yhteensä",
-    "menu": "Valikko",
-    "country_region": "Maa/alue",
-    "slide_status": "Dia {{ index }}/{{ length }}",
-    "scroll_to": "Vieritä kohtaan {{ title }}",
-    "loading_product_recommendations": "Tuotesuositusten lataaminen",
-    "discount": "Käytä alennuskoodia",
-    "discount_menu": "Alennuskoodit",
-    "discount_applied": "Käytetty alennuskoodi: {{ code }}",
-    "inventory_status": "Varaston tila",
-    "pause_video": "Keskeytä video",
-    "find_country": "Etsi maa",
-    "localization_region_and_language": "Alue- ja kielivalitsin",
-    "decrease_quantity": "Pienennä määrää",
-    "increase_quantity": "Suurenna määrää",
-    "quantity": "Määrä",
-    "rating": "Tämän tuoteen tuotearvio on {{ rating }}/5",
-    "nested_product": "{{ product_title }} – {{ parent_title }}",
-    "remove": "Poista",
-    "view_pricing_info": "Näytä hinnoittelutiedot",
-    "slideshow": "Diaesitys",
-    "header_navigation_label": "Ensisijainen",
-    "home_logo_alt": "{{ store_name }} - Koti",
-    "active_filters": "AKtiiviset suodattimet:",
-    "product_details": "Tuotetiedot",
-    "show_product_details": "Näytä tuotteen {{ product_name }} tuotetiedot",
-    "featured_product": "Esittelyssä oleva tuote",
-    "search_suggestions_available": "Hakuehdotuksia saatavilla haulle {{ query }}",
-    "price_filter_low": "Halpa hinta",
-    "price_filter_high": "Kallis hinta",
-    "view_disclosure_information_for_product": "Näytä tuotteen {{ product_title }} ilmoitustiedot"
-  },
-  "actions": {
-    "add_to_cart": "Lisää ostoskoriin",
-    "clear_all": "Tyhjennä kaikki",
-    "remove": "Poista",
-    "view_in_your_space": "Tarkastele tilassasi",
-    "show_filters": "Suodata",
-    "clear": "Tyhjennä",
-    "continue_shopping": "Jatka ostoksia",
-    "log_in_html": "Onko sinulla tili? <a href=\"{{ link }}\">Kirjaudu sisään</a>, jotta voit maksaa kassalla nopeammin.",
-    "see_items": {
-      "one": "Näytä {{ count }} tuote",
-      "other": "Näytä {{ count }} tuotetta"
-    },
-    "view_all": "Näytä kaikki",
-    "add": "Lisää",
-    "choose": "Valitse",
-    "added": "Lisätty",
-    "show_less": "Näytä vähemmän",
-    "show_more": "Näytä lisää",
-    "close": "Sulje",
-    "more": "Lisää",
-    "reset": "Palauta",
-    "zoom": "Lähennä",
-    "close_dialog": "Sulje valintaikkuna",
-    "back": "Takaisin",
-    "log_in": "Kirjaudu sisään",
-    "log_out": "Kirjaudu ulos",
-    "remove_discount": "Poista alennus {{ code }}",
-    "enter_using_password": "Siirry sisään antamalla salasana",
-    "submit": "Lähetä",
-    "enter_password": "Anna salasana",
-    "view_store_information": "Näytä kaupan tiedot",
-    "apply": "Käytä",
-    "sign_in_options": "Muut kirjautumisvaihtoehdot",
-    "sign_up": "Rekisteröidy",
-    "open_image_in_full_screen": "Avaa kuva koko näytön tilassa",
-    "sort": "Lajittele",
-    "show_all_options": "Näytä kaikki vaihtoehdot",
-    "open": "Avaa",
-    "back_to": "Takaisin kohteeseen {{ title }}",
-    "zoom_media": "Lähennä mediasisältö: {{ index }}"
-  },
-  "content": {
-    "reviews": "arvostelua",
-    "language": "Kieli",
-    "localization_region_and_language": "Alue ja kieli",
-    "no_results_found": "Tuloksia ei löytynyt",
-    "cart_total": "Ostoskori yhteensä",
-    "your_cart_is_empty": "Ostoskorisi on tyhjä",
-    "product_image": "Tuotekuva",
-    "product_information": "Tuotetiedot",
-    "quantity": "Määrä",
-    "product_total": "Tuote yhteensä",
-    "cart_estimated_total": "Arvioitu kokonaishinta",
-    "seller_note": "Erityisohjeet",
-    "cart_subtotal": "Välisumma",
-    "discounts": "Alennukset",
-    "discount": "Alennus",
-    "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Sisältää tullit ja verot. Alennukset ja <a href=\"{{ link }}\">toimituskulut</a> lasketaan kassalla.",
-    "duties_and_taxes_included_shipping_at_checkout_without_policy": "Sisältää tullit ja verot. Alennukset ja toimituskulut lasketaan kassalla.",
-    "taxes_included_shipping_at_checkout_with_policy_html": "Sisältää verot. Alennukset ja <a href=\"{{ link }}\">toimituskulut</a> lasketaan kassalla.",
-    "taxes_included_shipping_at_checkout_without_policy": "Sisältää verot. Alennukset ja toimituskulut lasketaan kassalla.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "Sisältää tullit. Verot, alennukset ja <a href=\"{{ link }}\">toimituskulut</a> lasketaan kassalla.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Sisältää tullit. Verot, alennukset ja toimituskulut lasketaan kassalla.",
-    "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Verot, alennukset ja <a href=\"{{ link }}\">toimituskulut</a> lasketaan kassalla.",
-    "taxes_at_checkout_shipping_at_checkout_without_policy": "Verot, alennukset ja toimituskulut lasketaan kassalla.",
-    "checkout": "Maksa kassalla",
-    "cart_title": "Ostoskori",
-    "price": "Hinta",
-    "price_regular": "Normaalihinta",
-    "price_compare_at": "Vertailuhinta",
-    "price_sale": "Alennushinta",
-    "duties_and_taxes_included": "Sisältää tullit ja verot.",
-    "duties_included": "Sisältää tullit.",
-    "shipping_policy_html": "<a href=\"{{ link }}\">Toimituskulut</a> lasketaan kassalla.",
-    "taxes_included": "Sisältää verot.",
-    "product_badge_sold_out": "Loppuunmyyty",
-    "product_badge_sale": "Alennusmyynti",
-    "search_input_label": "Hae",
-    "search_input_placeholder": "Hae",
-    "search_results": "Hakutulokset",
-    "search_results_label": "Hakutulokset",
-    "search_results_no_results": "Ei tuloksia haulla {{ terms }}. Kokeile tehdä uusi haku.",
-    "search_results_resource_articles": "Blogipostaukset",
-    "search_results_resource_collections": "Kokoelmat",
-    "search_results_resource_pages": "Sivut",
-    "search_results_resource_products": "Tuotteet",
-    "search_results_resource_queries": "Hakuehdotukset",
-    "search_results_view_all": "Näytä kaikki",
-    "search_results_view_all_button": "Näytä kaikki",
-    "search_results_resource_products_count": {
-      "one": "{{ count }} tuote",
-      "other": "{{ count }} tuotetta"
-    },
-    "grid_view": {
-      "default_view": "Oletus",
-      "grid_fieldset": "Sarakeruudukko",
-      "single_item": "Yksittäinen",
-      "zoom_out": "Loitonna"
-    },
-    "unavailable": "Ei saatavilla",
-    "collection_placeholder": "Kokoelman nimi",
-    "product_card_placeholder": "Tuotteen nimi",
-    "recently_viewed_products": "Äskettäin katsottu",
-    "product_count": "Tuotemäärä",
-    "item_count": {
-      "one": "{{ count }} tuote",
-      "other": "{{ count }} tuotetta"
-    },
-    "errors": "Virheet",
-    "search": "Haku",
-    "search_results_no_results_check_spelling": "Ei tuloksia haulla {{ terms }}. Tarkista oikeinkirjoitus tai kokeile toista sanaa tai ilmaisua.",
-    "featured_products": "Esiteltävät tuotteet",
-    "price_from": "Alkaen {{ price }}",
-    "filters": "Suodattimet",
-    "no_products_found": "Tuotteita ei löytynyt.",
-    "price_filter_html": "Korkein hinta on {{ price }}",
-    "use_fewer_filters_html": "Käytä vähemmän suodattimia tai <a class=\"{{ class }}\" href=\"{{ link }}\">tyhjennä kaikki suodattimet</a>.",
-    "read_more": "Lue lisää...",
-    "blog_details_separator": "|",
-    "account_title": "Tili",
-    "account_title_personalized": "Hei {{ first_name }}!",
-    "account_orders": "Tilaukset",
-    "account_profile": "Profiili",
-    "discount_code": "Alennuskoodi",
-    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Sisältää tullit ja verot. Toimituskulut lasketaan kassalla.",
-    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts": "Sisältää tullit ja verot. Toimituskulut lasketaan kassalla.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "Sisältää tullit. Toimituskulut lasketaan kassalla.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "Sisältää tullit. Toimituskulut lasketaan kassalla.",
-    "pickup_available_at_html": "Noudettavissa sijainnista <b>{{ location }}</b>",
-    "pickup_available_in": "Noudettavissa klo {{ pickup_time }}",
-    "pickup_not_available": "Nouto ei ole tällä hetkellä mahdollista",
-    "pickup_ready_in": "{{ pickup_time }}",
-    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "Verot ja <a href=\"{{ link }}\">toimituskulut</a> lasketaan kassalla.",
-    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "Verot ja toimituskulut lasketaan kassalla.",
-    "taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Sisältää verot. Toimituskulut lasketaan kassalla.",
-    "taxes_included_shipping_at_checkout_without_policy_without_discounts": "Sisältää verot. Toimituskulut lasketaan kassalla.",
-    "wrong_password": "Väärä salasana",
-    "view_more_details": "Näytä lisätiedot",
-    "inventory_low_stock": "Varasto vähissä",
-    "inventory_in_stock": "Varastossa",
-    "inventory_out_of_stock": "Loppunut varastosta",
-    "page_placeholder_title": "Sivun otsikko",
-    "page_placeholder_content": "Valitse sivu, jonka sisältöä haluat tarkastella.",
-    "placeholder_image": "Paikkamerkkikuva",
-    "inventory_low_stock_show_count": {
-      "one": "{{ count }} jäljellä",
-      "other": "{{ count }} jäljellä"
-    },
-    "powered_by": "Tämän kaupan alustana on",
-    "store_owner_link_html": "Oletko kaupan omistaja? <a href=\"{{ link }}\">Kirjaudu sisään tästä</a>",
-    "shipping_discount_error": "Toimitusalennukset näytetään kassalla osoitteen lisäämisen jälkeen",
-    "discount_code_error": "Alennuskoodin lisääminen ostoskoriisi ei onnistu",
-    "shipping_policy": "Toimituskulut lasketaan kassalla.",
-    "recipient_form_send_to": "Vastaanottaja",
-    "recipient_form_email_label": "Vastaanottajan sähköpostiosoite",
-    "recipient_form_email_label_my_email": "Oma sähköpostiosoite",
-    "recipient_form_email_address": "Vastaanottajan sähköpostiosoite",
-    "recipient_form_name_label": "Vastaanottajan sähköpostiosoite (valinnainen)",
-    "recipient_form_message": "Viesti (valinnainen)",
-    "recipient_form_characters_used": "{{ used_chars }}/{{ max_chars }} merkkiä käytetty",
-    "recipient_form_send_on": "VVVV-KK-PP",
-    "recipient_form_send_on_label": "Lähetysajankohta (valinnainen)",
-    "recipient_form_fields_visible": "Vastaanottajalomakekentät ovat nyt näkyvissä",
-    "recipient_form_fields_hidden": "Vastaanottajalomakekentät ovat nyt piilotettuja",
-    "recipient_form_error": "Lomakkeen lähettämisessä tapahtui virhe",
-    "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} merkkiä käytetty",
-    "terms_and_policies": "Ehdot ja käytännöt",
-    "item_count_cutoff": "Yli {{ count }} tuotetta",
     "pagination": {
-      "nav_label": "Sivunumerointi",
-      "previous": "Edellinen",
-      "next": "Seuraava",
-      "page": "Sivu {{ page }}"
+      "label": "Sivunumerointi",
+      "page": "Sivu {{ number }}",
+      "next": "Seuraava sivu",
+      "previous": "Edellinen sivu",
+      "load_more_button_label": "Lataa lisää",
+      "showing_products": {
+        "one": "Näytetään {{ shown }}/{{ count }} tuotteesta",
+        "other": "Näytetään {{ shown }}/{{ count }} tuotteesta"
+      },
+      "showing_articles": {
+        "one": "Näytetään {{ shown }}/{{ count }} julkaisusta",
+        "other": "Näytetään {{ shown }}/{{ count }} julkaisusta"
+      },
+      "showing_collections": {
+        "one": "Näytetään {{ shown }}/{{ count }} kokoelmasta",
+        "other": "Näytetään {{ shown }}/{{ count }} kokoelmasta"
+      },
+      "showing_items": {
+        "one": "Näytetään {{ shown }}/{{ count }} kohteesta",
+        "other": "Näytetään {{ shown }}/{{ count }} kohteesta"
+      }
     },
-    "volume_pricing_available": "Volyymihinnoittelu saatavilla",
-    "volume_pricing": "Volyymihinnoittelu",
-    "at_price_each": "{{ price }}/kpl",
-    "each": "{{ price }}/kpl",
-    "each_abbreviation": "kpl",
-    "price_at": "hintaan",
-    "price_range": "Hintahaarukka",
-    "cancel": "Peruuta",
-    "product_subtotal": "Tuotteen välisumma",
-    "quantity_per_item": "/kpl",
-    "remove_all": "Poista kaikki",
-    "remove_all_items_confirmation": "Poistetaanko kaikki {{ count }} tuotetta ostoskorista?",
-    "remove_one_item_confirmation": "Poistetaanko 1 tuote ostoskorista?",
-    "total_items": "Tuotteita yhteensä",
-    "variant": "Versio",
-    "variant_total": "Versioiden summa",
-    "view_cart": "Näytä ostoskori",
-    "your_cart": "Ostoskorisi",
-    "items_added_to_cart": {
-      "one": "Yksi tuote lisätty ostoskoriin",
-      "other": "{{ count }} tuotetta lisätty ostoskoriin"
+    "localization": {
+      "country_label": "Valuutta",
+      "language_label": "Kieli",
+      "apply_changes": "Ota muutokset käyttöön"
     },
-    "quick_order_list": "Pikatilausluettelo",
-    "product_disclosures": "Tuoteilmoitukset"
-  },
-  "gift_cards": {
-    "issued": {
-      "how_to_use_gift_card": "Käytä lahjakortin koodia verkossa tai QR-koodia kaupassa",
-      "title": "Tässä on lahjakorttisi saldo ({{ value }}) kauppaan {{ shop }}!",
-      "subtext": "Lahjakorttisi",
-      "shop_link": "Vieraile verkkokaupassa",
-      "add_to_apple_wallet": "Lisää Apple Walletiin",
-      "qr_image_alt": "QR-koodi – lunasta lahjakortti skannaamalla",
-      "copy_code": "Kopioi lahjakortin koodi",
-      "expiration_date": "Voimassa {{ expires_on }} asti",
-      "copy_code_success": "Koodin kopioiminen onnistui",
-      "expired": "Vanhentunut"
+    "search": {
+      "search": "Hae",
+      "reset_search": "Tyhjennä",
+      "queries": "Ehdotukset",
+      "products": "Tuotteet",
+      "collections": "Kokoelmat",
+      "articles": "Artikkelit",
+      "pages": "Sivut",
+      "placeholder": "Hae"
+    },
+    "product_card": {
+      "quick_view_button": "Näytä tuote",
+      "view_more_button": "Kaikki tiedot",
+      "compact_color_swatches": "+{{ count }}"
+    },
+    "collection_card": {
+      "title_placeholder": "Kokoelman nimi",
+      "description_placeholder": "Tässä voi olla kuvaus kokoelmasta, sen tyylistä ja esiin nostetuista tuotteista."
+    },
+    "article_card": {
+      "title_placeholder": "Tähän tulee blogikirjoituksen otsikko",
+      "excerpt_placeholder": "Käytä tätä tilaa artikkelin keskeisen sanoman tiivistämiseen.",
+      "author_placeholder": "Kirjoittajan nimi",
+      "tag_placeholder": "Aihetunniste",
+      "comment_count": {
+        "one": "{{ count }} kommentti",
+        "other": "{{ count }} kommenttia"
+      }
+    },
+    "cart": {
+      "cart": "Ostoskori",
+      "notification": "Ilmoitus",
+      "cart_notification_text": "{{ product_title }} lisätty ostoskoriin",
+      "cart_count": {
+        "one": "{{ count }} tuote",
+        "other": "{{ count }} tuotetta"
+      },
+      "view_cart_button": "Näytä ostoskori",
+      "cart_error": "Ostoskorin päivittämisessä tapahtui virhe. Yritä uudelleen.",
+      "cart_quantity_error_html": "Voit lisätä ostoskoriin vain {{ quantity }} kpl tätä tuotetta.",
+      "remove_product": "Poista {{ title }}",
+      "remove_button_label": "Poista",
+      "update": "Päivitä",
+      "empty_cart_title": "Ostoskorisi on tyhjä",
+      "add_order_note_button": "Lisää tilaushuomautus",
+      "edit_order_note_button": "Muokkaa tilaushuomautusta",
+      "order_note_placeholder": "Lisää erityistoiveet tai toimitusohjeet",
+      "order_note_submit": "Tallenna huomautus",
+      "discount_code_label": "Alennuskoodi",
+      "discount_code_placeholder": "Kampanjakoodi",
+      "discount_code_submit": "Käytä",
+      "discount_code_applied": "Käytetty alennuskoodi: {{ code }}",
+      "remove_discount_code": "Poista alennus {{ code }}",
+      "discount_code_error": "Alennuskoodia ei voi käyttää ostoskoriisi.",
+      "shipping_discount_error": "Toimitusalennukset näytetään kassalla, kun osoite on lisätty.",
+      "headings": {
+        "product": "Tuote",
+        "variant": "Variantti",
+        "price": "Hinta",
+        "quantity": "Määrä",
+        "total": "Yhteensä"
+      },
+      "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Sisältää tullit ja verot. <a href=\"{{ link }}\">Toimituskulut</a> lasketaan kassalla.",
+      "duties_and_taxes_included_shipping_at_checkout_without_policy": "Sisältää tullit ja verot. Toimituskulut lasketaan kassalla.",
+      "taxes_included_shipping_at_checkout_with_policy_html": "Sisältää verot. <a href=\"{{ link }}\">Toimituskulut</a> lasketaan kassalla.",
+      "taxes_included_shipping_at_checkout_without_policy": "Sisältää verot. Toimituskulut lasketaan kassalla.",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "Sisältää tullit. Verot ja <a href=\"{{ link }}\">toimituskulut</a> lasketaan kassalla.",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Sisältää tullit. Verot ja toimituskulut lasketaan kassalla.",
+      "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Verot ja <a href=\"{{ link }}\">toimituskulut</a> lasketaan kassalla.",
+      "taxes_at_checkout_shipping_at_checkout_without_policy": "Verot ja toimituskulut lasketaan kassalla.",
+      "empty_cart_collections_text": "Näistä kokoelmista on hyvä aloittaa:",
+      "checkout_button": "Siirry kassalle",
+      "order_note_label": "Tilaushuomautus"
+    },
+    "social": {
+      "links": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "twitter": "X",
+        "threads": "Threads",
+        "youtube": "YouTube",
+        "tiktok": "TikTok",
+        "linkedin": "LinkedIn",
+        "bluesky": "Bluesky",
+        "snapchat": "Snapchat",
+        "pinterest": "Pinterest",
+        "tumblr": "Tumblr",
+        "vimeo": "Vimeo"
+      }
+    },
+    "share": {
+      "copy_to_clipboard": "Kopioi linkki",
+      "links": {
+        "twitter": "Jaa palvelussa X (Twitter)",
+        "facebook": "Jaa Facebookissa",
+        "pinterest": "Jaa Pinterestissä"
+      }
+    },
+    "rating": {
+      "out_of_5": "{{ rating }}/5",
+      "reviews_count": {
+        "one": "{{ count }} arvostelu",
+        "other": "{{ count }} arvostelua"
+      }
+    },
+    "trustpilot": {
+      "rating_excellent": "Erinomainen",
+      "rating_great": "Erittäin hyvä",
+      "rating_good": "Hyvä",
+      "rating_poor": "Heikko",
+      "rating_bad": "Huono",
+      "out_of_5": "{{ rating }} / 5",
+      "based_on": "{{ rating }} / 5 perustuen",
+      "reviews_count": {
+        "one": "{{ count }} arvostelu",
+        "other": "{{ count }} arvostelua"
+      },
+      "reviews_on": "lähde:"
     }
   },
-  "placeholders": {
-    "password": "Salasana",
-    "search": "Hae",
-    "product_title": "Tuotteen nimi",
-    "collection_title": "Kokoelman nimi",
-    "blog_posts": "Blogipostaukset",
-    "blog_post_title": "Otsikko",
-    "blog_post_author": "Tekijä",
-    "blog_post_date": "Päivämäärä",
-    "blog_post_description": "Ote blogipostauksesi sisällöstä"
+  "accessibility": {
+    "skip_to_text": "Siirry sisältöön",
+    "skip_to_close": "Siirry sulkemaan",
+    "close": "Sulje",
+    "back": "Takaisin",
+    "scroll_to_top": "Vieritä ylös",
+    "vendor": "Myyjä:",
+    "error": "Virhe",
+    "refresh_page": "Valinnan tekeminen lataa koko sivun uudelleen.",
+    "link_new_window": "Avautuu uuteen ikkunaan.",
+    "link_external": "Avaa ulkoisen sivuston.",
+    "loading": "Ladataan...",
+    "product_link": "Tuotelinkki",
+    "collection_link": "Kokoelmalinkki",
+    "link": "Linkki",
+    "no_content": "Sisältöä ei ole vielä määritetty.",
+    "slider_navigation": "Diojen navigointi",
+    "go_to_slide": "Siirry diaan {{ index }}",
+    "previous_slide": "Edellinen dia",
+    "next_slide": "Seuraava dia",
+    "first_slide": "Tämä on ensimmäinen dia",
+    "last_slide": "Tämä on viimeinen dia",
+    "breadcrumbs": "Murupolku",
+    "background_video": "Taustavideo",
+    "store_page": "Kaupan sivu"
   },
   "products": {
     "product": {
+      "sku": "Tuotekoodi",
       "add_to_cart": "Lisää ostoskoriin",
-      "added_to_cart": "Lisätty ostoskoriin",
-      "adding_to_cart": "Lisätään...",
-      "add_to_cart_error": "Ostoskoriin lisättäessä tapahtui virhe",
+      "on_sale": "Ale",
+      "choose_product_options": "Valitse vaihtoehdot tuotteelle {{ product_name }}",
+      "product_option_label": "Valitse {{ option_name }}",
+      "product_variants": "Tuotevariantit",
+      "inventory_in_stock": "Varastossa",
+      "inventory_in_stock_show_count": "{{ quantity }} varastossa",
+      "inventory_low_stock": "Vähissä",
+      "inventory_low_stock_show_count": "Vain {{ quantity }} jäljellä",
+      "inventory_out_of_stock": "Loppu varastosta",
+      "inventory_out_of_stock_continue_selling": "Varastossa",
+      "media": {
+        "open_featured_media": "Avaa esittelymedia gallerianäkymässä",
+        "open_media": "Avaa media {{ index }} gallerianäkymässä",
+        "play_model": "Avaa 3D-katselin",
+        "play_video": "Toista video",
+        "show_media": "Näytä media {{ index }}"
+      },
+      "quantity": {
+        "label": "Määrä",
+        "input_label": "Tuotteen {{ product }} määrä",
+        "increase": "Lisää tuotteen {{ product }} määrää",
+        "decrease": "Vähennä tuotteen {{ product }} määrää",
+        "minimum_of": "Vähintään {{ quantity }}",
+        "maximum_of": "Enintään {{ quantity }}",
+        "multiples_of": "{{ quantity }} kpl:n erissä"
+      },
+      "pickup_availability": {
+        "modal_window_title": "Noudon saatavuus",
+        "view_store_info": "Näytä myymälän tiedot",
+        "check_other_stores": "Tarkista saatavuus muista myymälöistä",
+        "pick_up_available": "Nouto saatavilla",
+        "pick_up_unavailable": "Ei varastossa",
+        "pick_up_available_at_html": "Nouto saatavilla: {{ location_name }}",
+        "pick_up_unavailable_at_html": "Nouto ei tällä hetkellä saatavilla: {{ location_name }}",
+        "unavailable": "Noudon saatavuutta ei voitu ladata",
+        "refresh": "Päivitä"
+      },
+      "price": {
+        "price": "Hinta",
+        "regular_price": "Normaalihinta",
+        "sale_price": "Alennushinta",
+        "unit_price": "Yksikköhinta",
+        "min_price_label": "Alkaen",
+        "max_price_label": "Enintään",
+        "volume_pricing": "Määräalennus",
+        "volume_pricing_note": "Määräalennuksia saatavilla.",
+        "each": "kappale",
+        "each_abbreviation": "kpl"
+      },
+      "back_in_stock_alert": {
+        "modal_window_title": "Ilmoita, kun saatavilla",
+        "sold_out_button_label": "Ilmoita minulle",
+        "sold_out_button_hover_text": "Saat ilmoituksen, kun tuote on taas varastossa",
+        "modal_button_label": "Ilmoita minulle",
+        "form_body_text": "Ilmoita minulle, kun tämä tuote on taas varastossa.",
+        "post_success": "Kiitos tilauksesta. Ilmoitamme sinulle heti, kun tuote on taas varastossa."
+      },
       "sold_out": "Loppuunmyyty",
-      "unavailable": "Ei käytettävissä",
-      "quantity_error_max": "Tämän tuotteen enimmäismäärä on {{ maximum }}",
-      "quantity": "Määrä",
-      "quantity_increments": "Lisäysten koko: {{ increment }}",
-      "quantity_minimum": "Vähimmäismäärä {{ minimum }}",
-      "quantity_maximum": "Enimmäismäärä {{ maximum }}",
-      "in_cart": "ostoskorissa",
-      "default_title": "Oletusotsikko",
-      "sticky_add_to_cart": "Pikalisäys ostoskoririville"
+      "new": "Uutuus",
+      "custom_badge_placeholder": "Paras hinta",
+      "unavailable": "Ei saatavilla",
+      "value_unavailable": "{{ option_value }} - ei saatavilla",
+      "variant_sold_out_or_unavailable": "Variantti on loppuunmyyty tai ei saatavilla",
+      "vendor_placeholder": "Brändin nimi",
+      "title_placeholder": "Tuotteen nimi",
+      "description_placeholder": "Tässä voi olla kuvaus tuotteesta, sen tärkeimmistä ominaisuuksista ja eduista.",
+      "tags_placeholder": "Tunniste 1, Tunniste 2, Tunniste 3, Tunniste 4, Tunniste 5",
+      "option_placeholder": "Koko",
+      "options_placeholder": "XS, S, M, L, XL",
+      "view_product": "Näytä tuote",
+      "taxes_included": "Sisältää verot.",
+      "duties_included": "Sisältää tullit.",
+      "duties_and_taxes_included": "Sisältää tullit ja verot.",
+      "shipping_policy": "Toimituskulut lasketaan kassalla.",
+      "xr_button": "Näytä tilassasi",
+      "xr_button_label": "Näytä tilassasi, lataa tuotteen lisätyn todellisuuden ikkunaan",
+      "save_percent_html": "Säästä <bdi>{{ percent }}%</bdi>",
+      "sold": "Myyty",
+      "view_full_details": "Näytä kaikki tiedot"
+    },
+    "zoom_modal": {
+      "label": "Mediagalleria",
+      "hint": "Lähennä kaksoisnapsauttamalla"
     }
   },
-  "fields": {
-    "separator": "–"
-  },
-  "blogs": {
-    "article": {
-      "comment_author_separator": "•",
-      "comments_heading": {
-        "one": "{{ count }} kommentti",
-        "other": "{{ count }} kommenttia"
+  "templates": {
+    "404": {
+      "title": "Sivua ei löytynyt",
+      "button_label": "Siirry etusivulle"
+    },
+    "cart": {
+      "subtotal": "Välisumma",
+      "new_subtotal": "Uusi välisumma",
+      "update": "Päivitä",
+      "empty_text": "Ostoskorisi on tällä hetkellä tyhjä."
+    },
+    "search": {
+      "page": "Sivu",
+      "title": "Hakutulokset",
+      "no_results": "Haulla \"{{ terms }}\" ei löytynyt tuloksia. Tarkista oikeinkirjoitus tai käytä eri sanaa tai ilmausta.",
+      "search_for": "Hae \"{{ terms }}\"",
+      "results": {
+        "one": "Näytetään {{ count }} tulos",
+        "other": "Näytetään {{ count }} tulosta"
+      },
+      "results_with_count": {
+        "one": "Haulla \"{{ terms }}\" löytyi {{ count }} tulos",
+        "other": "Haulla \"{{ terms }}\" löytyi {{ count }} tulosta"
+      },
+      "results_count": {
+        "one": "{{ count }} tulos",
+        "other": "{{ count }} tulosta"
+      },
+      "item_count": {
+        "one": "Tuotteet ({{ count }})",
+        "other": "Tuotteet ({{ count }})"
+      },
+      "article_count": {
+        "one": "Artikkelit ({{ count }})",
+        "other": "Artikkelit ({{ count }})"
+      },
+      "page_count": {
+        "one": "Sivut ({{ count }})",
+        "other": "Sivut ({{ count }})"
+      },
+      "results_with_count_and_term": {
+        "one": "Haulla \"{{ terms }}\" löytyi {{ count }} tulos",
+        "other": "Haulla \"{{ terms }}\" löytyi {{ count }} tulosta"
+      },
+      "results_title": {
+        "one": "{{ count }} tulos haulle “{{ terms }}”",
+        "other": "{{ count }} tulosta haulle “{{ terms }}”"
+      },
+      "no_results_title": "Ei tuloksia haulle “{{ terms }}”"
+    },
+    "collection": {
+      "title": "Kokoelma",
+      "all_products": "Kaikki tuotteet",
+      "empty_text": "Tässä kokoelmassa ei ole vielä tuotteita",
+      "empty_results": "Tuotteita ei löytynyt",
+      "results_use_fewer_filters_html": "Käytä vähemmän suodattimia tai <a href=\"{{ link }}\" class=\"{{ class }}\">poista kaikki</a>",
+      "facets": {
+        "all": "Kaikki",
+        "clear": "Tyhjennä",
+        "clear_all": "Tyhjennä kaikki",
+        "from": "Alkaen",
+        "filter_and_sort": "Suodata ja lajittele",
+        "filters": "Suodattimet",
+        "reset": "Nollaa",
+        "sort_button": "Lajittele",
+        "sort_by_label": "Lajitteluperuste",
+        "to": "Enintään",
+        "product_count": {
+          "one": "{{ product_count }}/{{ count }} tuotteesta",
+          "other": "{{ product_count }}/{{ count }} tuotteesta"
+        },
+        "product_count_simple": {
+          "one": "{{ count }} tuote",
+          "other": "{{ count }} tuotetta"
+        },
+        "filter_button": "Suodata",
+        "show_results": "Näytä tulokset",
+        "show_results_count": "Näytä tulokset ({{ count }})",
+        "selected_count": "({{ count }})",
+        "active_filters": "Aktiiviset suodattimet",
+        "remove_filter": "Poista suodatin: {{ value }}",
+        "reset_filter": "Nollaa {{ filter }}"
       }
     },
-    "comment_form": {
-      "email": "Sähköposti",
-      "error": "Kommenttia ei voitu julkaista. Korjaa seuraavat:",
-      "heading": "Jätä kommentti",
-      "message": "Viesti",
-      "moderated": "Huomaa, että kommenttien täytyy olla hyväksyttyjä ennen kuin ne julkaistaan.",
+    "list-collections": {
+      "empty_text": "Kokoelmia ei löytynyt."
+    },
+    "blog": {
+      "empty_text": "Julkaisuja ei löytynyt.",
+      "all_posts": "Kaikki julkaisut",
+      "tag_filter": "Suodata tunnisteen mukaan"
+    },
+    "article": {
+      "updated": "Päivitetty ",
+      "moderated": "Huomaa, että kommentit on hyväksyttävä ennen niiden julkaisemista.",
+      "comment_form_title": "Jätä kommentti",
       "name": "Nimi",
-      "post": "Julkaise kommentti",
-      "success_moderated": "Kommentti on julkaistu; odotetaan moderointia",
-      "success": "Kommentti on julkaistu"
+      "email": "Sähköposti",
+      "message": "Kommentti",
+      "post_comment": "Lähetä kommentti",
+      "share": "Jaa",
+      "success": "Kommenttisi julkaistiin! Kiitos!",
+      "success_moderated": "Kommenttisi lähetettiin. Julkaisemme sen pian, koska blogimme on moderoitu.",
+      "comments": {
+        "one": "{{ count }} kommentti",
+        "other": "{{ count }} kommenttia"
+      }
+    },
+    "contact": {
+      "form": {
+        "heading": "Ota yhteyttä",
+        "name": "Nimi",
+        "name_placeholder": "Nimesi",
+        "email": "Sähköposti",
+        "email_placeholder": "Sähköposti",
+        "phone": "Puhelinnumero",
+        "phone_placeholder": "Puhelinnumero",
+        "comment": "Viesti",
+        "comment_placeholder": "Viesti",
+        "send": "Lähetä viesti",
+        "post_success": "Kiitos yhteydenotostasi. Palaamme asiaan mahdollisimman pian.",
+        "error_heading": "Korjaa seuraavat:",
+        "accept_terms": "Hyväksyn:",
+        "terms_error": "Sinun on hyväksyttävä ehdot tilataksesi."
+      }
+    },
+    "page": {
+      "last_updated": "Päivitetty viimeksi: "
+    }
+  },
+  "sections": {
+    "header": {
+      "menu": "Valikko",
+      "account_button_label": "Tili",
+      "login_button_label": "Kirjaudu sisään",
+      "open_submenu": "Avaa {{ title }}",
+      "cart_text": "Ostoskori ({{ count }})",
+      "localization_title_both": "Alue ja kieli",
+      "localization_title_region": "Alue",
+      "localization_title_language": "Kieli",
+      "view_all": "Näytä kaikki"
+    },
+    "newsletter": {
+      "email": "Sähköposti",
+      "email_placeholder": "Sähköpostiosoitteesi",
+      "success": "Kiitos tilauksesta!",
+      "button_label": "Tilaa",
+      "accept_terms": "Hyväksyn:",
+      "checkbox_error": "Tämä kenttä on pakollinen."
+    },
+    "countdown": {
+      "days": "Päivää",
+      "hours": "Tuntia",
+      "minutes": "Min",
+      "seconds": "Sek"
+    },
+    "logo-list": {
+      "placeholder": "Brändi"
+    },
+    "recently-viewed": {
+      "empty_message": "Et ole vielä katsonut yhtään tuotetta."
+    },
+    "before-after": {
+      "slider_label": "Vertaa kuvia vetämällä"
+    },
+    "quick-order-list": {
+      "product_total": "Tuotteen välisumma",
+      "view_cart": "Näytä ostoskori",
+      "variant_total": "Variantti yhteensä",
+      "product_variants": "Tuotevariantit",
+      "total_items": "Tuotteita yhteensä",
+      "remove_all_items_confirmation": "Poistetaanko {{ quantity }} tuotetta ostoskorista?",
+      "remove_all": "Poista kaikki",
+      "cancel": "Peruuta",
+      "min_error": "Tämän tuotteen vähimmäismäärä on {{ min }}",
+      "max_error": "Tämän tuotteen enimmäismäärä on {{ max }}",
+      "step_error": "Voit lisätä tätä tuotetta vain {{ step }} kpl:n erissä"
+    },
+    "video-banner": {
+      "play_video": "Toista video",
+      "pause_video": "Keskeytä video",
+      "mute_video": "Mykistä video",
+      "unmute_video": "Poista mykistys"
+    },
+    "product-hotspots": {
+      "marker_label": "Näytä tuotteen kohdepiste"
+    },
+    "brands": {
+      "placeholder": "Brändi"
+    },
+    "feature-hotspots": {
+      "marker_label": "Näytä tiedot"
+    },
+    "age-verification": {
+      "button_label_no": "Ei, en ole",
+      "button_label_yes": "Kyllä, olen"
+    },
+    "popular-products": {
+      "placeholder_tab": "Välilehti {{ index }}"
+    },
+    "comparison-table": {
+      "table_label": "Vertailutaulukko",
+      "value_yes": "Kyllä",
+      "value_no": "Ei"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "page_title": "Tässä on lahjakorttisi saldo {{ value }} kaupassa {{ shop }}!",
+      "page_description": "Lahjakorttisi",
+      "heading": "Lahjakorttisi",
+      "remaining_html": "Jäljellä {{ balance }}",
+      "how_to_use_code": "Lunasta lahjakorttisi käyttämällä tätä koodia kassalla.",
+      "scan_qr_code": "Tai skannaa tämä QR-koodi",
+      "visit_store": "Siirry verkkokauppaan",
+      "add_to_apple_wallet": "Lisää Apple Walletiin",
+      "qr_image_alt": "QR-koodi – lunasta lahjakortti skannaamalla",
+      "copy_code": "Kopioi koodi",
+      "expired": "Vanhentunut",
+      "expiration_date_html": "Vanhenee <bdi>{{ expires_on }}</bdi>",
+      "copy_code_success": "Koodi kopioitu",
+      "print_card": "Tulosta kortti"
+    },
+    "recipient_form": {
+      "checkbox": "Haluan lähettää tämän lahjaksi",
+      "email_label": "Vastaanottajan sähköposti",
+      "email": "Sähköposti",
+      "name_label": "Vastaanottajan nimi",
+      "name": "Nimi",
+      "message_label": "Viesti",
+      "message": "Viesti",
+      "max_characters": "Enintään {{ max_chars }} merkkiä",
+      "send_on": "VVVV-KK-PP",
+      "send_on_label": "Lähetyspäivä"
     }
   }
 }

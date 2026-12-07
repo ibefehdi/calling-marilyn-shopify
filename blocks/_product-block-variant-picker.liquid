@@ -1,0 +1,373 @@
+{%- liquid
+  assign product = closest.product
+
+  assign need_update_page_url = false
+  # Update the URL only for main-product section.
+  # Prevent URL changes when switching variants in featured-product section.
+  if request.page_type == 'product' and section.settings.product_item == blank
+    assign need_update_page_url = true
+  endif
+-%}
+
+{%- if product != blank -%}
+  {% comment %} Render linked products {% endcomment %}
+  {%- if block.settings.enable_linked_products -%}
+    {% render 'product-linked-products', product_resource: product, block_obj: block %}
+  {%- endif -%}
+
+  {% comment %} Render variant picker {% endcomment %}
+  {%- unless product.has_only_default_variant -%}
+    <div
+      class="product-parameters product-parameters--{{ block.settings.picker_type }}"
+      {% if settings.quickview_show %}
+        data-show-inside-quick-view="true"
+      {% endif %}
+      {{ block.shopify_attributes }}
+    >
+      {% render 'product-variant-picker',
+        product: product,
+        section_obj: section,
+        block_obj: block,
+        section_id: section.id,
+        need_update_page_url: need_update_page_url
+      %}
+    </div>
+  {%- endunless -%}
+{%- else -%}
+  {% comment %} PLACEHOLDER WHEN NO PRODUCT IS SELECTED {% endcomment %}
+  {%- liquid
+    assign placeholder_picker_type = block.settings.picker_type | default: 'button'
+    assign option_placeholder = 'products.product.option_placeholder' | t
+    assign options_placeholder = 'products.product.options_placeholder' | t | split: ', '
+    assign option_popup_option_name = block.settings.option_popup_option_name | handle | strip
+    assign option_placeholder_name = option_placeholder | handle | strip
+  -%}
+  {%- capture placeholder_input_name -%}{{ option_placeholder }}-{{ block.id }}{%- endcapture -%}
+  {%- capture placeholder_uid -%}{{ section.id }}-{{ block.id }}-placeholder{%- endcapture -%}
+  <div
+    class="product-parameters product-parameters--{{ placeholder_picker_type }} product-parameters--placeholder"
+    {{ block.shopify_attributes }}
+  >
+    <div>
+      <div class="product-form__controls{% if placeholder_picker_type == 'dropdown' %} product-form__controls--dropdown{% endif %}">
+        <div class="product-form__controls-header">
+          <div
+            id="DropdownLabel-{{ placeholder_uid }}"
+            class="product-form__controls-name subheading-font"
+          >
+            <span class="product-form__controls-name-text">{{- option_placeholder -}}</span>
+          </div>
+
+          {%- if block.settings.enable_option_popup
+            and option_placeholder_name == option_popup_option_name
+            and block.settings.popup_open_button_label != blank
+          -%}
+            {% render 'product-block-popup', block_obj: block %}
+          {%- endif -%}
+        </div>
+
+        {%- if placeholder_picker_type == 'dropdown' -%}
+          <variant-dropdown-select class="dropdown-select">
+            <button
+              id="DropdownCurrent-{{ placeholder_uid }}"
+              type="button"
+              class="dropdown-select__current localization-select__button focus-inset"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="DropdownOptions-{{ placeholder_uid }}"
+              aria-labelledby="DropdownLabel-{{ placeholder_uid }} DropdownCurrent-{{ placeholder_uid }}"
+            >
+              <span class="dropdown-select__current-value localization-select__button-inner body-base">
+                <span class="dropdown-select__current-text" data-dropdown-current-value>
+                  {{- options_placeholder.first -}}
+                </span>
+              </span>
+
+              {% render 'icon-chevron' %}
+            </button>
+
+            <div
+              id="DropdownOptions-{{ placeholder_uid }}"
+              class="dropdown-select__options localization-select__list has-vertical-scrollbar"
+              role="listbox"
+              aria-labelledby="DropdownLabel-{{ placeholder_uid }}"
+              tabindex="-1"
+              data-lenis-prevent
+            >
+              <ul class="dropdown-select__list list-unstyled">
+                {%- for option_value_placeholder in options_placeholder -%}
+                  {%- capture placeholder_input_id -%}{{ option_placeholder }}-{{ forloop.index }}-{{ block.id }}{%- endcapture -%}
+                  <li
+                    data-value="{{ option_value_placeholder | escape }}"
+                    role="option"
+                    tabindex="-1"
+                  >
+                    <input
+                      type="radio"
+                      id="{{ placeholder_input_id }}"
+                      name="{{ placeholder_input_name }}"
+                      value="{{ option_value_placeholder | escape }}"
+                      {% if forloop.first %}
+                        checked
+                      {% endif %}
+                      aria-label="{{- option_value_placeholder | escape -}}"
+                    >
+                    <label for="{{ placeholder_input_id }}" class="localization-select__link">
+                      <span class="body-base select-label localization-select__label">
+                        {{- option_value_placeholder | escape -}}
+                      </span>
+
+                      {% render 'icon-check' %}
+                    </label>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+
+            <input
+              id="HiddenInput-{{ placeholder_uid }}"
+              type="hidden"
+              name="{{ option_placeholder | escape }}"
+              value="{{ options_placeholder.first | escape }}"
+            >
+          </variant-dropdown-select>
+        {%- else -%}
+          <div class="product-form__controls-group product-form__controls-group--pills">
+            {%- for option_value_placeholder in options_placeholder -%}
+              {%- capture placeholder_input_id -%}{{ option_placeholder }}-{{ forloop.index }}-{{ block.id }}{%- endcapture -%}
+              <input
+                type="radio"
+                name="{{ placeholder_input_name }}"
+                id="{{ placeholder_input_id }}"
+                value="{{ option_value_placeholder | escape }}"
+                {% if forloop.first %}
+                  checked
+                {% endif %}
+                aria-label="{{- option_value_placeholder | escape -}}"
+              >
+              <label for="{{ placeholder_input_id }}">
+                {{- option_value_placeholder -}}
+              </label>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-product.blocks.variant_picker.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-product.settings.only_one_block_info.content"
+    },
+    {
+      "type": "select",
+      "id": "picker_type",
+      "options": [
+        {
+          "value": "button",
+          "label": "t:sections.main-product.blocks.variant_picker.settings.picker_type.options__1.label"
+        },
+        {
+          "value": "dropdown",
+          "label": "t:sections.main-product.blocks.variant_picker.settings.picker_type.options__2.label"
+        }
+      ],
+      "default": "button",
+      "label": "t:sections.main-product.blocks.variant_picker.settings.picker_type.label"
+    },
+    {
+      "type": "select",
+      "id": "color_swatches_type",
+      "options": [
+        {
+          "value": "color",
+          "label": "t:sections.main-product.blocks.variant_picker.settings.color_swatches_type.options__1.label"
+        },
+        {
+          "value": "variant_image",
+          "label": "t:sections.main-product.blocks.variant_picker.settings.color_swatches_type.options__2.label"
+        }
+      ],
+      "default": "variant_image",
+      "label": "t:sections.main-product.blocks.variant_picker.settings.color_swatches_type.label",
+      "visible_if": "{{ settings.enable_color_swatch == true }}"
+    },
+    {
+      "type": "select",
+      "id": "variant_image_ratio",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "t:sections.all.card.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.all.card.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.all.card.image_ratio.options__3.label"
+        }
+      ],
+      "default": "square",
+      "label": "t:sections.main-product.blocks.variant_picker.settings.variant_image_ratio.label",
+      "visible_if": "{{ settings.enable_color_swatch == true and block.settings.picker_type == 'button' and block.settings.color_swatches_type == 'variant_image' }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-product.blocks.variant_picker.settings.color_swatches_info.content",
+      "visible_if": "{{ settings.enable_color_swatch == true }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-product.blocks.variant_picker.settings.header__option_popup.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_option_popup",
+      "default": false,
+      "label": "t:sections.main-product.blocks.variant_picker.settings.enable_option_popup.label"
+    },
+    {
+      "type": "text",
+      "id": "option_popup_option_name",
+      "label": "t:sections.main-product.blocks.variant_picker.settings.option_popup_option_name.label",
+      "info": "t:sections.main-product.blocks.variant_picker.settings.option_popup_option_name.info",
+      "default": "t:sections.main-product.blocks.variant_picker.settings.option_popup_option_name.default",
+      "visible_if": "{{ block.settings.enable_option_popup }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "popup_color_scheme",
+      "default": "background-1",
+      "label": "t:sections.main-product.blocks.variant_picker.settings.option_popup_color_scheme.label",
+      "visible_if": "{{ block.settings.enable_option_popup }}"
+    },
+    {
+      "type": "text",
+      "id": "popup_open_button_label",
+      "label": "t:sections.all.button.button_label.label",
+      "default": "t:sections.main-product.blocks.variant_picker.settings.option_popup_button_label.default",
+      "visible_if": "{{ block.settings.enable_option_popup }}"
+    },
+    {
+      "type": "text",
+      "id": "popup_heading",
+      "label": "t:sections.all.heading.label",
+      "visible_if": "{{ block.settings.enable_option_popup }}"
+    },
+    {
+      "type": "select",
+      "id": "popup_heading_size",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_size.options__6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_size.options__5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__1.label"
+        }
+      ],
+      "default": "h5",
+      "label": "t:sections.all.heading_size.label",
+      "visible_if": "{{ block.settings.enable_option_popup }}"
+    },
+    {
+      "type": "richtext",
+      "id": "popup_content_text",
+      "label": "t:sections.main-product.blocks.popup.settings.text.label",
+      "default": "t:sections.main-product.blocks.popup.settings.text.default",
+      "visible_if": "{{ block.settings.enable_option_popup }}"
+    },
+    {
+      "type": "page",
+      "id": "popup_page_content",
+      "label": "t:sections.main-product.blocks.popup.settings.page.label",
+      "info": "t:sections.main-product.blocks.variant_picker.settings.option_popup_page.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-product.blocks.variant_picker.settings.header__linked_products.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_linked_products",
+      "default": false,
+      "label": "t:sections.main-product.blocks.variant_picker.settings.enable_linked_products.label",
+      "info": "t:sections.main-product.blocks.variant_picker.settings.enable_linked_products.info"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-product.blocks.variant_picker.settings.linked_products_paragraph__1.content",
+      "visible_if": "{{ block.settings.enable_linked_products == true }}"
+    },
+    {
+      "type": "text",
+      "id": "linked_products_label",
+      "label": "t:sections.main-product.blocks.variant_picker.settings.linked_products_label.label",
+      "default": "t:sections.main-product.blocks.variant_picker.settings.linked_products_label.default",
+      "visible_if": "{{ block.settings.enable_linked_products == true }}"
+    },
+    {
+      "type": "select",
+      "id": "linked_products_image_ratio",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "t:sections.all.card.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.all.card.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.all.card.image_ratio.options__3.label"
+        }
+      ],
+      "default": "square",
+      "label": "t:sections.all.card.image_ratio.label",
+      "visible_if": "{{ block.settings.enable_linked_products == true }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-product.blocks.variant_picker.settings.linked_products_paragraph__2.content",
+      "visible_if": "{{ block.settings.enable_linked_products == true }}"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-product.blocks.variant_picker.settings.linked_products_paragraph__3.content",
+      "visible_if": "{{ block.settings.enable_linked_products == true }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main-product.blocks.variant_picker.name",
+      "category": "t:blocks.categories.product"
+    }
+  ]
+}
+{% endschema %}

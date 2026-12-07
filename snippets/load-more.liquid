@@ -1,0 +1,96 @@
+{% doc %}
+  Renders the Load more control: an items counter, a progress bar and the Load more button.
+  Must be used within {% paginate %} tag.
+
+  @param {string} [next_url] - URL of the next page of results.
+  @param {number} [count_pages] - Total number of pages.
+  @param {number} [current_page] - Current page number.
+  @param {number} [total_items] - Total number of paginated items, drives the counter and the progress bar.
+  @param {number} [item_count] - Number of items rendered on the page.
+  @param {string} [item_type] - Entity being paginated: 'product', 'article' or 'collection'.
+
+  @example
+  {% render 'load-more',
+    next_url: paginate.next.url,
+    count_pages: paginate.pages,
+    current_page: paginate.current_page,
+    total_items: paginate.items,
+    item_count: collection.products.size,
+    item_type: 'product'
+  %}
+{% enddoc %}
+
+{%- liquid
+  assign items_total = total_items | default: 0
+  assign items_shown = item_count | default: 0
+
+  assign progress_percent = 0
+  if items_total > 0
+    assign progress_percent = items_shown | times: 100 | divided_by: items_total
+  endif
+  if progress_percent > 100
+    assign progress_percent = 100
+  endif
+
+  # __shown__ is the token load-more.js replaces with the live item count after every page load
+  case item_type
+    when 'product'
+      assign counter_template = 'general.pagination.showing_products' | t: shown: '__shown__', count: items_total
+    when 'article'
+      assign counter_template = 'general.pagination.showing_articles' | t: shown: '__shown__', count: items_total
+    when 'collection'
+      assign counter_template = 'general.pagination.showing_collections' | t: shown: '__shown__', count: items_total
+    else
+      assign counter_template = 'general.pagination.showing_items' | t: shown: '__shown__', count: items_total
+  endcase
+
+  assign counter_text = counter_template | replace: '__shown__', items_shown
+  assign load_more_btn_label = 'general.pagination.load_more_button_label' | t
+-%}
+
+<input type="hidden" value="{{ next_url }}" data-next-url>
+<input type="hidden" value="{{ count_pages }}" data-total-pages>
+<input type="hidden" value="{{ current_page }}" data-current-page>
+<input type="hidden" value="{{ items_total }}" data-total-items>
+
+<div class="load-more-wrapper no-js-hidden">
+  {%- if items_total > 0 -%}
+    <div
+      class="pagination-progress"
+      style="--pagination-progress: {{ progress_percent }}%;"
+      data-pagination-progress
+    >
+      <p
+        class="pagination-progress__counter body-sm"
+        data-pagination-counter
+        data-counter-template="{{ counter_template | escape }}"
+      >
+        {{- counter_text -}}
+      </p>
+      <span class="pagination-progress__line" aria-hidden="true">
+        <span class="pagination-progress__bar"></span>
+      </span>
+    </div>
+  {%- endif -%}
+
+  {%- liquid
+    # The button goes once every item is shown or the last page is reached; the counter and the full bar stay
+    assign show_button = false
+    if items_shown < items_total or items_total == 0
+      assign show_button = true
+    endif
+    if current_page != blank and count_pages != blank and current_page >= count_pages
+      assign show_button = false
+    endif
+  -%}
+
+  {%- if show_button -%}
+    {% render 'button',
+      btn_label: load_more_btn_label,
+      btn_style: 'primary',
+      type: 'button',
+      class: 'button--load-more js-load-more',
+      has_button_loader: true
+    %}
+  {%- endif -%}
+</div>

@@ -1,0 +1,38 @@
+<style>
+  .shopify-section-header {
+    position: relative;
+    z-index: 20;
+    will-change: transform;
+    transition: none;
+  }
+  .shopify-section-header.animate {
+    transition: transform 0.5s ease-in-out;
+  }
+  .shopify-section-header-sticky {
+    position: sticky;
+    top: 0;
+  }
+  .shopify-section-header-hidden {
+    transform: translateY(-100%);
+  }
+  {% comment %} header.js / global.js pin the section while a header modal fixed inside it is open {% endcomment %}
+  .shopify-section-header-pinned {
+    position: sticky;
+    top: 0;
+  }
+  .header-search-modal:not([open]) {
+    visibility: hidden;
+  }
+  @media screen and (min-width: 1160px) {
+    [data-only-mobile="true"] {
+      display: none !important;
+    }
+  }
+  {%- if section.settings.sticky_header_type == "always" -%}
+    .shopify-section-header {
+      position: sticky;
+      top: 0;
+      background: rgb(var(--color-background));
+    }
+  {%- endif -%}
+</style>

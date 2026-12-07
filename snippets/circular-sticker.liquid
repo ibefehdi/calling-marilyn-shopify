@@ -1,0 +1,68 @@
+{% doc %}
+  Renders a decorative circular sticker — a merchant image that spins endlessly at a fixed,
+  even speed. Nothing renders without an image (no placeholder state by design).
+
+  @param {object} [image] - Sticker image. Nothing renders when blank.
+  @param {number} [size] - Sticker box size in px. Default: 160.
+  @param {string} [direction] - Rotation direction: clockwise, counterclockwise. Default: clockwise.
+  @param {string} [image_fit] - Image fit inside the square box: cover, contain. Default: cover.
+  @param {string} [sticker_classes] - Extra classes for the sticker element.
+  @param {string} [sticker_styles] - Extra inline custom properties for the sticker element.
+  @param {string} [block_attributes] - block.shopify_attributes.
+
+  @example
+  {% render 'circular-sticker', image: section.settings.sticker_image, size: 160, direction: 'clockwise' %}
+{% enddoc %}
+
+{%- liquid
+  assign sticker_base_size = 160
+
+  assign sticker_size = size | times: 1
+  if sticker_size < 1
+    assign sticker_size = sticker_base_size
+  endif
+
+  assign fit = image_fit | default: 'cover'
+
+  assign spin_direction = 'normal'
+  if direction == 'counterclockwise'
+    assign spin_direction = 'reverse'
+  endif
+
+  assign sticker_class = 'circular-sticker'
+  if sticker_classes != blank
+    assign sticker_class = sticker_class | append: ' ' | append: sticker_classes
+  endif
+
+  # A `cover` image wider than the square box is cropped, so it needs a wider source than the box.
+  assign calc_ratio = 1
+  if fit == 'cover' and image.aspect_ratio > 1
+    assign calc_ratio = image.aspect_ratio | round: 2
+  endif
+
+  assign media_width = sticker_size | times: calc_ratio | round
+  assign media_width_2x = media_width | times: 2
+  assign media_width_3x = media_width | times: 3
+-%}
+
+{%- if image != blank -%}
+  {%- capture base_styles -%}
+    --circular-sticker-size: {{ sticker_size }}px; --circular-sticker-fit: {{ fit }}; --circular-sticker-direction: {{ spin_direction }};
+  {%- endcapture -%}
+  {%- capture media_widths -%}{{ media_width }}, {{ media_width_2x }}, {{ media_width_3x }}{%- endcapture -%}
+  {%- capture media_sizes -%}{{ media_width }}px{%- endcapture -%}
+
+  <div
+    class="{{ sticker_class }}"
+    style="{{ base_styles }}{% if sticker_styles != blank %} {{ sticker_styles }}{% endif %}"
+    {% if block_attributes != blank %}
+      {{ block_attributes }}
+    {% endif %}
+  >
+    {{
+      image
+      | image_url: width: image.width
+      | image_tag: loading: 'lazy', class: 'circular-sticker__media', widths: media_widths, sizes: media_sizes
+    }}
+  </div>
+{%- endif -%}

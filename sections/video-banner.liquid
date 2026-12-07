@@ -1,0 +1,379 @@
+{{ 'section-video-banner.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-video-banner.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign padding_bottom = 42.86
+  assign is_full_height = false
+
+  if section.settings.aspect_ratio == 'full_height'
+    assign is_full_height = true
+    assign padding_bottom = 0
+  elsif section.settings.aspect_ratio != 'adapt'
+    assign aspect_ratio_parts = section.settings.aspect_ratio | split: '/'
+    assign temp = aspect_ratio_parts[0] | append: '.0'
+    assign padding_bottom = aspect_ratio_parts[1] | divided_by: temp | times: 100 | round: 2
+  elsif section.settings.video != blank
+    assign padding_bottom = 1 | divided_by: section.settings.video.aspect_ratio | times: 100 | round: 2
+  endif
+
+  assign video_id = null
+  assign video_type = null
+  if section.settings.embed_video_url != blank
+    assign video_id = section.settings.embed_video_url.id
+    assign video_type = section.settings.embed_video_url.type
+  endif
+
+  assign autoplay = section.settings.enable_autoplay
+  assign loop = section.settings.enable_loop
+  assign muted = true
+
+  # Without autoplay the button is the only way to start the video.
+  assign show_play_pause = section.settings.show_play_pause
+  unless autoplay
+    assign show_play_pause = true
+  endunless
+
+  assign show_controls = false
+  if section.settings.video != blank or video_id != blank
+    if show_play_pause or section.settings.show_sound
+      assign show_controls = true
+    endif
+  endif
+-%}
+
+{%- style -%}
+  {% render 'section-margin' %}
+
+
+  {%- unless is_full_height -%}
+    .video-banner-{{ section.id }} .video-banner__inner::before {
+      content: "";
+      display: block;
+      width: 0;
+      padding-bottom: {{ padding_bottom }}%;
+    }
+  {%- endunless -%}
+{%- endstyle -%}
+
+<div
+  class="video-banner video-banner-{{ section.id }} is-muted{% if autoplay %} is-playing{% endif %}"
+  data-autoplay="{{ autoplay }}"
+  data-loop="{{ loop }}"
+  data-show-play-pause="{{ show_play_pause }}"
+  data-show-sound="{{ section.settings.show_sound }}"
+>
+  <div class="video-banner__inner{% if section.settings.section_width == 'full' %} video-banner__inner--full-width{% else %} container{% endif %}{% if is_full_height %} video-banner__inner--full-height{% endif %}">
+    <div class="video-banner__wrapper color-{{ section.settings.color_scheme }}">
+      <div class="video-banner__media">
+        {%- if section.settings.video != blank -%}
+          {{
+            section.settings.video
+            | video_tag:
+              image_size: '1920x',
+              autoplay: autoplay,
+              loop: loop,
+              muted: muted,
+              controls: false,
+              class: 'video-banner__video js-video'
+          }}
+        {%- elsif video_id != blank -%}
+          {%- if video_type == 'youtube' -%}
+            {%- liquid
+              assign yt_params = '?enablejsapi=1&playsinline=1&controls=0&mute=1&rel=0'
+              if autoplay
+                assign yt_params = yt_params | append: '&autoplay=1'
+              endif
+              if loop
+                assign yt_params = yt_params | append: '&loop=1&playlist=' | append: video_id
+              endif
+            -%}
+            <iframe
+              class="video-banner__video js-youtube"
+              src="https://www.youtube.com/embed/{{ video_id }}{{ yt_params }}"
+              frameborder="0"
+              allow="autoplay; fullscreen; encrypted-media"
+              allowfullscreen
+              title="{{ 'accessibility.background_video' | t }}"
+              tabindex="-1"
+              aria-hidden="true"
+            ></iframe>
+          {%- elsif video_type == 'vimeo' -%}
+            {%- liquid
+              assign vimeo_params = '?playsinline=1&controls=0&muted=1'
+              if autoplay
+                assign vimeo_params = vimeo_params | append: '&autoplay=1'
+              endif
+              if loop
+                assign vimeo_params = vimeo_params | append: '&loop=1'
+              endif
+            -%}
+            <iframe
+              class="video-banner__video js-vimeo"
+              src="https://player.vimeo.com/video/{{ video_id }}{{ vimeo_params }}"
+              frameborder="0"
+              allow="autoplay; encrypted-media"
+              allowfullscreen
+              title="{{ 'accessibility.background_video' | t }}"
+              tabindex="-1"
+              aria-hidden="true"
+            ></iframe>
+          {%- endif -%}
+        {%- else -%}
+          {% render 'placeholder-svg',
+            name: 'hero-apparel-1',
+            uid: section.id,
+            class: 'placeholder-svg video-banner__video'
+          %}
+        {%- endif -%}
+      </div>
+
+      {%- if show_controls -%}
+        <div class="video-banner__controls">
+          {%- if show_play_pause -%}
+            <button
+              class="video-banner__btn video-banner__btn--play-pause js-video-play-pause focus-media"
+              type="button"
+            >
+              <span class="visually-hidden video-banner__btn-label--play">
+                {{- 'sections.video-banner.play_video' | t -}}
+              </span>
+              <span class="visually-hidden video-banner__btn-label--pause">
+                {{- 'sections.video-banner.pause_video' | t -}}
+              </span>
+              <span class="video-banner__btn-icon video-banner__btn-icon--play" aria-hidden="true">
+                {% render 'icon-video-play' %}
+              </span>
+              <span class="video-banner__btn-icon video-banner__btn-icon--pause" aria-hidden="true">
+                {% render 'icon-video-pause' %}
+              </span>
+            </button>
+          {%- endif -%}
+          {%- if section.settings.show_sound -%}
+            <button
+              class="video-banner__btn video-banner__btn--sound js-video-sound focus-media"
+              type="button"
+            >
+              <span class="visually-hidden video-banner__btn-label--unmute">
+                {{- 'sections.video-banner.unmute_video' | t -}}
+              </span>
+              <span class="visually-hidden video-banner__btn-label--mute">
+                {{- 'sections.video-banner.mute_video' | t -}}
+              </span>
+              <span class="video-banner__btn-icon video-banner__btn-icon--sound-on" aria-hidden="true">
+                {%- render 'icon-video-sound-on' -%}
+              </span>
+              <span class="video-banner__btn-icon video-banner__btn-icon--sound-off" aria-hidden="true">
+                {%- render 'icon-video-sound-off' -%}
+              </span>
+            </button>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.video-banner.name",
+  "tag": "section",
+  "class": "video-banner-section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-3",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "options": [
+        {
+          "value": "standard",
+          "label": "t:sections.all.section_width.options__1.label"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.all.section_width.options__2.label"
+        }
+      ],
+      "default": "standard",
+      "label": "t:sections.all.section_width.label"
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "options": [
+        {
+          "value": "1/1",
+          "label": "1:1"
+        },
+        {
+          "value": "2/1",
+          "label": "2:1"
+        },
+        {
+          "value": "3/2",
+          "label": "3:2"
+        },
+        {
+          "value": "4/3",
+          "label": "4:3"
+        },
+        {
+          "value": "16/9",
+          "label": "16:9"
+        },
+        {
+          "value": "21/9",
+          "label": "21:9"
+        },
+        {
+          "value": "4/5",
+          "label": "4:5"
+        },
+        {
+          "value": "3/4",
+          "label": "3:4"
+        },
+        {
+          "value": "adapt",
+          "label": "t:sections.all.aspect_ratio.adapt_to_media.label"
+        },
+        {
+          "value": "full_height",
+          "label": "t:sections.all.aspect_ratio.full_height.label"
+        }
+      ],
+      "default": "16/9",
+      "label": "t:sections.all.aspect_ratio.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.video-banner.settings.header__video.content"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.all.video.video.label"
+    },
+    {
+      "type": "video_url",
+      "id": "embed_video_url",
+      "accept": ["youtube", "vimeo"],
+      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+      "label": "t:sections.all.video.video_url.label",
+      "info": "t:sections.all.video.video_url.info",
+      "visible_if": "{{ section.settings.video == blank }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.video-banner.settings.header__playback.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "default": true,
+      "label": "t:sections.video-banner.settings.enable_autoplay.label",
+      "info": "t:sections.video-banner.settings.enable_autoplay.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_loop",
+      "default": true,
+      "label": "t:sections.video-banner.settings.enable_loop.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_play_pause",
+      "default": false,
+      "label": "t:sections.video-banner.settings.show_play_pause.label",
+      "visible_if": "{{ section.settings.enable_autoplay }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sound",
+      "default": false,
+      "label": "t:sections.video-banner.settings.show_sound.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.video-banner.name",
+      "category": "t:sections.categories.banners"
+    }
+  ]
+}
+{% endschema %}

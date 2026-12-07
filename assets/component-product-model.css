@@ -1,0 +1,23 @@
+.button.button-shopify-xr {
+  position: absolute;
+  inset-inline: 0.4rem;
+  bottom: 0.4rem;
+  width: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+}
+.button.button-shopify-xr .icon-3d-model {
+  width: 1.4rem;
+}
+
+.button-shopify-xr[data-shopify-xr-hidden] {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .button-shopify-xr:not([data-shopify-xr-hidden]) {
+    display: flex;
+  }
+}

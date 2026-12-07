@@ -1,0 +1,108 @@
+{% doc %}
+  Renders a placeholder for blog post card.
+
+  @param {object} settings - Block or Section Settings Liquid object.
+  @param {number} [card_index] - The number of the collection in forloop.
+  @param {string} [uid] - Unique id prefix for the placeholder artwork. Pass it whenever the card can render inside a hidden container.
+  @param {string} [block_attributes] - block.shopify_attributes.
+
+  @example
+  {% render 'article-card-placeholder', settings: block.settings %}
+{% enddoc %}
+
+{% liquid
+  assign card_offset = card_index | minus: 1
+  assign placeholder_number = card_offset | modulo: 3 | plus: 1
+  assign placeholder_name = 'blog-apparel-' | append: placeholder_number
+
+  case settings.image_ratio
+    when 'landscape'
+      assign padding_bottom = '75%'
+    when 'portrait'
+      assign padding_bottom = '133.33%'
+    when 'square'
+      assign padding_bottom = '100%'
+    else
+      assign padding_bottom = '100%'
+  endcase
+%}
+
+{%- capture card_tags -%}
+  {%- if settings.show_tags -%}
+    <ul class="article-card__tags list-unstyled">
+      <li class="article-card__tag badge-font">
+        <span>
+          {{- 'general.article_card.tag_placeholder' | t -}}
+        </span>
+      </li>
+    </ul>
+  {%- endif -%}
+{%- endcapture -%}
+
+<article
+  class="article-card article-card--placeholder"
+  {% if block_attributes != blank %}
+    {{ block_attributes }}
+  {% endif %}
+>
+  {%- if settings.show_image -%}
+    <div
+      class="article-card__media"
+      style="--padding-bottom: {{ padding_bottom }};"
+    >
+      {% render 'placeholder-svg',
+        name: placeholder_name,
+        uid: uid,
+        class: 'placeholder-svg article-card__media-item'
+      %}
+
+      {%- if settings.show_tags -%}
+        <div class="article-card__media-tags">
+          {{ card_tags }}
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="article-card__content article-card__content--align-{{ settings.content_alignment | default: 'center' }}">
+    {%- unless settings.show_image -%}
+      {{ card_tags }}
+    {%- endunless -%}
+
+    <{{ settings.heading_tag | default: 'h3' }}
+      class="article-card__title {{ settings.heading_size }}"
+    >
+      <span>
+        {{- 'general.article_card.title_placeholder' | t -}}
+      </span>
+    </{{ settings.heading_tag | default: 'h3' }}>
+
+    {%- if settings.show_excerpt -%}
+      <p class="article-card__excerpt body-sm">
+        {{- 'general.article_card.excerpt_placeholder' | t -}}
+      </p>
+    {%- endif -%}
+
+    {%- if settings.show_author or settings.show_date or settings.show_comment_count -%}
+      <div class="article-card__meta">
+        {%- if settings.show_author -%}
+          <span class="article-card__author subheading-font">
+            {{- 'general.article_card.author_placeholder' | t -}}
+          </span>
+        {%- endif -%}
+
+        {%- if settings.show_date -%}
+          <span class="article-card__date subheading-font">
+            {{- 'now' | time_tag: '%b %d, %Y' -}}
+          </span>
+        {%- endif -%}
+
+        {%- if settings.show_comment_count -%}
+          <span class="article-card__comment-count subheading-font">
+            {{- 'general.article_card.comment_count' | t: count: 5 -}}
+          </span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>

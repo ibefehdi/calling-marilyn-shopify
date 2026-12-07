@@ -1,0 +1,101 @@
+{%- if block.settings.property_label != blank -%}
+  {%- liquid
+    assign product_form_id = 'product-form-' | append: section.id
+    assign property_input_id = 'product-custom-property-' | append: section.id | append: '-' | append: block.id
+  -%}
+  <div
+    class="product-custom-property"
+    {% if settings.quickview_show %}
+      data-show-inside-quick-view="true"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    <div class="field{% if block.settings.property_type == 'checkbox' %} field--checkbox{% endif %}">
+      <input
+        type="{{ block.settings.property_type }}"
+        class="{% if block.settings.property_type == 'checkbox' %}focus-inset{% else %}field__input{% endif %}"
+        id="{{ property_input_id }}"
+        form="{{ product_form_id }}"
+        name="properties[{{- block.settings.property_label | escape -}}]"
+        {% if block.settings.is_required -%}
+          required
+          {% if block.settings.property_type == 'checkbox' -%}
+            oninvalid="this.classList.add('is-invalid')"
+            onchange="this.classList.remove('is-invalid')"
+          {%- endif %}
+        {%- endif %}
+        {% if block.settings.property_type == 'text' -%}
+          autocorrect="off"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="{{ block.settings.property_label | escape }}"
+        {%- endif %}
+      >
+      <label
+        for="{{ property_input_id }}"
+        {% unless block.settings.property_type == 'checkbox' %}
+          class="subheading-font visually-hidden"
+        {% endunless %}
+      >
+        {%- if block.settings.property_type == 'checkbox' -%}
+          <span class="field__checkbox">{% render 'icon-selected' %}</span>
+          <span class="field__label body-sm">
+            {{- block.settings.property_label -}}
+          </span>
+        {%- else -%}
+          <span class="subheading-font">{{- block.settings.property_label -}}</span>
+        {%- endif -%}
+      </label>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-product.blocks.custom_property.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-product.blocks.custom_property.settings.paragraph__1.content"
+    },
+    {
+      "type": "text",
+      "id": "property_label",
+      "label": "t:sections.main-product.blocks.custom_property.settings.property_label.label",
+      "default": "t:sections.main-product.blocks.custom_property.settings.property_label.default"
+    },
+    {
+      "type": "select",
+      "id": "property_type",
+      "label": "t:sections.main-product.blocks.custom_property.settings.property_type.label",
+      "options": [
+        {
+          "value": "text",
+          "label": "t:sections.main-product.blocks.custom_property.settings.property_type.options__1.label"
+        },
+        {
+          "value": "checkbox",
+          "label": "t:sections.main-product.blocks.custom_property.settings.property_type.options__2.label"
+        }
+      ],
+      "default": "text",
+      "visible_if": "{{ block.settings.property_label != blank }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "is_required",
+      "default": false,
+      "label": "t:sections.main-product.blocks.custom_property.settings.is_required.label",
+      "visible_if": "{{ block.settings.property_label != blank }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main-product.blocks.custom_property.name",
+      "category": "t:blocks.categories.product"
+    }
+  ]
+}
+{% endschema %}

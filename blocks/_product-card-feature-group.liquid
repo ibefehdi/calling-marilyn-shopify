@@ -1,0 +1,84 @@
+{%- doc -%}
+  Product card feature group: two features on one line with a divider between them; a
+  pair too long for the line stacks like single features, without the divider.
+
+  @example
+  {% content_for 'block', type: '_product-card-feature-group', id: 'product-card-feature-group' %}
+{%- enddoc -%}
+
+<div class="product-card__feature-group" {{ block.shopify_attributes }}>
+  <div class="product-card__feature-group-row">
+    {% content_for 'block', type: '_product-card-feature', id: 'product-card-feature-first' %}
+    {% content_for 'block', type: '_product-card-feature', id: 'product-card-feature-second' %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.product_card_feature_group.name",
+  "tag": null,
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:blocks.product_card_feature_group.name",
+      "category": "t:blocks.categories.product",
+      "blocks": [
+        {
+          "type": "_product-card-feature",
+          "static": true,
+          "id": "product-card-feature-first",
+          "blocks": [
+            {
+              "type": "icon",
+              "static": true,
+              "id": "product-card-feature-icon",
+              "settings": {
+                "icon_size": 20,
+                "icon": "check"
+              }
+            },
+            {
+              "type": "inline-text",
+              "static": true,
+              "id": "product-card-feature-text",
+              "settings": {
+                "text": "t:sections.all.text.default",
+                "text_type": "body",
+                "text_size": "sm",
+                "text_color": "secondary"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_product-card-feature",
+          "static": true,
+          "id": "product-card-feature-second",
+          "blocks": [
+            {
+              "type": "icon",
+              "static": true,
+              "id": "product-card-feature-icon",
+              "settings": {
+                "icon_size": 20,
+                "icon": "check"
+              }
+            },
+            {
+              "type": "inline-text",
+              "static": true,
+              "id": "product-card-feature-text",
+              "settings": {
+                "text": "t:sections.all.text.default",
+                "text_type": "body",
+                "text_size": "sm",
+                "text_color": "secondary"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

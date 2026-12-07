@@ -1,0 +1,51 @@
+{%- doc -%}
+  The media + content pair of an Image with text group, shared by the Group block of Image with
+  text and the Slide block of Showcase slideshow. The host block renders its own static and
+  dynamic blocks (content_for) and hands their markup in; the styles live in
+  section-image-with-text.css, which every host section loads.
+
+  @param {string} [media_html] - Rendered Shaped image block.
+  @param {string} [sticker_html] - Rendered Circular sticker block.
+  @param {string} [content_html] - Rendered dynamic content blocks.
+  @param {string} [controls_html] - Markup appended to the content column after the blocks (slide pagination).
+  @param {string} sticker_position - top-left | top-right | bottom-left | bottom-right
+  @param {string} horizontal_alignment - left | center | right
+  @param {string} vertical_alignment - top | center | bottom
+
+  @example
+  {% render 'image-with-text-layout',
+    media_html: media_html,
+    sticker_html: sticker_html,
+    content_html: content_html,
+    sticker_position: block.settings.sticker_position,
+    horizontal_alignment: block.settings.horizontal_content_alignment,
+    vertical_alignment: block.settings.vertical_content_alignment
+  %}
+{%- enddoc -%}
+
+{% liquid
+  assign media_classes = 'image-with-text__media'
+  if media_html == blank
+    assign media_classes = media_classes | append: ' image-with-text__media--sticker-only'
+  endif
+
+  assign sticker_classes = 'image-with-text__sticker image-with-text__sticker--' | append: sticker_position
+%}
+
+<div class="image-with-text__group-inner container">
+  {%- if media_html != blank or sticker_html != blank -%}
+    <div class="{{ media_classes }}">
+      {{ media_html }}
+      {%- if sticker_html != blank -%}
+        <div class="{{ sticker_classes }}">{{ sticker_html }}</div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if content_html != blank or controls_html != blank -%}
+    <div class="image-with-text__content flex-column-content flex-column-content--horizontal-{{ horizontal_alignment }} flex-column-content--vertical-{{ vertical_alignment }}">
+      {{ content_html }}
+      {{- controls_html -}}
+    </div>
+  {%- endif -%}
+</div>

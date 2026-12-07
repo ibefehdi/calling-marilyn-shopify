@@ -1,0 +1,28 @@
+{% doc %}
+  Renders a placeholder SVG with per-instance unique internal ids.
+
+  Shopify placeholder SVGs ship hardcoded defs ids (clipPath), identical for every
+  copy of the same artwork, and url(#id) resolves to the FIRST matching id in the
+  document. When that first copy sits inside a hidden subtree (visibility: hidden or
+  display: none — mega menu, popup, drawer, inactive slide), the referenced clip
+  computes empty and every visible copy of the artwork disappears. Prefixing the ids
+  and their url(#) / href="#" references with a per-instance uid keeps each SVG
+  self-contained. Use this instead of a bare placeholder_svg_tag whenever the
+  placeholder can render inside a container that may be hidden.
+
+  @param {string} name - Placeholder name for placeholder_svg_tag (e.g. 'hero-apparel-1')
+  @param {string} uid - Unique per-instance id prefix (block.id / section.id; add a suffix when one id renders the artwork more than once)
+  @param {string} [class] - CSS classes for the SVG root. Default: 'placeholder-svg'.
+
+  @example
+  {% render 'placeholder-svg', name: 'hero-apparel-1', uid: section.id, class: 'placeholder-svg popup-thumbnail__image' %}
+{% enddoc %}
+
+{%- liquid
+  assign cls = class | default: 'placeholder-svg'
+  assign id_prefix = 'id="' | append: uid | append: '-'
+  assign ref_prefix = 'url(#' | append: uid | append: '-'
+  assign href_prefix = 'href="#' | append: uid | append: '-'
+-%}
+{%- capture placeholder_svg -%}{{ name | placeholder_svg_tag: cls }}{%- endcapture -%}
+{{- placeholder_svg | replace: 'id="', id_prefix | replace: 'url(#', ref_prefix | replace: 'href="#', href_prefix -}}

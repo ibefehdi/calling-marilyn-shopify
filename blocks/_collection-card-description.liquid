@@ -1,0 +1,93 @@
+{%- doc -%}
+  Static block for the collection card description. Deliberately separate from
+  the generic `description` block so the card text is always the collection's own.
+
+  @param {boolean} [compact] - Skips the output in a compact card (image and title only).
+
+  @example
+  {% content_for 'block', type: '_collection-card-description', id: 'collection-card-description' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign collection_resource = closest.collection
+
+  capture description_html
+    if collection_resource == blank
+      echo '<p>'
+      echo 'general.collection_card.description_placeholder' | t
+      echo '</p>'
+    else
+      echo collection_resource.description
+    endif
+  endcapture
+-%}
+
+{%- if description_html != blank and compact != true -%}
+  <div
+    class="collection-card__description rte rte--color-{{ block.settings.text_color }} rte--size-{{ block.settings.text_size }}"
+    {{ block.shopify_attributes }}
+  >
+    <p>{{- description_html | strip_html | truncate: 120 -}}</p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.collection_card_description.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "text_size",
+      "options": [
+        {
+          "value": "xs",
+          "label": "t:sections.all.text_size.options__4.label"
+        },
+        {
+          "value": "sm",
+          "label": "t:sections.all.text_size.options__1.label"
+        },
+        {
+          "value": "base",
+          "label": "t:sections.all.text_size.options__2.label"
+        },
+        {
+          "value": "lg",
+          "label": "t:sections.all.text_size.options__3.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.text_size.options__5.label"
+        }
+      ],
+      "default": "base",
+      "label": "t:sections.all.text_size.label"
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.text_color.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.text_color.options__2.label"
+        },
+        {
+          "value": "primary_overlay",
+          "label": "t:sections.all.text_color.options__3.label"
+        }
+      ],
+      "default": "primary",
+      "label": "t:sections.all.text_color.label"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:blocks.collection_card.settings.description.info"
+    }
+  ]
+}
+{% endschema %}

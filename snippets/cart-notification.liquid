@@ -1,0 +1,13 @@
+<cart-notification id="CartNotification" class="cart-notification no-js-hidden">
+  <div
+    class="cart-notification__inner color-{{ settings.cart_notification_color_scheme }}"
+    role="dialog"
+    aria-modal="true"
+    aria-label="{{ 'general.cart.notification' | t }}"
+    tabindex="-1"
+  >
+    {% render 'modal-close-button', is_inside_cart_notification: true, class: 'cart-notification__close' %}
+
+    <div id="cart-notification-item"></div>
+  </div>
+</cart-notification>

@@ -1,0 +1,25 @@
+{%- if settings.show_shipping_goal -%}
+  <div
+    id="main-cart-shipping-goal"
+    data-id="{{ section.id }}"
+    class="main-cart__shipping-goal no-js-hidden"
+    {{ block.shopify_attributes }}
+  >
+    <div class="js-contents-shipping-goal">
+      {% render 'cart-shipping-goal', cart: cart %}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-cart.blocks.shipping_goal.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-cart.settings.blocks_info.content"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,72 @@
+{% doc %}
+  Renders the header search modal (a centered card from 1160px, a drawer below): the search form, with predictive search
+  when it is on, and the Popular searches menu. src/js/header.js opens it from the search icon and Cmd/Ctrl + K.
+
+  @param {object} section - Header section object
+
+  @example
+  {% render 'header-search-modal', section: section %}
+{% enddoc %}
+
+{%- if section.settings.enable_search and section.settings.enable_search_modal -%}
+  <div
+    id="header-search-modal"
+    class="header-search-modal no-js-hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-label="{{- 'general.search.search' | t -}}"
+    tabindex="-1"
+  >
+    <div class="header-search-modal__dialog color-{{ section.settings.header_color_scheme }}">
+      {% render 'modal-close-button', class: 'modal-close-button--corner js-search-close-trigger' %}
+
+      <div class="header-search-modal__content" data-lenis-prevent>
+        <div class="header-search-modal__top">
+          <div class="header-search-modal__title h5 visually-hidden">
+            {{- 'general.search.search' | t -}}
+          </div>
+        </div>
+
+        {% render 'search-form',
+          input_id: 'Search-In-Modal',
+          enable_predictive_search: section.settings.enable_predictive_search,
+          show_submit_button: false,
+          show_submit_icon: true
+        %}
+
+        {%- if section.settings.search_menu != blank -%}
+          <div class="header-search-modal__menu">
+            {%- if section.settings.search_menu_label != blank -%}
+              <div class="header-search-modal__menu-title subheading-font">
+                {{- section.settings.search_menu_label -}}
+              </div>
+            {%- endif -%}
+            <div class="header-search-modal__menu-items has-vertical-scrollbar" role="group">
+              {%- for popular_link in section.settings.search_menu.links -%}
+                <div class="header-search-modal__menu-item">
+                  <a
+                    id="popular-searches-menu-item-{{ forloop.index }}"
+                    href="{{ popular_link.url }}"
+                    {% if settings.links_blank and popular_link.type == 'http_link' %}
+                      {% unless popular_link.url contains shop.domain %}
+                        target="_blank"
+                      {% endunless %}
+                    {% endif %}
+                    class="header-search-modal__menu-link body-sm"
+                    role="option"
+                    aria-selected="false"
+                  >
+                    {%- render 'icon-search' -%}
+                    <span>{{- popular_link.title | escape -}}</span>
+                  </a>
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="header-search-modal__overlay"></div>
+  </div>
+{%- endif -%}

@@ -1,163 +1,214 @@
-{% render 'pills-styles' %}
-{% render 'predictive-search-styles' %}
+{% comment %}
+  Renders the predictive search results, fetched by src/js/predictive-search.js.
+  Predictive search is only available in the search modal inside the Header section,
+  which is where the script and the card styles used here are loaded.
+  The cards take their look from Theme settings > Predictive search; product, page and
+  article cards are painted in the search modal's color scheme.
+{% endcomment %}
 
-{%- if predictive_search.performed or search.performed -%}
+{%- if predictive_search.performed -%}
+  {% liquid
+    assign result_types = 'products,collections,pages,articles,queries' | split: ','
+    assign active_type = ''
+    assign total_results = 0
+    for type in result_types
+      assign type_size = predictive_search.resources[type].size
+      if type_size > 0
+        if active_type == ''
+          assign active_type = type
+        endif
+        unless type == 'queries'
+          assign total_results = total_results | plus: type_size
+        endunless
+      endif
+    endfor
+  %}
   <div
-    id="predictive-search-results"
-    class="predictive-search-dropdown"
+    id="predictive-search-wrapper"
+    class="predictive-search__wrapper"
     role="listbox"
-    aria-label="{{ 'content.search_results_label' | t }}"
-    data-transition-container
-    style="--color-shadow: rgb(var(--color-foreground-rgb) / var(--opacity-10-25));"
+    tabindex="-1"
   >
-    <div
-      class="predictive-search-results__inner"
-      data-search-results
-    >
-      {% if predictive_search.performed %}
-        {% assign search_results_count = predictive_search.resources.products.size
-          | plus: predictive_search.resources.pages.size
-          | plus: predictive_search.resources.articles.size
-          | plus: predictive_search.resources.collections.size
-        %}
-      {% else %}
-        {% assign search_results_count = search.results_count %}
-      {% endif %}
-
-      <div
-        class="visually-hidden"
-        role="status"
-      >
-        {%- if predictive_search.performed and search_results_count > 0 -%}
-          {{ 'accessibility.search_results_count' | t: count: search_results_count, query: predictive_search.terms }}
-        {%- elsif predictive_search.performed and predictive_search.resources.queries.size > 0 -%}
-          {{- 'accessibility.search_suggestions_available' | t: query: predictive_search.terms -}}
-        {%- elsif predictive_search.performed -%}
-          {{ 'accessibility.search_results_no_results' | t: query: predictive_search.terms }}
-        {%- endif -%}
+    {%- if active_type != '' -%}
+      <div class="predictive-search__tabs">
+        {%- for type in result_types -%}
+          {%- if predictive_search.resources[type].size > 0 -%}
+            {%- liquid
+              case type
+                when 'products'
+                  assign tab_label = 'general.search.products' | t
+                when 'collections'
+                  assign tab_label = 'general.search.collections' | t
+                when 'pages'
+                  assign tab_label = 'general.search.pages' | t
+                when 'articles'
+                  assign tab_label = 'general.search.articles' | t
+                else
+                  assign tab_label = 'general.search.queries' | t
+              endcase
+            -%}
+            <button
+              class="tab-button tab-button--sm predictive-search__tab{% if type == active_type %} tab-button--active{% endif %}"
+              type="button"
+              data-type-target="{{ type }}"
+              aria-pressed="{% if type == active_type %}true{% else %}false{% endif %}"
+              aria-label="{{ tab_label }}"
+            >
+              <span class="tab-button__label-wrapper">
+                <span class="tab-button__label" data-label="{{ tab_label }}">{{- tab_label -}}</span>
+              </span>
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
       </div>
 
-      {% if predictive_search.performed %}
-        {% if predictive_search.resources.queries.size > 0 %}
-          <ul
-            class="predictive-search-results__list predictive-search-results__wrapper predictive-search-results__wrapper-queries list-unstyled"
+      <div
+        id="predictive-search-results"
+        class="predictive-search__results has-vertical-scrollbar"
+      >
+        {%- if predictive_search.resources.products.size > 0 -%}
+          <div
+            class="predictive-search__list predictive-search__list--divided{% if active_type == 'products' %} active{% endif %}"
+            role="group"
+            data-type="products"
           >
-            {%- for resource in predictive_search.resources.queries -%}
-              <li
-                class="predictive-search-results__card--query"
-                ref="resultsItems[]"
-                on:keydown="/onSearchKeyDown"
+            {%- for product in predictive_search.resources.products -%}
+              <div
+                id="predictive-search-item-product-{{ forloop.index }}"
+                class="predictive-search__item"
+                role="option"
+                aria-selected="false"
               >
+                {% render 'product-card-horizontal',
+                  product_resource: product,
+                  media_ratio: settings.search_product_image_ratio,
+                  media_fit: settings.search_product_image_fit,
+                  inherit_color_scheme: true
+                %}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if predictive_search.resources.collections.size > 0 -%}
+          <div
+            class="predictive-search__list predictive-search__list--grid{% if active_type == 'collections' %} active{% endif %}"
+            role="group"
+            data-type="collections"
+          >
+            {%- for collection in predictive_search.resources.collections -%}
+              <div
+                id="predictive-search-item-collection-{{ forloop.index }}"
+                class="predictive-search__item"
+                role="option"
+                aria-selected="false"
+              >
+                {% # theme-check-disable UniqueStaticBlockId %}
+                {% content_for 'block',
+                  type: '_collection-card',
+                  id: 'predictive-search-collection-card',
+                  closest.collection: collection,
+                  cards_per_row: 4,
+                  card_index: forloop.index,
+                  color_scheme: settings.search_collection_color_scheme,
+                  enable_shape: settings.search_collection_enable_shape,
+                  shape: settings.search_collection_shape,
+                  image_ratio: settings.search_collection_image_ratio,
+                  image_fit: settings.search_collection_image_fit,
+                  heading_size: 'h6',
+                  heading_tag: 'div',
+                  compact: true
+                %}
+                {% # theme-check-enable UniqueStaticBlockId %}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if predictive_search.resources.pages.size > 0 -%}
+          <div
+            class="predictive-search__list{% if active_type == 'pages' %} active{% endif %}"
+            role="group"
+            data-type="pages"
+          >
+            {%- for page in predictive_search.resources.pages -%}
+              <div
+                id="predictive-search-item-page-{{ forloop.index }}"
+                class="predictive-search__item"
+                role="option"
+                aria-selected="false"
+              >
+                {% render 'page-card', page: page, title_tag: 'div', title_size: 'h5' %}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if predictive_search.resources.articles.size > 0 -%}
+          <div
+            class="predictive-search__list predictive-search__list--divided{% if active_type == 'articles' %} active{% endif %}"
+            role="group"
+            data-type="articles"
+          >
+            {%- for article in predictive_search.resources.articles -%}
+              <div
+                id="predictive-search-item-article-{{ forloop.index }}"
+                class="predictive-search__item"
+                role="option"
+                aria-selected="false"
+              >
+                {% render 'article-card-horizontal',
+                  article_resource: article,
+                  media_ratio: settings.search_article_image_ratio,
+                  media_fit: settings.search_article_image_fit
+                %}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if predictive_search.resources.queries.size > 0 -%}
+          <div
+            class="predictive-search__list predictive-search__list--links{% if active_type == 'queries' %} active{% endif %}"
+            role="group"
+            data-type="queries"
+          >
+            {%- for query in predictive_search.resources.queries -%}
+              <div class="predictive-search__item">
                 <a
-                  class="pills__pill predictive-search-results__pill"
-                  href="{{ resource.url }}"
-                  aria-label="{{ resource.text }}"
+                  id="predictive-search-item-query-{{ forloop.index }}"
+                  href="{{ query.url }}"
+                  class="predictive-search__link body-sm"
+                  role="option"
+                  aria-selected="false"
                 >
-                  <span>
-                    {{ resource.styled_text }}
-                  </span>
+                  {%- render 'icon-search' -%}
+                  <span>{{- query.styled_text -}}</span>
                 </a>
-              </li>
-            {% endfor %}
-          </ul>
-        {% endif %}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
 
-        {%- if search_results_count > 0 -%}
-          {% if predictive_search.resources.products.size > 0 %}
-            {%- liquid
-              assign title = 'content.search_results_resource_products' | t
-              assign products = predictive_search.resources.products
-              render 'predictive-search-products-list', title: title, products: products
-            -%}
-          {% endif %}
-
-          {% if predictive_search.resources.collections.size > 0 %}
-            {% assign resource_title = 'content.search_results_resource_collections' | t %}
-
-            {% render 'predictive-search-resource-carousel',
-              title: resource_title,
-              resource_type: 'collection',
-              resources: predictive_search.resources.collections
-            %}
-          {% endif %}
-
-          {% if predictive_search.resources.pages.size > 0 %}
-            {% assign resource_title = 'content.search_results_resource_pages' | t %}
-
-            {% render 'predictive-search-resource-carousel',
-              title: resource_title,
-              resource_type: 'page',
-              resources: predictive_search.resources.pages
-            %}
-          {% endif %}
-
-          {% if predictive_search.resources.articles.size > 0 %}
-            {% assign resource_title = 'content.search_results_resource_articles' | t %}
-
-            {% render 'predictive-search-resource-carousel',
-              title: resource_title,
-              resource_type: 'article',
-              resources: predictive_search.resources.articles
-            %}
-          {% endif %}
-        {%- elsif predictive_search.resources.queries.size == 0 -%}
-          <p class="predictive-search-results__no-results">
-            {{ 'content.search_results_no_results' | t: terms: predictive_search.terms }}
-          </p>
-        {% endif %}
-      {% else %}
-        {%- liquid
-          assign title = 'content.recently_viewed_products' | t
-          assign products = search.results
-
-          comment
-            Searching for recently viewed products by id doesn't preserve the order of the products.
-            To work around this, we get the product ids into an array then use that to reorder them.
-          endcomment
-          if search.terms contains 'id:'
-            assign new_products_ids = search.terms | replace: 'id:', '' | split: ' OR '
-          endif
-          render 'predictive-search-products-list', title: title, products: products, order_ids: new_products_ids, limit: 4
-        -%}
-      {% endif %}
-
-      {% if predictive_search.performed %}
-        {%- if search_results_count > 0 -%}
-          {% assign total_results = predictive_search.resources.products.size
-            | plus: predictive_search.resources.collections.size
-            | plus: predictive_search.resources.pages.size
-            | plus: predictive_search.resources.articles.size
-          %}
-          {% assign single_result_url = null %}
-          {% if total_results == 1 %}
-            {% if predictive_search.resources.products.size == 1 %}
-              {% assign single_result_url = predictive_search.resources.products.first.url %}
-            {% elsif predictive_search.resources.collections.size == 1 %}
-              {% assign single_result_url = predictive_search.resources.collections.first.url %}
-            {% elsif predictive_search.resources.pages.size == 1 %}
-              {% assign single_result_url = predictive_search.resources.pages.first.url %}
-            {% elsif predictive_search.resources.articles.size == 1 %}
-              {% assign single_result_url = predictive_search.resources.articles.first.url %}
-            {% endif %}
-          {% endif %}
-
-          {% if single_result_url %}
-            <div data-single-result-url="{{ single_result_url }}"></div>
-          {% endif %}
-        {% endif %}
-      {% endif %}
+    <div class="predictive-search__loading" aria-hidden="true">
+      {% render 'icon-loading' %}
     </div>
   </div>
-{%- endif -%}
 
-{% schema %}
-{
-  "name": "t:names.predictive_search",
-  "settings": [],
-  "blocks": [
-    {
-      "type": "@theme"
-    }
-  ]
-}
-{% endschema %}
+  {%- if active_type == '' -%}
+    <div class="predictive-search__empty">
+      <span class="predictive-search__empty-text body-sm">
+        {{- 'templates.search.no_results' | t: terms: predictive_search.terms -}}
+      </span>
+    </div>
+  {% endif %}
+
+  <span class="hidden" data-predictive-search-live-region-count-value>
+    {{- 'templates.search.results_with_count_and_term' | t: count: total_results, terms: predictive_search.terms -}}
+  </span>
+  <span class="hidden" data-predictive-search-search-for-text>
+    {{- 'templates.search.search_for' | t: terms: predictive_search.terms -}}
+  </span>
+{%- endif -%}

@@ -1,345 +1,527 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
-  "blocks": {
-    "load_video": "Indlæs video: {{ description }}",
-    "sold_out": "Udsolgt",
-    "email_signup": {
-      "label": "Mail",
-      "placeholder": "Mailadresse",
-      "success": "Tak for din tilmelding"
+  "general": {
+    "breadcrumbs": {
+      "home": "Forside",
+      "cart": "Indkøbskurv",
+      "shop": "Butik",
+      "collections": "Kollektioner",
+      "search_results": "Søgeresultater"
     },
-    "filter": "Filtrer",
-    "payment_methods": "Betalingsmetoder",
-    "contact_form": {
-      "name": "Navn",
-      "email": "Mailadresse",
-      "phone": "Telefon",
-      "comment": "Kommentar",
-      "post_success": "Tak for din henvendelse. Vi kontakter dig hurtigst muligt.",
-      "error_heading": "Juster følgende:"
+    "password_page": {
+      "login_form_heading": "Gå ind i butikken med adgangskode:",
+      "login_password_button": "Gå ind med adgangskode",
+      "login_form_password_placeholder": "Butikkens adgangskode",
+      "login_form_error": "Forkert adgangskode!",
+      "login_form_submit": "Gå ind",
+      "admin_link_html": "Er du butiksejeren? <a href=\"/admin\" class=\"{{ class }}\">Log ind her</a>",
+      "powered_by_shopify_html": "Denne butik vil blive drevet af {{ shopify }}"
     },
-    "slider_label": "Billedkarrusel"
-  },
-  "accessibility": {
-    "play_model": "Afspil 3D-model",
-    "play_video": "Afspil video",
-    "unit_price": "Stykpris",
-    "country_results_count": "{{ count }} resultater",
-    "slideshow_pause": "Sæt diasshow på pause",
-    "slideshow_play": "Afspil diasshow",
-    "skip_to_text": "Gå til indhold",
-    "skip_to_product_info": "Gå til produktoplysninger",
-    "skip_to_results_list": "Gå direkte til resultatlisten",
-    "remove_item": "Fjern {{ title}}",
-    "new_window": "Åbnes i et nyt vindue.",
-    "close_dialog": "Luk dialogboks",
-    "reset_search": "Nulstil søgning",
-    "search_results_count": "{{ count }} søgeresultater fundet for “{{ query }}”",
-    "search_results_no_results": "Ingen resultater fundet for “{{ query }}”",
-    "slideshow_next": "Næste dias",
-    "slideshow_previous": "Forrige dias",
-    "filters": "Filtre",
-    "filter_count": {
-      "one": "{{ count }} filter anvendt",
-      "other": "{{ count }} filtre anvendt"
-    },
-    "account": "Konto",
-    "cart": "Indkøbskurv",
-    "cart_count": "Varer i alt i indkøbskurven",
-    "menu": "Menu",
-    "country_region": "Land/område",
-    "slide_status": "Dias {{ index }} af {{ length }}",
-    "scroll_to": "Scroll til {{ title }}",
-    "loading_product_recommendations": "Indlæser produktanbefalinger",
-    "discount": "Anvend en rabatkode",
-    "discount_menu": "Rabatkoder",
-    "discount_applied": "Anvendt rabatkode: {{ code }}",
-    "pause_video": "Sæt video på pause",
-    "inventory_status": "Lagerstatus",
-    "find_country": "Find land",
-    "localization_region_and_language": "Vælger til område og sprog",
-    "decrease_quantity": "Reducer antal",
-    "increase_quantity": "Øg antal",
-    "quantity": "Antal",
-    "rating": "Bedømmelsen af dette produkt er {{ rating }} ud af 5",
-    "nested_product": "{{ product_title }} for {{ parent_title }}",
-    "remove": "Fjern",
-    "view_pricing_info": "Vis prisoplysninger",
-    "slideshow": "Diasshow",
-    "header_navigation_label": "Primær",
-    "home_logo_alt": "{{ store_name }} - Start",
-    "active_filters": "Aktive filtre:",
-    "product_details": "Produktoplysninger",
-    "show_product_details": "Vis produktoplysninger for {{ product_name }}",
-    "featured_product": "Udvalgt produkt",
-    "search_suggestions_available": "Søgeforslag tilgængelige for \"{{ query }}\"",
-    "price_filter_low": "Lav pris",
-    "price_filter_high": "Høj pris",
-    "view_disclosure_information_for_product": "Se deklarationsoplysninger for {{ product_title }}"
-  },
-  "actions": {
-    "add_to_cart": "Læg i indkøbskurven",
-    "clear_all": "Ryd alle",
-    "remove": "Fjern",
-    "view_in_your_space": "Se i dit rum",
-    "show_filters": "Filtrer",
-    "clear": "Ryd",
-    "continue_shopping": "Fortsæt med at handle",
-    "log_in_html": "Har du en konto? <a href=\"{{ link }}\">Log ind</a> for at betale hurtigere.",
-    "see_items": {
-      "one": "Se {{ count }} vare",
-      "other": "Se {{ count }} varer"
-    },
-    "view_all": "Se alle",
-    "add": "Tilføj",
-    "choose": "Vælg",
-    "added": "Tilføjet",
-    "show_less": "Vis mindre",
-    "show_more": "Vis mere",
-    "close": "Luk",
-    "more": "Mere",
-    "reset": "Nulstil",
-    "zoom": "Zoom",
-    "close_dialog": "Luk dialogboks",
-    "back": "Tilbage",
-    "log_in": "Log ind",
-    "log_out": "Log af",
-    "remove_discount": "Fjern rabatten {{ code }}",
-    "enter_using_password": "Brug adgangskode for at få adgang",
-    "submit": "Send",
-    "enter_password": "Angiv adgangskode",
-    "view_store_information": "Se butiksoplysninger",
-    "apply": "Anvend",
-    "sign_up": "Tilmeld dig",
-    "open_image_in_full_screen": "Åbn billede i fuld skærm",
-    "sign_in_options": "Andre muligheder for at logge ind",
-    "sort": "Sortér",
-    "show_all_options": "Vis alle muligheder",
-    "open": "Åbn",
-    "back_to": "Tilbage til {{ title }}",
-    "zoom_media": "Zoom medie {{ index }}"
-  },
-  "content": {
-    "reviews": "anmeldelser",
-    "language": "Sprog",
-    "localization_region_and_language": "Område og sprog",
-    "no_results_found": "Der blev ikke fundet nogen resultater",
-    "cart_total": "Indkøbskurv i alt",
-    "your_cart_is_empty": "Din indkøbskurv er tom",
-    "cart_estimated_total": "Forventet totalbeløb",
-    "seller_note": "Særlige instruktioner",
-    "cart_subtotal": "Subtotal",
-    "discounts": "Rabatter",
-    "discount": "Rabat",
-    "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Inklusive told og skatter. Rabatter og <a href=\"{{ link }}\">levering</a> beregnes ved betaling.",
-    "duties_and_taxes_included_shipping_at_checkout_without_policy": "Inklusive told og skatter. Rabatter og levering beregnes ved betaling.",
-    "taxes_included_shipping_at_checkout_with_policy_html": "Inklusive skatter. Rabatter og <a href=\"{{ link }}\">levering</a> beregnes ved betaling.",
-    "taxes_included_shipping_at_checkout_without_policy": "Inklusive skatter. Rabatter og levering beregnes ved betaling.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "Inklusive told. Skatter, rabatter og <a href=\"{{ link }}\">levering</a> beregnes ved betaling.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Inklusive told. Skatter, rabatter og levering beregnes ved betaling.",
-    "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Skatter, rabatter og <a href=\"{{ link }}\">levering</a> beregnes ved betaling.",
-    "taxes_at_checkout_shipping_at_checkout_without_policy": "Skatter, rabatter og levering beregnes ved betaling.",
-    "checkout": "Gå til betaling",
-    "cart_title": "Indkøbskurv",
-    "product_image": "Produktbillede",
-    "product_information": "Produktoplysninger",
-    "product_total": "Produkt i alt",
-    "quantity": "Antal",
-    "price": "Pris",
-    "price_regular": "Normalpris",
-    "price_compare_at": "Sammenligningspris",
-    "price_sale": "Udsalgspris",
-    "duties_and_taxes_included": "Inkl. told og skatter.",
-    "duties_included": "Inkl. told.",
-    "shipping_policy_html": "<a href=\"{{ link }}\">Fragt</a> beregnes ved betaling.",
-    "taxes_included": "Inkl. skatter.",
-    "product_badge_sold_out": "Udsolgt",
-    "product_badge_sale": "Udsalg",
-    "search_input_label": "Søg",
-    "search_input_placeholder": "Søg",
-    "search_results": "Søgeresultater",
-    "search_results_label": "Søgeresultater",
-    "search_results_no_results": "Der blev ikke fundet nogen resultater for “{{ terms }}”. Prøv at ændre søgeord.",
-    "search_results_resource_articles": "Blogopslag",
-    "search_results_resource_collections": "Kollektioner",
-    "search_results_resource_pages": "Sider",
-    "search_results_resource_products": "Produkter",
-    "search_results_resource_queries": "Søgeforslag",
-    "search_results_view_all": "Se alle",
-    "search_results_view_all_button": "Se alle",
-    "search_results_resource_products_count": {
-      "one": "{{ count }} produkt",
-      "other": "{{ count }} produkter"
-    },
-    "grid_view": {
-      "default_view": "Standard",
-      "grid_fieldset": "Kolonnegitter",
-      "single_item": "Enkelt",
-      "zoom_out": "Zoom ud"
-    },
-    "unavailable": "Ikke tilgængelig",
-    "collection_placeholder": "Kollektionstitel",
-    "product_card_placeholder": "Produkttitel",
-    "recently_viewed_products": "Vist for nylig",
-    "product_count": "Produktantal",
-    "item_count": {
-      "one": "{{ count }} vare",
-      "other": "{{ count }} varer"
-    },
-    "errors": "Fejl",
-    "search": "Søg",
-    "search_results_no_results_check_spelling": "Der blev ikke fundet nogen resultater for “{{ terms }}”. Kontrollér stavemåden, eller brug et andet ord eller udtryk.",
-    "filters": "Filtre",
-    "price_from": "Fra {{ price }}",
-    "price_filter_html": "Den højeste pris er {{ price }}",
-    "featured_products": "Udvalgte produkter",
-    "no_products_found": "Der blev ikke fundet nogen produkter.",
-    "use_fewer_filters_html": "Prøv at bruge færre filtre, eller <a class=\"{{ class }}\" href=\"{{ link }}\">ryd alle filtre</a>.",
-    "blog_details_separator": "|",
-    "account_title": "Konto",
-    "account_title_personalized": "Hej {{ first_name }}",
-    "account_orders": "Ordrer",
-    "account_profile": "Profil",
-    "discount_code": "Rabatkode",
-    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Inklusive told og skatter. Levering beregnes ved betaling.",
-    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts": "Inklusive told og skatter. Levering beregnes ved betaling.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "Inklusive told. Levering beregnes ved betaling.",
-    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "Inklusive told. Levering beregnes ved betaling.",
-    "pickup_available_at_html": "Afhentning er tilgængelig her: <b>{{ location }}</b>",
-    "pickup_available_in": "Afhentning er tilgængelig {{ pickup_time }}",
-    "pickup_not_available": "Afhentning er ikke tilgængelig lige nu",
-    "pickup_ready_in": "{{ pickup_time }}",
-    "read_more": "Læs mere ...",
-    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "Skatter og <a href=\"{{ link }}\">levering</a> beregnes ved betaling.",
-    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "Skatter og levering beregnes ved betaling.",
-    "taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Inklusive skatter. Levering beregnes ved betaling.",
-    "taxes_included_shipping_at_checkout_without_policy_without_discounts": "Inklusive skatter. Levering beregnes ved betaling.",
-    "wrong_password": "Forkert adgangskode",
-    "view_more_details": "Se flere oplysninger",
-    "page_placeholder_title": "Sidetitel",
-    "page_placeholder_content": "Vælg en side for at vise dens indhold.",
-    "placeholder_image": "Pladsholderbillede",
-    "powered_by": "Denne butik vil blive drevet af",
-    "store_owner_link_html": "Er du butiksejeren? <a href=\"{{ link }}\">Log ind her</a>",
-    "shipping_discount_error": "Forsendelsesrabatter vises ved betaling efter tilføjelse af en adresse",
-    "discount_code_error": "Rabatkoden kan ikke anvendes i din indkøbskurv",
-    "inventory_low_stock": "Lav lagerbeholdning",
-    "inventory_in_stock": "På lager",
-    "inventory_out_of_stock": "Ikke på lager",
-    "shipping_policy": "Levering beregnes ved betaling.",
-    "inventory_low_stock_show_count": {
-      "one": "{{ count }} tilbage",
-      "other": "{{ count }} tilbage"
-    },
-    "recipient_form_send_to": "Send til",
-    "recipient_form_email_label": "Modtagerens mail",
-    "recipient_form_email_label_my_email": "Min mail",
-    "recipient_form_email_address": "Modtagers mailadresse",
-    "recipient_form_name_label": "Modtagerens navn (valgfrit)",
-    "recipient_form_characters_used": "{{ used_chars }}/{{ max_chars }} tegn brugt",
-    "recipient_form_send_on": "ÅÅÅÅ-MM-DD",
-    "recipient_form_send_on_label": "Send (valgfrit)",
-    "recipient_form_message": "Besked (valgfrit)",
-    "recipient_form_fields_visible": "Modtagerformularfelterne er nu synlige",
-    "recipient_form_fields_hidden": "Modtagerformularfelterne er nu skjulte",
-    "recipient_form_error": "Der opstod en fejl ved indsendelsen af formularen",
-    "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} tegn brugt",
-    "terms_and_policies": "Vilkår og politikker",
     "pagination": {
-      "nav_label": "Sideinddeling",
-      "previous": "Forrige",
-      "next": "Næste",
-      "page": "Side {{ page }}"
+      "label": "Sideinddeling",
+      "page": "Side {{ number }}",
+      "next": "Næste side",
+      "previous": "Forrige side",
+      "load_more_button_label": "Indlæs flere",
+      "showing_products": {
+        "one": "Viser {{ shown }} af {{ count }} produkt",
+        "other": "Viser {{ shown }} af {{ count }} produkter"
+      },
+      "showing_articles": {
+        "one": "Viser {{ shown }} af {{ count }} indlæg",
+        "other": "Viser {{ shown }} af {{ count }} indlæg"
+      },
+      "showing_collections": {
+        "one": "Viser {{ shown }} af {{ count }} kollektion",
+        "other": "Viser {{ shown }} af {{ count }} kollektioner"
+      },
+      "showing_items": {
+        "one": "Viser {{ shown }} af {{ count }} vare",
+        "other": "Viser {{ shown }} af {{ count }} varer"
+      }
     },
-    "volume_pricing_available": "Mængdebaseret pris er tilgængelig",
-    "volume_pricing": "Mængdebaseret pris",
-    "at_price_each": "til {{ price }} pr. stk.",
-    "each": "{{ price }}/stk.",
-    "each_abbreviation": "stk.",
-    "price_at": "til",
-    "price_range": "Prisinterval",
-    "cancel": "Annuller",
-    "product_subtotal": "Subtotal for produkt",
-    "quantity_per_item": " pr. stk.",
-    "remove_all": "Fjern alle",
-    "remove_all_items_confirmation": "Vil du fjerne alle {{ count }} varer fra din indkøbskurv?",
-    "remove_one_item_confirmation": "Vil du fjerne 1 vare fra din indkøbskurv?",
-    "total_items": "Varer i alt",
-    "variant": "Variant",
-    "variant_total": "Variant i alt",
-    "view_cart": "Se indkøbskurv",
-    "your_cart": "Din indkøbskurv",
-    "items_added_to_cart": {
-      "one": "1 vare er lagt i indkøbskurven",
-      "other": "{{ count }} varer lagt i indkøbskurven"
+    "localization": {
+      "country_label": "Valuta",
+      "language_label": "Sprog",
+      "apply_changes": "Anvend ændringer"
     },
-    "item_count_cutoff": "Mere end {{ count }} varer",
-    "quick_order_list": "Hurtig ordreliste",
-    "product_disclosures": "Produktdeklarationer"
-  },
-  "gift_cards": {
-    "issued": {
-      "how_to_use_gift_card": "Brug gavekortkoden online eller som QR-kode i butikken",
-      "title": "Her er din gavekortsaldo ({{ value }}) for {{ shop }}!",
-      "subtext": "Dit gavekort",
-      "shop_link": "Besøg webshop",
-      "add_to_apple_wallet": "Føj til Apple Wallet",
-      "qr_image_alt": "QR-kode – scan for at indløse gavekort",
-      "copy_code": "Kopiér gavekortskode",
-      "expiration_date": "Udløber {{ expires_on }}",
-      "copy_code_success": "Koden er blevet kopieret",
-      "expired": "Udløbet"
-    }
-  },
-  "placeholders": {
-    "password": "Adgangskode",
-    "search": "Søg",
-    "product_title": "Produkttitel",
-    "collection_title": "Kollektionstitel",
-    "blog_posts": "Blogopslag",
-    "blog_post_title": "Titel",
-    "blog_post_author": "Forfatter",
-    "blog_post_date": "Dato",
-    "blog_post_description": "Et uddrag fra dit blogopslag"
-  },
-  "products": {
-    "product": {
-      "add_to_cart": "Læg i indkøbskurven",
-      "added_to_cart": "Lagt i indkøbskurv",
-      "adding_to_cart": "Tilføjer...",
-      "add_to_cart_error": "Der opstod en fejl, da du lagde varen i indkøbskurven",
-      "sold_out": "Udsolgt",
-      "unavailable": "Ikke tilgængelig",
-      "quantity_error_max": "Denne vare har en maksimumgrænse på {{ maximum }}",
-      "quantity": "Antal",
-      "quantity_increments": "Intervaller på {{ increment }}",
-      "quantity_minimum": "Minimum på {{ minimum }}",
-      "quantity_maximum": "Maksimum på {{ maximum }}",
-      "in_cart": "i indkøbskurv",
-      "default_title": "Standardtitel",
-      "sticky_add_to_cart": "Bjælken “Læg hurtigt i indkøbskurv”"
-    }
-  },
-  "fields": {
-    "separator": "til"
-  },
-  "blogs": {
-    "article": {
-      "comment_author_separator": "•",
-      "comments_heading": {
+    "search": {
+      "search": "Søg",
+      "reset_search": "Ryd",
+      "queries": "Forslag",
+      "products": "Produkter",
+      "collections": "Kollektioner",
+      "articles": "Artikler",
+      "pages": "Sider",
+      "placeholder": "Søg"
+    },
+    "product_card": {
+      "quick_view_button": "Se produkt",
+      "view_more_button": "Alle detaljer",
+      "compact_color_swatches": "+{{ count }}"
+    },
+    "collection_card": {
+      "title_placeholder": "Kollektionens navn",
+      "description_placeholder": "Her kan der stå en beskrivelse af kollektionen, dens stil og udvalgte produkter."
+    },
+    "article_card": {
+      "title_placeholder": "Her står blogindlæggets titel",
+      "excerpt_placeholder": "Brug denne plads til at opsummere artiklens vigtigste pointe.",
+      "author_placeholder": "Forfatterens navn",
+      "tag_placeholder": "Emnetag",
+      "comment_count": {
         "one": "{{ count }} kommentar",
         "other": "{{ count }} kommentarer"
       }
     },
-    "comment_form": {
-      "email": "Mail",
-      "error": "Kommentaren blev ikke offentliggjort. Ret følgende:",
-      "heading": "Skriv en kommentar",
-      "message": "Besked",
-      "moderated": "Bemærk, at kommentarer skal godkendes, før de bliver offentliggjort.",
+    "cart": {
+      "cart": "Kurv",
+      "notification": "Meddelelse",
+      "cart_notification_text": "{{ product_title }} er lagt i indkøbskurven",
+      "cart_count": {
+        "one": "{{ count }} vare",
+        "other": "{{ count }} varer"
+      },
+      "view_cart_button": "Se kurv",
+      "cart_error": "Der opstod en fejl under opdatering af din kurv. Prøv igen.",
+      "cart_quantity_error_html": "Du kan kun lægge {{ quantity }} stk. af denne vare i kurven.",
+      "remove_product": "Fjern {{ title }}",
+      "remove_button_label": "Fjern",
+      "update": "Opdater",
+      "empty_cart_title": "Din kurv er tom",
+      "add_order_note_button": "Tilføj ordrenote",
+      "edit_order_note_button": "Rediger ordrenote",
+      "order_note_placeholder": "Tilføj særlige ønsker eller leveringsinstruktioner",
+      "order_note_submit": "Gem note",
+      "discount_code_label": "Rabatkode",
+      "discount_code_placeholder": "Kampagnekode",
+      "discount_code_submit": "Anvend",
+      "discount_code_applied": "Anvendt rabatkode: {{ code }}",
+      "remove_discount_code": "Fjern rabat {{ code }}",
+      "discount_code_error": "Rabatkoden kan ikke anvendes på din kurv.",
+      "shipping_discount_error": "Fragtrabatter vises ved betaling, når du har tilføjet en adresse.",
+      "headings": {
+        "product": "Produkt",
+        "variant": "Variant",
+        "price": "Pris",
+        "quantity": "Antal",
+        "total": "I alt"
+      },
+      "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Inkl. told og moms. <a href=\"{{ link }}\">Fragt</a> beregnes ved betaling.",
+      "duties_and_taxes_included_shipping_at_checkout_without_policy": "Inkl. told og moms. Fragt beregnes ved betaling.",
+      "taxes_included_shipping_at_checkout_with_policy_html": "Inkl. moms. <a href=\"{{ link }}\">Fragt</a> beregnes ved betaling.",
+      "taxes_included_shipping_at_checkout_without_policy": "Inkl. moms. Fragt beregnes ved betaling.",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "Inkl. told. Moms og <a href=\"{{ link }}\">fragt</a> beregnes ved betaling.",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Inkl. told. Moms og fragt beregnes ved betaling.",
+      "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Moms og <a href=\"{{ link }}\">fragt</a> beregnes ved betaling.",
+      "taxes_at_checkout_shipping_at_checkout_without_policy": "Moms og fragt beregnes ved betaling.",
+      "empty_cart_collections_text": "Disse kollektioner er gode at starte med:",
+      "checkout_button": "Gå til betaling",
+      "order_note_label": "Ordrenote"
+    },
+    "social": {
+      "links": {
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "twitter": "X",
+        "threads": "Threads",
+        "youtube": "YouTube",
+        "tiktok": "TikTok",
+        "linkedin": "LinkedIn",
+        "bluesky": "Bluesky",
+        "snapchat": "Snapchat",
+        "pinterest": "Pinterest",
+        "tumblr": "Tumblr",
+        "vimeo": "Vimeo"
+      }
+    },
+    "share": {
+      "copy_to_clipboard": "Kopiér link",
+      "links": {
+        "twitter": "Del på X (Twitter)",
+        "facebook": "Del på Facebook",
+        "pinterest": "Del på Pinterest"
+      }
+    },
+    "rating": {
+      "out_of_5": "{{ rating }}/5",
+      "reviews_count": {
+        "one": "{{ count }} anmeldelse",
+        "other": "{{ count }} anmeldelser"
+      }
+    },
+    "trustpilot": {
+      "rating_excellent": "Fremragende",
+      "rating_great": "Rigtig god",
+      "rating_good": "God",
+      "rating_poor": "Dårlig",
+      "rating_bad": "Meget dårlig",
+      "out_of_5": "{{ rating }} ud af 5",
+      "based_on": "{{ rating }} ud af 5 baseret på",
+      "reviews_count": {
+        "one": "{{ count }} anmeldelse",
+        "other": "{{ count }} anmeldelser"
+      },
+      "reviews_on": "på"
+    }
+  },
+  "accessibility": {
+    "skip_to_text": "Gå til indhold",
+    "skip_to_close": "Gå til luk-knappen",
+    "close": "Luk",
+    "back": "Tilbage",
+    "scroll_to_top": "Rul til toppen",
+    "vendor": "Forhandler:",
+    "error": "Fejl",
+    "refresh_page": "Et valg medfører, at hele siden genindlæses.",
+    "link_new_window": "Åbner i et nyt vindue.",
+    "link_external": "Åbner et eksternt websted.",
+    "loading": "Indlæser...",
+    "product_link": "Produktlink",
+    "collection_link": "Kollektionslink",
+    "link": "Link",
+    "no_content": "Indholdet er ikke angivet endnu.",
+    "slider_navigation": "Diasnavigation",
+    "go_to_slide": "Gå til dias {{ index }}",
+    "previous_slide": "Forrige dias",
+    "next_slide": "Næste dias",
+    "first_slide": "Dette er det første dias",
+    "last_slide": "Dette er det sidste dias",
+    "breadcrumbs": "Brødkrummer",
+    "background_video": "Baggrundsvideo",
+    "store_page": "Butiksside"
+  },
+  "products": {
+    "product": {
+      "sku": "Varenr.",
+      "add_to_cart": "Læg i kurv",
+      "on_sale": "Udsalg",
+      "choose_product_options": "Vælg muligheder for {{ product_name }}",
+      "product_option_label": "Vælg {{ option_name }}",
+      "product_variants": "Produktvarianter",
+      "inventory_in_stock": "På lager",
+      "inventory_in_stock_show_count": "{{ quantity }} på lager",
+      "inventory_low_stock": "Få på lager",
+      "inventory_low_stock_show_count": "Kun {{ quantity }} tilbage",
+      "inventory_out_of_stock": "Ikke på lager",
+      "inventory_out_of_stock_continue_selling": "På lager",
+      "media": {
+        "open_featured_media": "Åbn udvalgt medie i gallerivisning",
+        "open_media": "Åbn medie {{ index }} i gallerivisning",
+        "play_model": "Afspil 3D-fremviser",
+        "play_video": "Afspil video",
+        "show_media": "Vis medie {{ index }}"
+      },
+      "quantity": {
+        "label": "Antal",
+        "input_label": "Antal for {{ product }}",
+        "increase": "Øg antal for {{ product }}",
+        "decrease": "Reducer antal for {{ product }}",
+        "minimum_of": "Minimum {{ quantity }}",
+        "maximum_of": "Maksimum {{ quantity }}",
+        "multiples_of": "Trin på {{ quantity }}"
+      },
+      "pickup_availability": {
+        "modal_window_title": "Afhentningsmuligheder",
+        "view_store_info": "Se butiksoplysninger",
+        "check_other_stores": "Tjek tilgængelighed i andre butikker",
+        "pick_up_available": "Afhentning tilgængelig",
+        "pick_up_unavailable": "Ikke på lager",
+        "pick_up_available_at_html": "Afhentning tilgængelig hos {{ location_name }}",
+        "pick_up_unavailable_at_html": "Afhentning er i øjeblikket ikke tilgængelig hos {{ location_name }}",
+        "unavailable": "Kunne ikke indlæse afhentningsmuligheder",
+        "refresh": "Opdater"
+      },
+      "price": {
+        "price": "Pris",
+        "regular_price": "Normalpris",
+        "sale_price": "Udsalgspris",
+        "unit_price": "Enhedspris",
+        "min_price_label": "Fra",
+        "max_price_label": "Op til",
+        "volume_pricing": "Mængderabat",
+        "volume_pricing_note": "Mængderabat tilgængelig.",
+        "each": "pr. stk.",
+        "each_abbreviation": "stk."
+      },
+      "back_in_stock_alert": {
+        "modal_window_title": "Få besked, når varen er på lager",
+        "sold_out_button_label": "Giv mig besked",
+        "sold_out_button_hover_text": "Få besked, når varen er på lager igen",
+        "modal_button_label": "Giv mig besked",
+        "form_body_text": "Giv mig besked, når dette produkt er på lager igen.",
+        "post_success": "Tak for din tilmelding. Vi giver dig besked, så snart varen er på lager igen."
+      },
+      "sold_out": "Udsolgt",
+      "new": "Nyhed",
+      "custom_badge_placeholder": "Bedste pris",
+      "unavailable": "Ikke tilgængelig",
+      "value_unavailable": "{{ option_value }} - ikke tilgængelig",
+      "variant_sold_out_or_unavailable": "Varianten er udsolgt eller ikke tilgængelig",
+      "vendor_placeholder": "Mærkenavn",
+      "title_placeholder": "Produktnavn",
+      "description_placeholder": "Her kan der stå en beskrivelse af produktet, dets vigtigste egenskaber og fordele.",
+      "tags_placeholder": "Tag 1, Tag 2, Tag 3, Tag 4, Tag 5",
+      "option_placeholder": "Størrelse",
+      "options_placeholder": "XS, S, M, L, XL",
+      "view_product": "Se produkt",
+      "taxes_included": "Inkl. moms.",
+      "duties_included": "Inkl. told.",
+      "duties_and_taxes_included": "Inkl. told og moms.",
+      "shipping_policy": "Fragt beregnes ved betaling.",
+      "xr_button": "Se i dit rum",
+      "xr_button_label": "Se i dit rum, indlæser varen i et vindue med udvidet virkelighed",
+      "save_percent_html": "Spar <bdi>{{ percent }}%</bdi>",
+      "sold": "Solgt",
+      "view_full_details": "Se alle detaljer"
+    },
+    "zoom_modal": {
+      "label": "Mediegalleri",
+      "hint": "Dobbeltklik for at zoome ind"
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "Siden blev ikke fundet",
+      "button_label": "Gå til forsiden"
+    },
+    "cart": {
+      "subtotal": "Subtotal",
+      "new_subtotal": "Ny subtotal",
+      "update": "Opdater",
+      "empty_text": "Din kurv er tom i øjeblikket."
+    },
+    "search": {
+      "page": "Side",
+      "title": "Søgeresultater",
+      "no_results": "Ingen resultater fundet for \"{{ terms }}\". Tjek stavningen, eller brug et andet ord eller udtryk.",
+      "search_for": "Søg efter \"{{ terms }}\"",
+      "results": {
+        "one": "Viser {{ count }} resultat",
+        "other": "Viser {{ count }} resultater"
+      },
+      "results_with_count": {
+        "one": "{{ count }} resultat fundet for \"{{ terms }}\"",
+        "other": "{{ count }} resultater fundet for \"{{ terms }}\""
+      },
+      "results_count": {
+        "one": "{{ count }} resultat",
+        "other": "{{ count }} resultater"
+      },
+      "item_count": {
+        "one": "Produkter ({{ count }})",
+        "other": "Produkter ({{ count }})"
+      },
+      "article_count": {
+        "one": "Artikler ({{ count }})",
+        "other": "Artikler ({{ count }})"
+      },
+      "page_count": {
+        "one": "Sider ({{ count }})",
+        "other": "Sider ({{ count }})"
+      },
+      "results_with_count_and_term": {
+        "one": "{{ count }} resultat fundet for \"{{ terms }}\"",
+        "other": "{{ count }} resultater fundet for \"{{ terms }}\""
+      },
+      "results_title": {
+        "one": "{{ count }} resultat for “{{ terms }}”",
+        "other": "{{ count }} resultater for “{{ terms }}”"
+      },
+      "no_results_title": "Ingen resultater for “{{ terms }}”"
+    },
+    "collection": {
+      "title": "Kollektion",
+      "all_products": "Alle produkter",
+      "empty_text": "Der er endnu ingen produkter i denne kollektion",
+      "empty_results": "Ingen produkter fundet",
+      "results_use_fewer_filters_html": "Brug færre filtre, eller <a href=\"{{ link }}\" class=\"{{ class }}\">fjern alle</a>",
+      "facets": {
+        "all": "Alle",
+        "clear": "Ryd",
+        "clear_all": "Ryd alle",
+        "from": "Fra",
+        "filter_and_sort": "Filtrér og sortér",
+        "filters": "Filtre",
+        "reset": "Nulstil",
+        "sort_button": "Sortér",
+        "sort_by_label": "Sortér efter",
+        "to": "Til",
+        "product_count": {
+          "one": "{{ product_count }} af {{ count }} produkt",
+          "other": "{{ product_count }} af {{ count }} produkter"
+        },
+        "product_count_simple": {
+          "one": "{{ count }} produkt",
+          "other": "{{ count }} produkter"
+        },
+        "filter_button": "Filtrér",
+        "show_results": "Vis resultater",
+        "show_results_count": "Vis resultater ({{ count }})",
+        "selected_count": "({{ count }})",
+        "active_filters": "Aktive filtre",
+        "remove_filter": "Fjern filter: {{ value }}",
+        "reset_filter": "Nulstil {{ filter }}"
+      }
+    },
+    "list-collections": {
+      "empty_text": "Ingen kollektioner fundet."
+    },
+    "blog": {
+      "empty_text": "Ingen indlæg fundet.",
+      "all_posts": "Alle indlæg",
+      "tag_filter": "Filtrér indlæg efter tag"
+    },
+    "article": {
+      "updated": "Opdateret den ",
+      "moderated": "Bemærk, at kommentarer skal godkendes, før de offentliggøres.",
+      "comment_form_title": "Skriv en kommentar",
       "name": "Navn",
-      "post": "Send kommentar",
-      "success_moderated": "Kommentaren blev indsendt og afventer moderering",
-      "success": "Kommentaren blev indsendt"
+      "email": "E-mail",
+      "message": "Kommentar",
+      "post_comment": "Send kommentar",
+      "share": "Del",
+      "success": "Din kommentar er sendt! Tak!",
+      "success_moderated": "Din kommentar er sendt. Vi offentliggør den om lidt, da vores blog modereres.",
+      "comments": {
+        "one": "{{ count }} kommentar",
+        "other": "{{ count }} kommentarer"
+      }
+    },
+    "contact": {
+      "form": {
+        "heading": "Kontakt os",
+        "name": "Navn",
+        "name_placeholder": "Dit navn",
+        "email": "E-mail",
+        "email_placeholder": "E-mail",
+        "phone": "Telefonnummer",
+        "phone_placeholder": "Telefonnummer",
+        "comment": "Besked",
+        "comment_placeholder": "Besked",
+        "send": "Send besked",
+        "post_success": "Tak, fordi du kontaktede os. Vi vender tilbage hurtigst muligt.",
+        "error_heading": "Ret venligst følgende:",
+        "accept_terms": "Jeg accepterer",
+        "terms_error": "Du skal acceptere vilkårene og betingelserne for at tilmelde dig."
+      }
+    },
+    "page": {
+      "last_updated": "Sidst opdateret: "
+    }
+  },
+  "sections": {
+    "header": {
+      "menu": "Menu",
+      "account_button_label": "Konto",
+      "login_button_label": "Log ind",
+      "open_submenu": "Åbn {{ title }}",
+      "cart_text": "Kurv ({{ count }})",
+      "localization_title_both": "Region og sprog",
+      "localization_title_region": "Region",
+      "localization_title_language": "Sprog",
+      "view_all": "Se alle"
+    },
+    "newsletter": {
+      "email": "E-mail",
+      "email_placeholder": "Din e-mail",
+      "success": "Tak for din tilmelding!",
+      "button_label": "Tilmeld",
+      "accept_terms": "Jeg accepterer",
+      "checkbox_error": "Dette felt er påkrævet."
+    },
+    "countdown": {
+      "days": "Dage",
+      "hours": "Timer",
+      "minutes": "Min.",
+      "seconds": "Sek."
+    },
+    "logo-list": {
+      "placeholder": "Mærke"
+    },
+    "recently-viewed": {
+      "empty_message": "Du har ikke set nogen produkter endnu."
+    },
+    "before-after": {
+      "slider_label": "Træk for at sammenligne billeder"
+    },
+    "quick-order-list": {
+      "product_total": "Subtotal for produkt",
+      "view_cart": "Se kurv",
+      "variant_total": "Variant i alt",
+      "product_variants": "Produktvarianter",
+      "total_items": "Varer i alt",
+      "remove_all_items_confirmation": "Fjern {{ quantity }} varer fra din kurv?",
+      "remove_all": "Fjern alle",
+      "cancel": "Annuller",
+      "min_error": "Denne vare har et minimum på {{ min }}",
+      "max_error": "Denne vare har et maksimum på {{ max }}",
+      "step_error": "Du kan kun tilføje denne vare i trin på {{ step }}"
+    },
+    "video-banner": {
+      "play_video": "Afspil video",
+      "pause_video": "Sæt video på pause",
+      "mute_video": "Slå lyden fra",
+      "unmute_video": "Slå lyden til"
+    },
+    "product-hotspots": {
+      "marker_label": "Se produktmarkør"
+    },
+    "brands": {
+      "placeholder": "Mærke"
+    },
+    "feature-hotspots": {
+      "marker_label": "Vis detaljer"
+    },
+    "age-verification": {
+      "button_label_no": "Nej, det er jeg ikke",
+      "button_label_yes": "Ja, det er jeg"
+    },
+    "popular-products": {
+      "placeholder_tab": "Fane {{ index }}"
+    },
+    "comparison-table": {
+      "table_label": "Sammenligningstabel",
+      "value_yes": "Ja",
+      "value_no": "Nej"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "page_title": "Her er saldoen på dit gavekort på {{ value }} til {{ shop }}!",
+      "page_description": "Dit gavekort",
+      "heading": "Dit gavekort",
+      "remaining_html": "{{ balance }} tilbage",
+      "how_to_use_code": "Brug denne kode ved betaling for at indløse dit gavekort.",
+      "scan_qr_code": "Eller scan denne QR-kode",
+      "visit_store": "Besøg webshoppen",
+      "add_to_apple_wallet": "Føj til Apple Wallet",
+      "qr_image_alt": "QR-kode – scan for at indløse gavekortet",
+      "copy_code": "Kopiér kode",
+      "expired": "Udløbet",
+      "expiration_date_html": "Udløber <bdi>{{ expires_on }}</bdi>",
+      "copy_code_success": "Koden er kopieret",
+      "print_card": "Udskriv kort"
+    },
+    "recipient_form": {
+      "checkbox": "Jeg vil sende dette som en gave",
+      "email_label": "Modtagerens e-mail",
+      "email": "E-mail",
+      "name_label": "Modtagerens navn",
+      "name": "Navn",
+      "message_label": "Besked",
+      "message": "Besked",
+      "max_characters": "Maks. {{ max_chars }} tegn",
+      "send_on": "ÅÅÅÅ-MM-DD",
+      "send_on_label": "Send den"
     }
   }
 }

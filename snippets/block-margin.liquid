@@ -1,0 +1,74 @@
+{% doc %}
+  Outputs the margin rules of a block from its Block margin settings. The values and breakpoints are
+  the Section margin scale (snippets/section-margin.liquid), so a block and a section with the same
+  option sit the same distance apart. Render it inside `{%- style -%}`.
+
+  @param {string} selector - CSS selector of the block root, e.g. '#CollectionHero-{{ block.id }}'
+  @param {string} [margin_top] - no-indent | xs | s | m | l | xl
+  @param {string} [margin_bottom] - no-indent | xs | s | m | l | xl
+
+  @example
+  {%- style -%}
+    {% render 'block-margin', selector: hero_selector, margin_top: block.settings.margin_top, margin_bottom: block.settings.margin_bottom %}
+  {%- endstyle -%}
+{% enddoc %}
+
+{%- liquid
+  assign sizes = 'mobile,tablet,desktop' | split: ','
+  assign top = margin_top | default: 'no-indent'
+  assign bottom = margin_bottom | default: 'no-indent'
+-%}
+
+{%- for size in sizes -%}
+  {%- liquid
+    case size
+      when 'mobile'
+        assign scale = '0,2.4rem,4rem,4.8rem,5.6rem,8rem' | split: ','
+      when 'tablet'
+        assign scale = '0,2.4rem,4rem,5.6rem,6.4rem,11.2rem' | split: ','
+      else
+        assign scale = '0,2.4rem,4rem,6.4rem,11.1rem,14.4rem' | split: ','
+    endcase
+
+    case top
+      when 'xs'
+        assign top_value = scale[1]
+      when 's'
+        assign top_value = scale[2]
+      when 'm'
+        assign top_value = scale[3]
+      when 'l'
+        assign top_value = scale[4]
+      when 'xl'
+        assign top_value = scale[5]
+      else
+        assign top_value = scale[0]
+    endcase
+
+    case bottom
+      when 'xs'
+        assign bottom_value = scale[1]
+      when 's'
+        assign bottom_value = scale[2]
+      when 'm'
+        assign bottom_value = scale[3]
+      when 'l'
+        assign bottom_value = scale[4]
+      when 'xl'
+        assign bottom_value = scale[5]
+      else
+        assign bottom_value = scale[0]
+    endcase
+  -%}
+
+  {%- case size -%}
+    {%- when 'mobile' -%}
+      {{ selector }} { margin-top: {{ top_value }}; margin-bottom: {{ bottom_value }}; }
+    {%- when 'tablet' -%}
+      @media screen and (min-width: 750px) { {{ selector }} { margin-top: {{ top_value }}; margin-bottom:
+      {{ bottom_value }}; } }
+    {%- else -%}
+      @media screen and (min-width: 1440px) { {{ selector }} { margin-top: {{ top_value }}; margin-bottom:
+      {{ bottom_value }}; } }
+  {%- endcase -%}
+{%- endfor -%}

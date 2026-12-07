@@ -1,0 +1,170 @@
+{%- liquid
+  assign product = closest.product
+  assign stock_progress_max = block.settings.stock_progress_max | default: 100
+-%}
+
+{%- if product != blank -%}
+  <div
+    data-id="Inventory-{{ section.id }}"
+    class="product__inventory{% if product.selected_or_first_available_variant.inventory_management != 'shopify' %} visibility-hidden{% endif %}"
+    role="status"
+    {% if settings.quickview_show %}
+      data-show-inside-quick-view="true"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {%- if product.selected_or_first_available_variant.inventory_management == 'shopify' -%}
+      {%- liquid
+        assign inventory_quantity = product.selected_or_first_available_variant.inventory_quantity
+        assign threshold_value = blank
+        if block.settings.show_low_quantity
+          assign threshold_value = block.settings.inventory_threshold
+        endif
+
+        assign status = 'in-stock'
+        if inventory_quantity <= 0
+          assign status = 'out-of-stock'
+          if product.selected_or_first_available_variant.inventory_policy == 'continue'
+            assign status = 'out-of-stock-continue-selling'
+          endif
+        elsif threshold_value != blank and inventory_quantity > 0 and inventory_quantity < threshold_value
+          assign status = 'low-stock'
+        else
+          assign status = 'in-stock'
+        endif
+
+        assign stock_progress = 0
+        if inventory_quantity > 0
+          assign stock_progress = inventory_quantity | times: 100.0 | divided_by: stock_progress_max | at_most: 100 | round: 2
+        endif
+      -%}
+      <div class="product__inventory-inner product__inventory-inner--{{ status }}">
+        <div class="product__inventory-status">
+          <span class="product__inventory-dot" aria-hidden="true"></span>
+
+          <span class="product__inventory-text body-sm">
+            {%- case status -%}
+              {%- when 'in-stock' -%}
+                {%- if block.settings.show_inventory_quantity -%}
+                  {{- 'products.product.inventory_in_stock_show_count' | t: quantity: inventory_quantity -}}
+                {%- else -%}
+                  {{- 'products.product.inventory_in_stock' | t -}}
+                {%- endif -%}
+              {%- when 'low-stock' -%}
+                {{- 'products.product.inventory_low_stock_show_count' | t: quantity: inventory_quantity -}}
+              {%- when 'out-of-stock' -%}
+                {{- 'products.product.inventory_out_of_stock' | t -}}
+              {%- when 'out-of-stock-continue-selling' -%}
+                {{- 'products.product.inventory_out_of_stock_continue_selling' | t -}}
+            {%- endcase -%}
+          </span>
+        </div>
+
+        {%- if block.settings.show_stock_progress -%}
+          <div class="product__inventory-bar" style="--stock-progress: {{ stock_progress }}%;" aria-hidden="true">
+            <span class="product__inventory-bar-fill"></span>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+{%- else -%}
+  {% comment %} PLACEHOLDER WHEN NO PRODUCT IS SELECTED {% endcomment %}
+  {%- liquid
+    assign placeholder_quantity = 15
+    assign placeholder_status = 'in-stock'
+    if block.settings.show_low_quantity and placeholder_quantity < block.settings.inventory_threshold
+      assign placeholder_status = 'low-stock'
+    endif
+    assign placeholder_progress = placeholder_quantity | times: 100.0 | divided_by: stock_progress_max | at_most: 100 | round: 2
+  -%}
+  <div class="product__inventory" {{ block.shopify_attributes }}>
+    <div class="product__inventory-inner product__inventory-inner--{{ placeholder_status }}">
+      <div class="product__inventory-status">
+        <span class="product__inventory-dot" aria-hidden="true"></span>
+        <span class="product__inventory-text body-sm">
+          {%- if placeholder_status == 'low-stock' -%}
+            {{- 'products.product.inventory_low_stock_show_count' | t: quantity: placeholder_quantity -}}
+          {%- elsif block.settings.show_inventory_quantity -%}
+            {{- 'products.product.inventory_in_stock_show_count' | t: quantity: placeholder_quantity -}}
+          {%- else -%}
+            {{- 'products.product.inventory_in_stock' | t -}}
+          {%- endif -%}
+        </span>
+      </div>
+
+      {%- if block.settings.show_stock_progress -%}
+        <div
+          class="product__inventory-bar"
+          style="--stock-progress: {{ placeholder_progress }}%;"
+          aria-hidden="true"
+        >
+          <span class="product__inventory-bar-fill"></span>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-product.blocks.inventory.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-product.settings.only_one_block_info.content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-product.blocks.inventory.settings.paragraph__1.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_inventory_quantity",
+      "label": "t:sections.main-product.blocks.inventory.settings.show_inventory_quantity.label",
+      "info": "t:sections.main-product.blocks.inventory.settings.show_inventory_quantity.info",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_low_quantity",
+      "label": "t:sections.main-product.blocks.inventory.settings.show_low_quantity.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "inventory_threshold",
+      "label": "t:sections.main-product.blocks.inventory.settings.inventory_threshold.label",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "default": 10,
+      "visible_if": "{{ block.settings.show_low_quantity == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stock_progress",
+      "label": "t:sections.main-product.blocks.inventory.settings.show_stock_progress.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "stock_progress_max",
+      "label": "t:sections.main-product.blocks.inventory.settings.stock_progress_max.label",
+      "info": "t:sections.main-product.blocks.inventory.settings.stock_progress_max.info",
+      "min": 10,
+      "max": 1000,
+      "step": 10,
+      "default": 100,
+      "visible_if": "{{ block.settings.show_stock_progress == true }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main-product.blocks.inventory.name",
+      "category": "t:blocks.categories.product"
+    }
+  ]
+}
+{% endschema %}

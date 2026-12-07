@@ -1,0 +1,387 @@
+{{ 'section-comparison-table.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  {% render 'section-padding' %}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+{% liquid
+  # A row exists only while its Feature is filled in, so the row count drives both the
+  # label column and every Item column (the block rebuilds the same list).
+  assign feature_indexes = ''
+  for i in (1..10)
+    assign feature_key = 'feature_' | append: i
+    assign feature_label = section.settings[feature_key]
+    if feature_label != blank
+      assign feature_indexes = feature_indexes | append: i | append: ','
+    endif
+  endfor
+  assign feature_list = feature_indexes | split: ','
+  assign rows_count = feature_list.size
+  assign items_count = section.blocks.size
+
+  # The active check is the accent text colour with a glyph in the scheme background; a scheme
+  # where those two match (a dark one) draws the glyph in the accent background instead.
+  assign scheme_colors = section.settings.color_scheme.settings
+  assign grid_modifier = ''
+  if scheme_colors.accent_text != blank and scheme_colors.color_background != blank
+    assign accent_glyph_contrast = scheme_colors.accent_text | color_contrast: scheme_colors.color_background
+    if accent_glyph_contrast < 3
+      assign grid_modifier = ' comparison-table__grid--accent-glyph'
+    endif
+  endif
+%}
+
+<div class="comparison-table section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} background">
+  <div class="container">
+    <div class="comparison-table__inner">
+      {% content_for 'block', type: '_heading-group', id: 'comparison-table-heading-group' %}
+
+      {%- if rows_count > 0 -%}
+        {% comment %} A region that scrolls sideways is a Tab stop of its own, so the keyboard can scroll it {% endcomment %}
+        <div
+          class="comparison-table__scroller focus-inset-overlay"
+          role="region"
+          tabindex="0"
+          aria-label="{{ 'sections.comparison-table.table_label' | t }}"
+        >
+          <div class="comparison-table__grid comparison-table__grid--rows-{{ rows_count }} comparison-table__grid--cols-{{ items_count }}{{ grid_modifier }}">
+            <div class="comparison-table__column comparison-table__column--labels">
+              <div class="comparison-table__cell comparison-table__cell--head"></div>
+              {%- for feature_index in feature_list -%}
+                {%- assign feature_key = 'feature_' | append: feature_index -%}
+                <div class="comparison-table__cell comparison-table__cell--label">
+                  <span class="comparison-table__label h5">{{ section.settings[feature_key] }}</span>
+                </div>
+              {%- endfor -%}
+            </div>
+
+            {% content_for 'blocks' %}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.comparison-table.name",
+  "tag": "section",
+  "class": "comparison-table-section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "max_blocks": 5,
+  "blocks": [
+    {
+      "type": "_comparison-table-item"
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.comparison-table.settings.header__features.content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.comparison-table.settings.paragraph__features.content"
+    },
+    {
+      "type": "text",
+      "id": "feature_1",
+      "label": "t:sections.comparison-table.settings.feature_1.label",
+      "default": "t:sections.comparison-table.settings.feature_1.default"
+    },
+    {
+      "type": "text",
+      "id": "feature_2",
+      "label": "t:sections.comparison-table.settings.feature_2.label",
+      "default": "t:sections.comparison-table.settings.feature_2.default"
+    },
+    {
+      "type": "text",
+      "id": "feature_3",
+      "label": "t:sections.comparison-table.settings.feature_3.label",
+      "default": "t:sections.comparison-table.settings.feature_3.default"
+    },
+    {
+      "type": "text",
+      "id": "feature_4",
+      "label": "t:sections.comparison-table.settings.feature_4.label",
+      "default": "t:sections.comparison-table.settings.feature_4.default"
+    },
+    {
+      "type": "text",
+      "id": "feature_5",
+      "label": "t:sections.comparison-table.settings.feature_5.label"
+    },
+    {
+      "type": "text",
+      "id": "feature_6",
+      "label": "t:sections.comparison-table.settings.feature_6.label"
+    },
+    {
+      "type": "text",
+      "id": "feature_7",
+      "label": "t:sections.comparison-table.settings.feature_7.label"
+    },
+    {
+      "type": "text",
+      "id": "feature_8",
+      "label": "t:sections.comparison-table.settings.feature_8.label"
+    },
+    {
+      "type": "text",
+      "id": "feature_9",
+      "label": "t:sections.comparison-table.settings.feature_9.label"
+    },
+    {
+      "type": "text",
+      "id": "feature_10",
+      "label": "t:sections.comparison-table.settings.feature_10.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_top.label"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.comparison-table.name",
+      "category": "t:sections.categories.storytelling",
+      "settings": {
+        "color_scheme": "background-1",
+        "padding_top": "xl",
+        "padding_bottom": "xl",
+        "feature_1": "Protein",
+        "feature_2": "Gluten-free",
+        "feature_3": "Sugar-free",
+        "feature_4": "Calories"
+      },
+      "blocks": [
+        {
+          "type": "_heading-group",
+          "static": true,
+          "id": "comparison-table-heading-group",
+          "settings": {
+            "content_alignment": "center",
+            "heading_group_button_show": false
+          },
+          "blocks": [
+            {
+              "type": "subheading",
+              "settings": {
+                "text": "94% Come Back for More",
+                "icon": "ice_cream",
+                "text_color": "primary"
+              }
+            },
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "See the difference",
+                "heading_size": "h2",
+                "heading_tag": "h2"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_comparison-table-item",
+          "settings": {
+            "heading": "Bonto",
+            "heading_size": "h5",
+            "heading_tag": "h3",
+            "logo_width": 216,
+            "is_active": true,
+            "value_1_type": "text",
+            "value_1_text": "20g",
+            "value_2_type": "boolean",
+            "value_2_boolean": true,
+            "value_3_type": "boolean",
+            "value_3_boolean": true,
+            "value_4_type": "text",
+            "value_4_text": "20g",
+            "sticker_text": "Best choice",
+            "sticker_color_type": "type-1",
+            "sticker_form_type": "ellipse"
+          }
+        },
+        {
+          "type": "_comparison-table-item",
+          "settings": {
+            "heading": "Classic Ice Cream",
+            "heading_size": "h5",
+            "heading_tag": "h3",
+            "is_active": false,
+            "value_1_type": "text",
+            "value_1_text": "0g",
+            "value_2_type": "boolean",
+            "value_2_boolean": false,
+            "value_3_type": "boolean",
+            "value_3_boolean": false,
+            "value_4_type": "text",
+            "value_4_text": "0g"
+          }
+        },
+        {
+          "type": "_comparison-table-item",
+          "settings": {
+            "heading": "Other Desserts",
+            "heading_size": "h5",
+            "heading_tag": "h3",
+            "is_active": false,
+            "value_1_type": "text",
+            "value_1_text": "0g",
+            "value_2_type": "boolean",
+            "value_2_boolean": false,
+            "value_3_type": "boolean",
+            "value_3_boolean": false,
+            "value_4_type": "text",
+            "value_4_text": "0g"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

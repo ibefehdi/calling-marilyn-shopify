@@ -1,0 +1,465 @@
+{% doc %}
+  Blog featured post: the article picked in the Article setting as a wide card — the image beside the article
+  details in one column, with a decor sticker on the top inline-start corner.
+  Static block of sections/main-blog.liquid, rendered under the hero outside the paginated grid, which keeps every
+  post. It shows on the unfiltered view only (the All tab): with an active tag only the grid shows. With no
+  article picked it shows its placeholder in the theme editor and nothing on the storefront.
+
+  @param {object} closest - .blog - Blog Liquid object
+
+  @example
+  {% content_for 'block', type: '_blog-featured-post', id: 'blog-featured-post', closest.blog: blog %}
+{% enddoc %}
+
+{%- liquid
+  assign article_resource = block.settings.article
+
+  # the unfiltered view only (the All tab): with an active tag only the grid shows
+  assign show_featured = false
+  if current_tags == blank
+    if article_resource != blank or request.design_mode
+      assign show_featured = true
+    endif
+  endif
+
+  assign content_alignment = block.settings.content_alignment | default: 'center'
+  assign heading_tag = block.settings.heading_tag | default: 'h2'
+
+  case block.settings.image_ratio
+    when 'portrait'
+      assign padding_bottom = '133.33%'
+      assign settings_aspect_ratio = 0.75
+    when 'square'
+      assign padding_bottom = '100%'
+      assign settings_aspect_ratio = 1
+    else
+      assign padding_bottom = '75%'
+      assign settings_aspect_ratio = 1.33
+  endcase
+
+  assign article_image = article_resource.image
+  assign article_alternative_image = article_resource.metafields.custom.article_card_alternative_image
+  if article_alternative_image != blank and article_alternative_image.value.media_type == 'image'
+    assign article_image = article_alternative_image.value
+  endif
+
+  assign has_tags = false
+  if block.settings.show_tags and article_resource.tags.size > 0
+    assign has_tags = true
+  endif
+
+  assign tags_limit = article_resource.tags.size
+  if block.settings.show_first_tag_only
+    assign tags_limit = 1
+  endif
+
+  assign has_comment_count = false
+  if block.settings.show_comment_count and article_resource.comments_count > 0
+    assign has_comment_count = true
+  endif
+
+  assign button_link = article_resource.url
+-%}
+
+{%- if show_featured -%}
+  <div class="blog-featured-post" {{ block.shopify_attributes }}>
+    {%- if block.settings.show_decor_sticker -%}
+      <div class="block-decor-sticker blog-featured-post__sticker">
+        {% render 'decor-sticker',
+          text: block.settings.sticker_text,
+          color_type: block.settings.sticker_color_type,
+          form_type: block.settings.sticker_form_type
+        %}
+      </div>
+    {%- endif -%}
+
+    <article class="article-card blog-featured-post__card color-{{ block.settings.color_scheme }}">
+      {%- if article_resource.url != blank -%}
+        <a
+          href="{{ article_resource.url }}"
+          class="article-card__overlay-link"
+          tabindex="-1"
+          aria-hidden="true"
+        ></a>
+      {%- endif -%}
+
+      <div
+        class="article-card__media blog-featured-post__media"
+        style="--padding-bottom: {{ padding_bottom }};"
+      >
+        {%- if article_image != blank -%}
+          {%- liquid
+            assign calc_ratio = 1
+            if article_image.aspect_ratio > settings_aspect_ratio
+              assign calc_ratio = article_image.aspect_ratio | divided_by: settings_aspect_ratio | round: 2
+            endif
+
+            assign media_alt = article_resource.title
+            if article_image.alt != blank
+              assign media_alt = article_image.alt
+            endif
+          -%}
+
+          {%- capture media_sizes -%}
+          (min-width: 1400px) calc((100vw - 240px) / 2 * {{ calc_ratio }}), (min-width: 990px) calc((100vw - 128px) / 2 * {{ calc_ratio }}), calc((100vw - 40px) * {{ calc_ratio }})
+        {%- endcapture -%}
+
+          {{
+            article_image
+            | image_url: width: article_image.width
+            | image_tag:
+              loading: 'lazy',
+              class: 'article-card__media-item',
+              widths: '360, 540, 720, 990, 1200, 1600, 2000, 2400, 2800, 3200',
+              sizes: media_sizes,
+              alt: media_alt
+          }}
+        {%- else -%}
+          {{ 'blog-apparel-1' | placeholder_svg_tag: 'placeholder-svg article-card__media-item' }}
+        {%- endif -%}
+      </div>
+
+      <div class="article-card__content article-card__content--align-{{ content_alignment }} blog-featured-post__content">
+        {%- if article_resource != blank -%}
+          {%- if has_tags -%}
+            <ul class="article-card__tags list-unstyled">
+              {%- for tag in article_resource.tags limit: tags_limit -%}
+                <li class="article-card__tag badge-font">
+                  <a
+                    class="focus-inset"
+                    href="{{ closest.blog.url }}/tagged/{{ tag | handle }}"
+                    aria-label="{{ tag | escape }}"
+                  >
+                    {{- tag | escape -}}
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          <{{ heading_tag }} class="article-card__title {{ block.settings.heading_size }}">
+            <a class="focus-inset" href="{{ article_resource.url }}">
+              {{- article_resource.title | escape -}}
+            </a>
+          </{{ heading_tag }}>
+
+          {%- if block.settings.show_excerpt and article_resource.excerpt_or_content.size > 0 -%}
+            <p class="article-card__excerpt blog-featured-post__excerpt body-base">
+              {{- article_resource.excerpt_or_content | strip_html | truncate: 120 -}}
+            </p>
+          {%- endif -%}
+
+          {%- if block.settings.show_author or block.settings.show_date or has_comment_count -%}
+            <div class="article-card__meta">
+              {%- if block.settings.show_author -%}
+                <span class="article-card__author subheading-font">
+                  {{- article_resource.author -}}
+                </span>
+              {%- endif -%}
+
+              {%- if block.settings.show_date -%}
+                <span class="article-card__date subheading-font" dir="auto">
+                  {{- article_resource.published_at | time_tag: '%-d %b, %Y', datetime: '%Y-%m-%d' -}}
+                </span>
+              {%- endif -%}
+
+              {%- if has_comment_count -%}
+                <span class="article-card__comment-count subheading-font">
+                  {{- 'general.article_card.comment_count' | t: count: article_resource.comments_count -}}
+                </span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- else -%}
+          {%- if block.settings.show_tags -%}
+            <ul class="article-card__tags list-unstyled">
+              <li class="article-card__tag badge-font">
+                <span>{{- 'general.article_card.tag_placeholder' | t -}}</span>
+              </li>
+            </ul>
+          {%- endif -%}
+
+          <{{ heading_tag }} class="article-card__title {{ block.settings.heading_size }}">
+            <span>{{- 'general.article_card.title_placeholder' | t -}}</span>
+          </{{ heading_tag }}>
+
+          {%- if block.settings.show_excerpt -%}
+            <p class="article-card__excerpt blog-featured-post__excerpt body-base">
+              {{- 'general.article_card.excerpt_placeholder' | t -}}
+            </p>
+          {%- endif -%}
+
+          {%- if block.settings.show_author or block.settings.show_date -%}
+            <div class="article-card__meta">
+              {%- if block.settings.show_author -%}
+                <span class="article-card__author subheading-font">
+                  {{- 'general.article_card.author_placeholder' | t -}}
+                </span>
+              {%- endif -%}
+
+              {%- if block.settings.show_date -%}
+                <span class="article-card__date subheading-font" dir="auto">
+                  {{- 'now' | time_tag: '%-d %b, %Y' -}}
+                </span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if block.settings.button_label != blank -%}
+          <div class="blog-featured-post__button">
+            {% render 'button',
+              btn_label: block.settings.button_label,
+              btn_link: button_link,
+              btn_style: block.settings.button_style
+            %}
+          </div>
+        {%- endif -%}
+      </div>
+    </article>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-blog.blocks.featured_post.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "article",
+      "id": "article",
+      "label": "t:sections.main-blog.blocks.featured_post.settings.article.label",
+      "info": "t:sections.main-blog.blocks.featured_post.settings.article.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-2",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "t:sections.all.card.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.all.card.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.all.card.image_ratio.options__3.label"
+        }
+      ],
+      "default": "landscape",
+      "label": "t:sections.all.card.image_ratio.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_size.options__6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_size.options__5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__1.label"
+        }
+      ],
+      "default": "h3",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_tag.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_tag.options__2.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_tag.options__3.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_tag.options__4.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_tag.options__5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_tag.options__6.label"
+        },
+        {
+          "value": "div",
+          "label": "t:sections.all.heading_tag.options__7.label"
+        }
+      ],
+      "default": "h2",
+      "label": "t:sections.all.heading_tag.label",
+      "info": "t:sections.all.heading_tag.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "default": true,
+      "label": "t:blocks.article_card.settings.show_excerpt.label",
+      "info": "t:blocks.article_card.settings.show_excerpt.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "default": true,
+      "label": "t:blocks.article_card.settings.show_tags.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_first_tag_only",
+      "default": true,
+      "label": "t:blocks.article_card.settings.show_first_tag_only.label",
+      "visible_if": "{{ block.settings.show_tags }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "default": false,
+      "label": "t:blocks.article_card.settings.show_author.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "default": true,
+      "label": "t:blocks.article_card.settings.show_date.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_comment_count",
+      "default": false,
+      "label": "t:blocks.article_card.settings.show_comment_count.label"
+    },
+    {
+      "type": "text_alignment",
+      "id": "content_alignment",
+      "default": "center",
+      "label": "t:sections.all.content_alignment.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.button.header_button.content"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "t:sections.main-blog.blocks.featured_post.settings.button_label.default",
+      "label": "t:sections.all.button.button_label.label"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.button.button_style.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.button.button_style.options__2.label"
+        },
+        {
+          "value": "tertiary",
+          "label": "t:sections.all.button.button_style.options__3.label"
+        }
+      ],
+      "default": "primary",
+      "label": "t:sections.all.button.button_style.label",
+      "visible_if": "{{ block.settings.button_label != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.decor_sticker.name"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_decor_sticker",
+      "default": true,
+      "label": "t:sections.main-blog.settings.show_decor_sticker.label"
+    },
+    {
+      "type": "text",
+      "id": "sticker_text",
+      "default": "t:sections.main-blog.blocks.featured_post.settings.sticker_text.default",
+      "label": "t:sections.main-blog.settings.sticker_text.label",
+      "visible_if": "{{ block.settings.show_decor_sticker }}"
+    },
+    {
+      "type": "select",
+      "id": "sticker_color_type",
+      "options": [
+        {
+          "value": "type-1",
+          "label": "t:blocks.decor_sticker.settings.color_type.options__1.label"
+        },
+        {
+          "value": "type-2",
+          "label": "t:blocks.decor_sticker.settings.color_type.options__2.label"
+        },
+        {
+          "value": "type-3",
+          "label": "t:blocks.decor_sticker.settings.color_type.options__3.label"
+        }
+      ],
+      "default": "type-2",
+      "label": "t:blocks.decor_sticker.settings.color_type.label",
+      "visible_if": "{{ block.settings.show_decor_sticker }}"
+    },
+    {
+      "type": "select",
+      "id": "sticker_form_type",
+      "options": [
+        {
+          "value": "wave",
+          "label": "t:blocks.decor_sticker.settings.form_type.options__1.label"
+        },
+        {
+          "value": "ellipse",
+          "label": "t:blocks.decor_sticker.settings.form_type.options__2.label"
+        },
+        {
+          "value": "cloud",
+          "label": "t:blocks.decor_sticker.settings.form_type.options__3.label"
+        }
+      ],
+      "default": "cloud",
+      "label": "t:blocks.decor_sticker.settings.form_type.label",
+      "visible_if": "{{ block.settings.show_decor_sticker }}"
+    }
+  ]
+}
+{% endschema %}

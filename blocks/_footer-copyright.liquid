@@ -1,0 +1,40 @@
+<div class="footer-copyright body-sm" {{ block.shopify_attributes }}>
+  <span class="footer-copyright__content">
+    &copy;
+    {% if block.settings.enable_copyright_date %}
+      {{ 'now' | date: '%Y' }}
+    {% endif %}
+    {% if block.settings.enable_copyright_shop_name %}
+      {{ shop.name | link_to: routes.root_url }}.
+    {% endif %}
+  </span>
+  <span class="footer-copyright__content">
+    {{- powered_by_link -}}
+  </span>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.footer.blocks.copyright.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_copyright_date",
+      "default": true,
+      "label": "t:sections.footer.settings.enable_copyright_date.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_copyright_shop_name",
+      "default": true,
+      "label": "t:sections.footer.settings.enable_copyright_shop_name.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.footer.blocks.copyright.name"
+    }
+  ]
+}
+{% endschema %}

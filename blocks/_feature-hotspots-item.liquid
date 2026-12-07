@@ -1,0 +1,117 @@
+{%- liquid
+  assign card_id = 'FeatureHotspotsCard-' | append: block.id
+  assign marker_label = 'sections.feature-hotspots.marker_label' | t
+  assign marker_modifier = 'color-' | append: block.settings.color_scheme
+-%}
+
+<div
+  class="hotspot feature-hotspots__item"
+  style="--hotspot-x: {{ block.settings.position_x }}%; --hotspot-y: {{ block.settings.position_y }}%;"
+  data-hotspot-item
+  {% if block.settings.default_open %}
+    data-hotspot-open
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  {% render 'hotspot-marker', card_id: card_id, label: marker_label, modifier: marker_modifier %}
+
+  <div
+    id="{{ card_id }}"
+    class="hotspot__card feature-hotspots__card color-{{ block.settings.color_scheme }}"
+    aria-hidden="true"
+    data-hotspot-card
+  >
+    <div class="feature-hotspots__card-content">
+      {% content_for 'block', type: 'icon', id: 'feature-hotspots-item-icon' %}
+      {% content_for 'block', type: 'heading', id: 'feature-hotspots-item-heading' %}
+      {% content_for 'block', type: 'description', id: 'feature-hotspots-item-description' %}
+    </div>
+    {% content_for 'block', type: 'button', id: 'feature-hotspots-item-button' %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.feature-hotspots.blocks.item.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "range",
+      "id": "position_x",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50,
+      "label": "t:sections.feature-hotspots.blocks.item.settings.position_x.label"
+    },
+    {
+      "type": "range",
+      "id": "position_y",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50,
+      "label": "t:sections.feature-hotspots.blocks.item.settings.position_y.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "default_open",
+      "default": false,
+      "label": "t:sections.feature-hotspots.blocks.item.settings.default_open.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.feature-hotspots.blocks.item.name",
+      "blocks": [
+        {
+          "type": "icon",
+          "static": true,
+          "id": "feature-hotspots-item-icon",
+          "settings": {
+            "icon": "shape_1",
+            "icon_size": 64
+          }
+        },
+        {
+          "type": "heading",
+          "static": true,
+          "id": "feature-hotspots-item-heading",
+          "settings": {
+            "heading": "t:sections.feature-hotspots.blocks.item.settings.heading.default",
+            "heading_size": "h4",
+            "heading_tag": "h3"
+          }
+        },
+        {
+          "type": "description",
+          "static": true,
+          "id": "feature-hotspots-item-description",
+          "settings": {
+            "text": "t:sections.feature-hotspots.blocks.item.settings.description.default",
+            "text_size": "base",
+            "text_color": "primary"
+          }
+        },
+        {
+          "type": "button",
+          "static": true,
+          "id": "feature-hotspots-item-button",
+          "settings": {
+            "button_label": "t:sections.all.button.button_label.default_view_product",
+            "button_style": "primary"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

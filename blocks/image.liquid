@@ -1,345 +1,179 @@
-{% liquid
-  assign block_settings = block.settings
-  assign ratio = 1
+{%- liquid
+  assign image = block.settings.image
+  assign image_link = block.settings.link
+  assign image_ratio = block.settings.image_ratio
+  assign image_fit = block.settings.image_fit
+  assign image_width = block.settings.image_width | default: 30
 
-  case block_settings.image_ratio
-    when 'landscape'
-      assign ratio = '16 / 9'
-    when 'portrait'
-      assign ratio = '4 / 5'
-    when 'adapt'
-      assign ratio = block_settings.image.aspect_ratio
-  endcase
+  assign ratio = '1'
+  assign settings_aspect_ratio = 1
 
-  if ratio == 0 or ratio == null
-    assign ratio = 1
+  if image_ratio == 'landscape'
+    assign ratio = '16 / 9'
+    assign settings_aspect_ratio = 1.78
+  elsif image_ratio == 'wide'
+    assign ratio = '20 / 9'
+    assign settings_aspect_ratio = 2.22
+  elsif image_ratio == 'portrait'
+    assign ratio = '4 / 5'
+    assign settings_aspect_ratio = 0.8
+  elsif image_ratio == 'square'
+    assign ratio = '1 / 1'
+    assign settings_aspect_ratio = 1
+  elsif image_ratio == 'adapt'
+    assign ratio = image.aspect_ratio
   endif
-%}
 
-{% capture class %}
-  image-block image-block--{{ block.id }} image-block--height-{{ block_settings.height }} spacing-style size-style
-{% endcapture %}
+  assign image_block_tag = 'div'
+  if image_link != blank
+    assign image_block_tag = 'a'
+  endif
+-%}
 
-{% capture style %}
-  --ratio: {{ ratio }};
-  {% render 'size-style', settings: block_settings %}
-  {% render 'spacing-style', settings: block_settings %}
-{% endcapture %}
-
-{% capture image_border_style %}
-  --ratio: {{ ratio }};
-  {% render 'border-override', settings: block_settings %}
-{% endcapture %}
-
-{% liquid
-  assign media_width_desktop = '100vw'
-  assign media_width_mobile = '100vw'
-  assign sizes = 'auto, (min-width: 750px) ' | append: media_width_desktop | append: ', ' | append: media_width_mobile
-  assign widths = '240, 352, 832, 1200, 1600, 1920, 2560, 3840'
-%}
-
-{% capture image %}
-  {%- if block_settings.image -%}
-    {{
-      block_settings.image
-      | image_url: width: 3840
-      | image_tag:
-        width: block_settings.image.width,
-        widths: widths,
-        height: block_settings.image.height,
-        class: 'image-block__image border-style',
-        style: image_border_style,
-        sizes: sizes
-    }}
-  {%- else -%}
-    <div class="placeholder-image border-style size-style" style="{{ image_border_style }}">
-      {{ 'detailed-apparel-1' | placeholder_svg_tag: 'image-block__placeholder' }}
-    </div>
-  {%- endif -%}
-{% endcapture %}
-
-{% if block_settings.link == blank %}
-  <div
-    class="{{ class }}"
-    style="{{ style }}"
-    {{ block.shopify_attributes }}
-  >
-    {{ image }}
+{% comment %} The url setting `type` (`external_link`) is undocumented, see snippets/button.liquid {% endcomment %}
+<{{ image_block_tag | default: 'div' }}
+  {% if image_link != blank %}
+    href="{{ image_link }}"
+    {% if settings.links_blank and image_link.type == 'external_link' %}
+      target="_blank"
+      rel="noopener noreferrer"
+    {% endif %}
+    {% if image.alt == blank %}
+      aria-label="{% render 'link-aria-label', link: image_link %}"
+    {% endif %}
+  {% endif %}
+  class="block-image"
+  style="--image-width: {{ image_width }}%; --image-width-value: {{ image_width }}; --image-ratio: {{ ratio }}; --image-fit: {{ image_fit }};"
+  {{ block.shopify_attributes }}
+>
+  <div class="block-image__wrapper">
+    {%- if image != blank -%}
+      {%- liquid
+        assign calc_ratio = 1
+        if image != blank and image_fit == 'cover' and image_ratio != 'adapt'
+          if image.aspect_ratio > settings_aspect_ratio
+            assign calc_ratio = image.aspect_ratio | divided_by: settings_aspect_ratio | round: 2
+          endif
+        endif
+      -%}
+      {%- capture image_sizes -%}calc({{ calc_ratio }} * {{ image_width }}vw){%- endcapture -%}
+      {{
+        image
+        | image_url: width: image.width
+        | image_tag:
+          loading: 'lazy',
+          class: 'block-image__img',
+          widths: '360, 540, 720, 990, 1200, 1600, 2000, 2400, 2800, 3200, 3500, 3840',
+          sizes: image_sizes
+      }}
+    {%- else -%}
+      {% render 'placeholder-svg',
+        name: 'detailed-apparel-1',
+        uid: block.id,
+        class: 'placeholder-svg block-image__img'
+      %}
+    {%- endif -%}
   </div>
-{% else %}
-  <a
-    href="{{ block_settings.link }}"
-    class="{{ class }}"
-    style="{{ style }}"
-    {{ block.shopify_attributes }}
-  >
-    {{ image }}
-  </a>
-{% endif %}
+</{{ image_block_tag | default: 'div' }}>
 
 {% stylesheet %}
-  .image-block__placeholder {
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-    object-position: center center;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .placeholder-image {
-    position: relative;
-    aspect-ratio: var(--ratio);
-    overflow: hidden;
-  }
-
-  .image-block {
+  .block-image {
     display: flex;
-
-    /* When the image is nested in a group, section, etc, respect the parent's horizontal alignment */
-    justify-content: var(--horizontal-alignment, 'inline-start');
+    width: var(--image-width, 30%);
+    max-width: 100%;
   }
 
-  .image-block--height-fill .image-block__image {
+  .block-image__wrapper {
+    position: relative;
+    aspect-ratio: var(--image-ratio);
+    overflow: hidden;
+    border-radius: var(--border-radius-block, 0px);
+    width: 100%;
+  }
+
+  .block-image__wrapper .block-image__img {
+    width: 100%;
     height: 100%;
-  }
-
-  .image-block__image {
-    object-fit: cover;
-    aspect-ratio: var(--ratio);
+    object-fit: var(--image-fit, cover);
+    border-radius: var(--border-radius-block, 0px);
   }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "t:names.image",
+  "name": "t:blocks.image.name",
   "tag": null,
   "settings": [
     {
       "type": "image_picker",
       "id": "image",
-      "label": "t:settings.image"
-    },
-    {
-      "type": "url",
-      "id": "link",
-      "label": "t:settings.link"
-    },
-    {
-      "type": "header",
-      "content": "t:content.size"
+      "label": "t:sections.all.image.label"
     },
     {
       "type": "select",
       "id": "image_ratio",
-      "label": "t:settings.aspect_ratio",
       "options": [
         {
-          "value": "adapt",
-          "label": "t:options.auto"
+          "value": "landscape",
+          "label": "t:sections.all.card.image_ratio.options__1.label"
+        },
+        {
+          "value": "wide",
+          "label": "t:sections.all.card.image_ratio.options__6.label"
         },
         {
           "value": "portrait",
-          "label": "t:options.portrait"
+          "label": "t:sections.all.card.image_ratio.options__2.label"
         },
         {
           "value": "square",
-          "label": "t:options.square"
+          "label": "t:sections.all.card.image_ratio.options__3.label"
         },
         {
-          "value": "landscape",
-          "label": "t:options.landscape"
+          "value": "adapt",
+          "label": "t:sections.all.card.image_ratio.options__4.label"
         }
       ],
-      "default": "adapt"
+      "default": "landscape",
+      "label": "t:sections.all.card.image_ratio.label"
     },
     {
       "type": "select",
-      "id": "width",
-      "label": "t:settings.width_desktop",
+      "id": "image_fit",
       "options": [
         {
-          "value": "fit-content",
-          "label": "t:options.fit_content"
+          "value": "contain",
+          "label": "t:sections.all.card.image_fit.options__1.label"
         },
         {
-          "value": "fill",
-          "label": "t:options.fill"
-        },
-        {
-          "value": "custom",
-          "label": "t:options.custom"
+          "value": "cover",
+          "label": "t:sections.all.card.image_fit.options__2.label"
         }
       ],
-      "default": "fill"
+      "default": "cover",
+      "label": "t:sections.all.card.image_fit.label",
+      "visible_if": "{{ block.settings.image_ratio != 'adapt' }}"
     },
     {
       "type": "range",
-      "id": "custom_width",
-      "label": "t:settings.custom_width",
-      "min": 0,
+      "id": "image_width",
+      "min": 20,
       "max": 100,
       "step": 1,
       "unit": "%",
-      "default": 100,
-      "visible_if": "{{ block.settings.width == 'custom' }}"
+      "default": 30,
+      "label": "t:sections.all.image_width.label"
     },
     {
-      "type": "select",
-      "id": "width_mobile",
-      "label": "t:settings.width_mobile",
-      "options": [
-        {
-          "value": "fit-content",
-          "label": "t:options.fit_content"
-        },
-        {
-          "value": "fill",
-          "label": "t:options.fill"
-        },
-        {
-          "value": "custom",
-          "label": "t:options.custom"
-        }
-      ],
-      "default": "fill"
-    },
-    {
-      "type": "range",
-      "id": "custom_width_mobile",
-      "label": "t:settings.custom_width",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "default": 100,
-      "visible_if": "{{ block.settings.width_mobile == 'custom' }}"
-    },
-    {
-      "type": "select",
-      "id": "height",
-      "label": "t:settings.height",
-      "options": [
-        {
-          "value": "fit",
-          "label": "t:options.fit_content"
-        },
-        {
-          "value": "fill",
-          "label": "t:options.fill"
-        }
-      ],
-      "default": "fit",
-      "visible_if": "{{ block.settings.image_ratio == 'adapt' }}"
-    },
-    {
-      "type": "header",
-      "content": "t:content.borders"
-    },
-    {
-      "type": "select",
-      "id": "border",
-      "label": "t:settings.style",
-      "options": [
-        {
-          "value": "none",
-          "label": "t:options.none"
-        },
-        {
-          "value": "solid",
-          "label": "t:options.solid"
-        }
-      ],
-      "default": "none"
-    },
-    {
-      "type": "range",
-      "id": "border_width",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "label": "t:settings.thickness",
-      "default": 1,
-      "visible_if": "{{ block.settings.border != 'none' }}"
-    },
-    {
-      "type": "range",
-      "id": "border_opacity",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "label": "t:settings.opacity",
-      "default": 100,
-      "visible_if": "{{ block.settings.border != 'none' }}"
-    },
-    {
-      "type": "color",
-      "id": "border_color",
-      "label": "t:settings.color",
-      "placeholder": "t:settings.default",
-      "visible_if": "{{ block.settings.border != 'none' }}"
-    },
-    {
-      "type": "range",
-      "id": "border_radius",
-      "label": "t:settings.border_radius",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "header",
-      "content": "t:content.padding"
-    },
-    {
-      "type": "range",
-      "id": "padding-block-start",
-      "label": "t:settings.top",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "padding-block-end",
-      "label": "t:settings.bottom",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "padding-inline-start",
-      "label": "t:settings.left",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "padding-inline-end",
-      "label": "t:settings.right",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.all.link.label"
     }
   ],
   "presets": [
     {
-      "name": "t:names.image",
-      "category": "t:categories.basic"
+      "name": "t:blocks.image.name",
+      "category": "t:blocks.categories.basic"
     }
   ]
 }

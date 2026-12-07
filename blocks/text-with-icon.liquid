@@ -1,0 +1,67 @@
+<div class="block-text-with-icon" {{ block.shopify_attributes }}>
+  <div class="text-with-icon badge-block badge-block--inline-gutter{% if block.settings.enable_border %} badge-block--border{% endif %}{% if block.settings.enable_background %} badge-block--background{% endif %}">
+    {% content_for 'block', type: 'icon', id: 'text-with-icon-icon' %}
+    {% content_for 'block', type: 'inline-text', id: 'text-with-icon-text' %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .block-text-with-icon {
+    display: flex;
+  }
+  .text-with-icon {
+    column-gap: 0.4rem;
+  }
+  .block-text-with-icon .block-icon-pack {
+    align-self: flex-start;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.text_with_icon.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "default": false,
+      "label": "t:sections.all.border.enable_border.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background",
+      "default": false,
+      "label": "t:sections.all.background.enable_background.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.text_with_icon.name",
+      "category": "t:blocks.categories.badges",
+      "blocks": [
+        {
+          "type": "icon",
+          "static": true,
+          "id": "text-with-icon-icon",
+          "settings": {
+            "icon_size": 20,
+            "icon": "check"
+          }
+        },
+        {
+          "type": "inline-text",
+          "static": true,
+          "id": "text-with-icon-text",
+          "settings": {
+            "text": "t:blocks.text_with_icon.settings.text.default",
+            "text_type": "subheading",
+            "text_size": "sm",
+            "text_color": "primary"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

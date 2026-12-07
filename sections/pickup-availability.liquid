@@ -1,0 +1,113 @@
+{%- assign pick_up_availabilities = product_variant.store_availabilities | where: 'pick_up_enabled', true -%}
+
+{%- if pick_up_availabilities.size > 0 -%}
+  <pickup-availability-preview class="pickup-availability-preview">
+    {%- liquid
+      assign closest_location = pick_up_availabilities.first
+
+      assign btn_label = ''
+      if pick_up_availabilities.size > 1
+        assign btn_label = 'products.product.pickup_availability.check_other_stores' | t
+      elsif closest_location.available
+        assign btn_label = 'products.product.pickup_availability.view_store_info' | t
+      endif
+    -%}
+
+    <div>
+      {%- if closest_location.available -%}
+        <p class="body-sm">
+          {{-
+            'products.product.pickup_availability.pick_up_available_at_html'
+            | t: location_name: closest_location.location.name
+          -}}
+          . {{ closest_location.pick_up_time -}}
+          .
+        </p>
+      {%- else -%}
+        <p class="body-sm">
+          {{-
+            'products.product.pickup_availability.pick_up_unavailable_at_html'
+            | t: location_name: closest_location.location.name
+          -}}
+        </p>
+      {%- endif -%}
+
+      {%- capture btn_attributes -%}
+        id="ShowPickupAvailabilityDrawer"
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="PickupAvailabilityModal"
+        data-theme-modal-open="PickupAvailabilityModal"
+      {%- endcapture -%}
+
+      {% render 'button', btn_label: btn_label, btn_style: 'tertiary', type: 'button', btn_attributes: btn_attributes %}
+    </div>
+  </pickup-availability-preview>
+
+  {%- capture modal_title -%}
+    {{- 'products.product.pickup_availability.modal_window_title' | t -}}
+  {%- endcapture -%}
+
+  {%- capture modal_body -%}
+    <div class="pickup-availability-modal__content">
+      <div class="pickup-availability-product-info">
+        <span class="product-name-font">
+          {{- product_variant.product.title | escape -}}
+        </span>
+
+        {%- unless product_variant.product.has_only_default_variant -%}
+          <div class="body-sm">
+            {%- for product_option in product_variant.product.options_with_values -%}
+              {%- for value in product_option.values -%}
+                {%- if product_option.selected_value == value -%}
+                  <span>{{ value | escape }}</span>
+                {%- endif -%}
+              {%- endfor -%}
+              {%- unless forloop.last %} / {% endunless -%}
+            {%- endfor -%}
+          </div>
+        {%- endunless -%}
+      </div>
+
+      <ul
+        class="pickup-availability-list list-unstyled"
+        data-store-availability-drawer-content
+      >
+        {%- for availability in pick_up_availabilities -%}
+          <li class="pickup-availability-list__item">
+            <p>{{ availability.location.name | escape }}</p>
+            <p class="body-sm">
+              {%- if availability.available -%}
+                {{- 'products.product.pickup_availability.pick_up_available' | t }},
+                {{ availability.pick_up_time | downcase -}}
+                .
+              {%- else -%}
+                {{- 'products.product.pickup_availability.pick_up_unavailable' | t -}}
+              {%- endif -%}
+            </p>
+
+            {%- assign address = availability.location.address -%}
+            <address class="pickup-availability-address body-sm">
+              {{ address | format_address }}
+
+              {%- if address.phone.size > 0 -%}
+                <p>{{ address.phone }}</p>
+              {%- endif -%}
+            </address>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endcapture -%}
+
+  {% comment %} The section renders with fixed ids; pickup-availability.js scopes them to the product section {% endcomment %}
+  <div class="pickup-availability-drawer no-js-hidden">
+    {% render 'theme-modal',
+      id: 'PickupAvailabilityModal',
+      title_html: modal_title,
+      content: modal_body,
+      modifier: 'pickup-availability-modal',
+      body_class: 'has-vertical-scrollbar'
+    %}
+  </div>
+{%- endif -%}

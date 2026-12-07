@@ -1,0 +1,16 @@
+<div class="main-cart__discount-code" {{ block.shopify_attributes }}>
+  {% render 'cart-discount-code', cart: cart, section_id: section.id %}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-cart.blocks.discount_code_field.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-cart.settings.blocks_info.content"
+    }
+  ]
+}
+{% endschema %}

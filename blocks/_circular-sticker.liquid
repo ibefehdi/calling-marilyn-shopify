@@ -1,0 +1,72 @@
+{%- doc -%}
+  Decorative circular sticker: the uploaded image spins in place at a fixed speed.
+  Static-only block — a section emits it and owns its placement.
+
+  @example
+  {% content_for 'block', type: '_circular-sticker', id: 'circular-sticker' %}
+{%- enddoc -%}
+
+{% render 'circular-sticker',
+  image: block.settings.image,
+  size: block.settings.size,
+  direction: block.settings.direction,
+  image_fit: block.settings.image_fit,
+  block_attributes: block.shopify_attributes
+%}
+
+{% schema %}
+{
+  "name": "t:blocks.circular_sticker.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.all.image.label",
+      "info": "t:blocks.circular_sticker.settings.image.info"
+    },
+    {
+      "type": "range",
+      "id": "size",
+      "min": 40,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 160,
+      "label": "t:blocks.circular_sticker.settings.size.label"
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "options": [
+        {
+          "value": "clockwise",
+          "label": "t:blocks.circular_sticker.settings.direction.options__1.label"
+        },
+        {
+          "value": "counterclockwise",
+          "label": "t:blocks.circular_sticker.settings.direction.options__2.label"
+        }
+      ],
+      "default": "clockwise",
+      "label": "t:blocks.circular_sticker.settings.direction.label"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "t:sections.all.card.image_fit.options__1.label"
+        },
+        {
+          "value": "cover",
+          "label": "t:sections.all.card.image_fit.options__2.label"
+        }
+      ],
+      "default": "cover",
+      "label": "t:sections.all.card.image_fit.label"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,138 @@
+.showcase-slideshow {
+  --showcase-slideshow-leave-duration: 0.5s;
+  --showcase-slideshow-content-leave-duration: 0.25s;
+  --showcase-slideshow-controls-band: 5.6rem;
+}
+.showcase-slideshow__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 749px) {
+  .is-initialized > .showcase-slideshow__stage {
+    touch-action: pan-y;
+    touch-action: pan-y pinch-zoom;
+  }
+}
+.showcase-slideshow__slide {
+  grid-area: 1/1;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+}
+.showcase-slideshow__slide > .image-with-text__group-inner {
+  flex-grow: 1;
+  width: 100%;
+}
+@media (max-width: 749px) {
+  .showcase-slideshow__slide .image-with-text__content {
+    flex-grow: 1;
+  }
+}
+.showcase-slideshow__slide.is-active {
+  visibility: visible;
+  opacity: 1;
+}
+.showcase-slideshow__slide.is-leaving {
+  z-index: 2;
+  visibility: visible;
+  opacity: 0;
+  transition: opacity var(--showcase-slideshow-leave-duration) ease;
+}
+.showcase-slideshow__slide.is-leaving .image-with-text__content {
+  opacity: 0;
+  transition: opacity var(--showcase-slideshow-content-leave-duration) ease;
+}
+.showcase-slideshow__slide .image-with-text__media {
+  opacity: 0;
+}
+.showcase-slideshow__slide.is-active .image-with-text__media, .showcase-slideshow__slide.is-leaving .image-with-text__media {
+  opacity: 1;
+}
+.showcase-slideshow__slide.is-active .image-with-text__media {
+  transition: opacity 0.45s ease;
+}
+.showcase-slideshow__slide .image-with-text__content > * {
+  --showcase-slideshow-rise-delay: 0.6s;
+}
+.showcase-slideshow__slide .image-with-text__content > *:nth-child(1) {
+  --showcase-slideshow-rise-delay: 0.3s;
+}
+.showcase-slideshow__slide .image-with-text__content > *:nth-child(2) {
+  --showcase-slideshow-rise-delay: 0.4s;
+}
+.showcase-slideshow__slide .image-with-text__content > *:nth-child(3) {
+  --showcase-slideshow-rise-delay: 0.5s;
+}
+.showcase-slideshow__slide .image-with-text__content > :not(.showcase-slideshow__controls, .heading-reveal, :has(.heading-reveal)) {
+  opacity: 0;
+  transform: translate3d(0, 1.2rem, 0);
+}
+.showcase-slideshow__slide.is-active .image-with-text__content > :not(.showcase-slideshow__controls, .heading-reveal, :has(.heading-reveal)), .showcase-slideshow__slide.is-leaving .image-with-text__content > :not(.showcase-slideshow__controls, .heading-reveal, :has(.heading-reveal)) {
+  opacity: 1;
+  transform: none;
+}
+.showcase-slideshow__slide.is-active .image-with-text__content > :not(.showcase-slideshow__controls, .heading-reveal, :has(.heading-reveal)) {
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  transition-delay: var(--showcase-slideshow-rise-delay);
+}
+.showcase-slideshow__slide.is-entering .image-with-text__content > :not(.showcase-slideshow__controls, .heading-reveal, :has(.heading-reveal)) {
+  --decor-sticker-delay: calc(var(--showcase-slideshow-rise-delay) + 0.3s);
+}
+.showcase-slideshow__slide.is-active .image-with-text__content > :not(.showcase-slideshow__controls):focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.showcase-slideshow__controls {
+  display: flex;
+  justify-content: center;
+  align-self: stretch;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 0.8rem;
+}
+.flex-column-content--horizontal-left > .showcase-slideshow__controls {
+  justify-content: flex-start;
+}
+.flex-column-content--horizontal-right > .showcase-slideshow__controls {
+  justify-content: flex-end;
+}
+@media (min-width: 750px) {
+  .showcase-slideshow__controls {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 2.4rem;
+    padding-top: 0;
+  }
+}
+@media (min-width: 750px) {
+  .showcase-slideshow__slide--has-controls .image-with-text__content {
+    padding-block: var(--showcase-slideshow-controls-band);
+  }
+}
+.showcase-slideshow__bullet {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  display: block;
+  font: inherit;
+  line-height: 0;
+}
+.showcase-slideshow--morph .image-with-text__media .shaped-image {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.showcase-slideshow__clip {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-slideshow__slide, .showcase-slideshow__slide.is-leaving, .showcase-slideshow__slide.is-leaving .image-with-text__content, .showcase-slideshow__slide.is-active .image-with-text__media, .showcase-slideshow__slide.is-active .image-with-text__content > * {
+    transition: none !important;
+  }
+}

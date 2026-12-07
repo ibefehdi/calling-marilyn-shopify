@@ -1,0 +1,34 @@
+{%- doc -%}
+  Content column of the Countdown timer section. The copy comes from nested dynamic theme
+  blocks (subheading, heading, countdown timer, button), never from raw settings.
+
+  @example
+  {% content_for 'block', type: '_countdown-timer-content', id: 'countdown-timer-content' %}
+{%- enddoc -%}
+
+<div
+  class="countdown-timer-content flex-column-content flex-column-content--horizontal-{{ block.settings.content_alignment }}"
+  {{ block.shopify_attributes }}
+>
+  {% content_for 'blocks' %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.countdown_timer_content.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "@theme"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text_alignment",
+      "id": "content_alignment",
+      "default": "center",
+      "label": "t:sections.all.content_alignment.label"
+    }
+  ]
+}
+{% endschema %}

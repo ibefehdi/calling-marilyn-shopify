@@ -1,0 +1,26 @@
+{% doc %}
+  Outputs the mega panel bound to a top-level menu link as "<kind>|<panel id>" (kind: submenu or menu), or nothing.
+  The header section builds the index from the markers its mega blocks print; the first block wins a shared trigger.
+
+  @param {object} link - Top-level menu link
+  @param {string} mega_index - Comma-separated "<trigger handle>|<kind>|<panel id>" entries from sections/header.liquid
+
+  @example
+  {%- capture mega_entry -%}{% render 'header-mega-entry', link: link, mega_index: mega_index %}{%- endcapture -%}
+{% enddoc %}
+
+{%- liquid
+  if mega_index != blank and link != blank
+    # The default-language handle first, so a translated title keeps its panel
+    assign mega_key = ',' | append: link.handle | append: '|'
+    unless mega_index contains mega_key
+      assign title_handle = link.title | handle
+      assign mega_key = ',' | append: title_handle | append: '|'
+    endunless
+
+    if mega_index contains mega_key
+      assign mega_parts = mega_index | split: mega_key
+      echo mega_parts[1] | split: ',' | first
+    endif
+  endif
+-%}

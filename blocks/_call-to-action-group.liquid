@@ -1,0 +1,91 @@
+{%- doc -%}
+  One-column group of Call to action blocks with its own decorative Circular sticker.
+  Private to the Call to action section.
+
+  @example
+  {% comment %} listed in the section schema "blocks" array {% endcomment %}
+  { "type": "_call-to-action-group" }
+{%- enddoc -%}
+
+{%- capture sticker_html -%}
+  {% content_for 'block', type: '_circular-sticker', id: 'call-to-action-group-circular-sticker' %}
+{%- endcapture -%}
+
+{%- capture content_html -%}{% content_for 'blocks' %}{%- endcapture -%}
+
+{%- liquid
+  assign sticker_html = sticker_html | strip
+  assign content_html = content_html | strip
+-%}
+
+<div class="call-to-action-group" {{ block.shopify_attributes }}>
+  {%- if content_html != blank -%}
+    <div class="call-to-action-group__blocks flex-column-content flex-column-content--horizontal-center">
+      {{ content_html }}
+    </div>
+  {%- endif -%}
+
+  {%- if sticker_html != blank -%}
+    <div class="call-to-action-group__sticker">{{ sticker_html }}</div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.call_to_action_group.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "subheading"
+    },
+    {
+      "type": "heading"
+    },
+    {
+      "type": "_featured-heading"
+    },
+    {
+      "type": "inline-text"
+    },
+    {
+      "type": "description"
+    },
+    {
+      "type": "_ticker"
+    },
+    {
+      "type": "image"
+    },
+    {
+      "type": "button"
+    }
+  ],
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:blocks.call_to_action_group.name",
+      "category": "t:blocks.categories.basic",
+      "blocks": [
+        {
+          "type": "_circular-sticker",
+          "static": true,
+          "id": "call-to-action-group-circular-sticker",
+          "settings": {
+            "size": 160,
+            "direction": "clockwise",
+            "image_fit": "contain"
+          }
+        },
+        {
+          "type": "image",
+          "settings": {
+            "image_ratio": "landscape",
+            "image_fit": "cover",
+            "image_width": 100
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,30 @@
+{% doc %}
+  Renders the free shipping goal: the message and a progress bar, painted in the scheme picked in
+  Theme settings > Cart > Free shipping goal. Shared by the cart drawer and the cart page; hidden
+  while the cart is empty.
+
+  @param {object} cart - Cart Liquid object.
+
+  @example
+  {% render 'cart-shipping-goal', cart: cart %}
+{% enddoc %}
+
+{%- if settings.show_shipping_goal -%}
+  <div
+    class="cart-shipping-goal color-{{ settings.shipping_goal_color_scheme }}{% if cart == empty %} is-empty{% endif %}"
+    data-min-spend="{{ settings.min_spend_shipping_goal | times: 100.0 }}"
+    data-total="{{ cart.total_price }}"
+    data-message-template="{{ settings.message_shipping_goal | escape }}"
+    data-cart-is-empty="{{ cart.empty? }}"
+  >
+    <p class="cart-shipping-goal__message body-sm active" data-shipping-message-default>
+      <span data-shipping-message-value></span>
+    </p>
+    <p class="cart-shipping-goal__message body-sm" data-shipping-message-success>
+      <span>{{- settings.success_message_shipping_goal -}}</span>
+    </p>
+    <span class="cart-shipping-goal__progress" aria-hidden="true">
+      <span class="cart-shipping-goal__progress-current js-shipping-goal-progress"></span>
+    </span>
+  </div>
+{%- endif -%}

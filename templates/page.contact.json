@@ -9,138 +9,265 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "main-page",
+    "contact_form": {
+      "type": "contact-form",
       "blocks": {
-        "title": {
-          "type": "text",
-          "name": "t:names.title",
+        "contact-form-heading-group": {
+          "type": "_heading-group",
+          "static": true,
           "settings": {
-            "text": "<h1>{{ closest.page.title }}</h1>",
-            "width": "100%",
-            "max_width": "normal",
-            "alignment": "center",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "content": {
-          "type": "text",
-          "name": "t:names.content",
-          "settings": {
-            "text": "{{ closest.page.content }}",
-            "width": "100%",
-            "max_width": "narrow",
-            "alignment": "center",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "font_size": "",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "title",
-        "content"
-      ],
-      "settings": {
-        "content_direction": "column",
-        "gap": 32,
-        "padding-block-start": 40,
-        "padding-block-end": 0
-      }
-    },
-    "form": {
-      "type": "section",
-      "blocks": {
-        "contact_form_UwiCkQ": {
-          "type": "contact-form",
-          "settings": {
-            "width": "custom",
-            "custom_width": 50,
-            "width_mobile": "custom",
-            "custom_width_mobile": 100,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "content_alignment": "center",
+            "heading_group_button_show": false
           },
           "blocks": {
-            "submit-button": {
-              "type": "contact-form-submit-button",
-              "static": true,
+            "featured_heading": {
+              "type": "_featured-heading",
               "settings": {
-                "label": "Submit",
-                "style_class": "button",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
+                "heading": "Get in Touch Anytime",
+                "heading_size": "h2",
+                "heading_tag": "h1",
+                "enable_accent_highlight": false,
+                "animate_accent_highlight": false,
+                "enable_creative_appearance": false
               },
-              "blocks": {}
+              "blocks": {
+                "decor_sticker": {
+                  "type": "_decor-sticker",
+                  "settings": {
+                    "text": "Say Hello",
+                    "color_type": "type-2",
+                    "form_type": "cloud",
+                    "position_x": 50,
+                    "position_y": 0,
+                    "angle": -7
+                  }
+                }
+              },
+              "block_order": [
+                "decor_sticker"
+              ]
             }
           },
-          "block_order": []
+          "block_order": [
+            "featured_heading"
+          ]
+        },
+        "contact-form-information": {
+          "type": "_contact-form-information",
+          "static": true,
+          "settings": {
+            "content_alignment": "center"
+          },
+          "blocks": {
+            "item_1": {
+              "type": "_contact-form-information-item",
+              "settings": {},
+              "blocks": {
+                "contact-form-information-subheading": {
+                  "type": "subheading",
+                  "static": true,
+                  "settings": {
+                    "text": "Email",
+                    "text_color": "primary"
+                  }
+                },
+                "contact-form-information-text": {
+                  "type": "inline-text",
+                  "static": true,
+                  "settings": {
+                    "text": "customer@shopname.com",
+                    "text_type": "body",
+                    "text_size": "base",
+                    "text_color": "secondary"
+                  }
+                }
+              }
+            },
+            "item_2": {
+              "type": "_contact-form-information-item",
+              "settings": {},
+              "blocks": {
+                "contact-form-information-subheading": {
+                  "type": "subheading",
+                  "static": true,
+                  "settings": {
+                    "text": "Head of office",
+                    "text_color": "primary"
+                  }
+                },
+                "contact-form-information-text": {
+                  "type": "inline-text",
+                  "static": true,
+                  "settings": {
+                    "text": "Use this space to share your office address.",
+                    "text_type": "body",
+                    "text_size": "base",
+                    "text_color": "secondary"
+                  }
+                }
+              }
+            }
+          },
+          "block_order": [
+            "item_1",
+            "item_2"
+          ]
+        }
+      },
+      "settings": {
+        "color_scheme": "background-1",
+        "form_color_scheme": "background-2",
+        "enable_image": true,
+        "heading_form": "Contact Us",
+        "heading_size": "h4",
+        "heading_tag": "h3",
+        "text_form": "",
+        "content_alignment": "center",
+        "show_name_field": true,
+        "show_phone_field": true,
+        "show_message_field": true,
+        "privacy_policy_consent": true,
+        "padding_top": "no-indent",
+        "padding_bottom": "no-indent",
+        "margin_top": "xl",
+        "margin_bottom": "l"
+      }
+    },
+    "collapsible_content": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible-content-heading-group": {
+          "type": "_heading-group",
+          "static": true,
+          "settings": {
+            "content_alignment": "center",
+            "heading_group_button_show": false
+          },
+          "blocks": {
+            "featured_heading": {
+              "type": "_featured-heading",
+              "settings": {
+                "heading": "Frequently Asked Questions",
+                "heading_size": "h2",
+                "heading_tag": "h2",
+                "enable_accent_highlight": false,
+                "animate_accent_highlight": false,
+                "enable_creative_appearance": false
+              },
+              "blocks": {
+                "decor_sticker": {
+                  "type": "_decor-sticker",
+                  "settings": {
+                    "text": "FAQ",
+                    "color_type": "type-1",
+                    "form_type": "wave",
+                    "position_x": 20,
+                    "position_y": 80,
+                    "angle": -10
+                  }
+                }
+              },
+              "block_order": [
+                "decor_sticker"
+              ]
+            }
+          },
+          "block_order": [
+            "featured_heading"
+          ]
+        },
+        "item_1": {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "Here can be a commonly asked question",
+            "question_size": "h5",
+            "question_tag": "h3",
+            "answer": "<p>Use this space to provide a more detailed and informative response, clearly explaining the topic in simple terms while addressing the main ideas, offering helpful context, and ensuring customers gain a complete understanding of what they need to know.</p>",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": true
+          }
+        },
+        "item_2": {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "Here can be a commonly asked question",
+            "question_size": "h5",
+            "question_tag": "h3",
+            "answer": "<p>Use this space to provide a more detailed and informative response, clearly explaining the topic in simple terms while addressing the main ideas, offering helpful context, and ensuring customers gain a complete understanding of what they need to know.</p>",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": false
+          }
+        },
+        "item_3": {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "Here can be a commonly asked question",
+            "question_size": "h5",
+            "question_tag": "h3",
+            "answer": "<p>Use this space to provide a more detailed and informative response, clearly explaining the topic in simple terms while addressing the main ideas, offering helpful context, and ensuring customers gain a complete understanding of what they need to know.</p>",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": false
+          }
+        },
+        "item_4": {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "Here can be a commonly asked question",
+            "question_size": "h5",
+            "question_tag": "h3",
+            "answer": "<p>Use this space to provide a more detailed and informative response, clearly explaining the topic in simple terms while addressing the main ideas, offering helpful context, and ensuring customers gain a complete understanding of what they need to know.</p>",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": false
+          }
+        },
+        "item_5": {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "Here can be a commonly asked question",
+            "question_size": "h5",
+            "question_tag": "h3",
+            "answer": "<p>Use this space to provide a more detailed and informative response, clearly explaining the topic in simple terms while addressing the main ideas, offering helpful context, and ensuring customers gain a complete understanding of what they need to know.</p>",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": false
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "View All",
+            "button_link": "",
+            "button_style": "primary"
+          }
         }
       },
       "block_order": [
-        "contact_form_UwiCkQ"
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "button"
       ],
-      "name": "t:names.contact_form",
       "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 32,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_radius": 0,
-        "padding-block-start": 32,
-        "padding-block-end": 84
+        "color_scheme": "background-4",
+        "padding_top": "xl",
+        "padding_bottom": "xl",
+        "margin_top": "l",
+        "margin_bottom": "l",
+        "spacer_top_type": "wave",
+        "spacer_top_direction": "up",
+        "spacer_bottom_type": "wave",
+        "spacer_bottom_direction": "up"
       }
     }
   },
   "order": [
-    "main",
-    "form"
+    "contact_form",
+    "collapsible_content"
   ]
 }

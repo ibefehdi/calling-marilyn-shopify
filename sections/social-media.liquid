@@ -1,0 +1,356 @@
+{{ 'section-social-media.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'marquee-ticker.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  {% render 'section-padding' %}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+{% render 'section-spacer',
+  spacer_top_type: section.settings.spacer_top_type,
+  spacer_top_direction: section.settings.spacer_top_direction,
+  spacer_bottom_type: section.settings.spacer_bottom_type,
+  spacer_bottom_direction: section.settings.spacer_bottom_direction
+%}
+
+<div class="social-media social-media--{{ section.settings.cards_layout }} section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} background">
+  <div class="container social-media__content">
+    {% content_for 'blocks' %}
+  </div>
+
+  {% content_for 'block', type: '_social-media-cards', id: 'social-media-cards' %}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.social-media.name",
+  "tag": "section",
+  "class": "social-media-section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "_social-links"
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-4",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "select",
+      "id": "cards_layout",
+      "options": [
+        {
+          "value": "floating",
+          "label": "t:sections.social-media.settings.cards_layout.options__1.label"
+        },
+        {
+          "value": "ticker",
+          "label": "t:sections.social-media.settings.cards_layout.options__2.label"
+        }
+      ],
+      "default": "floating",
+      "label": "t:sections.social-media.settings.cards_layout.label",
+      "info": "t:sections.social-media.settings.cards_layout.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "default": "xl",
+      "label": "t:sections.all.section-padding.padding_top.label",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "default": "xl",
+      "label": "t:sections.all.section-padding.padding_bottom.label",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_bottom.label",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-spacer.header.content",
+      "visible_if": "{{ section.settings.color_scheme != 'background-1' and section.settings.margin_top != 'no-indent' or section.settings.margin_bottom != 'no-indent' }}"
+    },
+    {
+      "type": "select",
+      "id": "spacer_top_type",
+      "default": "none",
+      "label": "t:sections.all.section-spacer.spacer_top_type.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.section-spacer.type_options__1.label"
+        },
+        {
+          "value": "wave",
+          "label": "t:sections.all.section-spacer.type_options__2.label"
+        },
+        {
+          "value": "wave-2",
+          "label": "t:sections.all.section-spacer.type_options__3.label"
+        },
+        {
+          "value": "bubbles",
+          "label": "t:sections.all.section-spacer.type_options__4.label"
+        }
+      ],
+      "visible_if": "{{ section.settings.color_scheme != 'background-1' and section.settings.margin_top != 'no-indent' }}"
+    },
+    {
+      "type": "select",
+      "id": "spacer_top_direction",
+      "default": "up",
+      "label": "t:sections.all.section-spacer.spacer_top_direction.label",
+      "options": [
+        {
+          "value": "up",
+          "label": "t:sections.all.section-spacer.direction_options__1.label"
+        },
+        {
+          "value": "down",
+          "label": "t:sections.all.section-spacer.direction_options__2.label"
+        }
+      ],
+      "visible_if": "{{ section.settings.color_scheme != 'background-1' and section.settings.margin_top != 'no-indent' and section.settings.spacer_top_type != 'none' }}"
+    },
+    {
+      "type": "select",
+      "id": "spacer_bottom_type",
+      "default": "none",
+      "label": "t:sections.all.section-spacer.spacer_bottom_type.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.section-spacer.type_options__1.label"
+        },
+        {
+          "value": "wave",
+          "label": "t:sections.all.section-spacer.type_options__2.label"
+        },
+        {
+          "value": "wave-2",
+          "label": "t:sections.all.section-spacer.type_options__3.label"
+        },
+        {
+          "value": "bubbles",
+          "label": "t:sections.all.section-spacer.type_options__4.label"
+        }
+      ],
+      "visible_if": "{{ section.settings.color_scheme != 'background-1' and section.settings.margin_bottom != 'no-indent' }}"
+    },
+    {
+      "type": "select",
+      "id": "spacer_bottom_direction",
+      "default": "up",
+      "label": "t:sections.all.section-spacer.spacer_bottom_direction.label",
+      "options": [
+        {
+          "value": "up",
+          "label": "t:sections.all.section-spacer.direction_options__1.label"
+        },
+        {
+          "value": "down",
+          "label": "t:sections.all.section-spacer.direction_options__2.label"
+        }
+      ],
+      "visible_if": "{{ section.settings.color_scheme != 'background-1' and section.settings.margin_bottom != 'no-indent' and section.settings.spacer_bottom_type != 'none' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.social-media.name",
+      "category": "t:sections.categories.storytelling",
+      "settings": {
+        "color_scheme": "background-4",
+        "cards_layout": "floating",
+        "padding_top": "xl",
+        "padding_bottom": "xl",
+        "spacer_top_type": "none",
+        "spacer_bottom_type": "none"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "settings": {
+            "heading": "Share your <span style=\"text-decoration: underline\">#YourHashtag</span>",
+            "heading_size": "h1",
+            "heading_tag": "h2",
+            "enable_accent_highlight": true
+          }
+        },
+        {
+          "type": "inline-text",
+          "settings": {
+            "text": "Because your feed deserves a little chill",
+            "text_type": "heading",
+            "heading_size": "h5",
+            "text_color": "primary"
+          }
+        },
+        {
+          "type": "_social-links",
+          "settings": {
+            "icon_size": 40
+          }
+        },
+        {
+          "type": "_social-media-cards",
+          "static": true,
+          "id": "social-media-cards",
+          "blocks": [
+            {
+              "type": "_social-media-card"
+            },
+            {
+              "type": "_social-media-card"
+            },
+            {
+              "type": "_social-media-card"
+            },
+            {
+              "type": "_social-media-card"
+            },
+            {
+              "type": "_social-media-card"
+            },
+            {
+              "type": "_social-media-card"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,82 @@
+{% doc %}
+  Renders the share block: a row of share icons (X, Facebook, Pinterest, copy link), no heading.
+
+  @param {object} settings - Settings Liquid object
+  @param {object} [item] - Product or Article Liquid object
+
+  @example
+  {% render 'share-buttons', settings: block.settings %}
+{% enddoc %}
+
+{%- if settings.show_share_facebook
+  or settings.show_share_twitter
+  or settings.show_share_pinterest
+  or settings.show_share_copy
+-%}
+  <div class="block-share">
+    <ul class="list-social list-unstyled">
+      {%- if settings.show_share_twitter -%}
+        <li>
+          <a
+            href="https://twitter.com/share?url={{ shop.url | append: item.url }}&text={{ item.title | url_encode }}"
+            class="list-social__link focus-inset"
+            target="_blank"
+            aria-label="{{- 'general.share.links.twitter' | t -}}"
+          >
+            {% render 'icon-twitter' %}
+          </a>
+        </li>
+      {%- endif -%}
+
+      {%- if settings.show_share_facebook -%}
+        <li>
+          <a
+            href="https://www.facebook.com/sharer.php?u={{ shop.url | append: item.url }}"
+            class="list-social__link focus-inset"
+            target="_blank"
+            aria-label="{{- 'general.share.links.facebook' | t -}}"
+          >
+            {% render 'icon-facebook' %}
+          </a>
+        </li>
+      {%- endif -%}
+
+      {%- if settings.show_share_pinterest -%}
+        {%- if item.featured_media != blank or item.image != blank -%}
+          {%- assign item_media = item.featured_media | default: item.image -%}
+          <li>
+            {%- assign height = item_media.width | divided_by: item_media.aspect_ratio | round: 2 -%}
+            <a
+              href="https://pinterest.com/pin/create/bookmarklet/?media={{ item_media | image_url: width: item_media.width, height: height }}&url={{ shop.url | append: item.url }}&description={{ item.title | url_encode }}"
+              class="list-social__link focus-inset"
+              target="_blank"
+              aria-label="{{- 'general.share.links.pinterest' | t -}}"
+            >
+              {% render 'icon-pinterest' %}
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if settings.show_share_copy -%}
+        <li>
+          <a
+            href="{{ shop.url | append: item.url }}"
+            class="copy-btn list-social__link focus-inset"
+            aria-label="{{- 'general.share.copy_to_clipboard' | t -}}"
+          >
+            <span class="icon-copy" aria-hidden="true">
+              {% render 'icon-copy' %}
+            </span>
+            <span class="copy-success" aria-hidden="true">
+              {% render 'icon-copied' %}
+            </span>
+            <span class="copy-error" aria-hidden="true">
+              {% render 'icon-error' %}
+            </span>
+          </a>
+        </li>
+      {%- endif -%}
+    </ul>
+  </div>
+{%- endif -%}

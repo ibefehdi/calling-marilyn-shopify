@@ -9,101 +9,123 @@
  */
 {
   "type": "header",
-  "name": "t:names.header",
+  "name": "t:sections.header-group.name",
   "sections": {
-    "header_announcements_9jGBFp": {
-      "type": "header-announcements",
-      "blocks": {
-        "announcement_BxgCk9": {
-          "type": "_announcement",
-          "settings": {
-            "text": "An event lasts a day · A photo lasts forever",
-            "link": "",
-            "font": "var(--font-subheading--family)",
-            "font_size": "0.7rem",
-            "weight": "",
-            "letter_spacing": "loose",
-            "case": "uppercase"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "announcement_BxgCk9"
-      ],
-      "name": "t:names.announcement_bar",
+    "announcement-bar": {
+      "type": "announcement-bar",
       "settings": {
-        "speed": 5,
-        "section_width": "full-width",
-        "background_color": "#9B1B2E",
-        "divider_width": 0,
-        "padding-block-start": 12,
-        "padding-block-end": 12,
-        "divider_color": "{{ settings.color_palette.color3 }}"
+        "height": 46,
+        "height_mobile": 46,
+        "color_scheme": "background-5",
+        "text": "Buy any 3 products and save 20%",
+        "link_label": "Shop Now",
+        "link": "shopify://collections/all",
+        "overlay_link": "",
+        "enable_ticker": false,
+        "ticker_text_2": "",
+        "ticker_text_3": "",
+        "ticker_direction": "rtl",
+        "ticker_speed": 15,
+        "ticker_stop_on_hover": true,
+        "ticker_enable_shadows": true
       }
     },
-    "header_section": {
+    "header": {
       "type": "header",
       "blocks": {
-        "header-logo": {
-          "type": "_header-logo",
+        "header-mega-menu": {
+          "type": "_header-mega-menu",
           "static": true,
           "settings": {
-            "hide_logo_on_home_page": false,
-            "padding-block-start": 0,
-            "padding-block-end": 0
+            "desktop_button_type": "text",
+            "show_desktop_spacer": true,
+            "spacer_type": "wave"
           },
-          "blocks": {}
-        },
-        "header-menu": {
-          "type": "_header-menu",
-          "static": true,
-          "settings": {
-            "menu": "main-menu",
-            "type_font_primary_size": "0.875rem",
-            "menu_font_style": "inverse",
-            "type_font_primary_link": "heading",
-            "type_case_primary_link": "uppercase",
-            "menu_style": "text",
-            "featured_products_aspect_ratio": "4 / 5",
-            "featured_collections_aspect_ratio": "16 / 9",
-            "image_border_radius": 0,
-            "navigation_bar": false,
-            "drawer_accordion": false,
-            "drawer_accordion_expand_first": false,
-            "drawer_dividers": false
+          "blocks": {
+            "mega_menu_item_1": {
+              "type": "_header-mega-menu-item",
+              "settings": {
+                "heading": "All Products",
+                "link": "shopify://collections/all",
+                "submenu": "",
+                "show_image": true
+              },
+              "blocks": {}
+            },
+            "mega_menu_item_2": {
+              "type": "_header-mega-menu-item",
+              "settings": {
+                "heading": "Collections",
+                "link": "shopify://collections",
+                "submenu": "main-menu",
+                "show_image": true
+              },
+              "blocks": {}
+            },
+            "mega_menu_item_3": {
+              "type": "_header-mega-menu-item",
+              "settings": {
+                "heading": "Blog",
+                "link": "",
+                "submenu": "",
+                "show_image": true
+              },
+              "blocks": {}
+            },
+            "mega_menu_item_4": {
+              "type": "_header-mega-menu-item",
+              "settings": {
+                "heading": "Features",
+                "link": "shopify://collections/all",
+                "submenu": "",
+                "show_image": true
+              },
+              "blocks": {}
+            },
+            "header-mega-menu-social": {
+              "type": "_social-links",
+              "static": true,
+              "settings": {
+                "icon_size": 24
+              },
+              "blocks": {}
+            }
           },
-          "blocks": {}
+          "block_order": [
+            "mega_menu_item_1",
+            "mega_menu_item_2",
+            "mega_menu_item_3",
+            "mega_menu_item_4"
+          ]
         }
       },
       "settings": {
-        "logo_position": "center",
-        "menu_position": "left",
-        "menu_row": "top",
-        "show_search": false,
-        "search_position": "right",
-        "search_row": "top",
-        "show_country": true,
-        "country_selector_style": false,
-        "show_language": true,
-        "localization_font": "heading",
-        "localization_font_size": "0.875rem",
-        "localization_position": "right",
-        "localization_row": "top",
-        "section_width": "page-width",
-        "section_height": "standard",
-        "enable_sticky_header": "always",
-        "divider_width": 0,
-        "divider_size": "page-width",
-        "border_width": 0,
-        "enable_transparent_header_home": true,
-        "enable_transparent_header_product": false,
-        "enable_transparent_header_collection": false
+        "header_color_scheme": "",
+        "color_scheme_overlay_mode": "",
+        "menu": "",
+        "layout": "logo-center-menu-left",
+        "sticky_header_type": "on-scroll-up",
+        "enable_overlay_mode": true,
+        "enable_border_bottom": false,
+        "show_logo": true,
+        "logo_width": 176,
+        "h1_logo": true,
+        "enable_search": true,
+        "enable_search_modal": true,
+        "search_menu": "main-menu",
+        "search_menu_label": "Trending searches",
+        "enable_predictive_search": true,
+        "enable_country_selector": true,
+        "show_country_flag": true,
+        "enable_language_selector": true,
+        "enable_account_button": true,
+        "enable_account_modal_component": false,
+        "customer_account_menu": "customer-account-main-menu",
+        "cart_desktop_type": "text",
+        "enable_clickable_top_level_mobile": false,
+        "enable_social_on_mobile": true
       }
     }
   },
-  "order": [
-    "header_announcements_9jGBFp",
-    "header_section"
-  ]
+  "order": ["announcement-bar", "header"]
 }

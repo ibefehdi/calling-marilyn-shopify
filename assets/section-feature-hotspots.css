@@ -1,0 +1,47 @@
+.feature-hotspots__media {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+}
+.feature-hotspots__media::before {
+  content: "";
+  display: block;
+  width: 0;
+  padding-bottom: var(--feature-hotspots-ratio, 56.25%);
+}
+.feature-hotspots__media-item {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+.feature-hotspots__card {
+  --hotspot-card-width: 49.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.4rem;
+  border-radius: var(--border-radius-block);
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  box-shadow: 0 1.2rem 5rem 0 rgba(var(--color-shadow), 0.08);
+  text-align: center;
+}
+@media (min-width: 990px) {
+  .feature-hotspots__card {
+    padding: 4rem;
+  }
+}
+.feature-hotspots__card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  width: 100%;
+}
+.feature-hotspots .heading-group__content .block-heading {
+  max-width: 112rem;
+}

@@ -1,0 +1,616 @@
+{{ 'section-before-after.css' | asset_url | stylesheet_tag }}
+{{ 'component-product-card-horizontal.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-before-after.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  {% render 'section-padding' %}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+{% liquid
+  assign fetch_priority = 'auto'
+  assign image_loading = 'lazy'
+  if section.index == 1
+    assign fetch_priority = 'high'
+    assign image_loading = 'eager'
+  endif
+
+  # "Adapt to image" follows the first image that is set; the 16/9 fallback backs the placeholder state
+  assign adapt_aspect_ratio = 1.7778
+  if section.settings.before_image
+    assign adapt_aspect_ratio = section.settings.before_image.aspect_ratio
+  elsif section.settings.after_image
+    assign adapt_aspect_ratio = section.settings.after_image.aspect_ratio
+  endif
+
+  # One padding-bottom box per breakpoint crops both layers; the handle, labels and clip
+  # paths are positioned in %, so nothing drifts off its point when the ratio changes
+  if section.settings.image_ratio == 'adapt'
+    assign padding_bottom_desktop = 1 | divided_by: adapt_aspect_ratio | times: 100 | round: 2
+    assign settings_aspect_ratio_desktop = adapt_aspect_ratio
+  else
+    assign ratio_parts_desktop = section.settings.image_ratio | split: '/'
+    assign ratio_width_desktop = ratio_parts_desktop[0] | append: '.0'
+    assign padding_bottom_desktop = ratio_parts_desktop[1] | divided_by: ratio_width_desktop | times: 100 | round: 2
+    assign settings_aspect_ratio_desktop = ratio_width_desktop | divided_by: ratio_parts_desktop[1] | round: 2
+  endif
+
+  if section.settings.image_ratio_mobile == 'adapt'
+    assign padding_bottom_mobile = 1 | divided_by: adapt_aspect_ratio | times: 100 | round: 2
+    assign settings_aspect_ratio_mobile = adapt_aspect_ratio
+  else
+    assign ratio_parts_mobile = section.settings.image_ratio_mobile | split: '/'
+    assign ratio_width_mobile = ratio_parts_mobile[0] | append: '.0'
+    assign padding_bottom_mobile = ratio_parts_mobile[1] | divided_by: ratio_width_mobile | times: 100 | round: 2
+    assign settings_aspect_ratio_mobile = ratio_width_mobile | divided_by: ratio_parts_mobile[1] | round: 2
+  endif
+%}
+
+<div class="before-after section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} background">
+  <div class="container">
+    {% content_for 'block', type: '_heading-group', id: 'before-after-heading-group' %}
+
+    <div class="before-after__stage">
+      <before-after-image-slider
+        class="before-after__root"
+        style="--padding-bottom-mobile: {{ padding_bottom_mobile }}%; --padding-bottom-desktop: {{ padding_bottom_desktop }}%;"
+      >
+        <div class="before-after__container">
+          <div
+            class="before-after__media"
+            data-media-wrapper
+            {% if section.settings.show_labels %}
+              data-labels-position="{{ section.settings.labels_position }}"
+            {% endif %}
+          >
+            <div class="before-after__layer before-after__layer--before">
+              {%- if section.settings.before_image != blank -%}
+                {% liquid
+                  assign before_image = section.settings.before_image
+
+                  assign calc_ratio_desktop = 1
+                  if before_image.aspect_ratio > settings_aspect_ratio_desktop
+                    assign calc_ratio_desktop = before_image.aspect_ratio | divided_by: settings_aspect_ratio_desktop | round: 2
+                  endif
+
+                  assign calc_ratio_mobile = 1
+                  if before_image.aspect_ratio > settings_aspect_ratio_mobile
+                    assign calc_ratio_mobile = before_image.aspect_ratio | divided_by: settings_aspect_ratio_mobile | round: 2
+                  endif
+                %}
+                {%- capture image_sizes -%}
+                (min-width: 750px) calc({{ calc_ratio_desktop }} * 100vw), calc({{ calc_ratio_mobile }} * 100vw)
+              {%- endcapture -%}
+                {{
+                  before_image
+                  | image_url: width: before_image.width
+                  | image_tag:
+                    loading: image_loading,
+                    class: 'before-after__image',
+                    sizes: image_sizes,
+                    widths: '360, 540, 720, 990, 1200, 1600, 2000, 2400, 2800, 3200, 3500, 3840, 4200, 4700, 5120',
+                    fetchpriority: fetch_priority
+                }}
+              {%- else -%}
+                {%- assign before_placeholder_uid = section.id | append: '-before' -%}
+                {% render 'placeholder-svg',
+                  name: 'product-apparel-2',
+                  uid: before_placeholder_uid,
+                  class: 'placeholder-svg before-after__image'
+                %}
+              {%- endif -%}
+
+              {% if section.settings.show_labels and section.settings.before_label != blank %}
+                <div class="before-after__label before-after__label--before">
+                  <span class="badge-font">{{- section.settings.before_label -}}</span>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="before-after__layer before-after__layer--after">
+              {%- if section.settings.after_image != blank -%}
+                {% liquid
+                  assign after_image = section.settings.after_image
+
+                  assign calc_ratio_desktop = 1
+                  if after_image.aspect_ratio > settings_aspect_ratio_desktop
+                    assign calc_ratio_desktop = after_image.aspect_ratio | divided_by: settings_aspect_ratio_desktop | round: 2
+                  endif
+
+                  assign calc_ratio_mobile = 1
+                  if after_image.aspect_ratio > settings_aspect_ratio_mobile
+                    assign calc_ratio_mobile = after_image.aspect_ratio | divided_by: settings_aspect_ratio_mobile | round: 2
+                  endif
+                %}
+                {%- capture image_sizes -%}
+                (min-width: 750px) calc({{ calc_ratio_desktop }} * 100vw), calc({{ calc_ratio_mobile }} * 100vw)
+              {%- endcapture -%}
+                {{
+                  after_image
+                  | image_url: width: after_image.width
+                  | image_tag:
+                    loading: image_loading,
+                    class: 'before-after__image',
+                    sizes: image_sizes,
+                    widths: '360, 540, 720, 990, 1200, 1600, 2000, 2400, 2800, 3200, 3500, 3840, 4200, 4700, 5120',
+                    fetchpriority: fetch_priority
+                }}
+              {%- else -%}
+                {%- assign after_placeholder_uid = section.id | append: '-after' -%}
+                {% render 'placeholder-svg',
+                  name: 'product-apparel-1',
+                  uid: after_placeholder_uid,
+                  class: 'placeholder-svg before-after__image'
+                %}
+              {%- endif -%}
+
+              {% if section.settings.show_labels and section.settings.after_label != blank %}
+                <div class="before-after__label before-after__label--after">
+                  <span class="badge-font">{{- section.settings.after_label -}}</span>
+                </div>
+              {% endif %}
+            </div>
+
+            <input
+              type="range"
+              class="before-after__slider"
+              data-input-slider
+              min="0"
+              max="100"
+              value="50"
+              dir="ltr"
+              aria-label="{{ 'sections.before-after.slider_label' | t }}"
+            >
+
+            <div class="before-after__handle">
+              <span class="before-after__handle-icon">
+                {% render 'icon-before-after', direction: 'prev' %}
+              </span>
+              <span class="before-after__handle-icon">
+                {% render 'icon-before-after', direction: 'next' %}
+              </span>
+            </div>
+          </div>
+        </div>
+      </before-after-image-slider>
+
+      {%- if section.settings.show_product -%}
+        {%- comment -%} The card takes one scheme, so "All devices" renders a second in-flow copy for mobile {%- endcomment -%}
+        <div class="before-after__product before-after__product--desktop {% if section.settings.show_labels and section.settings.labels_position == 'bottom' %}product-top{% endif %}">
+          {% render 'product-card-horizontal',
+            product_resource: section.settings.product,
+            media_ratio: section.settings.product_image_ratio,
+            media_fit: 'cover',
+            color_scheme: section.settings.product_color_scheme,
+            product_number: 3,
+            uid: section.id
+          %}
+        </div>
+
+        {%- if section.settings.product_visibility == 'all' -%}
+          {%- assign product_mobile_uid = section.id | append: '-mobile' -%}
+          <div class="before-after__product before-after__product--mobile">
+            {% render 'product-card-horizontal',
+              product_resource: section.settings.product,
+              media_ratio: section.settings.product_image_ratio,
+              media_fit: 'cover',
+              color_scheme: section.settings.product_color_scheme_mobile,
+              product_number: 3,
+              uid: product_mobile_uid
+            %}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.before-after.name",
+  "tag": "section",
+  "class": "before-after-section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image",
+      "label": "t:sections.before-after.settings.before_image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image",
+      "label": "t:sections.before-after.settings.after_image.label"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:sections.all.aspect_ratio.desktop.label",
+      "options": [
+        {
+          "value": "1/1",
+          "label": "1:1"
+        },
+        {
+          "value": "2/1",
+          "label": "2:1"
+        },
+        {
+          "value": "3/2",
+          "label": "3:2"
+        },
+        {
+          "value": "4/3",
+          "label": "4:3"
+        },
+        {
+          "value": "16/9",
+          "label": "16:9"
+        },
+        {
+          "value": "21/9",
+          "label": "21:9"
+        },
+        {
+          "value": "4/5",
+          "label": "4:5"
+        },
+        {
+          "value": "3/4",
+          "label": "3:4"
+        },
+        {
+          "value": "adapt",
+          "label": "t:sections.all.aspect_ratio.adapt_to_image.label"
+        }
+      ],
+      "default": "16/9"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio_mobile",
+      "label": "t:sections.all.aspect_ratio.mobile.label",
+      "options": [
+        {
+          "value": "1/1",
+          "label": "1:1"
+        },
+        {
+          "value": "3/2",
+          "label": "3:2"
+        },
+        {
+          "value": "4/3",
+          "label": "4:3"
+        },
+        {
+          "value": "16/9",
+          "label": "16:9"
+        },
+        {
+          "value": "4/5",
+          "label": "4:5"
+        },
+        {
+          "value": "3/4",
+          "label": "3:4"
+        },
+        {
+          "value": "2/3",
+          "label": "2:3"
+        },
+        {
+          "value": "adapt",
+          "label": "t:sections.all.aspect_ratio.adapt_to_image.label"
+        }
+      ],
+      "default": "4/3"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.before-after.settings.adapt_to_image_ratio_info.content",
+      "visible_if": "{{ section.settings.before_image != blank and section.settings.image_ratio == 'adapt' or section.settings.before_image != blank and section.settings.image_ratio_mobile == 'adapt' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.before-after.settings.labels_header.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_labels",
+      "label": "t:sections.before-after.settings.show_labels.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "before_label",
+      "label": "t:sections.before-after.settings.before_label.label",
+      "default": "t:sections.before-after.settings.before_label.default",
+      "visible_if": "{{ section.settings.show_labels }}"
+    },
+    {
+      "type": "text",
+      "id": "after_label",
+      "label": "t:sections.before-after.settings.after_label.label",
+      "default": "t:sections.before-after.settings.after_label.default",
+      "visible_if": "{{ section.settings.show_labels }}"
+    },
+    {
+      "type": "select",
+      "id": "labels_position",
+      "label": "t:sections.before-after.settings.labels_position.label",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:sections.before-after.settings.labels_position.options__1.label"
+        },
+        {
+          "value": "bottom",
+          "label": "t:sections.before-after.settings.labels_position.options__2.label"
+        }
+      ],
+      "default": "top",
+      "visible_if": "{{ section.settings.show_labels }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.before-after.settings.product_header.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product",
+      "label": "t:sections.before-after.settings.show_product.label",
+      "default": true
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.before-after.settings.product.label"
+    },
+    {
+      "type": "select",
+      "id": "product_image_ratio",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "t:sections.all.card.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.all.card.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.all.card.image_ratio.options__3.label"
+        }
+      ],
+      "default": "square",
+      "label": "t:sections.all.card.image_ratio.label",
+      "visible_if": "{{ section.settings.show_product }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "product_color_scheme",
+      "default": "background-1",
+      "label": "t:sections.before-after.settings.product_color_scheme.label",
+      "visible_if": "{{ section.settings.show_product }}"
+    },
+    {
+      "type": "select",
+      "id": "product_visibility",
+      "label": "t:sections.all.visibility.label",
+      "options": [
+        {
+          "value": "all",
+          "label": "t:sections.all.visibility.options__all.label"
+        },
+        {
+          "value": "desktop",
+          "label": "t:sections.all.visibility.options__desktop.label"
+        }
+      ],
+      "default": "desktop",
+      "visible_if": "{{ section.settings.show_product }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "product_color_scheme_mobile",
+      "default": "background-5",
+      "label": "t:sections.before-after.settings.product_color_scheme_mobile.label",
+      "visible_if": "{{ section.settings.show_product and section.settings.product_visibility == 'all' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_top.label"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.before-after.name",
+      "category": "t:sections.categories.storytelling",
+      "settings": {
+        "color_scheme": "background-1",
+        "image_ratio": "16/9",
+        "image_ratio_mobile": "4/3",
+        "show_labels": true,
+        "labels_position": "top",
+        "show_product": true,
+        "product_image_ratio": "square",
+        "product_color_scheme": "background-1",
+        "product_visibility": "desktop",
+        "product_color_scheme_mobile": "background-5",
+        "padding_top": "l",
+        "padding_bottom": "l"
+      },
+      "blocks": [
+        {
+          "type": "_heading-group",
+          "static": true,
+          "id": "before-after-heading-group",
+          "settings": {
+            "content_alignment": "center",
+            "heading_group_button_show": false
+          },
+          "blocks": [
+            {
+              "type": "subheading",
+              "settings": {
+                "text": "t:sections.all.subheading.default",
+                "text_color": "primary"
+              }
+            },
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "t:sections.before-after.settings.heading.default",
+                "heading_size": "h2",
+                "heading_tag": "h2"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

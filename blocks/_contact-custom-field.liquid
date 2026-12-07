@@ -1,0 +1,118 @@
+{%- if block.settings.type == 'text' -%}
+  <div class="field" {{ block.shopify_attributes }}>
+    <input
+      class="field__input focus-inset"
+      type="text"
+      id="ContactForm-{{ block.id }}"
+      name="contact[{{ block.settings.label | escape }}]"
+      placeholder="{{- block.settings.placeholder | escape -}}"
+      {% if block.settings.is_required %}
+        required
+        aria-required="true"
+      {% endif %}
+    >
+    <label class="field__label subheading-font visually-hidden" for="ContactForm-{{ block.id }}">
+      {{- block.settings.label -}}
+    </label>
+  </div>
+{%- elsif block.settings.type == 'textarea' -%}
+  <div class="field" {{ block.shopify_attributes }}>
+    <textarea
+      class="text-area field__input"
+      id="ContactForm-{{ block.id }}"
+      name="contact[{{ block.settings.label | escape }}]"
+      placeholder="{{- block.settings.placeholder | escape -}}"
+      {% if block.settings.is_required %}
+        required
+        aria-required="true"
+      {% endif %}
+    ></textarea>
+    <label class="field__label subheading-font visually-hidden" for="ContactForm-{{ block.id }}">
+      {{- block.settings.label -}}
+    </label>
+  </div>
+{%- elsif block.settings.type == 'checkbox' -%}
+  <div class="field field--checkbox" {{ block.shopify_attributes }}>
+    <input
+      type="checkbox"
+      class="focus-inset"
+      name="contact[{{ block.settings.label_checkbox | strip_html | escape_once }}]"
+      id="ContactForm-{{ block.id }}"
+      {% if block.settings.is_required %}
+        required
+        aria-required="true"
+        oninvalid="this.classList.add('is-invalid')"
+        onchange="this.classList.remove('is-invalid')"
+      {% endif %}
+    >
+    <label for="ContactForm-{{ block.id }}">
+      <span class="field__checkbox">{% render 'icon-selected' %}</span>
+      <span class="field__label body-sm">
+        {{- block.settings.label_checkbox -}}
+      </span>
+    </label>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.contact-form.blocks.custom_field.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "type",
+      "options": [
+        {
+          "value": "text",
+          "label": "t:sections.contact-form.blocks.custom_field.settings.type.options__1.label"
+        },
+        {
+          "value": "textarea",
+          "label": "t:sections.contact-form.blocks.custom_field.settings.type.options__2.label"
+        },
+        {
+          "value": "checkbox",
+          "label": "t:sections.contact-form.blocks.custom_field.settings.type.options__3.label"
+        }
+      ],
+      "default": "text",
+      "label": "t:sections.contact-form.blocks.custom_field.settings.type.label"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:sections.contact-form.blocks.custom_field.settings.label.label",
+      "info": "t:sections.contact-form.blocks.custom_field.settings.label.info",
+      "default": "t:sections.contact-form.blocks.custom_field.settings.label.default",
+      "visible_if": "{{ block.settings.type != 'checkbox' }}"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "t:sections.contact-form.blocks.custom_field.settings.placeholder.label",
+      "default": "t:sections.contact-form.blocks.custom_field.settings.placeholder.default",
+      "visible_if": "{{ block.settings.type != 'checkbox' }}"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "label_checkbox",
+      "label": "t:sections.contact-form.blocks.custom_field.settings.label.label",
+      "info": "t:sections.contact-form.blocks.custom_field.settings.label.info",
+      "default": "t:sections.contact-form.blocks.custom_field.settings.label.default",
+      "visible_if": "{{ block.settings.type == 'checkbox' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "is_required",
+      "default": false,
+      "label": "t:sections.contact-form.blocks.custom_field.settings.required.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.contact-form.blocks.custom_field.name"
+    }
+  ]
+}
+{% endschema %}

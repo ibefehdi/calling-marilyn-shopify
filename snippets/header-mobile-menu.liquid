@@ -1,0 +1,220 @@
+{% doc %}
+  Renders the menu of the mobile drawer: the Mega menu items first, then the Header menu. Items with a submenu
+  unfold with <details>; an item bound to a mega submenu opens that panel as its own drawer level. Without
+  `enable_clickable_top_level`, every submenu starts with a "View all" link to its item (skipped for an item linked
+  to "#"); a mega submenu level gets none.
+
+  @param {object} section - Header section object
+  @param {boolean} [enable_clickable_top_level] - Keep the links of the items that have a submenu
+  @param {string} [mega_index] - Mega submenus bound to menu items, built by sections/header.liquid
+  @param {string} [mega_menu_mobile_html] - Mega menu items rendered by blocks/_header-mega-menu.liquid
+
+  @example
+  {% render 'header-mobile-menu', section: section, mega_index: mega_index %}
+{% enddoc %}
+
+<nav class="header-mobile-menu" aria-label="{{ 'sections.header.menu' | t }}">
+  <ul class="header-mobile-menu__list list-unstyled">
+    {{- mega_menu_mobile_html -}}
+
+    {%- for link in section.settings.menu.links -%}
+      {%- capture mega_entry -%}
+        {% render 'header-mega-entry', link: link, mega_index: mega_index %}
+      {%- endcapture -%}
+      {% liquid
+        assign mega_panel_id = ''
+        assign mega_entry = mega_entry | strip
+        if mega_entry != blank
+          assign mega_panel_id = mega_entry | split: '|' | last
+        endif
+
+        assign subnav_id = 'HeaderMobileSubmenu-' | append: section.id | append: '-' | append: forloop.index
+
+        assign is_current = false
+        if link.current and link.url != routes.root_url
+          assign is_current = true
+        endif
+      %}
+
+      {%- if mega_panel_id != blank -%}
+        <li class="header-mobile-menu__item header-mobile-menu__item--megasubmenu">
+          {%- if enable_clickable_top_level -%}
+            {% comment %} The title follows its link, the arrow opens the mega submenu level {% endcomment %}
+            <div class="header-mobile-menu__summary">
+              <a
+                href="{{ link.url }}"
+                {% if settings.links_blank and link.type == 'http_link' %}
+                  {% unless link.url contains shop.domain %}
+                    target="_blank"
+                  {% endunless %}
+                {% endif %}
+                class="header-mobile-menu__link menu-font focus-inset"
+                {% if is_current %}
+                  aria-current="page"
+                {% endif %}
+              >
+                <span>{{- link.title | escape -}}</span>
+              </a>
+              <button
+                type="button"
+                class="header-mobile-menu__level-toggle button--unstyled focus-inset"
+                aria-expanded="false"
+                aria-controls="{{ mega_panel_id }}-level"
+                aria-label="{{ 'sections.header.open_submenu' | t: title: link.title }}"
+                data-mega-level-open
+              >
+                <span class="header-mobile-menu__icon header-mobile-menu__icon--level" aria-hidden="true">
+                  {%- render 'icon-chevron' -%}
+                </span>
+              </button>
+            </div>
+          {%- else -%}
+            <button
+              type="button"
+              class="header-mobile-menu__link header-mobile-menu__link--level button--unstyled menu-font focus-inset"
+              aria-expanded="false"
+              aria-controls="{{ mega_panel_id }}-level"
+              data-mega-level-open
+            >
+              <span>{{- link.title | escape -}}</span>
+              <span class="header-mobile-menu__icon header-mobile-menu__icon--level" aria-hidden="true">
+                {%- render 'icon-chevron' -%}
+              </span>
+            </button>
+          {%- endif -%}
+        </li>
+      {%- elsif link.links == blank -%}
+        <li class="header-mobile-menu__item">
+          {% comment %} Documented menu link `type`: `http_link` = an external URL or a product type / vendor collection {% endcomment %}
+          <a
+            href="{{ link.url }}"
+            {% if settings.links_blank and link.type == 'http_link' %}
+              {% unless link.url contains shop.domain %}
+                target="_blank"
+              {% endunless %}
+            {% endif %}
+            class="header-mobile-menu__link header-mobile-menu__link--only menu-font focus-inset"
+            {% if is_current %}
+              aria-current="page"
+            {% endif %}
+          >
+            <span>{{- link.title | escape -}}</span>
+          </a>
+        </li>
+      {%- else -%}
+        <li class="header-mobile-menu__item header-mobile-menu__item--submenu">
+          <details class="header-mobile-menu__details">
+            <summary class="header-mobile-menu__summary focus-inset">
+              {%- if enable_clickable_top_level -%}
+                <a
+                  href="{{ link.url }}"
+                  {% if settings.links_blank and link.type == 'http_link' %}
+                    {% unless link.url contains shop.domain %}
+                      target="_blank"
+                    {% endunless %}
+                  {% endif %}
+                  class="header-mobile-menu__link menu-font focus-inset"
+                  {% if is_current %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  <span>{{- link.title | escape -}}</span>
+                </a>
+              {%- else -%}
+                <span class="header-mobile-menu__link menu-font">
+                  <span>{{- link.title | escape -}}</span>
+                </span>
+              {%- endif -%}
+              <span class="header-mobile-menu__icon" aria-hidden="true">
+                {%- render 'icon-chevron' -%}
+              </span>
+            </summary>
+
+            <div id="{{ subnav_id }}" class="header-mobile-menu__subnav">
+              <ul class="header-mobile-menu__subnav-list list-unstyled">
+                {%- if enable_clickable_top_level != true and link.url != '#' -%}
+                  {% render 'header-mobile-menu-parent-link', link: link %}
+                {%- endif -%}
+                {%- for childlink in link.links -%}
+                  {%- assign subsubnav_id = subnav_id | append: '-' | append: forloop.index -%}
+                  <li class="header-mobile-menu__subnav-item{% if childlink.current and childlink.url != routes.root_url %} header-mobile-menu__subnav-item--current{% endif %} body-sm">
+                    {%- if childlink.links != blank -%}
+                      <details class="header-mobile-menu__subnav-details">
+                        <summary class="header-mobile-menu__subnav-summary focus-inset">
+                          {%- if enable_clickable_top_level -%}
+                            <a
+                              href="{{ childlink.url }}"
+                              {% if settings.links_blank and childlink.type == 'http_link' %}
+                                {% unless childlink.url contains shop.domain %}
+                                  target="_blank"
+                                {% endunless %}
+                              {% endif %}
+                              class="header-mobile-menu__subnav-link focus-inset"
+                              {% if childlink.current and childlink.url != routes.root_url %}
+                                aria-current="page"
+                              {% endif %}
+                            >
+                              <span>{{- childlink.title | escape -}}</span>
+                            </a>
+                          {%- else -%}
+                            <span class="header-mobile-menu__subnav-link">
+                              <span>{{- childlink.title | escape -}}</span>
+                            </span>
+                          {%- endif -%}
+                          <span class="header-mobile-menu__icon" aria-hidden="true">
+                            {%- render 'icon-chevron' -%}
+                          </span>
+                        </summary>
+
+                        <div id="{{ subsubnav_id }}" class="header-mobile-menu__subsubnav">
+                          <ul class="header-mobile-menu__subnav-list list-unstyled">
+                            {%- if enable_clickable_top_level != true and childlink.url != '#' -%}
+                              {% render 'header-mobile-menu-parent-link', link: childlink %}
+                            {%- endif -%}
+                            {%- for grandchildlink in childlink.links -%}
+                              <li class="header-mobile-menu__subnav-item body-sm">
+                                <a
+                                  href="{{ grandchildlink.url }}"
+                                  {% if settings.links_blank and grandchildlink.type == 'http_link' %}
+                                    {% unless grandchildlink.url contains shop.domain %}
+                                      target="_blank"
+                                    {% endunless %}
+                                  {% endif %}
+                                  class="header-mobile-menu__subnav-link focus-inset"
+                                  {% if grandchildlink.current and grandchildlink.url != routes.root_url %}
+                                    aria-current="page"
+                                  {% endif %}
+                                >
+                                  <span>{{- grandchildlink.title | escape -}}</span>
+                                </a>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        </div>
+                      </details>
+                    {%- else -%}
+                      <a
+                        href="{{ childlink.url }}"
+                        {% if settings.links_blank and childlink.type == 'http_link' %}
+                          {% unless childlink.url contains shop.domain %}
+                            target="_blank"
+                          {% endunless %}
+                        {% endif %}
+                        class="header-mobile-menu__subnav-link focus-inset"
+                        {% if childlink.current and childlink.url != routes.root_url %}
+                          aria-current="page"
+                        {% endif %}
+                      >
+                        <span>{{- childlink.title | escape -}}</span>
+                      </a>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          </details>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</nav>

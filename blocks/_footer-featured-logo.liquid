@@ -1,0 +1,127 @@
+{%- doc -%}
+  Static footer block: an oversized brand wordmark whose letters are filled with the selected
+  image — or, when no text is set, that image on its own at full width — plus an optional
+  circular sticker pinned to the top inline-end corner.
+
+  @example
+  {% content_for 'block', type: '_footer-featured-logo', id: 'footer-featured-logo' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign logo_text = block.settings.text
+  assign logo_image = block.settings.image
+  assign sticker_image = block.settings.sticker_image
+
+  assign char_count = logo_text | size
+  if char_count < 1
+    assign char_count = 1
+  endif
+
+  assign text_class = 'footer-featured-logo__text h1'
+  if logo_image != blank
+    assign text_class = text_class | append: ' footer-featured-logo__text--masked'
+    assign logo_image_url = logo_image | image_url: width: 2400
+  endif
+-%}
+
+{%- if logo_text != blank or logo_image != blank -%}
+  <a href="{{ routes.root_url }}" class="footer-featured-logo focus-inset" {{ block.shopify_attributes }}>
+    {%- if logo_text != blank -%}
+      <p
+        class="{{ text_class }}"
+        style="--footer-featured-logo-chars: {{ char_count }};{% if logo_image != blank %} --footer-featured-logo-image: url({{ logo_image_url }});{% endif %}"
+      >
+        {{- logo_text | escape -}}
+      </p>
+    {%- else -%}
+      {%- liquid
+        # the image is the whole link to the home page, so it always names it
+        assign logo_alt = logo_image.alt | default: shop.name
+        render 'image-render', image: logo_image, class: 'footer-featured-logo__image', sizes: '100vw', alt: logo_alt
+      -%}
+    {%- endif -%}
+
+    {%- render 'circular-sticker',
+      image: sticker_image,
+      size: block.settings.sticker_size,
+      direction: block.settings.sticker_direction,
+      image_fit: block.settings.sticker_image_fit,
+      sticker_classes: 'footer-featured-logo__sticker'
+    -%}
+  </a>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.footer.blocks.featured_logo.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:sections.all.text.label",
+      "default": "t:sections.footer.blocks.featured_logo.settings.text.default"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.all.image.label",
+      "info": "t:sections.footer.blocks.featured_logo.settings.image.info"
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.circular_sticker.name"
+    },
+    {
+      "type": "image_picker",
+      "id": "sticker_image",
+      "label": "t:sections.all.image.label"
+    },
+    {
+      "type": "range",
+      "id": "sticker_size",
+      "min": 40,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "default": 160,
+      "label": "t:blocks.circular_sticker.settings.size.label",
+      "visible_if": "{{ block.settings.sticker_image != blank }}"
+    },
+    {
+      "type": "select",
+      "id": "sticker_direction",
+      "options": [
+        {
+          "value": "clockwise",
+          "label": "t:blocks.circular_sticker.settings.direction.options__1.label"
+        },
+        {
+          "value": "counterclockwise",
+          "label": "t:blocks.circular_sticker.settings.direction.options__2.label"
+        }
+      ],
+      "default": "clockwise",
+      "label": "t:blocks.circular_sticker.settings.direction.label",
+      "visible_if": "{{ block.settings.sticker_image != blank }}"
+    },
+    {
+      "type": "select",
+      "id": "sticker_image_fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "t:sections.all.card.image_fit.options__1.label"
+        },
+        {
+          "value": "cover",
+          "label": "t:sections.all.card.image_fit.options__2.label"
+        }
+      ],
+      "default": "cover",
+      "label": "t:sections.all.card.image_fit.label",
+      "visible_if": "{{ block.settings.sticker_image != blank }}"
+    }
+  ]
+}
+{% endschema %}

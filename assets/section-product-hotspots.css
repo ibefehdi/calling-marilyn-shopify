@@ -1,0 +1,31 @@
+.product-hotspots .heading-group__content .block-heading {
+  max-width: 120rem;
+}
+.product-hotspots__media {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+}
+.product-hotspots__media::before {
+  content: "";
+  display: block;
+  width: 0;
+  padding-bottom: var(--product-hotspots-ratio, 56.25%);
+}
+.product-hotspots__media-item {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+.product-hotspots__card {
+  --hotspot-card-gap: 0rem;
+  --hotspot-card-top: calc(var(--hotspot-marker-size-active) / 2 - 0.9rem);
+  --hotspot-card-align-y: 0px;
+  --hotspot-card-width: 39rem;
+  border-radius: var(--border-radius-block);
+  box-shadow: 0 1.2rem 5rem 0 rgba(var(--color-shadow), 0.08);
+}

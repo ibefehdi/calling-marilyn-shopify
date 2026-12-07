@@ -1,0 +1,94 @@
+{%- doc -%}
+  Static block for the section heading group. The content (subheading, heading,
+  description) comes from nested blocks; the block settings keep the content
+  alignment and the optional button.
+
+  @param {boolean} [enable_filter] - Section tabs can optionally be displayed in the Heading group.
+  @param {object} [filters] - The tab labels to display in the Heading group.
+  @param {object} [filters_handled] - The tab handles, index-aligned with filters.
+
+  @example
+  {% content_for 'block', type: '_heading-group', id: 'section-heading-group' %}
+{%- enddoc -%}
+
+{%- capture content_html -%}{% content_for 'blocks' %}{%- endcapture -%}
+
+{% render 'heading-group',
+  layout: block,
+  content_html: content_html,
+  enable_filter: enable_filter,
+  filters: filters,
+  filters_handled: filters_handled
+%}
+
+{% schema %}
+{
+  "name": "t:blocks.heading_group.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "subheading"
+    },
+    {
+      "type": "heading"
+    },
+    {
+      "type": "description"
+    },
+    {
+      "type": "_featured-heading"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text_alignment",
+      "id": "content_alignment",
+      "default": "center",
+      "label": "t:sections.all.content_alignment.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_group_button_show",
+      "default": false,
+      "label": "t:sections.all.button.button_show.label"
+    },
+    {
+      "type": "text",
+      "id": "heading_group_button_label",
+      "label": "t:sections.all.button.button_label.label",
+      "default": "t:sections.all.button.button_label.default_learn_more",
+      "visible_if": "{{ block.settings.heading_group_button_show }}"
+    },
+    {
+      "type": "url",
+      "id": "heading_group_button_link",
+      "label": "t:sections.all.button.button_link.label",
+      "visible_if": "{{ block.settings.heading_group_button_show }}"
+    },
+    {
+      "type": "select",
+      "id": "heading_group_button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.button.button_style.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.button.button_style.options__2.label"
+        },
+        {
+          "value": "tertiary",
+          "label": "t:sections.all.button.button_style.options__3.label"
+        }
+      ],
+      "default": "tertiary",
+      "label": "t:sections.all.button.button_style.label",
+      "visible_if": "{{ block.settings.heading_group_button_show }}"
+    }
+  ]
+}
+{% endschema %}

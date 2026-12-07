@@ -1,0 +1,60 @@
+{% doc %}
+  Renders the shared modal: a card centered over the overlay from 990px, below it a drawer from the inline
+  end like the search drawer (from the inline start with theme-modal--drawer-start) (src/scss/base/components/theme-modal.scss). The host loads theme-modal.js; any element
+  with `data-theme-modal-open="<id>"` and `aria-controls="<id>"` opens it, and Close, the overlay,
+  Escape and any `[data-theme-modal-close]` inside close it and return focus to the trigger.
+
+  @param {string} id - ID of the modal, unique on the page.
+  @param {string} title_html - Content of the heading (HTML).
+  @param {string} content - Content of the scrolling body (HTML).
+  @param {string} [footer] - Content of the fixed footer (HTML).
+  @param {string} [modifier] - Extra classes on the modal, e.g. `theme-modal--inline-lg` (a sidebar from 990px) or `theme-modal--drawer-start` (below 990px a drawer from the inline start, up to 600px wide).
+  @param {string} [body_class] - Extra classes on the scrolling body, e.g. `has-vertical-scrollbar` (a visible slim scrollbar instead of the hidden one).
+  @param {string} [inline_media] - Media query in which the modal is a sidebar; pass it with theme-modal--inline-lg.
+  @param {string} [footer_attributes] - Extra attributes on the footer element.
+  @param {string} [color_scheme] - Colour scheme of the dialog.
+
+  @example
+  {% render 'theme-modal', id: modal_id, title_html: modal_title, content: modal_body, footer: modal_footer %}
+{% enddoc %}
+
+{%- assign title_id = id | append: '-Title' -%}
+
+<theme-modal
+  id="{{ id }}"
+  class="theme-modal{% if modifier != blank %} {{ modifier }}{% endif %}"
+  {% if inline_media != blank %}
+    data-inline-media="{{ inline_media }}"
+  {% endif %}
+>
+  <div class="theme-modal__overlay" data-theme-modal-close aria-hidden="true"></div>
+
+  <div
+    class="theme-modal__dialog{% if color_scheme != blank %} color-{{ color_scheme }}{% endif %}"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="{{ title_id }}"
+    tabindex="-1"
+  >
+    {% render 'modal-close-button', class: 'modal-close-button--corner theme-modal__close' %}
+
+    <div class="theme-modal__header">
+      <h2 id="{{ title_id }}" class="theme-modal__title h5">{{ title_html }}</h2>
+    </div>
+
+    <div class="theme-modal__body{% if body_class != blank %} {{ body_class }}{% endif %}" data-lenis-prevent>
+      {{ content }}
+    </div>
+
+    {%- if footer != blank -%}
+      <div
+        class="theme-modal__footer"
+        {% if footer_attributes != blank %}
+          {{ footer_attributes }}
+        {% endif %}
+      >
+        {{- footer -}}
+      </div>
+    {%- endif -%}
+  </div>
+</theme-modal>

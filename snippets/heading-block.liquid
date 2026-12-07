@@ -1,0 +1,57 @@
+{% doc %}
+  Renders a theme heading with the shared heading effects, so the Heading block and the
+  Featured heading block stay one implementation.
+
+  The accent highlight reuses the editor underline as its selection: the `<span
+  style="text-decoration:underline">` the inline richtext field produces is swapped for the
+  accent span, which `heading-effects.scss` paints with the scheme accent colours.
+
+  @param {string} heading - Heading value (inline richtext). Nothing renders when blank.
+  @param {string} [heading_size] - Type scale class: h0 to h6. Default: h2.
+  @param {string} [heading_tag] - Heading tag: h1 to h6 or div. Default: h3.
+  @param {boolean} [enable_accent] - Paints the underlined part of the heading with the accent bar.
+  @param {boolean} [animate_accent] - Sweeps the accent bar in when the heading reaches the viewport.
+  @param {boolean} [enable_appearance] - Letters rise into place once the heading reaches the viewport.
+  @param {string} [heading_classes] - Extra classes for the heading element.
+  @param {string} [block_attributes] - block.shopify_attributes.
+
+  @example
+  {% render 'heading-block',
+    heading: block.settings.heading,
+    heading_size: block.settings.heading_size,
+    heading_tag: block.settings.heading_tag,
+    enable_accent: block.settings.enable_accent_highlight,
+    block_attributes: block.shopify_attributes
+  %}
+{% enddoc %}
+
+{%- liquid
+  assign tag = heading_tag | default: 'h3'
+  assign size_class = heading_size | default: 'h2'
+
+  assign classes = 'block-heading richtext-link-inside ' | append: size_class
+  if enable_accent
+    assign classes = classes | append: ' heading-accent'
+    if animate_accent
+      assign classes = classes | append: ' heading-accent--animate'
+    endif
+  endif
+  if enable_appearance
+    assign classes = classes | append: ' heading-reveal'
+  endif
+  if heading_classes != blank
+    assign classes = classes | append: ' ' | append: heading_classes
+  endif
+
+  assign heading_html = heading | strip
+  if enable_accent
+    assign heading_html = heading_html | replace: '<span style="text-decoration:underline">', '<span class="heading-accent__text">'
+    assign heading_html = heading_html | replace: '<span style="text-decoration: underline">', '<span class="heading-accent__text">'
+  endif
+-%}
+
+{%- if heading != blank -%}
+  <{{ tag }} class="{{ classes }}" {{ block_attributes }}>
+    {{- heading_html -}}
+  </{{ tag }}>
+{%- endif -%}

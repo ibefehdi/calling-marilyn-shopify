@@ -1,0 +1,66 @@
+{% doc %}
+  Renders the cart summary shared by the cart drawer and the cart page: the cart-level discounts
+  (Amount off order) with their values, the Subtotal after those discounts and the tax note.
+  Product discounts are not listed here, the cart lines show them.
+
+  @param {object} cart - Cart Liquid object.
+  @param {boolean} [currency_code_enabled] - Show the currency code next to the amounts.
+  @param {boolean} [show_tax_info] - Show the tax note under the Subtotal.
+  @param {string} [class] - Extra classes for the wrapper.
+
+  @example
+  {% render 'cart-totals', cart: cart, currency_code_enabled: settings.currency_code_enabled_cart_drawer_total, show_tax_info: settings.show_tax_info_drawer %}
+{% enddoc %}
+
+{%- liquid
+  if currency_code_enabled
+    assign money_subtotal = cart.total_price | money_with_currency
+  else
+    assign money_subtotal = cart.total_price | money
+  endif
+-%}
+
+<div class="cart-totals{% if class != blank %} {{ class }}{% endif %}">
+  {%- if cart.cart_level_discount_applications.size > 0 -%}
+    <ul class="cart-totals__discounts list-unstyled">
+      {%- for discount in cart.cart_level_discount_applications -%}
+        {%- liquid
+          if currency_code_enabled
+            assign discount_value = discount.total_allocated_amount | money_with_currency
+          else
+            assign discount_value = discount.total_allocated_amount | money
+          endif
+        -%}
+        <li class="cart-totals__discount body-xs">
+          <span class="cart-totals__discount-title">
+            {%- render 'icon-discount' -%}
+            <bdi>{{- discount.title | escape -}}</bdi>
+          </span>
+          <span class="cart-totals__discount-value"
+            ><bdi>-{{ discount_value }}</bdi></span
+          >
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  <div class="cart-totals__subtotal" role="status">
+    <span class="cart-totals__subtotal-title body-base body-weight-up">
+      {{- 'templates.cart.subtotal' | t -}}
+    </span>
+    <span class="cart-totals__value price-font price-font--mini">
+      <span>
+        <bdi>{{ money_subtotal }}</bdi>
+      </span>
+      <span class="loading-overlay hidden" aria-hidden="true">
+        <span class="loading-overlay__spinner">
+          {% render 'icon-loading' %}
+        </span>
+      </span>
+    </span>
+  </div>
+
+  {%- if show_tax_info -%}
+    {% render 'cart-tax-note' %}
+  {%- endif -%}
+</div>

@@ -1,0 +1,104 @@
+.pagination {
+  container-type: inline-size;
+}
+.pagination__list {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+@media (min-width: 576px) {
+  .pagination__list {
+    gap: 0.8rem;
+  }
+}
+@container (max-width: 28.99rem) {
+  .pagination__list {
+    gap: 0;
+  }
+}
+.pagination__list > li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@container (max-width: 50.99rem) {
+  .pagination__list > .pagination__li--hidden-s, .pagination__list > .pagination__li--extra:not(.pagination__li--show-s) {
+    display: none;
+  }
+}
+@container (min-width: 51rem) and (max-width: 73.99rem) {
+  .pagination__list > .pagination__li--hidden-m, .pagination__list > .pagination__li--extra:not(.pagination__li--show-m) {
+    display: none;
+  }
+}
+@container (min-width: 74rem) {
+  .pagination__list > .pagination__li--extra {
+    display: none;
+  }
+}
+.pagination__edge--prev {
+  margin-inline-end: 0.8rem;
+}
+.pagination__edge--next {
+  margin-inline-start: 0.8rem;
+}
+.pagination__item {
+  min-width: 4.8rem;
+  padding-inline: 0.8rem;
+}
+@media (min-width: 990px) {
+  .pagination__item {
+    min-width: 6rem;
+  }
+}
+.pagination__item--current {
+  cursor: default;
+}
+.pagination__gap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.4rem;
+  color: rgb(var(--color-foreground));
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+.pagination__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.4rem;
+  height: 2.4rem;
+  color: rgb(var(--color-foreground));
+  transition: opacity var(--duration-default) ease-in-out;
+}
+.pagination__arrow .icon-chevron {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+@media (hover: hover) {
+  .pagination__arrow:hover {
+    opacity: var(--hover-opacity);
+  }
+}
+.pagination__arrow--prev .icon-chevron {
+  transform: rotate(90deg);
+}
+.pagination__arrow--next .icon-chevron {
+  transform: rotate(-90deg);
+}
+.pagination__arrow--disabled {
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+[dir=rtl] .pagination__arrow--prev .icon-chevron {
+  transform: rotate(-90deg);
+}
+[dir=rtl] .pagination__arrow--next .icon-chevron {
+  transform: rotate(90deg);
+}

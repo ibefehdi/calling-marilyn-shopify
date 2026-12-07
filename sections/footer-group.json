@@ -9,79 +9,125 @@
  */
 {
   "type": "footer",
-  "name": "t:names.footer",
+  "name": "t:sections.footer-group.name",
   "sections": {
-    "cm_footer": {
-      "type": "cm-footer",
+    "footer": {
+      "type": "footer",
       "blocks": {
-        "ribbon_1": {
-          "type": "ribbon_item",
+        "footer-featured-logo": {
+          "type": "_footer-featured-logo",
+          "static": true,
           "settings": {
-            "text": "Four frames. Forever."
+            "sticker_size": 160,
+            "sticker_direction": "clockwise",
+            "sticker_image_fit": "cover"
           }
         },
-        "ribbon_2": {
-          "type": "ribbon_item",
+        "footer-info": {
+          "type": "_footer-info",
+          "static": true,
           "settings": {
-            "text": "An event lasts a day. A photo lasts forever."
-          }
+            "color_scheme": "background-5",
+            "content_alignment": "center"
+          },
+          "blocks": {
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "Subscribe to Our Newsletter",
+                "heading_size": "h3",
+                "heading_tag": "div"
+              }
+            },
+            "description": {
+              "type": "description",
+              "settings": {
+                "text": "<p>Get the latest news, exclusive offers and updates in your inbox.</p>",
+                "text_size": "base",
+                "text_color": "primary"
+              }
+            },
+            "newsletter_form": {
+              "type": "_newsletter-form",
+              "settings": {
+                "privacy_policy_consent": false,
+                "button_style": "primary"
+              }
+            }
+          },
+          "block_order": ["heading", "description", "newsletter_form"]
         },
-        "ribbon_3": {
-          "type": "ribbon_item",
+        "footer-menu": {
+          "type": "_footer-menu",
+          "static": true,
           "settings": {
-            "text": "Calling Marilyn"
-          }
+            "content_alignment": "left"
+          },
+          "blocks": {
+            "footer_menu_item_1": {
+              "type": "_footer-menu-item",
+              "settings": {
+                "heading": "Store",
+                "heading_visibility": "mobile",
+                "menu": "footer",
+                "default_open": false
+              }
+            },
+            "footer_menu_item_2": {
+              "type": "_footer-menu-item",
+              "settings": {
+                "heading": "Information",
+                "heading_visibility": "mobile",
+                "menu": "footer",
+                "default_open": false
+              }
+            }
+          },
+          "block_order": ["footer_menu_item_1", "footer_menu_item_2"]
         },
-        "ribbon_4": {
-          "type": "ribbon_item",
+        "footer-bottom": {
+          "type": "_footer-bottom",
+          "static": true,
           "settings": {
-            "text": "Kuwait & beyond"
-          }
-        },
-        "ribbon_5": {
-          "type": "ribbon_item",
-          "settings": {
-            "text": "Pop-ups & private nights"
-          }
-        },
-        "ribbon_6": {
-          "type": "ribbon_item",
-          "settings": {
-            "text": "Find the booth"
-          }
+            "enable_border_top": true
+          },
+          "blocks": {
+            "brand_info": {
+              "type": "_footer-group",
+              "settings": {},
+              "blocks": {
+                "social_links": {
+                  "type": "_social-links",
+                  "settings": {}
+                },
+                "copyright": {
+                  "type": "_footer-copyright",
+                  "settings": {
+                    "enable_copyright_date": true,
+                    "enable_copyright_shop_name": true
+                  }
+                }
+              },
+              "block_order": ["social_links", "copyright"]
+            },
+            "follow_on_shop": {
+              "type": "_footer-follow-on-shop",
+              "settings": {}
+            },
+            "payment_icons": {
+              "type": "_footer-payment-icons",
+              "settings": {}
+            }
+          },
+          "block_order": ["brand_info", "follow_on_shop", "payment_icons"]
         }
       },
-      "block_order": [
-        "ribbon_1",
-        "ribbon_2",
-        "ribbon_3",
-        "ribbon_4",
-        "ribbon_5",
-        "ribbon_6"
-      ],
       "settings": {
-        "eyebrow": "",
-        "brand_name": "Calling Marilyn",
-        "logo_height": 72,
-        "tagline": "Be first to know where the Photobooth Bus is next.",
-        "primary_label": "Instagram",
-        "primary_link": "https://www.instagram.com/callingmarilyn/",
-        "primary_new_tab": true,
-        "secondary_label": "Find the booth",
-        "secondary_link": "",
-        "explore_heading": "Explore",
-        "explore_menu": "main-menu",
-        "book_heading": "Book",
-        "book_menu": "footer",
-        "show_newsletter": true,
-        "newsletter_label": "Drop alerts",
-        "newsletter_button": "Sign up",
-        "status_line": "Kuwait & beyond",
-        "show_policies": true
+        "color_scheme": "background-1",
+        "enable_border_top": false,
+        "margin_top": "no-indent"
       }
     }
   },
-  "order": [
-    "cm_footer"
-  ]
+  "order": ["footer"]
 }

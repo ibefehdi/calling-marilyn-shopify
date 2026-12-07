@@ -1,0 +1,64 @@
+{%- doc -%}
+  Static footer block: the information card. Content comes from nested theme blocks
+  (heading, description, newsletter form, …); the card carries its own color scheme.
+
+  @example
+  {% content_for 'block', type: '_footer-info', id: 'footer-info' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign info_classes = 'footer__info color-' | append: block.settings.color_scheme | append: ' background flex-column-content--horizontal-' | append: block.settings.content_alignment
+  if block.settings.color_scheme == section.settings.color_scheme
+    assign info_classes = info_classes | append: ' footer__info--flush'
+  endif
+-%}
+
+{%- if block.blocks.size > 0 -%}
+  <div class="{{ info_classes }}" {{ block.shopify_attributes }}>
+    {%- content_for 'blocks' -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.footer.blocks.info.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "_footer-logo"
+    },
+    {
+      "type": "_newsletter-form"
+    },
+    {
+      "type": "_social-links"
+    },
+    {
+      "type": "heading"
+    },
+    {
+      "type": "description"
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-5",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "text_alignment",
+      "id": "content_alignment",
+      "default": "center",
+      "label": "t:sections.all.content_alignment.label"
+    }
+  ]
+}
+{% endschema %}

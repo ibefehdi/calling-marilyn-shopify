@@ -1,0 +1,47 @@
+.main-page__headline {
+  width: 100%;
+  max-width: min(70rem, 100%);
+  margin: 0 auto;
+}
+.main-page__headline .page-title {
+  width: 100%;
+}
+.main-page__headline--align-left .main-page__date {
+  text-align: start;
+}
+.main-page__headline--align-center .main-page__date {
+  text-align: center;
+}
+.main-page__headline--align-right .main-page__date {
+  text-align: end;
+}
+.main-page__date {
+  margin: 0 0 2.4rem;
+}
+@media screen and (min-width: 750px) {
+  .main-page__date {
+    margin-bottom: 3.2rem;
+  }
+}
+.main-page__content {
+  position: relative;
+  width: 100%;
+  margin-top: 3.2rem;
+}
+@media screen and (min-width: 750px) {
+  .main-page__content {
+    margin-top: 4.8rem;
+  }
+}
+.main-page__empty {
+  display: flex;
+  justify-content: center;
+}
+.main-page__empty .page-placeholder {
+  width: min(52.5rem, 100%);
+  height: auto;
+  aspect-ratio: 1;
+}
+.main-page__empty .page-placeholder path {
+  fill: rgb(var(--color-foreground));
+}

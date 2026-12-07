@@ -1,0 +1,162 @@
+.testimonials {
+  overflow: hidden;
+}
+@supports (overflow: clip) {
+  .testimonials {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+}
+.testimonials__ticker {
+  --marquee-gap: 0.8rem;
+}
+@media (min-width: 576px) {
+  .testimonials__ticker {
+    --marquee-gap: 2.4rem;
+  }
+}
+.testimonials__ticker:empty {
+  display: none;
+}
+.testimonials--ticker :is(.marquee__wrapper, .marquee__content, .marquee__items) {
+  align-items: stretch;
+  white-space: normal;
+}
+.testimonials--ticker .marquee__items > * {
+  flex-shrink: 0;
+}
+
+[dir=rtl] .testimonials--ticker .testimonials-card {
+  direction: rtl;
+}
+
+.testimonials-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  border-radius: var(--border-radius-block);
+  padding: 1.6rem;
+}
+@media (min-width: 576px) {
+  .testimonials-card {
+    padding: 2.4rem;
+  }
+}
+@media (min-width: 750px) {
+  .testimonials-card {
+    gap: 3.2rem;
+    padding: 3.2rem;
+  }
+}
+@media (min-width: 1200px) {
+  .testimonials-card {
+    padding: 4rem;
+  }
+}
+.testimonials-card--ticker {
+  width: 32rem;
+}
+@media (min-width: 576px) {
+  .testimonials-card--ticker {
+    width: 36rem;
+  }
+}
+@media (min-width: 990px) {
+  .testimonials-card--ticker {
+    width: 44rem;
+  }
+}
+@media (min-width: 1200px) {
+  .testimonials-card--ticker {
+    width: 50rem;
+  }
+}
+.testimonials-card__body {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.4rem;
+}
+@media (min-width: 750px) {
+  .testimonials-card__body {
+    gap: 3.2rem;
+  }
+}
+@media (min-width: 990px) {
+  .testimonials-card__body {
+    gap: 7.2rem;
+  }
+}
+.testimonials-card__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+}
+@media (min-width: 750px) {
+  .testimonials-card__main {
+    gap: 3.2rem;
+  }
+}
+.testimonials-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  width: 100%;
+}
+@media (min-width: 750px) {
+  .testimonials-card__meta {
+    gap: 2.4rem;
+  }
+}
+.testimonials-card__rating {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0.2rem;
+}
+.testimonials-card__rating .icon {
+  width: 2rem;
+  height: 2rem;
+}
+@media (min-width: 750px) {
+  .testimonials-card__rating .icon {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+}
+.testimonials-card__rating .trustpilot-stars {
+  display: block;
+  width: 10.8rem;
+  height: 2rem;
+}
+@media (min-width: 750px) {
+  .testimonials-card__rating .trustpilot-stars {
+    width: 12.96rem;
+    height: 2.4rem;
+  }
+}
+.testimonials-card__date {
+  text-align: end;
+  color: rgb(var(--color-foreground-secondary));
+}
+.testimonials-card__text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+.testimonials-card__text {
+  color: rgb(var(--color-foreground-secondary));
+}
+.testimonials-card__author {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.testimonials-card__author-position {
+  color: rgb(var(--color-foreground-secondary));
+}
+.testimonials-card__product {
+  margin-top: auto;
+}

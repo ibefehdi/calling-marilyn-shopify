@@ -1,0 +1,270 @@
+{% doc %}
+  Blog hero: the static Heading (with the decor sticker on its top edge) and Description blocks, then the tag filter.
+  Static block of sections/main-blog.liquid; its Block margin uses the Section margin scale.
+
+  @param {object} closest - .blog - Blog Liquid object
+
+  @example
+  {% content_for 'block', type: '_blog-hero', id: 'blog-hero', closest.blog: blog %}
+{% enddoc %}
+
+{%- liquid
+  assign blog_resource = closest.blog
+  assign content_alignment = block.settings.content_alignment | default: 'center'
+  assign hero_id = 'BlogHero-' | append: block.id
+  assign hero_selector = '#' | append: hero_id
+
+  assign has_tag_filter = false
+  if block.settings.show_tag_filter and blog_resource.all_tags.size > 0
+    assign has_tag_filter = true
+  endif
+
+  assign all_tab_label = block.settings.tag_filter_all_label
+  if all_tab_label == blank
+    assign all_tab_label = 'templates.blog.all_posts' | t
+  endif
+-%}
+
+{%- style -%}
+  {% render 'block-margin',
+    selector: hero_selector,
+    margin_top: block.settings.margin_top,
+    margin_bottom: block.settings.margin_bottom
+  %}
+{%- endstyle -%}
+
+{%- if has_tag_filter -%}
+  <script src="{{ 'section-main-blog.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<div
+  id="{{ hero_id }}"
+  class="blog-hero"
+  {{ block.shopify_attributes }}
+>
+  <div class="blog-hero__blocks flex-column-content flex-column-content--horizontal-{{ content_alignment }}">
+    <div class="blog-hero__headline blog-hero__headline--{{ content_alignment }}">
+      {%- if block.settings.show_decor_sticker -%}
+        <div class="block-decor-sticker blog-hero__sticker">
+          {% render 'decor-sticker',
+            text: block.settings.sticker_text,
+            color_type: block.settings.sticker_color_type,
+            form_type: block.settings.sticker_form_type
+          %}
+        </div>
+      {%- endif -%}
+
+      {% content_for 'block', type: 'heading', id: 'blog-heading' %}
+    </div>
+
+    {% content_for 'block', type: 'description', id: 'blog-description' %}
+
+    {%- if has_tag_filter -%}
+      <blog-tag-filter class="blog-tag-filter blog-tag-filter--{{ content_alignment }}">
+        <nav aria-label="{{ 'templates.blog.tag_filter' | t | escape }}">
+          <ul class="blog-tag-filter__items list-unstyled">
+            <li class="blog-tag-filter__item">
+              <a
+                href="{{ blog_resource.url }}"
+                class="tab-button tab-button--sm focus-inset js-filter-link{% if current_tags == blank %} tab-button--active{% endif %}"
+                data-tag-handle="all"
+                aria-label="{{ all_tab_label | escape }}"
+                {% if current_tags == blank %}
+                  aria-current="page"
+                {% endif %}
+              >
+                <span class="tab-button__label-wrapper">
+                  <span class="tab-button__label" data-label="{{ all_tab_label | escape }}">
+                    {{- all_tab_label | escape -}}
+                  </span>
+                </span>
+              </a>
+            </li>
+
+            {%- for tag in blog_resource.all_tags -%}
+              {%- liquid
+                assign tag_handle = tag | handle
+                assign tag_is_active = false
+                if current_tags contains tag
+                  assign tag_is_active = true
+                endif
+              -%}
+              <li class="blog-tag-filter__item">
+                <a
+                  href="{% if tag_is_active %}{{ blog_resource.url }}{% else %}{{ blog_resource.url }}/tagged/{{ tag_handle }}{% endif %}"
+                  class="tab-button tab-button--sm focus-inset js-filter-link{% if tag_is_active %} tab-button--active{% endif %}"
+                  data-tag-handle="{{ tag_handle }}"
+                  aria-label="{{ tag | escape }}"
+                  {% if tag_is_active %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  <span class="tab-button__label-wrapper">
+                    <span class="tab-button__label" data-label="{{ tag | escape }}">
+                      {{- tag | escape -}}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      </blog-tag-filter>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-blog.blocks.hero.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text_alignment",
+      "id": "content_alignment",
+      "default": "center",
+      "label": "t:sections.all.content_alignment.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tag_filter",
+      "default": true,
+      "label": "t:sections.main-blog.settings.show_tag_filter.label"
+    },
+    {
+      "type": "text",
+      "id": "tag_filter_all_label",
+      "default": "t:sections.main-blog.blocks.hero.settings.tag_filter_all_label.default",
+      "label": "t:sections.main-blog.blocks.hero.settings.tag_filter_all_label.label",
+      "visible_if": "{{ block.settings.show_tag_filter }}"
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.decor_sticker.name"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_decor_sticker",
+      "default": true,
+      "label": "t:sections.main-blog.settings.show_decor_sticker.label"
+    },
+    {
+      "type": "text",
+      "id": "sticker_text",
+      "default": "t:sections.main-blog.blocks.hero.settings.sticker_text.default",
+      "label": "t:sections.main-blog.settings.sticker_text.label",
+      "visible_if": "{{ block.settings.show_decor_sticker }}"
+    },
+    {
+      "type": "select",
+      "id": "sticker_color_type",
+      "options": [
+        {
+          "value": "type-1",
+          "label": "t:blocks.decor_sticker.settings.color_type.options__1.label"
+        },
+        {
+          "value": "type-2",
+          "label": "t:blocks.decor_sticker.settings.color_type.options__2.label"
+        },
+        {
+          "value": "type-3",
+          "label": "t:blocks.decor_sticker.settings.color_type.options__3.label"
+        }
+      ],
+      "default": "type-1",
+      "label": "t:blocks.decor_sticker.settings.color_type.label",
+      "visible_if": "{{ block.settings.show_decor_sticker }}"
+    },
+    {
+      "type": "select",
+      "id": "sticker_form_type",
+      "options": [
+        {
+          "value": "wave",
+          "label": "t:blocks.decor_sticker.settings.form_type.options__1.label"
+        },
+        {
+          "value": "ellipse",
+          "label": "t:blocks.decor_sticker.settings.form_type.options__2.label"
+        },
+        {
+          "value": "cloud",
+          "label": "t:blocks.decor_sticker.settings.form_type.options__3.label"
+        }
+      ],
+      "default": "cloud",
+      "label": "t:blocks.decor_sticker.settings.form_type.label",
+      "visible_if": "{{ block.settings.show_decor_sticker }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.block-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "xl",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "xl",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    }
+  ]
+}
+{% endschema %}

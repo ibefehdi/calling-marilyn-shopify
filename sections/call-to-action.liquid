@@ -1,0 +1,594 @@
+{{ 'section-call-to-action.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'marquee-ticker.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  {% render 'section-padding' %}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+{%- capture sticker_html -%}
+  {% content_for 'block', type: '_circular-sticker', id: 'call-to-action-circular-sticker' %}
+{%- endcapture -%}
+
+{%- liquid
+  assign sticker_html = sticker_html | strip
+
+  assign section_classes = 'call-to-action'
+  if section.settings.heading_width == 'full'
+    assign section_classes = section_classes | append: ' call-to-action--heading-full'
+  endif
+
+  # The content container only becomes a visible box when it carries its own scheme.
+  assign inner_classes = 'call-to-action__inner'
+  if section.settings.content_color_scheme.id != section.settings.color_scheme.id
+    assign inner_classes = inner_classes | append: ' call-to-action__inner--boxed background color-'
+    assign inner_classes = inner_classes | append: section.settings.content_color_scheme
+  endif
+-%}
+
+<div class="{{ section_classes }} color-{{ section.settings.color_scheme }} background section-{{ section.id }}-padding">
+  <div class="container">
+    <div class="{{ inner_classes }}">
+      <div class="call-to-action__blocks flex-column-content flex-column-content--horizontal-center">
+        {% content_for 'blocks' %}
+      </div>
+
+      {%- if sticker_html != blank -%}
+        <div class="call-to-action__sticker">{{ sticker_html }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.call-to-action.name",
+  "tag": "section",
+  "class": "call-to-action-section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "blocks": [
+    {
+      "type": "subheading"
+    },
+    {
+      "type": "heading"
+    },
+    {
+      "type": "_featured-heading"
+    },
+    {
+      "type": "inline-text"
+    },
+    {
+      "type": "description"
+    },
+    {
+      "type": "_ticker"
+    },
+    {
+      "type": "image"
+    },
+    {
+      "type": "button"
+    },
+    {
+      "type": "_call-to-action-group"
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "content_color_scheme",
+      "default": "background-1",
+      "label": "t:sections.call-to-action.settings.content_color_scheme.label",
+      "info": "t:sections.call-to-action.settings.content_color_scheme.info"
+    },
+    {
+      "type": "select",
+      "id": "heading_width",
+      "options": [
+        {
+          "value": "standard",
+          "label": "t:sections.all.section_width.options__1.label"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.all.section_width.options__2.label"
+        }
+      ],
+      "default": "standard",
+      "label": "t:sections.call-to-action.settings.heading_width.label"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.all.circular_sticker_mobile_size.content"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_top.label"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.call-to-action.name",
+      "category": "t:sections.categories.storytelling",
+      "settings": {
+        "color_scheme": "background-1",
+        "content_color_scheme": "background-1",
+        "heading_width": "standard",
+        "padding_top": "xl",
+        "padding_bottom": "xl"
+      },
+      "blocks": [
+        {
+          "type": "_circular-sticker",
+          "static": true,
+          "id": "call-to-action-circular-sticker",
+          "settings": {
+            "size": 160,
+            "direction": "clockwise",
+            "image_fit": "contain"
+          }
+        },
+        {
+          "type": "subheading",
+          "settings": {
+            "text": "t:sections.all.subheading.default",
+            "icon": "trust",
+            "text_color": "primary"
+          }
+        },
+        {
+          "type": "_featured-heading",
+          "settings": {
+            "heading": "t:sections.call-to-action.settings.heading.default",
+            "heading_size": "h1",
+            "heading_tag": "h2"
+          },
+          "blocks": [
+            {
+              "type": "_decor-sticker",
+              "settings": {
+                "color_type": "type-2",
+                "form_type": "wave",
+                "position_x": 10,
+                "position_y": 134,
+                "angle": -14
+              }
+            }
+          ]
+        },
+        {
+          "type": "inline-text",
+          "settings": {
+            "text": "t:sections.call-to-action.settings.text.default",
+            "text_type": "heading",
+            "heading_size": "h5",
+            "text_color": "primary"
+          }
+        },
+        {
+          "type": "_ticker",
+          "settings": {
+            "ticker_direction": "rtl",
+            "ticker_speed": 15,
+            "ticker_stop_on_hover": true,
+            "enable_ticker_shadows": true
+          },
+          "blocks": [
+            {
+              "type": "inline-text",
+              "settings": {
+                "text": "t:sections.call-to-action.settings.ticker_item.default__1",
+                "text_type": "body",
+                "text_size": "sm"
+              }
+            },
+            {
+              "type": "inline-text",
+              "settings": {
+                "text": "t:sections.call-to-action.settings.ticker_item.default__2",
+                "text_type": "body",
+                "text_size": "sm"
+              }
+            },
+            {
+              "type": "inline-text",
+              "settings": {
+                "text": "t:sections.call-to-action.settings.ticker_item.default__3",
+                "text_type": "body",
+                "text_size": "sm"
+              }
+            },
+            {
+              "type": "inline-text",
+              "settings": {
+                "text": "t:sections.call-to-action.settings.ticker_item.default__4",
+                "text_type": "body",
+                "text_size": "sm"
+              }
+            },
+            {
+              "type": "inline-text",
+              "settings": {
+                "text": "t:sections.call-to-action.settings.ticker_item.default__5",
+                "text_type": "body",
+                "text_size": "sm"
+              }
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "settings": {
+            "button_label": "t:sections.all.button.button_label.default_shop_now",
+            "button_style": "primary"
+          }
+        }
+      ]
+    },
+    {
+      "name": "t:sections.call-to-action.presets.boxed.name",
+      "category": "t:sections.categories.storytelling",
+      "settings": {
+        "color_scheme": "background-1",
+        "content_color_scheme": "background-5",
+        "heading_width": "standard",
+        "padding_top": "xl",
+        "padding_bottom": "xl"
+      },
+      "blocks": [
+        {
+          "type": "_circular-sticker",
+          "static": true,
+          "id": "call-to-action-circular-sticker",
+          "settings": {
+            "size": 160,
+            "direction": "clockwise",
+            "image_fit": "contain"
+          }
+        },
+        {
+          "type": "subheading",
+          "settings": {
+            "text": "t:sections.all.subheading.default",
+            "icon": "trust",
+            "text_color": "primary"
+          }
+        },
+        {
+          "type": "_featured-heading",
+          "settings": {
+            "heading": "t:sections.call-to-action.settings.heading.default",
+            "heading_size": "h1",
+            "heading_tag": "h2"
+          },
+          "blocks": [
+            {
+              "type": "_decor-sticker",
+              "settings": {
+                "color_type": "type-2",
+                "form_type": "wave",
+                "position_x": 10,
+                "position_y": 134,
+                "angle": -14
+              }
+            }
+          ]
+        },
+        {
+          "type": "inline-text",
+          "settings": {
+            "text": "t:sections.call-to-action.settings.text.default",
+            "text_type": "heading",
+            "heading_size": "h5",
+            "text_color": "primary"
+          }
+        },
+        {
+          "type": "_ticker",
+          "settings": {
+            "ticker_direction": "rtl",
+            "ticker_speed": 15,
+            "ticker_stop_on_hover": true,
+            "enable_ticker_shadows": true
+          },
+          "blocks": [
+            {
+              "type": "inline-text",
+              "settings": {
+                "text": "t:sections.call-to-action.settings.ticker_item.default__1",
+                "text_type": "body",
+                "text_size": "sm"
+              }
+            },
+            {
+              "type": "inline-text",
+              "settings": {
+                "text": "t:sections.call-to-action.settings.ticker_item.default__2",
+                "text_type": "body",
+                "text_size": "sm"
+              }
+            },
+            {
+              "type": "inline-text",
+              "settings": {
+                "text": "t:sections.call-to-action.settings.ticker_item.default__3",
+                "text_type": "body",
+                "text_size": "sm"
+              }
+            },
+            {
+              "type": "inline-text",
+              "settings": {
+                "text": "t:sections.call-to-action.settings.ticker_item.default__4",
+                "text_type": "body",
+                "text_size": "sm"
+              }
+            },
+            {
+              "type": "inline-text",
+              "settings": {
+                "text": "t:sections.call-to-action.settings.ticker_item.default__5",
+                "text_type": "body",
+                "text_size": "sm"
+              }
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "settings": {
+            "button_label": "t:sections.all.button.button_label.default_shop_now",
+            "button_style": "primary"
+          }
+        }
+      ]
+    },
+    {
+      "name": "t:sections.call-to-action.presets.image.name",
+      "category": "t:sections.categories.storytelling",
+      "settings": {
+        "color_scheme": "background-1",
+        "content_color_scheme": "background-1",
+        "heading_width": "full",
+        "padding_top": "xl",
+        "padding_bottom": "xl"
+      },
+      "blocks": [
+        {
+          "type": "_circular-sticker",
+          "static": true,
+          "id": "call-to-action-circular-sticker",
+          "settings": {
+            "size": 160,
+            "direction": "clockwise",
+            "image_fit": "contain"
+          }
+        },
+        {
+          "type": "subheading",
+          "settings": {
+            "text": "t:sections.all.subheading.default",
+            "text_color": "primary"
+          }
+        },
+        {
+          "type": "_featured-heading",
+          "settings": {
+            "heading": "t:sections.call-to-action.settings.heading.default_accent",
+            "heading_size": "h1",
+            "heading_tag": "h2",
+            "enable_accent_highlight": true
+          },
+          "blocks": [
+            {
+              "type": "_decor-sticker",
+              "settings": {
+                "text": "t:sections.call-to-action.settings.sticker.default__1",
+                "color_type": "type-1",
+                "form_type": "wave",
+                "position_x": 14,
+                "position_y": 34,
+                "angle": -14
+              }
+            },
+            {
+              "type": "_decor-sticker",
+              "settings": {
+                "text": "t:sections.call-to-action.settings.sticker.default__2",
+                "color_type": "type-2",
+                "form_type": "ellipse",
+                "position_x": 88,
+                "position_y": 36,
+                "angle": 8
+              }
+            },
+            {
+              "type": "_decor-sticker",
+              "settings": {
+                "text": "t:sections.call-to-action.settings.sticker.default__3",
+                "color_type": "type-3",
+                "form_type": "ellipse",
+                "position_x": 60,
+                "position_y": 76,
+                "angle": -3
+              }
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "settings": {
+            "button_label": "t:sections.all.button.button_label.default_view_products",
+            "button_style": "tertiary"
+          }
+        },
+        {
+          "type": "_call-to-action-group",
+          "blocks": [
+            {
+              "type": "_circular-sticker",
+              "static": true,
+              "id": "call-to-action-group-circular-sticker",
+              "settings": {
+                "size": 160,
+                "direction": "clockwise",
+                "image_fit": "contain"
+              }
+            },
+            {
+              "type": "image",
+              "settings": {
+                "image_ratio": "wide",
+                "image_fit": "cover",
+                "image_width": 100
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

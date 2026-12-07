@@ -1,0 +1,26 @@
+{% doc %}
+  Renders a hidden quantity input for product forms without a visible quantity
+  selector, so the submitted quantity satisfies the variant's quantity rules.
+  The minimum is always a valid quantity (Shopify enforces min >= increment and
+  min divisible by increment). Kept in sync on variant change by VariantPicker
+  (global.js).
+
+  @param {object} product - Product Liquid object
+
+  @example
+  {% render 'product-hidden-quantity-input', product: product %}
+{% enddoc %}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign submit_quantity = current_variant.quantity_rule.min | default: 1
+  assign increment = current_variant.quantity_rule.increment | default: 1
+  if increment > submit_quantity
+    assign submit_quantity = increment
+  endif
+-%}
+<input
+  type="hidden"
+  name="quantity"
+  value="{{ submit_quantity }}"
+>

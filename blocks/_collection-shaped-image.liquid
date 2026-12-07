@@ -1,0 +1,165 @@
+{%- doc -%}
+  Shaped image for the collection card. Renders the collection featured image,
+  or its alternative-image metafield when that is set.
+
+  @param {number} [cards_per_row] - Number of cards per row (used to calc optimal image size)
+  @param {number} [card_index] - Number index for the placeholder artwork
+  @param {string} [uid] - Unique id prefix for the placeholder artwork. Defaults to block.id; pass the host block/section id when the same static block id repeats on a page.
+  @param {boolean} [enable_shape] - Overrides the Enable shape setting.
+  @param {string} [shape] - Overrides the Shape setting.
+  @param {string} [image_ratio] - Overrides the Image ratio setting.
+  @param {string} [image_fit] - Overrides the Image fit setting.
+
+  @example
+  {% content_for 'block', type: '_collection-shaped-image', id: 'collection-card-shaped-image' %}
+{%- enddoc -%}
+
+{% liquid
+  assign shape_enabled = enable_shape | default: block.settings.enable_shape, allow_false: true
+  assign shape_name = shape | default: block.settings.shape
+  assign ratio = image_ratio | default: block.settings.image_ratio
+  assign fit = image_fit | default: block.settings.image_fit
+
+  assign image = blank
+  assign media_alt = blank
+
+  if closest.collection != blank
+    assign media_alt = closest.collection.title
+    assign image = closest.collection.featured_image
+    assign alternative_image = closest.collection.metafields.custom.collection_card_alternative_image
+    if alternative_image != blank and alternative_image.value.media_type == 'image'
+      assign image = alternative_image.value
+    endif
+  endif
+
+  assign columns = cards_per_row | default: section.settings.cards_per_row | default: 3
+
+  assign placeholder_name = 'collection-apparel-3'
+  if closest.collection == blank
+    assign placeholder_index = card_index | default: 1 | modulo: 4 | plus: 1
+    assign placeholder_name = 'collection-apparel-' | append: placeholder_index
+  endif
+
+  # the same static block id repeats across a card loop, so the artwork uid also carries the card index
+  assign placeholder_uid = uid | default: block.id
+  assign uid_index = card_index | default: 1
+  assign placeholder_uid = placeholder_uid | append: '-' | append: uid_index
+%}
+
+{% render 'shaped-image',
+  image: image,
+  enable_shape: shape_enabled,
+  shape: shape_name,
+  image_ratio: ratio,
+  image_fit: fit,
+  columns: columns,
+  placeholder_name: placeholder_name,
+  uid: placeholder_uid,
+  media_alt: media_alt,
+  block_attributes: block.shopify_attributes
+%}
+
+{% schema %}
+{
+  "name": "t:blocks.collection_shaped_image.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks.collection_card.settings.image_info.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_shape",
+      "default": true,
+      "label": "t:blocks.shaped_image.settings.enable_shape.label"
+    },
+    {
+      "type": "select",
+      "id": "shape",
+      "options": [
+        {
+          "value": "stacked-ovals",
+          "label": "t:blocks.shaped_image.settings.shape.options__1.label"
+        },
+        {
+          "value": "tilted-ovals",
+          "label": "t:blocks.shaped_image.settings.shape.options__2.label"
+        },
+        {
+          "value": "pebble",
+          "label": "t:blocks.shaped_image.settings.shape.options__3.label"
+        },
+        {
+          "value": "cloud",
+          "label": "t:blocks.shaped_image.settings.shape.options__4.label"
+        },
+        {
+          "value": "flower",
+          "label": "t:blocks.shaped_image.settings.shape.options__5.label"
+        },
+        {
+          "value": "scallop",
+          "label": "t:blocks.shaped_image.settings.shape.options__6.label"
+        },
+        {
+          "value": "butterfly",
+          "label": "t:blocks.shaped_image.settings.shape.options__7.label"
+        },
+        {
+          "value": "wavy-square",
+          "label": "t:blocks.shaped_image.settings.shape.options__8.label"
+        },
+        {
+          "value": "cushion",
+          "label": "t:blocks.shaped_image.settings.shape.options__9.label"
+        },
+        {
+          "value": "clover",
+          "label": "t:blocks.shaped_image.settings.shape.options__10.label"
+        }
+      ],
+      "default": "stacked-ovals",
+      "label": "t:blocks.shaped_image.settings.shape.label",
+      "visible_if": "{{ block.settings.enable_shape == true }}"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "t:sections.all.card.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.all.card.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.all.card.image_ratio.options__3.label"
+        }
+      ],
+      "default": "square",
+      "label": "t:sections.all.card.image_ratio.label"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "options": [
+        {
+          "value": "contain",
+          "label": "t:sections.all.card.image_fit.options__1.label"
+        },
+        {
+          "value": "cover",
+          "label": "t:sections.all.card.image_fit.options__2.label"
+        }
+      ],
+      "default": "cover",
+      "label": "t:sections.all.card.image_fit.label",
+      "visible_if": "{{ block.settings.enable_shape == false }}"
+    }
+  ]
+}
+{% endschema %}

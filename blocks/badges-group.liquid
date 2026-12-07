@@ -1,0 +1,126 @@
+{%- capture blocks_html -%}{% content_for 'blocks' %}{%- endcapture -%}
+{%- assign blocks_check = blocks_html | strip -%}
+{%- if blocks_check != blank -%}
+  <div
+    class="block-badges-group"
+    {{ block.shopify_attributes }}
+  >
+    <div class="badge-block block-badges-group__inner{% if block.settings.enable_border %} badge-block--border{% endif %}{% if block.settings.enable_background %} badge-block--background{% endif %}">
+      {{ blocks_html }}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .block-badges-group {
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+  }
+  /* No min-width: 0 here. The inner carries the group's border/background, so it must never
+     be sized below its own content — that is what pushes the pills outside the background. */
+  .block-badges-group__inner {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  /* A subheading centers its own pill by default; inside a group it follows the section's
+     horizontal content alignment instead. Center keeps the default. */
+  .flex-column-content--horizontal-left .block-badges-group .block-subheading {
+    justify-content: flex-start;
+  }
+  .flex-column-content--horizontal-center .block-badges-group .block-subheading {
+    justify-content: center;
+  }
+  .flex-column-content--horizontal-right .block-badges-group .block-subheading {
+    justify-content: flex-end;
+  }
+  /* The pills wrap inside the inner, so its lines follow the alignment too; center comes from
+     the shared layout pattern. */
+  .flex-column-content--horizontal-right .block-badges-group__inner {
+    justify-content: flex-end;
+  }
+  /* A pill that wraps inside the group (its label dropping under the icon strip) keeps the
+     same alignment on its own lines. */
+  .flex-column-content--horizontal-center .block-badges-group__inner .badge-block {
+    justify-content: center;
+  }
+  .flex-column-content--horizontal-right .block-badges-group__inner .badge-block {
+    justify-content: flex-end;
+  }
+  .block-badges-group__inner > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  /* A pill's icon strip (stars, flag, avatars) never shrinks, so a nowrap pill keeps a wide
+     min-content and cannot fit a narrow column. Letting it wrap drops the min-content to the
+     widest single part. */
+  .block-badges-group__inner .badge-block {
+    flex-wrap: wrap;
+  }
+  /* The icon and its label read as one unit, so this pill is the exception — it stays on
+     one line instead of dropping the label under the icon. */
+  .block-badges-group__inner .text-with-icon {
+    flex-wrap: nowrap;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.badges_group.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "default": false,
+      "label": "t:sections.all.border.enable_border.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background",
+      "default": false,
+      "label": "t:sections.all.background.enable_background.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "subheading"
+    },
+    {
+      "type": "text-with-icon"
+    },
+    {
+      "type": "rating"
+    },
+    {
+      "type": "flag-with-text"
+    },
+    {
+      "type": "images-with-text"
+    },
+    {
+      "type": "trustpilot"
+    },
+    {
+      "type": "laurel"
+    },
+    {
+      "type": "verified"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.badges_group.name",
+      "category": "t:blocks.categories.badges",
+      "blocks": [
+        {
+          "type": "subheading"
+        },
+        {
+          "type": "rating"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

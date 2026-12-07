@@ -1,0 +1,83 @@
+{%- liquid
+  assign block_index = section.blocks | find_index: 'id', block.id
+  assign fallback_tab_name = block_index | plus: 1
+  assign tab_label = block.settings.tab_name | default: fallback_tab_name | truncate: 50
+-%}
+
+{% comment %} PART 1 — Tab button {% endcomment %}
+<button
+  class="tab-button tab-button--sm content-tabs__tab{% if block_index == 0 %} tab-button--active{% endif %}"
+  type="button"
+  role="tab"
+  aria-selected="{% if block_index == 0 %}true{% else %}false{% endif %}"
+  aria-controls="content-tabs-panel-{{ block.id }}"
+  aria-label="{{ tab_label | escape }}"
+  id="content-tabs-tab-{{ block.id }}"
+  data-content-tabs-button
+  data-tab-id="{{ block.id }}"
+  {{ block.shopify_attributes }}
+>
+  <span class="tab-button__label-wrapper">
+    <span class="tab-button__label" data-label="{{ tab_label | escape }}">{{- tab_label -}}</span>
+  </span>
+</button>
+
+{% comment %} DO NOT REMOVE THIS DIVIDER {% endcomment %}
+<!-- @content-tabs-divider -->
+
+{% comment %} PART 2 — Tab panel {% endcomment %}
+<div
+  class="content-tabs__panel{% if block_index == 0 %} is-active{% endif %}"
+  role="tabpanel"
+  id="content-tabs-panel-{{ block.id }}"
+  aria-labelledby="content-tabs-tab-{{ block.id }}"
+  data-content-tabs-panel
+  data-tab-id="{{ block.id }}"
+  {{ block.shopify_attributes }}
+>
+  <div
+    class="content-tabs__panel-inner content-tabs__panel-inner--cols-{{ block.settings.columns_per_row }}"
+    data-content-tabs-panel-inner
+  >
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% comment %} DO NOT REMOVE THIS DIVIDER {% endcomment %}
+<!-- @content-tabs-divider -->
+
+{% schema %}
+{
+  "name": "t:sections.content-tabs.blocks.tab.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "@theme"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "tab_name",
+      "label": "t:sections.content-tabs.blocks.tab.settings.tab_name.label",
+      "info": "t:sections.content-tabs.blocks.tab.settings.tab_name.info",
+      "default": "t:sections.content-tabs.blocks.tab.settings.tab_name.default"
+    },
+    {
+      "type": "range",
+      "id": "columns_per_row",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2,
+      "label": "t:sections.content-tabs.blocks.tab.settings.columns_per_row.label",
+      "info": "t:sections.content-tabs.blocks.tab.settings.columns_per_row.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.content-tabs.blocks.tab.name"
+    }
+  ]
+}
+{% endschema %}

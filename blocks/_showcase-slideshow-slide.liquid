@@ -1,0 +1,242 @@
+{%- doc -%}
+  One slide of the Showcase slideshow: the Image with text media + content pair with its Shaped
+  image and Circular sticker, painted in the section's colour scheme. The content order and alignment
+  come from the section, so every slide shares one layout. The slides are stacked in one cell, so the
+  section is as tall as its tallest slide. Each slide carries its own bullet row (its own bullet
+  marked current), placed in its content column so it follows the section's content alignment.
+
+  @example
+  {% comment %} listed in the section schema "blocks" array {% endcomment %}
+  { "type": "_showcase-slideshow-slide" }
+{%- enddoc -%}
+
+{% liquid
+  assign slide_index = section.blocks | find_index: 'id', block.id | default: 0
+  assign slide_count = section.blocks.size
+
+  assign placeholder_number = slide_index | modulo: 3 | plus: 1
+  assign placeholder_name = 'hero-apparel-' | append: placeholder_number
+%}
+
+{%- capture media_html -%}
+  {% content_for 'block',
+    type: '_shaped-image',
+    id: 'showcase-slideshow-shaped-image',
+    placeholder: placeholder_name,
+    cards_per_row: 2,
+    uid: block.id
+  %}
+{%- endcapture -%}
+
+{%- capture sticker_html -%}
+  {% content_for 'block', type: '_circular-sticker', id: 'showcase-slideshow-circular-sticker' %}
+{%- endcapture -%}
+
+{%- capture content_html -%}{% content_for 'blocks' %}{%- endcapture -%}
+
+{%- capture controls_html -%}
+  {%- if slide_count > 1 -%}
+    <div class="showcase-slideshow__controls no-js-hidden">
+      <div
+        class="slider-pagination slider-pagination--inline slider-pagination--pill"
+        role="group"
+        aria-label="{{ 'accessibility.slider_navigation' | t }}"
+      >
+        {%- for i in (1..slide_count) -%}
+          {%- assign bullet_index = forloop.index0 -%}
+          <button
+            type="button"
+            class="showcase-slideshow__bullet swiper-pagination-bullet{% if bullet_index == slide_index %} swiper-pagination-bullet-active{% endif %}"
+            data-showcase-slideshow-bullet="{{ bullet_index }}"
+            aria-label="{{ 'accessibility.go_to_slide' | t: index: i }}"
+            {% if bullet_index == slide_index %}
+              aria-current="true"
+            {% endif %}
+          ></button>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{% liquid
+  assign media_html = media_html | strip
+  assign sticker_html = sticker_html | strip
+  assign content_html = content_html | strip
+  assign controls_html = controls_html | strip
+
+  assign slide_classes = 'image-with-text__group showcase-slideshow__slide section-' | append: section.id | append: '-padding'
+  if section.settings.desktop_order == 'content_first'
+    assign slide_classes = slide_classes | append: ' image-with-text__group--desktop-content-first'
+  endif
+  if section.settings.mobile_order == 'content_first'
+    assign slide_classes = slide_classes | append: ' image-with-text__group--mobile-content-first'
+  endif
+  if controls_html != blank
+    assign slide_classes = slide_classes | append: ' showcase-slideshow__slide--has-controls'
+  endif
+  if slide_index == 0
+    assign slide_classes = slide_classes | append: ' is-active'
+  endif
+%}
+
+<div
+  class="{{ slide_classes }}"
+  data-showcase-slideshow-slide="{{ slide_index }}"
+  data-decor-sticker-frame
+  data-decor-sticker-scope
+  data-heading-reveal-scope
+  {{ block.shopify_attributes }}
+>
+  {% render 'image-with-text-layout',
+    media_html: media_html,
+    sticker_html: sticker_html,
+    content_html: content_html,
+    controls_html: controls_html,
+    sticker_position: block.settings.sticker_position,
+    horizontal_alignment: section.settings.horizontal_content_alignment,
+    vertical_alignment: section.settings.vertical_content_alignment
+  %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.showcase_slideshow_slide.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "flag-with-text"
+    },
+    {
+      "type": "subheading"
+    },
+    {
+      "type": "heading"
+    },
+    {
+      "type": "_featured-heading"
+    },
+    {
+      "type": "inline-text"
+    },
+    {
+      "type": "description"
+    },
+    {
+      "type": "button"
+    }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "sticker_position",
+      "label": "t:blocks.image_with_text_group.settings.sticker_position.label",
+      "info": "t:blocks.image_with_text_group.settings.sticker_position.info",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "t:blocks.image_with_text_group.settings.sticker_position.options__1.label"
+        },
+        {
+          "value": "top-right",
+          "label": "t:blocks.image_with_text_group.settings.sticker_position.options__2.label"
+        },
+        {
+          "value": "bottom-left",
+          "label": "t:blocks.image_with_text_group.settings.sticker_position.options__3.label"
+        },
+        {
+          "value": "bottom-right",
+          "label": "t:blocks.image_with_text_group.settings.sticker_position.options__4.label"
+        }
+      ],
+      "default": "top-right"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.all.circular_sticker_mobile_size.content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.showcase_slideshow_slide.name",
+      "category": "t:blocks.categories.basic",
+      "blocks": [
+        {
+          "type": "_shaped-image",
+          "static": true,
+          "id": "showcase-slideshow-shaped-image",
+          "settings": {
+            "enable_shape": true,
+            "shape": "clover",
+            "image_ratio": "square"
+          }
+        },
+        {
+          "type": "_circular-sticker",
+          "static": true,
+          "id": "showcase-slideshow-circular-sticker",
+          "settings": {
+            "size": 160,
+            "direction": "clockwise",
+            "image_fit": "contain"
+          }
+        },
+        {
+          "type": "subheading",
+          "settings": {
+            "text": "t:sections.all.subheading.default",
+            "text_color": "primary"
+          }
+        },
+        {
+          "type": "_featured-heading",
+          "settings": {
+            "heading": "t:sections.image-with-text.settings.heading.default",
+            "heading_size": "h1",
+            "heading_tag": "h2"
+          },
+          "blocks": [
+            {
+              "type": "_decor-sticker",
+              "settings": {
+                "color_type": "type-1",
+                "form_type": "cloud",
+                "position_x": 12,
+                "position_y": 54,
+                "angle": -14
+              }
+            },
+            {
+              "type": "_decor-sticker",
+              "settings": {
+                "color_type": "type-2",
+                "form_type": "ellipse",
+                "position_x": 88,
+                "position_y": 100,
+                "angle": 8
+              }
+            }
+          ]
+        },
+        {
+          "type": "inline-text",
+          "settings": {
+            "text": "t:sections.all.text.default",
+            "text_type": "heading",
+            "heading_size": "h5",
+            "text_color": "primary"
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "button_label": "t:sections.all.button.button_label.default_shop_collection",
+            "button_style": "primary"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

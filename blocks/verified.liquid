@@ -1,0 +1,125 @@
+{%- liquid
+  assign text_color_value = 'rgb(var(--color-foreground-secondary))'
+  if block.settings.text_color == 'primary'
+    assign text_color_value = 'rgb(var(--color-foreground))'
+  elsif block.settings.text_color == 'primary_overlay'
+    assign text_color_value = 'rgba(var(--color-foreground), 0.8)'
+  endif
+-%}
+<div
+  class="block-verified"
+  style="--verified-icon-size: {{ block.settings.icon_size }}px;"
+  {{ block.shopify_attributes }}
+>
+  <span
+    class="badge-block block-verified__inner{% if block.settings.enable_border %} badge-block--border{% endif %}{% if block.settings.enable_background %} badge-block--background{% endif %}"
+    style="color: {{ text_color_value }};"
+  >
+    {%- render 'icon-verified' -%}
+    {%- if block.settings.text != blank -%}
+      <span class="{{ block.settings.text_type }}-font block-verified__text richtext-link-inside">
+        {{- block.settings.text -}}
+      </span>
+    {%- endif -%}
+  </span>
+</div>
+
+{% stylesheet %}
+  .block-verified {
+    display: flex;
+  }
+  .block-verified__inner {
+    gap: 0.8rem;
+  }
+  .block-verified .block-verified__text {
+    color: inherit;
+  }
+  .block-verified .icon-verified {
+    flex-shrink: 0;
+    width: var(--verified-icon-size);
+    height: var(--verified-icon-size);
+  }
+  .block-verified__text {
+    min-width: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.verified.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "range",
+      "id": "icon_size",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 24,
+      "label": "t:sections.all.icon_size.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:sections.all.text.label",
+      "default": "t:blocks.verified.settings.text.default"
+    },
+    {
+      "type": "select",
+      "id": "text_type",
+      "options": [
+        {
+          "value": "body",
+          "label": "t:sections.all.text_type.options__1.label"
+        },
+        {
+          "value": "subheading",
+          "label": "t:sections.all.text_type.options__2.label"
+        }
+      ],
+      "default": "subheading",
+      "label": "t:sections.all.text_type.label",
+      "info": "t:sections.all.text_type.info"
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.text_color.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.text_color.options__2.label"
+        },
+        {
+          "value": "primary_overlay",
+          "label": "t:sections.all.text_color.options__3.label"
+        }
+      ],
+      "default": "secondary",
+      "label": "t:sections.all.text_color.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "default": false,
+      "label": "t:sections.all.border.enable_border.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background",
+      "default": false,
+      "label": "t:sections.all.background.enable_background.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.verified.name",
+      "category": "t:blocks.categories.badges"
+    }
+  ]
+}
+{% endschema %}

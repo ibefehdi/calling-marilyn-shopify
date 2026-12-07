@@ -1,0 +1,166 @@
+{% doc %}
+  Renders the back-in-stock alert modal (the shared theme modal, snippets/theme-modal.liquid) if it is enabled in
+  the buy buttons block. The Notify me button opens it through data-theme-modal-open; the host loads theme-modal.js.
+
+  @param {object} product - Product Liquid object
+  @param {string} section_id - Section ID
+
+  @example
+  {% render 'product-back-in-stock-alert-drawer', product: product, section_id: section.id %}
+{% enddoc %}
+
+{% liquid
+  assign modal_id = 'BackInStockAlertModal-' | append: section_id
+  assign product_title = product.title | escape
+  assign has_options = false
+  assign product_options = ''
+%}
+
+{%- capture modal_title -%}
+  {{- 'products.product.back_in_stock_alert.modal_window_title' | t -}}
+{%- endcapture -%}
+
+{%- capture modal_body -%}
+  <div class="back-in-stock-alert-modal__content">
+    <div class="back-in-stock-alert-product-info">
+      <span class="product-name-font">
+        {{- product_title -}}
+      </span>
+
+      {%- unless product.has_only_default_variant -%}
+        <div class="body-sm back-in-stock-alert-product-options">
+          {%- for product_option in product.options_with_values -%}
+            {%- assign has_options = true -%}
+            {%- for value in product_option.values -%}
+              {%- if product_option.selected_value == value -%}
+                <span>{{ value | escape -}}</span>
+                {%- assign escaped_value = value | escape -%}
+                {%- assign product_options = product_options | append: escaped_value -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- unless forloop.last %}
+              / {% assign product_options = product_options | append: ' / ' -%}
+            {%- endunless -%}
+          {%- endfor -%}
+        </div>
+      {%- endunless -%}
+    </div>
+
+  {% assign subscription_form_id = 'BackInStockAlertForm-' | append: section_id %}
+  {%- form 'contact', id: subscription_form_id, class: 'back-in-stock-alert-form' -%}
+    <div class="back-in-stock-alert-form-wrapper">
+      <div class="field">
+        <input
+          type="text"
+          name="contact[name]"
+          id="BackInStockAlert-Name-{{ section_id }}"
+          value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+          autocomplete="name"
+          placeholder="{{- 'templates.contact.form.name' | t -}}"
+        >
+        <label for="BackInStockAlert-Name-{{ section_id }}" class="subheading-font visually-hidden">
+          {{- 'templates.contact.form.name' | t -}}
+        </label>
+      </div>
+
+      <div class="field">
+        <input
+          type="tel"
+          name="contact[phone]"
+          id="BackInStockAlert-Phone-{{ section_id }}"
+          dir="ltr"
+          value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+          autocomplete="tel"
+          pattern="{% render 'phone-input-pattern' %}"
+          placeholder="{{- 'templates.contact.form.phone' | t -}}"
+        >
+        <label for="BackInStockAlert-Phone-{{ section_id }}" class="subheading-font visually-hidden">
+          {{- 'templates.contact.form.phone' | t -}}
+        </label>
+      </div>
+
+      <div class="field field--email field--with-error">
+        <input
+          type="email"
+          name="contact[email]"
+          id="BackInStockAlert-Email-{{ section_id }}"
+          dir="ltr"
+          value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+          spellcheck="false"
+          pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+          autocapitalize="off"
+          autocomplete="email"
+          aria-required="true"
+          {% if form.errors contains 'email' %}
+            aria-invalid="true"
+            aria-describedby="BackInStockAlert-Email-error-{{ section_id }}"
+          {% endif %}
+          placeholder="{{- 'templates.contact.form.email' | t -}}"
+          required
+        >
+        <label for="BackInStockAlert-Email-{{ section_id }}" class="subheading-font visually-hidden">
+          {{- 'templates.contact.form.email' | t -}}
+        </label>
+        {%- if form.errors contains 'email' -%}
+          <span id="BackInStockAlert-Email-error-{{ section_id }}" class="form-message">
+            {{ form.errors.translated_fields.email | capitalize }}
+            {{ form.errors.messages.email }}.
+          </span>
+        {%- endif -%}
+      </div>
+
+      <input
+        type="hidden"
+        id="BackInStockAlert-message-{{ section_id }}"
+        name="contact[message]"
+        value="{{- 'products.product.back_in_stock_alert.form_body_text' | t -}}"
+      >
+
+      <input
+        type="hidden"
+        id="BackInStockAlert-product-{{ section_id }}"
+        name="contact[product_title]"
+        value="{{ product_title }}"
+      >
+
+      {%- if has_options -%}
+        <input
+          type="hidden"
+          id="BackInStockAlert-options-{{ section_id }}"
+          name="contact[product_options]"
+          value="{{ product_options }}"
+        >
+      {%- endif -%}
+
+      <input
+        type="hidden"
+        id="BackInStockAlert-return-{{ section_id }}"
+        name="return_to"
+        value="{{ product.url }}?variant={{ product.selected_or_first_available_variant.id }}&amp;contact_posted=true"
+      >
+
+      {% assign submit_btn_label = 'products.product.back_in_stock_alert.modal_button_label' | t %}
+      {% render 'button', btn_label: submit_btn_label, btn_style: 'primary', type: 'submit' %}
+    </div>
+
+    {%- if form.posted_successfully? -%}
+      <small class="form-message form-message--success" id="{{ subscription_form_id }}--success">
+        {%- render 'icon-success' -%}
+        {{- 'products.product.back_in_stock_alert.post_success' | t -}}
+      </small>
+    {%- endif -%}
+  {%- endform -%}
+  </div>
+{%- endcapture -%}
+
+<back-in-stock-alert-drawer
+  id="BackInStockAlertDrawer-{{ section_id }}"
+  class="no-js-hidden back-in-stock-alert-drawer back-in-stock-alert-modal"
+>
+  {% render 'theme-modal',
+    id: modal_id,
+    title_html: modal_title,
+    content: modal_body,
+    modifier: 'back-in-stock-alert-modal__modal'
+  %}
+</back-in-stock-alert-drawer>

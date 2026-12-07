@@ -1,0 +1,25 @@
+{% render 'overlay-link',
+  overlay_link: block.settings.overlay_link,
+  open_in_new_tab: block.settings.open_in_new_tab,
+  block_obj: block
+%}
+
+{% schema %}
+{
+  "name": "t:blocks.overlay_link.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "url",
+      "id": "overlay_link",
+      "label": "t:sections.all.link.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_in_new_tab",
+      "label": "t:sections.all.open_link_new_tab.label",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

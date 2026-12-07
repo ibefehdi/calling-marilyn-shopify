@@ -1,0 +1,64 @@
+{%- liquid
+  assign has_country_selector = false
+  if block.settings.enable_country_selector and localization.available_countries.size > 1
+    assign has_country_selector = true
+  endif
+
+  assign has_language_selector = false
+  if block.settings.enable_language_selector and localization.available_languages.size > 1
+    assign has_language_selector = true
+  endif
+
+  assign language_selector_id = 'FooterLanguage-' | append: block.id
+  assign country_selector_id = 'FooterCountry-' | append: block.id
+-%}
+
+{%- if has_country_selector or has_language_selector -%}
+  <div class="footer-localization" {{ block.shopify_attributes }}>
+    {%- if has_language_selector -%}
+      {% render 'localization-select-language', unique_id: language_selector_id %}
+    {%- endif -%}
+
+    {%- if has_country_selector -%}
+      {% render 'localization-select-region',
+        unique_id: country_selector_id,
+        show_country_flag: block.settings.show_country_flag
+      %}
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.footer.blocks.localization.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_language_selector",
+      "default": true,
+      "label": "t:sections.footer.settings.enable_language_selector.label",
+      "info": "t:sections.footer.settings.enable_language_selector.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_country_selector",
+      "default": true,
+      "label": "t:sections.footer.settings.enable_country_selector.label",
+      "info": "t:sections.footer.settings.enable_country_selector.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_country_flag",
+      "default": false,
+      "label": "t:sections.footer.settings.show_country_flag.label",
+      "visible_if": "{{ block.settings.enable_country_selector }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.footer.blocks.localization.name"
+    }
+  ]
+}
+{% endschema %}

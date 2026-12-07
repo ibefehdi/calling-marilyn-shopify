@@ -1,0 +1,301 @@
+{% doc %}
+  Renders product variant picker block.
+
+  @param {object} product - Product Liquid object
+  @param {object} section_obj - Section Liquid object
+  @param {object} block_obj - Block Liquid object
+  @param {string} section_id - Section ID
+  @param {boolean} need_update_page_url - Update page URL when product variant changes
+
+  @example
+  {% render 'product-variant-picker', product: product, section_obj: section, block_obj: block %}
+{% enddoc %}
+
+{% liquid
+  assign variant_picker_type = block_obj.settings.picker_type | default: 'button'
+
+  assign use_option_popup_on_page = false
+  assign swatches_as_variant_image_already_shown = false
+
+  assign need_update_page_url = need_update_page_url | default: false
+%}
+
+<variant-picker
+  data-id="VariantPicker-{{ section_id }}"
+  class="no-js-hidden"
+  data-section="{{ section_id }}"
+  data-url="{{ product.url }}"
+  data-update-url="{{ need_update_page_url }}"
+>
+  {%- for option in product.options_with_values -%}
+    {% liquid
+      assign is_color_option = false
+      assign color_option_match_with_color_trigger = false
+
+      # for metafields color
+      for value in option.values
+        if settings.enable_color_swatch and value.swatch.color != blank
+          assign is_color_option = true
+        endif
+      endfor
+
+      # for custom option color
+      assign color_trigger = settings.trigger_swatch | strip | newline_to_br | split: '<br />'
+      assign name_option = option.name | handle | strip
+      for item in color_trigger
+        assign item_temp = item | handle | strip
+        if settings.enable_color_swatch and name_option == item_temp
+          assign is_color_option = true
+          assign color_option_match_with_color_trigger = true
+        endif
+      endfor
+
+      # check for variant image option
+      assign is_variant_image_option = false
+      if block_obj.settings.color_swatches_type == 'variant_image' and color_option_match_with_color_trigger and swatches_as_variant_image_already_shown == false
+        assign is_variant_image_option = true
+      endif
+
+      # check for size guide popup
+      assign has_popup_option = false
+      assign option_popup_option_name = block_obj.settings.option_popup_option_name | handle | strip
+      if block_obj.settings.enable_option_popup and name_option == option_popup_option_name and use_option_popup_on_page == false and block_obj.settings.popup_open_button_label != blank
+        assign has_popup_option = true
+      endif
+    %}
+
+    {%- if variant_picker_type == 'button' -%}
+      {% liquid
+        assign controls_group_modifier = ' product-form__controls-group--pills'
+        if is_variant_image_option
+          assign controls_group_modifier = ' product-form__controls-group--colors product-form__controls-group--tiles'
+        elsif is_color_option
+          assign controls_group_modifier = ' product-form__controls-group--colors'
+        endif
+      %}
+      {% comment %}
+        Render fieldset for Variant picker Pills type.
+        The legend names the group for assistive tech; the visible header carries the name and the popup opener on one row.
+      {% endcomment %}
+      <fieldset
+        class="product-form__controls"
+        data-option-position="{{ option.position }}"
+      >
+        <legend class="visually-hidden">{{- option.name -}}</legend>
+
+        <div class="product-form__controls-header">
+          <div class="product-form__controls-name subheading-font" aria-hidden="true">
+            <span class="product-form__controls-name-text">{{- option.name -}}</span>
+
+            {% if is_color_option and is_variant_image_option == false %}
+              <span
+                data-id="ColorName-{{ section_id }}-{{ name_option }}"
+                class="color-swatch-active-value"
+              >
+                {{- option.selected_value -}}
+              </span>
+            {% endif %}
+          </div>
+
+          {%- if has_popup_option -%}
+            {% render 'product-block-popup', block_obj: block_obj %}
+            {% assign use_option_popup_on_page = true %}
+          {%- endif -%}
+        </div>
+
+        <div
+          class="product-form__controls-group{{ controls_group_modifier }}"
+          data-id="OptionValues-{{ section_id }}-{{ name_option }}"
+          data-option-position="{{ option.position }}"
+        >
+          {% render 'product-variant-options',
+            product: product,
+            option: option,
+            section_obj: section_obj,
+            block_obj: block_obj,
+            has_color_swatch: is_color_option,
+            prevent_variant_image: swatches_as_variant_image_already_shown
+          %}
+
+          {% liquid
+            if color_option_match_with_color_trigger and swatches_as_variant_image_already_shown == false
+              assign swatches_as_variant_image_already_shown = true
+            endif
+          %}
+        </div>
+      </fieldset>
+    {%- elsif variant_picker_type == 'dropdown' -%}
+      {% comment %} Get color_value for selected color option: {% endcomment %}
+      {% liquid
+        if is_color_option
+          assign color_value = blank
+          for value in option.values
+            if settings.enable_color_swatch and option.selected_value == value
+              assign has_metafield_color_swatch = false
+              assign has_custom_color_swatch = false
+              if value.swatch.image != blank
+                assign init_color_value = value.name | handle | strip
+                assign color_image = value.swatch.image | image_url: width: 60
+                assign color_value = 'url(' | append: color_image | append: ') no-repeat center/cover'
+              elsif value.swatch.color != blank
+                assign init_color_value = value.name | handle | strip
+                assign color_value = 'rgb(' | append: value.swatch.color.rgb | append: ')'
+                assign has_metafield_color_swatch = true
+              else
+                assign init_color_value = value.name | handle | strip
+                assign color_value = init_color_value | remove: '-'
+              endif
+
+              # reassignment to custom colors
+              if settings.custom_colors != blank
+                assign custom_colors_string = settings.custom_colors | strip
+                assign custom_colors_obj = custom_colors_string | newline_to_br | split: '<br />'
+
+                for obj in custom_colors_obj
+                  assign obj_strip = obj | strip
+                  assign obj_key = obj_strip | split: ':' | first
+                  assign obj_value = obj_strip | split: ':' | last
+                  assign obj_color_name = obj_key | handle | strip
+
+                  if init_color_value == obj_color_name
+                    assign obj_color_value = obj_value | strip
+                    if obj_color_value contains 'gradient'
+                      assign color_value = obj_color_value
+                    else
+                      assign color_value = obj_color_value | remove: '-'
+                    endif
+                    assign has_custom_color_swatch = true
+                    break
+                  endif
+                endfor
+              endif
+
+              # variant image
+              if is_variant_image_option
+                assign value_variant = value.variant
+                assign value_variant_image = value_variant.featured_image | default: value.swatch.image
+                assign fallback_product_image = blank
+                if has_custom_color_swatch == false and has_metafield_color_swatch == false
+                  assign fallback_product_image = product.featured_image
+                endif
+
+                if value_variant_image != blank or fallback_product_image != blank
+                  assign variant_image = value_variant_image | default: fallback_product_image
+                  assign variant_image_width = 66
+                  assign image_ratio = variant_image.aspect_ratio
+                  assign calc_ratio = 1
+                  if image_ratio > 1
+                    assign calc_ratio = image_ratio | divided_by: 1 | round: 2
+                    assign variant_image_width = variant_image_width | times: calc_ratio
+                  endif
+                  assign variant_image_url = variant_image | image_url: width: variant_image_width
+                  assign color_value = 'url(' | append: variant_image_url | append: ') no-repeat center/cover'
+                endif
+              endif
+            endif
+          endfor
+        endif
+
+        assign has_color_swatch = false
+        if is_color_option and color_value != blank
+          assign has_color_swatch = true
+        endif
+      %}
+
+      {% comment %} Render fieldset for Variant picker Dropdown type, styled as the localization select {% endcomment %}
+      {%- capture dropdown_uid -%}{{ section_id }}-{{ block_obj.id }}-{{ option.position }}{%- endcapture -%}
+      <fieldset
+        class="product-form__controls product-form__controls--dropdown"
+        data-option-position="{{ option.position }}"
+      >
+        <legend class="visually-hidden">{{- option.name -}}</legend>
+
+        <div class="product-form__controls-header">
+          <div
+            id="DropdownLabel-{{ dropdown_uid }}"
+            class="product-form__controls-name subheading-font"
+          >
+            <span class="product-form__controls-name-text">{{- option.name -}}</span>
+          </div>
+
+          {%- if has_popup_option -%}
+            {% render 'product-block-popup', block_obj: block_obj %}
+            {% assign use_option_popup_on_page = true %}
+          {%- endif -%}
+        </div>
+
+        <div
+          data-id="OptionValues-{{ section_id }}-{{ name_option }}"
+          data-option-position="{{ option.position }}"
+        >
+          <variant-dropdown-select class="dropdown-select">
+            <button
+              id="DropdownCurrent-{{ dropdown_uid }}"
+              type="button"
+              class="dropdown-select__current localization-select__button{% if has_color_swatch %} dropdown-select__current--with-color{% endif %} focus-inset"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-controls="DropdownOptions-{{ dropdown_uid }}"
+              aria-labelledby="DropdownLabel-{{ dropdown_uid }} DropdownCurrent-{{ dropdown_uid }}"
+              {% if has_color_swatch %}
+                style="--swatch-color: {{ color_value }};"
+              {% endif %}
+            >
+              <span class="dropdown-select__current-value localization-select__button-inner body-base">
+                <span class="dropdown-select__current-text" data-dropdown-current-value>
+                  {{- option.selected_value -}}
+                </span>
+              </span>
+
+              {% render 'icon-chevron' %}
+            </button>
+
+            <div
+              id="DropdownOptions-{{ dropdown_uid }}"
+              class="dropdown-select__options localization-select__list has-vertical-scrollbar"
+              role="listbox"
+              aria-labelledby="DropdownLabel-{{ dropdown_uid }}"
+              tabindex="-1"
+              data-lenis-prevent
+            >
+              <ul class="dropdown-select__list list-unstyled">
+                {% render 'product-variant-options',
+                  product: product,
+                  option: option,
+                  section_obj: section_obj,
+                  block_obj: block_obj,
+                  has_color_swatch: has_color_swatch,
+                  prevent_variant_image: swatches_as_variant_image_already_shown
+                %}
+
+                {% liquid
+                  if color_option_match_with_color_trigger and swatches_as_variant_image_already_shown == false
+                    assign swatches_as_variant_image_already_shown = true
+                  endif
+                %}
+              </ul>
+            </div>
+
+            <input
+              id="HiddenInput-{{ section_id }}-{{ option.name | handle }}-{{ forloop.index0 }}"
+              type="hidden"
+              name="{{ option.name | escape }}"
+              value="{{ option.selected_value | escape }}"
+              {% if has_color_swatch %}
+                data-color-swatch="{{ color_value }}"
+              {% endif %}
+            >
+          </variant-dropdown-select>
+        </div>
+      </fieldset>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {% comment %}
+    Selected variant of product.
+    Changes dynamically when the option is changed using the VariantPicker class in global.js
+  {% endcomment %}
+  <script type="application/json" data-selected-variant>
+    {{ product.selected_or_first_available_variant | json }}
+  </script>
+</variant-picker>

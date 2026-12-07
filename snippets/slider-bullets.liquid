@@ -1,0 +1,30 @@
+{% doc %}
+  Pagination container for the shared section-card-slider (global.js styles it as a progress line).
+
+  @param {number} [slides_count] - Number of slides; with slides_per_row it hides the bar when every slide fits one view.
+  @param {number} [slides_per_row] - Slides per view on desktop.
+  @param {boolean} [wide] - The slider passes data-slides-wide (each count one breakpoint later).
+  @param {string} [modifier] - Extra classes.
+
+  @example
+  {% render 'slider-bullets', slides_count: section.blocks.size, slides_per_row: 2 %}
+{% enddoc %}
+
+{%- liquid
+  assign pagination_classes = 'slider-pagination no-js-hidden'
+  if modifier != blank
+    assign pagination_classes = pagination_classes | append: ' ' | append: modifier
+  endif
+-%}
+<div
+  class="{{ pagination_classes }}"
+  {% if slides_count != blank %}
+    data-slides-count="{{ slides_count }}"
+  {% endif %}
+  {% if slides_per_row != blank %}
+    data-slides-per-row="{{ slides_per_row }}"
+  {% endif %}
+  {% if wide %}
+    data-slides-wide="true"
+  {% endif %}
+></div>

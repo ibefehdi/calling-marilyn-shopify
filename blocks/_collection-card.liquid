@@ -1,189 +1,89 @@
-{% assign collection = closest.collection %}
+{%- doc -%}
+  Static block for collection cards. The card content is four static child
+  blocks: shaped image, title, description and button.
 
-{% capture card_image %}
+  A host whose static blocks the merchant cannot edit (predictive search) passes
+  the card look from its own settings; every override falls back to the block setting.
+
+  @param {number} [cards_per_row] - Number of cards per row (used to calc optimal image size)
+  @param {number} [card_index] - Number index for placeholder
+  @param {object} [color_scheme] - Overrides the Color scheme setting (a color_scheme setting value).
+  @param {boolean} [enable_shape] - Overrides Enable shape of the shaped image.
+  @param {string} [shape] - Overrides Shape of the shaped image.
+  @param {string} [image_ratio] - Overrides Image ratio of the shaped image.
+  @param {string} [image_fit] - Overrides Image fit of the shaped image.
+  @param {string} [heading_size] - Overrides Heading size of the title.
+  @param {string} [heading_tag] - Overrides Heading tag of the title.
+  @param {boolean} [compact] - Renders only the shaped image and the title. Default: false.
+
+  @example
+  {% content_for 'block', type: '_collection-card', id: 'collections-list-collection-card' %}
+{%- enddoc -%}
+
+{% liquid
+  # these variables pass from parent section:
+  assign collection_resource = closest.collection
+  assign card_index = card_index | default: 1
+  assign cards_per_row = cards_per_row | default: 3
+  assign card_color_scheme = color_scheme | default: block.settings.color_scheme
+  assign is_compact = compact | default: false, allow_false: true
+-%}
+
+{%- capture blocks_html -%}
   {% content_for 'block',
-    type: '_collection-card-image',
-    id: 'collection-card-image',
-    closest.collection: collection,
-    parent_block_id: block.id %}
-{% endcapture %}
+    type: '_collection-shaped-image',
+    id: 'collection-card-shaped-image',
+    cards_per_row: cards_per_row,
+    card_index: card_index,
+    uid: block.id,
+    enable_shape: enable_shape,
+    shape: shape,
+    image_ratio: image_ratio,
+    image_fit: image_fit
+  %}
+  {% content_for 'block',
+    type: '_collection-card-title',
+    id: 'collection-card-title',
+    heading_size: heading_size,
+    heading_tag: heading_tag
+  %}
+  {% content_for 'block', type: '_collection-card-description', id: 'collection-card-description', compact: is_compact %}
+  {% content_for 'block', type: '_collection-card-button', id: 'collection-card-button', compact: is_compact %}
+{%- endcapture -%}
 
-{% capture children %}
-  {% content_for 'blocks', closest.collection: collection %}
-{% endcapture %}
-
-{% render 'collection-card',
-  card_image: card_image,
-  children: children,
-  block: block,
-  collection: collection,
-  section: section
-%}
+{%- if collection_resource != blank -%}
+  {% render 'collection-card',
+    collection_resource: collection_resource,
+    settings: block.settings,
+    color_scheme: card_color_scheme,
+    blocks_html: blocks_html,
+    block_attributes: block.shopify_attributes
+  %}
+{%- else -%}
+  {% render 'collection-card-placeholder',
+    settings: block.settings,
+    color_scheme: card_color_scheme,
+    blocks_html: blocks_html,
+    block_attributes: block.shopify_attributes
+  %}
+{%- endif -%}
 
 {% schema %}
 {
-  "name": "t:names.collection_card",
-  "blocks": [
-    {
-      "type": "text"
-    },
-    {
-      "type": "spacer"
-    },
-    {
-      "type": "button"
-    },
-    {
-      "type": "group"
-    },
-    {
-      "type": "collection-title"
-    }
-  ],
+  "name": "t:blocks.collection_card.name",
   "tag": null,
   "settings": [
     {
-      "type": "paragraph",
-      "content": "t:content.resource_reference_collection_card"
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-5",
+      "label": "t:sections.all.color_scheme.label"
     },
     {
-      "type": "header",
-      "content": "t:content.text"
-    },
-    {
-      "type": "select",
-      "id": "placement",
-      "label": "t:settings.placement",
-      "options": [
-        {
-          "value": "on_image",
-          "label": "t:options.on_image"
-        },
-        {
-          "value": "below_image",
-          "label": "t:options.below_image"
-        }
-      ]
-    },
-    {
-      "type": "select",
-      "id": "horizontal_alignment",
-      "label": "t:settings.alignment",
-      "options": [
-        {
-          "value": "flex-start",
-          "label": "t:options.left"
-        },
-        {
-          "value": "center",
-          "label": "t:options.center"
-        },
-        {
-          "value": "flex-end",
-          "label": "t:options.right"
-        }
-      ],
-      "default": "flex-start"
-    },
-    {
-      "type": "select",
-      "id": "vertical_alignment",
-      "label": "t:settings.position",
-      "options": [
-        {
-          "value": "flex-start",
-          "label": "t:options.top"
-        },
-        {
-          "value": "center",
-          "label": "t:options.center"
-        },
-        {
-          "value": "flex-end",
-          "label": "t:options.bottom"
-        }
-      ],
+      "type": "text_alignment",
+      "id": "content_alignment",
       "default": "center",
-      "visible_if": "{{ block.settings.placement == \"on_image\" }}"
-    },
-    {
-      "type": "range",
-      "id": "collection_card_gap",
-      "label": "t:settings.vertical_gap",
-      "min": 0,
-      "max": 50,
-      "step": 1,
-      "unit": "px",
-      "default": 8
-    },
-    {
-      "type": "header",
-      "content": "t:content.appearance"
-    },
-    {
-      "type": "color",
-      "id": "background_color",
-      "label": "t:settings.background_color",
-      "placeholder": "t:settings.default"
-    },
-    {
-      "type": "header",
-      "content": "t:content.borders"
-    },
-    {
-      "type": "select",
-      "id": "border",
-      "label": "t:settings.style",
-      "options": [
-        {
-          "value": "none",
-          "label": "t:options.none"
-        },
-        {
-          "value": "solid",
-          "label": "t:options.solid"
-        }
-      ],
-      "default": "none"
-    },
-    {
-      "type": "range",
-      "id": "border_width",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "label": "t:settings.thickness",
-      "default": 1,
-      "visible_if": "{{ block.settings.border != 'none' }}"
-    },
-    {
-      "type": "range",
-      "id": "border_opacity",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "label": "t:settings.opacity",
-      "default": 100,
-      "visible_if": "{{ block.settings.border != 'none' }}"
-    },
-    {
-      "type": "color",
-      "id": "border_color",
-      "label": "t:settings.color",
-      "placeholder": "t:settings.default",
-      "visible_if": "{{ block.settings.border != 'none' }}"
-    },
-    {
-      "type": "range",
-      "id": "border_radius",
-      "label": "t:settings.border_radius",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "label": "t:sections.all.content_alignment.label"
     }
   ]
 }

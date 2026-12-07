@@ -1,34 +1,86 @@
-{%- doc -%}
-  Intended for use in a block similar to the button block.
+{% doc %}
+  Renders button.
 
-  @param {string} link - link to render
-  @param {object} [block] - The block
+  @param {string} [btn_label] - label to render, will override settings.link
+  @param {string} [btn_link] - link to render, will override settings.button_link
+  @param {string} [btn_style] - type to render, will override settings.button_style
+  @param {string} [class] - custom CSS class
+  @param {string} [type] - button type attribute, e.g. "submit", "button", etc.
+  @param {boolean} [show_icon] - whether to render the trailing arrow icon, defaults to true
+  @param {boolean} [has_button_loader] - whether to include the button loader element
+  @param {string} [btn_attributes] - additional button attributes
+  @param {string} [additional_layout] - additional HTML to render within the button, e.g. icons, etc.
+  @param {object} [layout] - The block or section object
 
   @example
-  {% render 'button', link: '/collections/all' %}
-{%- enddoc -%}
+  {% render 'button', btn_link: '/collections/all' %}
+{% enddoc %}
 
-{% assign block_settings = block.settings %}
-{% render 'button-custom-styles', block_settings: block_settings, block_id: block.id %}
+{% liquid
+  assign btn_label = btn_label | default: layout.settings.button_label
+  assign btn_link = btn_link | default: layout.settings.button_link
+  assign btn_style = btn_style | default: layout.settings.button_style | default: 'primary'
 
-<a
-  {% if link == blank %}
-    role="link"
-    aria-disabled="true"
-  {% else %}
-    href="{{ link }}"
-  {% endif %}
-  class="
-    size-style
-    {{ block_settings.style_class }}
-    {{ block_settings.style_class }}--{{ block.id }}
-  "
-  style="{% render 'size-style', settings: block_settings %}"
-  {%- if block_settings.open_in_new_tab -%}
-    target="_blank"
-    rel="noopener noreferrer"
-  {%- endif -%}
-  {{ block.shopify_attributes }}
->
-  {{ block_settings.label }}
-</a>
+  assign show_arrow = true
+  if show_icon == false or additional_layout != blank or btn_style == 'secondary'
+    assign show_arrow = false
+  endif
+%}
+
+{% if btn_label != blank %}
+  {% liquid
+    assign button_tag = 'a'
+    if btn_link == blank
+      assign button_tag = 'button'
+    endif
+    if type == '_'
+      assign button_tag = 'div'
+    endif
+  %}
+  <{{ button_tag | default: 'a' }}
+    {% if btn_link != blank %}
+      href="{{ btn_link }}"
+      aria-label="{{- btn_label | escape -}}"
+      {% if settings.links_blank and btn_link.type == 'external_link' %}
+        target="_blank"
+      {% endif %}
+    {% elsif type != blank and type != '_' %}
+      type="{{ type }}"
+      aria-label="{{- btn_label | escape -}}"
+    {% endif %}
+    class="button button--{{ btn_style }}{% if show_arrow %} button--with-icon{% endif %} focus-inset{% if class %} {{ class }}{% endif %}"
+    {% if btn_link == blank and type == blank %}
+      aria-disabled="true"
+    {% endif %}
+    {% if btn_attributes != blank %}
+      {{ btn_attributes }}
+    {% endif %}
+  >
+    {%- if has_button_loader -%}
+      <span class="button-loader hidden" aria-hidden="true">{% render 'icon-loading' %}</span>
+    {%- endif -%}
+
+    <span class="button__content">
+      <span class="button__label-wrapper">
+        <span class="button__label" data-label="{{- btn_label | escape -}}">
+          {{- btn_label | escape -}}
+        </span>
+      </span>
+
+      {%- if show_arrow -%}
+        <span class="button__icons" aria-hidden="true">
+          <span class="button__icon">{% render 'icon-arrow-slider' %}</span>
+          <span class="button__icon">{% render 'icon-arrow-slider' %}</span>
+        </span>
+      {%- endif -%}
+    </span>
+
+    {%- if additional_layout != blank -%}
+      {{ additional_layout }}
+    {%- endif -%}
+
+    {%- if btn_style == 'primary' or btn_style == 'secondary' -%}
+      <span class="animated-button-circle" aria-hidden="true"></span>
+    {%- endif -%}
+  </{{ button_tag | default: 'a' }}>
+{% endif %}

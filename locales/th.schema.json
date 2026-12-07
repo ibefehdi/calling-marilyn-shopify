@@ -1,1128 +1,4841 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
-  "names": {
-    "404": "404",
-    "colors": "จานสี",
-    "custom_section": "ส่วนที่กำหนดเอง",
-    "icon": "ไอคอน",
-    "logo_and_favicon": "โลโก้และ Favicon",
-    "product_buy_buttons": "ปุ่มซื้อ",
-    "product_description": "คำอธิบาย",
-    "product_price": "ราคา",
-    "product_variant_picker": "รายการตัวเลือกสินค้า",
-    "slideshow": "สไลด์โชว์",
-    "typography": "การพิมพ์",
-    "video": "วิดีโอ",
-    "product_recommendations": "สินค้าแนะนำ",
-    "product_media": "สื่อของสินค้า",
-    "featured_collection": "คอลเลกชันเด่น",
-    "add_to_cart": "เพิ่มลงในตะกร้าสินค้า",
-    "email_signup": "การลงทะเบียนอีเมล",
-    "submit_button": "ปุ่มส่ง",
-    "image": "รูปภาพ",
-    "product_cards": "การ์ดสินค้า",
-    "buttons": "ปุ่ม",
-    "popovers_and_modals": "ป๊อปโอเวอร์และโมดอล",
-    "pull_quote": "ข้อความดึงดูด",
-    "contact_form": "แบบฟอร์มสำหรับติดต่อ",
-    "featured_product": "ไฮไลท์สินค้า",
-    "icons_with_text": "ไอคอนพร้อมข้อความ",
-    "marquee": "ข้อความเลื่อน",
-    "accelerated_checkout": "การชำระเงินแบบเร่งด่วน",
-    "accordion": "รูปแบบพับเก็บได้",
-    "accordion_row": "แถวรูปแบบพับเก็บได้",
-    "animations": "ภาพเคลื่อนไหว",
-    "announcement": "ประกาศ",
-    "announcement_bar": "แถบประกาศ",
-    "badges": "เครื่องหมาย",
-    "button": "ปุ่ม",
-    "cart": "ตะกร้าสินค้า",
-    "cart_items": "รายการในตะกร้าสินค้า",
-    "cart_products": "สินค้าในตะกร้า",
-    "collection": "คอลเลกชัน",
-    "collection_card": "การ์ดคอลเลกชัน",
-    "collection_container": "คอลเลกชัน",
-    "collection_image": "รูปภาพคอลเลกชัน",
-    "collection_info": "ข้อมูลคอลเลกชัน",
-    "collection_list": "รายการคอลเลกชัน",
-    "collections_bento": "รายการคอลเลกชัน: Bento",
-    "collections_carousel": "รายการคอลเลกชัน: แครูเซล",
-    "collections_grid": "รายการคอลเลกชัน: กริด",
-    "content": "เนื้อหา",
-    "details": "รายละเอียด",
-    "divider": "ตัวแบ่ง",
-    "divider_section": "ตัวแบ่ง",
-    "faq_section": "คำถามที่พบบ่อย",
-    "filters": "การกรองและการเรียงลำดับ",
-    "follow_on_shop": "ติดตามบน Shop",
-    "footer": "ส่วนท้าย",
-    "group": "กลุ่ม",
-    "header": "ส่วนหัว",
-    "heading": "ส่วนหัวเรื่อง",
-    "hero": "ฮีโร่",
-    "icons": "ไอคอน",
-    "image_with_text": "รูปภาพพร้อมข้อความ",
-    "logo": "โลโก้",
-    "media": "สื่อ",
-    "menu": "เมนู",
-    "payment_icons": "ไอคอนการชำระเงิน",
-    "popup_link": "ลิงก์ป๊อปอัพ",
-    "predictive_search": "ป๊อปโอเวอร์การค้นหา",
-    "predictive_search_empty": "การค้นหาเชิงคาดการณ์ว่างเปล่า",
-    "price": "ราคา",
-    "product": "สินค้า",
-    "product_card": "การ์ดสินค้า",
-    "product_card_media": "สื่อ",
-    "product_card_rendering": "การแสดงผลการ์ดสินค้า",
-    "product_image": "รูปภาพสินค้า",
-    "product_information": "ข้อมูลสินค้า",
-    "product_review_stars": "ดาวรีวิว",
-    "quantity": "จำนวน",
-    "row": "แถว",
-    "search": "การค้นหา",
-    "section": "ส่วน",
-    "selected_variants": "ตัวเลือกสินค้าที่เลือก",
-    "slide": "สไลด์",
-    "social_media_links": "ลิงก์โซเชียลมีเดีย",
-    "summary": "ข้อมูลสรุป",
-    "swatches": "ภาพตัวอย่าง",
-    "text": "ข้อความ",
-    "title": "ชื่อเรื่อง",
-    "utilities": "ยูทิลิตี้",
-    "video_section": "วิดีโอ",
-    "products_carousel": "คอลเลกชันเด่น: แครูเซล",
-    "products_grid": "คอลเลกชันเด่น: กริด",
-    "spacer": "ตัวเว้นวรรค",
-    "jumbo_text": "ข้อความขนาดใหญ่พิเศษ",
-    "product_list": "คอลเลกชันเด่น",
-    "search_input": "ช่องค้นหา",
-    "search_results": "ผลการค้นหา",
-    "collection_title": "ชื่อคอลเลกชัน",
-    "view_all_button": "ดูทั้งหมด",
-    "page_layout": "หน้า",
-    "password": "รหัสผ่าน",
-    "product_title": "ชื่อสินค้า",
-    "custom_liquid": "Liquid ที่กำหนดเอง",
-    "blog_post": "บล็อกโพสต์",
-    "blog_posts": "บล็อกโพสต์",
-    "caption": "คำบรรยายภาพ",
-    "collection_card_image": "รูปภาพ",
-    "collection_links": "ลิงก์คอลเลกชัน",
-    "collection_links_spotlight": "ลิงก์คอลเลกชัน: Spotlight",
-    "collection_links_text": "ลิงก์คอลเลกชัน: ข้อความ",
-    "collections_editorial": "รายการคอลเลกชัน: บทบรรณาธิการ",
-    "copyright": "ลิขสิทธิ์",
-    "drawers": "ลิ้นชัก",
-    "editorial": "บทบรรณาธิการ",
-    "editorial_jumbo_text": "บทบรรณาธิการ: ข้อความขนาดใหญ่พิเศษ",
-    "hero_marquee": "ฮีโร่: ข้อความเลื่อน",
-    "input_fields": "ช่องกรอกข้อมูล",
-    "marquee_section": "ข้อความเลื่อน",
-    "media_with_text": "สื่อพร้อมข้อความ",
-    "page": "หน้า",
-    "page_content": "เนื้อหา",
-    "policy_list": "ลิงก์นโยบาย",
-    "prices": "ราคา",
-    "product_list_button": "ปุ่มดูทั้งหมด",
-    "products_editorial": "คอลเลกชันเด่น: บทบรรณาธิการ",
-    "product_inventory": "สินค้าคงคลัง",
-    "social_link": "ลิงก์โซเชียล",
-    "split_showcase": "การจัดแสดงแบบแบ่งส่วน",
-    "variant_pickers": "เครื่องมือเลือกตัวเลือกสินค้า",
-    "pills": "ป้าย",
-    "large_logo": "โลโก้ขนาดใหญ่",
-    "description": "คำอธิบาย",
-    "featured_image": "รูปภาพที่แสดง",
-    "rich_text_section": "Rich Text",
-    "product_custom_property": "คำแนะนำพิเศษ",
-    "multicolumn": "หลายคอลัมน์",
-    "hero_bottom_aligned": "ฮีโร่: จัดชิดด้านล่าง",
-    "blog_card": "การ์ดบล็อก",
-    "blog_posts_grid": "บล็อกโพสต์: กริด",
-    "blog_posts_carousel": "บล็อกโพสต์: แครูเซล",
-    "blog_posts_editorial": "บล็อกโพสต์: บทบรรณาธิการ",
-    "excerpt": "ข้อความที่ตัดตอนมา",
-    "footer_password": "ส่วนท้ายของหน้ารหัสผ่าน",
-    "policies_and_links": "นโยบายและลิงก์",
-    "card": "การ์ด",
-    "carousel": "แครูเซล",
-    "carousel_content": "เนื้อหาแครูเซล",
-    "quick_order_list": "รายการสั่งซื้อด่วน",
-    "column": "คอลัมน์",
-    "comparison_slider": "แถบเลื่อนเปรียบเทียบ",
-    "slideshow_full_frame": "สไลด์โชว์: เต็มเฟรม",
-    "slideshow_inset": "สไลด์โชว์: แบบฝัง",
-    "image_compare": "เปรียบเทียบรูปภาพ",
-    "subheading": "หัวเรื่องย่อย",
-    "featured_product_information": "สินค้าเด่น",
-    "product_hotspots": "ฮอตสปอตสินค้า",
-    "hotspot_product": "ฮอตสปอต",
-    "product_sku": "SKU",
-    "layered_slideshow": "สไลด์โชว์แบบซ้อน",
-    "cart_drawer": "ตะกร้าสินค้าแบบเลื่อนด้านข้าง",
-    "disclosures": "การเปิดเผยข้อมูล"
-  },
-  "settings": {
-    "alignment": "การจัดตำแหน่ง",
-    "autoplay": "เล่นอัตโนมัติ",
-    "background": "พื้นหลัง",
-    "border_radius": "รัศมีมุม",
-    "border_width": "ความหนาของเส้นขอบ",
-    "borders": "เส้นขอบ",
-    "bottom_padding": "การเว้นขอบด้านในส่วนล่าง",
-    "button": "ปุ่ม",
-    "color": "สี",
-    "colors": "สีต่างๆ",
-    "content_alignment": "การจัดตำแหน่งเนื้อหา",
-    "content_direction": "ทิศทางของเนื้อหา",
-    "content_position": "ตำแหน่งของเนื้อหา",
-    "cover_image_size": "ขนาดรูปภาพหน้าปก",
-    "cover_image": "รูปภาพหน้าปก",
-    "custom_minimum_height": "ความสูงขั้นต่ำที่กำหนดเอง",
-    "custom_width": "ความกว้างที่กำหนดเอง",
-    "enable_video_looping": "การเล่นวิดีโอวนซ้ำ",
-    "favicon": "Favicon",
-    "font_family": "ชุดแบบอักษร",
-    "gap": "ช่องว่าง",
-    "geometric_translate_y": "การแปลงตำแหน่งแกน Y เชิงเรขาคณิต",
-    "heading": "หัวเรื่อง",
-    "icon": "ไอคอน",
-    "image": "รูปภาพ",
-    "image_icon": "ไอคอนรูปภาพ",
-    "image_opacity": "ความทึบของรูปภาพ",
-    "image_position": "ตำแหน่งรูปภาพ",
-    "image_ratio": "อัตราส่วนรูปภาพ",
-    "label": "ป้ายกำกับ",
-    "line_height": "ความสูงของบรรทัด",
-    "link": "ลิงก์",
-    "layout_gap": "ช่องว่างของเลย์เอาต์",
-    "make_section_full_width": "ทำให้ส่วนเต็มความกว้าง",
-    "minimum_height": "ความสูงขั้นต่ำ",
-    "opacity": "ความทึบ",
-    "overlay_opacity": "ความทึบของการวางซ้อน",
-    "padding": "การเว้นขอบด้านใน",
-    "primary_color": "ลิงก์",
-    "product": "สินค้า",
-    "section_width": "ความกว้างของส่วน",
-    "size": "ขนาด",
-    "slide_spacing": "ช่องว่างระหว่างสไลด์",
-    "slide_width": "ความกว้างของสไลด์",
-    "slideshow_fullwidth": "สไลด์เต็มความกว้าง",
-    "style": "สไตล์",
-    "text": "ข้อความ",
-    "text_case": "รูปแบบตัวอักษร",
-    "top_padding": "การเว้นขอบด้านในส่วนบน",
-    "video": "วิดีโอ",
-    "video_alt_text": "ข้อความแสดงแทน",
-    "video_loop": "เล่นวิดีโอวนซ้ำ",
-    "video_position": "ตำแหน่งวิดีโอ",
-    "width": "ความกว้าง",
-    "z_index": "Z-index",
-    "limit_content_width": "จำกัดความกว้างของเนื้อหา",
-    "color_scheme": "ชุดสี",
-    "product_count": "จำนวนสินค้า",
-    "product_type": "ประเภทสินค้า",
-    "content_width": "ความกว้างของเนื้อหา",
-    "collection": "คอลเลกชัน",
-    "enable_sticky_content": "เนื้อหาแบบติดหนึบบนเดสก์ท็อป",
-    "error_color": "ข้อผิดพลาด",
-    "success_color": "สำเร็จ",
-    "primary_font": "แบบอักษรหลัก",
-    "secondary_font": "แบบอักษรรอง",
-    "tertiary_font": "แบบอักษรลำดับที่สาม",
-    "columns": "คอลัมน์",
-    "items_to_show": "รายการที่จะแสดง",
-    "layout": "เลย์เอาต์",
-    "layout_type": "ประเภท",
-    "show_grid_layout_selector": "แสดงตัวเลือกเลย์เอาต์แบบกริด",
-    "view_more_show": "แสดงปุ่มดูเพิ่มเติม",
-    "image_gap": "ช่องว่างระหว่างรูปภาพ",
-    "width_desktop": "ความกว้างบนเดสก์ท็อป",
-    "width_mobile": "ความกว้างบนมือถือ",
-    "border_style": "สไตล์เส้นขอบ",
-    "height": "ความสูง",
-    "thickness": "ความหนา",
-    "stroke": "ความหนาของเส้น",
-    "filter_style": "สไตล์ตัวกรอง",
-    "swatches": "ภาพตัวอย่าง",
-    "quick_add_colors": "สีของปุ่มเพิ่มด่วน",
-    "divider_color": "สีเส้นแบ่ง",
-    "border_opacity": "ความทึบของเส้นขอบ",
-    "hover_background": "พื้นหลังเมื่อวางเมาส์เหนือ",
-    "hover_borders": "เส้นขอบเมื่อวางเมาส์เหนือ",
-    "hover_text": "ข้อความเมื่อวางเมาส์เหนือ",
-    "primary_hover_color": "ลิงก์เมื่อวางเมาส์เหนือ",
-    "primary_button_text": "ข้อความปุ่มหลัก",
-    "primary_button_background": "พื้นหลังปุ่มหลัก",
-    "primary_button_border": "เส้นขอบปุ่มหลัก",
-    "secondary_button_text": "ข้อความปุ่มรอง",
-    "secondary_button_background": "พื้นหลังปุ่มรอง",
-    "secondary_button_border": "เส้นขอบปุ่มรอง",
-    "shadow_color": "เงา",
-    "video_autoplay": "เล่นอัตโนมัติ",
-    "video_cover_image": "รูปภาพหน้าปก",
-    "video_external_url": "URL",
-    "video_source": "แหล่งที่มา",
-    "accordion": "รูปแบบพับเก็บได้",
-    "aspect_ratio": "อัตราส่วนภาพ",
-    "auto_rotate_announcements": "หมุนประกาศอัตโนมัติ",
-    "auto_rotate_slides": "หมุนสไลด์อัตโนมัติ",
-    "badge_corner_radius": "รัศมีมุม",
-    "badge_position": "ตำแหน่งบนการ์ด",
-    "behavior": "ลักษณะการทำงาน",
-    "blur": "ความเบลอของเงา",
-    "border": "เส้นขอบ",
-    "bottom": "ด้านล่าง",
-    "carousel_on_mobile": "แครูเซลบนมือถือ",
-    "cart_count": "จำนวนสินค้าในตะกร้า",
-    "cart_items": "รายการในตะกร้าสินค้า",
-    "cart_related_products": "สินค้าที่เกี่ยวข้อง",
-    "cart_title": "ตะกร้าสินค้า",
-    "cart_total": "ยอดรวมในตะกร้าสินค้า",
-    "cart_type": "ประเภท",
-    "case": "รูปแบบตัวอักษร",
-    "checkout_buttons": "ปุ่มชำระเงินแบบเร่งด่วน",
-    "collection_list": "คอลเลคชัน",
-    "collection_templates": "เทมเพลตคอลเลกชัน",
-    "content": "เนื้อหา",
-    "corner_radius": "รัศมีมุม",
-    "country_region": "ประเทศ/ภูมิภาค",
-    "currency_code": "รหัสสกุลเงิน",
-    "custom_height": "ความสูงที่กำหนดเอง",
-    "desktop_height": "ความสูงบนเดสก์ท็อป",
-    "direction": "ทิศทาง",
-    "display": "การแสดงผล",
-    "divider": "เส้นแบ่ง",
-    "divider_thickness": "ความหนาของเส้นแบ่ง",
-    "dividers": "เส้นแบ่ง",
-    "drop_shadow": "เงาตกกระทบ",
-    "empty_state_collection": "คอลเลกชันในสถานะว่าง",
-    "empty_state_collection_info": "แสดงก่อนที่จะป้อนการค้นหา",
-    "enable_filtering": "ตัวกรอง",
-    "enable_grid_density": "ส่วนควบคุมเลย์เอาต์แบบกริด",
-    "enable_sorting": "การเรียงลำดับ",
-    "enable_zoom": "เปิดใช้การซูม",
-    "equal_columns": "คอลัมน์เท่ากัน",
-    "expand_first_group": "ขยายกลุ่มแรก",
-    "extend_media_to_screen_edge": "ขยายสื่อไปจนสุดขอบหน้าจอ",
-    "extend_summary": "ขยายไปจนสุดขอบหน้าจอ",
-    "extra_large": "ใหญ่พิเศษ",
-    "extra_small": "เล็กพิเศษ",
-    "flag": "ธง",
-    "font": "แบบอักษร",
-    "font_price": "แบบอักษรของราคา",
-    "font_weight": "น้ำหนักแบบอักษร",
-    "full_width_first_image": "รูปภาพแรกเต็มความกว้าง",
-    "full_width_on_mobile": "เต็มความกว้างบนมือถือ",
-    "heading_preset": "ค่าที่ตั้งไว้ล่วงหน้าสำหรับหัวเรื่อง",
-    "hide_unselected_variant_media": "ซ่อนสื่อของตัวเลือกสินค้าที่ไม่ได้เลือก",
-    "horizontal_gap": "ช่องว่างแนวนอน",
-    "horizontal_offset": "ระยะห่างแนวนอนของเงา",
-    "hover_behavior": "ลักษณะการทำงานเมื่อวางเมาส์เหนือ",
-    "icon_background": "พื้นหลังไอคอน",
-    "icons": "ไอคอน",
-    "image_border_radius": "รัศมีมุมของรูปภาพ",
-    "installments": "การผ่อนชำระ",
-    "integrated_button": "ปุ่มในตัว",
-    "language_selector": "ตัวเลือกภาษา",
-    "large": "ใหญ่",
-    "left": "ซ้าย",
-    "left_padding": "การเว้นขอบด้านในฝั่งซ้าย",
-    "letter_spacing": "ระยะห่างระหว่างตัวอักษร",
-    "limit_media_to_screen_height": "จำกัดความสูงตามหน้าจอ",
-    "limit_product_details_width": "จำกัดความกว้างของรายละเอียดสินค้า",
-    "link_preset": "ค่าที่ตั้งไว้ล่วงหน้าสำหรับลิงก์",
-    "link_text_color": "สีข้อความลิงก์",
-    "links": "ลิงก์",
-    "logo": "โลโก้",
-    "loop": "วนซ้ำ",
-    "make_details_sticky_desktop": "ติดหนึบบนเดสก์ท็อป",
-    "max_width": "ความกว้างสูงสุด",
-    "media_height": "ความสูงของสื่อ",
-    "media_overlay": "การวางซ้อนบนสื่อ",
-    "media_position": "ตำแหน่งสื่อ",
-    "media_type": "ประเภทสื่อ",
-    "media_width": "ความกว้างของสื่อ",
-    "menu": "เมนู",
-    "mobile_columns": "คอลัมน์บนมือถือ",
-    "mobile_height": "ความสูงบนมือถือ",
-    "mobile_logo_image": "โลโก้สำหรับมือถือ",
-    "mobile_quick_add": "การเพิ่มด่วนบนมือถือ",
-    "motion": "Motion",
-    "motion_direction": "ทิศทางการเคลื่อนไหว",
-    "movement_direction": "ทิศทางการเคลื่อนที่",
-    "navigation": "การนำทาง",
-    "navigation_bar": "แถบการนำทาง",
-    "open_new_tab": "เปิดลิงก์ในแท็บใหม่",
-    "overlay": "การวางซ้อน",
-    "overlay_color": "สีที่วางซ้อน",
-    "padding_bottom": "การเว้นขอบด้านในส่วนล่าง",
-    "padding_horizontal": "การเว้นขอบด้านในแนวนอน",
-    "padding_top": "การเว้นขอบด้านในส่วนบน",
-    "page_width": "ความกว้างของหน้า",
-    "pagination": "การแบ่งหน้า",
-    "placement": "ตำแหน่งการจัดวาง",
-    "position": "ตำแหน่ง",
-    "preset": "ค่าที่ตั้งไว้ล่วงหน้า",
-    "product_cards": "การ์ดสินค้า",
-    "product_pages": "หน้าสินค้า",
-    "product_templates": "เทมเพลตสินค้า",
-    "products": "สินค้า",
-    "quick_add": "เพิ่มด่วน",
-    "ratio": "อัตราส่วน",
-    "regular": "ปกติ",
-    "review_count": "จำนวนรีวิว",
-    "right": "ขวา",
-    "row": "แถว",
-    "row_height": "ความสูงของแถว",
-    "seller_note": "อนุญาตให้เพิ่มหมายเหตุถึงผู้ขาย",
-    "shape": "รูปทรง",
-    "show": "แสดง",
-    "show_as_accordion": "แสดงเป็นรูปแบบพับเก็บได้บนมือถือ",
-    "show_filter_label": "ป้ายกำกับข้อความสำหรับตัวกรองที่ใช้",
-    "show_sale_price_first": "แสดงราคาโปรโมชันก่อน",
-    "show_swatch_label": "ป้ายกำกับข้อความสำหรับภาพตัวอย่าง",
-    "show_tax_info": "ข้อมูลภาษี",
-    "small": "เล็ก",
-    "speed": "ความเร็ว",
-    "statement": "ใบแจ้งยอด",
-    "sticky_header": "ส่วนหัวแบบติดหนึบ",
-    "text_hierarchy": "ลำดับชั้นของข้อความ",
-    "text_presets": "ค่าที่ตั้งไว้ล่วงหน้าสำหรับข้อความ",
-    "title": "ชื่อเรื่อง",
-    "top": "ด้านบน",
-    "type": "ประเภท",
-    "type_preset": "ค่าที่ตั้งไว้ล่วงหน้าสำหรับข้อความ",
-    "underline_thickness": "ความหนาของเส้นใต้",
-    "variant_images": "รูปภาพตัวเลือกสินค้า",
-    "vendor": "ผู้ขาย",
-    "vertical_gap": "ช่องว่างแนวตั้ง",
-    "vertical_offset": "ระยะห่างแนวตั้งของเงา",
-    "vertical_on_mobile": "แนวตั้งบนมือถือ",
-    "view_all_as_last_card": "ให้ดูทั้งหมดเป็นการ์ดสุดท้าย",
-    "weight": "น้ำหนัก",
-    "wrap": "ตัดข้อความ",
-    "first_row_media_position": "ตำแหน่งสื่อในแถวแรก",
-    "card_image_height": "ความสูงของรูปภาพสินค้า",
-    "background_color": "สีพื้นหลัง",
-    "size_mobile": "ขนาดบนมือถือ",
-    "pixel_size_mobile": "ขนาด (พิกเซล)",
-    "percent_size_mobile": "ขนาด (เปอร์เซ็นต์)",
-    "unit": "หน่วย",
-    "custom_mobile_size": "ขนาดสำหรับมือถือที่กำหนดเอง",
-    "fixed_height": "ความสูง (พิกเซล)",
-    "fixed_width": "ความกว้าง (พิกเซล)",
-    "percent_height": "ความสูง (เปอร์เซ็นต์)",
-    "percent_width": "ความกว้าง (เปอร์เซ็นต์)",
-    "percent_size": "ขนาด (เปอร์เซ็นต์)",
-    "pixel_size": "ขนาด (พิกเซล)",
-    "always_stack_buttons": "ซ้อนปุ่มเสมอ",
-    "custom_mobile_width": "ความกว้างสำหรับมือถือที่กำหนดเอง",
-    "shadow_opacity": "ความทึบของเงา",
-    "hide_padding": "ซ่อนการเว้นขอบด้านใน",
-    "logo_font": "แบบอักษรของโลโก้",
-    "read_only": "อ่านอย่างเดียว",
-    "gradient_direction": "ทิศทางของสีที่ไล่ระดับ",
-    "headings": "หัวเรื่อง",
-    "overlay_style": "สไตล์การวางซ้อน",
-    "transparent_background": "พื้นหลังโปร่งใส",
-    "account": "บัญชี",
-    "alignment_mobile": "การจัดตำแหน่งสำหรับมือถือ",
-    "align_baseline": "จัดแนวเส้นฐานข้อความ",
-    "add_discount_code": "อนุญาตให้ใช้ส่วนลดในตะกร้าสินค้า",
-    "background_overlay": "การวางซ้อนบนพื้นหลัง",
-    "background_media": "สื่อพื้นหลัง",
-    "border_thickness": "ความหนาของเส้นขอบ",
-    "bottom_row": "แถวด้านล่าง",
-    "button_text_case": "รูปแบบตัวอักษร",
-    "card_size": "ขนาดการ์ด",
-    "auto_open_cart_drawer": "เปิดลิ้นชักอัตโนมัติเมื่อเพิ่มลงในตะกร้าสินค้า",
-    "collection_count": "จำนวนคอลเลกชัน",
-    "custom_liquid": "โค้ด Liquid",
-    "default": "ค่าเริ่มต้น",
-    "default_logo": "โลโก้เริ่มต้น",
-    "divider_width": "ความกว้างของเส้นแบ่ง",
-    "hide_logo_on_home_page": "ซ่อนโลโก้บนหน้าแรก",
-    "horizontal_padding": "การเว้นขอบด้านในแนวนอน",
-    "inventory_threshold": "เกณฑ์แจ้งเตือนสต็อกสินค้าเหลือน้อย",
-    "inverse": "ผกผัน",
-    "inverse_logo": "โลโก้แบบผกผัน",
-    "layout_style": "สไตล์",
-    "length": "ความยาว",
-    "mobile_card_size": "ขนาดการ์ดบนมือถือ",
-    "mobile_pagination": "การแบ่งหน้าบนมือถือ",
-    "open_row_by_default": "เปิดแถวเป็นค่าเริ่มต้น",
-    "page": "หน้า",
-    "page_transition_enabled": "การเปลี่ยนหน้า",
-    "right_padding": "การเว้นขอบด้านในฝั่งขวา",
-    "search": "ค้นหา",
-    "search_icon": "ไอคอนค้นหา",
-    "search_position": "ตำแหน่ง",
-    "search_row": "แถว",
-    "show_author": "ผู้เขียน",
-    "show_alignment": "แสดงการจัดตำแหน่ง",
-    "show_count": "แสดงจำนวน",
-    "show_date": "วันที่",
-    "show_inventory_quantity": "แสดงจำนวนสต็อกสินค้าที่เหลือน้อย",
-    "show_pickup_availability": "แสดงความพร้อมในการรับสินค้า",
-    "show_search": "แสดงการค้นหา",
-    "use_inverse_logo": "ใช้โลโก้แบบผกผัน",
-    "vertical_padding": "การเว้นขอบด้านในแนวตั้ง",
-    "visibility": "การมองเห็น",
-    "product_corner_radius": "รัศมีมุมของสินค้า",
-    "card_corner_radius": "รัศมีมุมของการ์ด",
-    "animation_repeat": "เล่นแอนิเมชันซ้ำ",
-    "blurred_reflection": "ภาพสะท้อนแบบเบลอ",
-    "card_hover_effect": "เอฟเฟกต์เมื่อวางเมาส์เหนือการ์ด",
-    "collection_title_case": "รูปแบบตัวอักษรของชื่อคอลเลกชัน",
-    "product_and_card_title_case": "รูปแบบตัวอักษรของชื่อสินค้าและการ์ด",
-    "product_title_case": "รูปแบบตัวอักษรของชื่อสินค้า",
-    "reflection_opacity": "ความทึบของภาพสะท้อน",
-    "text_label_case": "รูปแบบตัวอักษรของป้ายกำกับข้อความ",
-    "transition_to_main_product": "การเปลี่ยนจากการ์ดสินค้าไปยังหน้าสินค้า",
-    "show_second_image_on_hover": "แสดงรูปภาพที่สองเมื่อวางเมาส์เหนือ",
-    "media": "สื่อ",
-    "product_card_carousel": "แสดงแครูเซล",
-    "media_fit": "การปรับขนาดสื่อ",
-    "scroll_speed": "เวลาก่อนถึงประกาศถัดไป",
-    "show_powered_by_shopify": "แสดงขับเคลื่อนโดย Shopify",
-    "seller_note_open_by_default": "เปิดหมายเหตุถึงผู้ขายเป็นค่าเริ่มต้น",
-    "gift_card_form": "ฟอร์มบัตรของขวัญ",
-    "add_to_cart_animation": "เพิ่มลงในตะกร้าสินค้า",
-    "custom_link": "ลิงก์ที่กำหนดเอง",
-    "product_custom_property": {
-      "heading": "หัวเรื่อง",
-      "description": "คำอธิบาย",
-      "key": "ชื่อคุณสมบัติ",
-      "key_info": "ต้องไม่เว้นว่างและต้องไม่ซ้ำกันในแต่ละบล็อก จะแสดงในตะกร้าสินค้า การชำระเงิน และรายละเอียดคำสั่งซื้อ",
-      "placeholder_text": "ข้อความตัวยึดตำแหน่ง",
-      "default_heading": "ปรับแต่งสินค้าของคุณ",
-      "required": "ต้องป้อนข้อมูลเพื่อเพิ่มรายการลงในตะกร้าสินค้า",
-      "input_type": "ประเภทการป้อนข้อมูล",
-      "input_type_text": "ข้อความ",
-      "input_type_checkbox": "ช่องทำเครื่องหมาย",
-      "content_settings": "การตั้งค่าเนื้อหา",
-      "checkbox_label": "ป้ายกำกับช่องทำเครื่องหมาย",
-      "heading_preset": "หัวเรื่อง",
-      "description_preset": "คำอธิบาย",
-      "input_preset": "ข้อมูลที่ป้อน",
-      "checkbox_preset": "ป้ายกำกับช่องทำเครื่องหมาย",
-      "default_placeholder": "ป้อนคำแนะนำพิเศษของคุณ",
-      "default_property_key": "คำแนะนำพิเศษ",
-      "max_length": "จำนวนอักขระสูงสุด",
-      "buyers_input": "ข้อมูลที่ผู้ซื้อป้อน",
-      "default_checkbox_label": "รวมการห่อของขวัญ"
+  "settings_schema": {
+    "favicon": {
+      "name": "Favicon",
+      "settings": {
+        "favicon": {
+          "label": "Favicon image",
+          "info": "Displayed at 32 x 32px."
+        }
+      }
     },
-    "blog": "บล็อก",
-    "post_count": "จำนวนโพสต์",
-    "animation": "แอนิเมชัน",
-    "top_level_size": "ขนาดระดับบนสุด",
-    "empty_cart_button_link": "ลิงก์ปุ่มของตะกร้าสินค้าว่าง",
-    "auto_load_products": "โหลดสินค้าอัตโนมัติเมื่อเลื่อน",
-    "products_per_page": "สินค้าต่อหน้า",
-    "custom_mobile_media": "แสดงสื่อที่แตกต่างกันบนมือถือ",
-    "stack_media_on_mobile": "ซ้อนสื่อ",
-    "media_type_1": "ประเภทสื่อ",
-    "media_type_2": "ประเภทสื่อ 2",
-    "full_frame_on_mobile": "เต็มความกว้างบนมือถือ",
-    "skus": "SKU",
-    "variant_per_page": "จำนวนตัวเลือกสินค้าต่อหน้า",
-    "image_1": "รูปภาพที่ 1",
-    "image_2": "รูปภาพที่ 2",
-    "after_image": "รูปภาพ 'หลัง'",
-    "before_image": "รูปภาพ 'ก่อน'",
-    "cs_slider_style": "สไตล์แถบเลื่อน",
-    "cs_slider_color": "สีแถบเลื่อน",
-    "cs_slider_inner_color": "สีด้านในของแถบเลื่อน",
-    "text_on_images": "ข้อความบนรูปภาพ",
-    "card_height": "ความสูงของการ์ด",
-    "submenu_size": "ขนาดเมนูย่อย",
-    "desktop_position": "ตำแหน่งบนเดสก์ท็อป",
-    "desktop_pagination": "การแบ่งหน้าสำหรับเดสก์ท็อป",
-    "bullseye_color": "สีด้านใน",
-    "hotspot_color": "สีฮอตสปอต",
-    "product_price_typography": "รูปแบบตัวอักษรของราคาสินค้า",
-    "product_title_typography": "รูปแบบตัวอักษรของชื่อสินค้า",
-    "x_position": "ตำแหน่งแนวนอน",
-    "y_position": "ตำแหน่งแนวตั้ง",
-    "enable_sticky_add_to_cart": "แถบเพิ่มลงในตะกร้าสินค้าแบบตรึง",
-    "sticky_add_to_cart": "เพิ่มลงในตะกร้าสินค้าแบบตรึง",
-    "actions_display_style": "รูปแบบเมนู",
-    "badge_sale_background_color": "พื้นหลังป้ายลดราคา",
-    "badge_sale_text_color": "ข้อความป้ายลดราคา",
-    "badge_sold_out_background_color": "พื้นหลังป้ายสินค้าหมด",
-    "badge_sold_out_text_color": "ข้อความป้ายสินค้าหมด",
-    "border_color": "สีเส้นขอบ",
-    "bottom_border_color": "สีเส้นขอบด้านล่าง",
-    "drawer_borders": "เส้นขอบลิ้นชัก",
-    "navigation_bar_background_color": "สีพื้นหลังแถบการนำทาง",
-    "navigation_bar_text_color": "สีตัวอักษรแถบการนำทาง",
-    "page_background_color": "พื้นหลัง",
-    "page_text_color": "ข้อความ",
-    "variant_button_style": "รูปแบบตัวเลือกสินค้า",
-    "selected_variant_button_style": "รูปแบบตัวเลือกสินค้าที่เลือก",
-    "top_row": "แถวบน",
-    "text_color": "สีตัวอักษร",
-    "text_color_transparent": "ข้อความส่วนหัวแบบโปร่งใส",
-    "slider_color": "สีสไลเดอร์",
-    "slider_inner_color": "สีด้านในสไลเดอร์",
-    "bubble_style": "รูปแบบบับเบิล",
-    "top_row_background": "พื้นหลังแถวบน",
-    "top_row_text": "ข้อความแถวบน",
-    "bottom_row_background": "พื้นหลังแถวล่าง",
-    "bottom_row_text": "ข้อความแถวล่าง",
-    "button_style": "สไตล์ปุ่ม",
-    "input_style": "สไตล์อินพุต",
-    "selected_button_style": "สไตล์ของปุ่มที่เลือก",
-    "open_by_default": "เปิดตามค่าเริ่มต้น",
-    "title_preset": "พรีเซ็ตชื่อ"
+    "colors": {
+      "name": "Colors",
+      "settings": {
+        "header__foreground": {
+          "content": "Foreground"
+        },
+        "color_foreground": {
+          "label": "Primary"
+        },
+        "color_foreground_secondary": {
+          "label": "Secondary"
+        },
+        "header__background": {
+          "content": "Background"
+        },
+        "color_background": {
+          "label": "Primary"
+        },
+        "color_background_secondary": {
+          "label": "Secondary"
+        },
+        "gradient_background": {
+          "label": "Gradient background",
+          "info": "Gradient background replaces Primary background where possible."
+        },
+        "header__button_primary": {
+          "content": "Primary button"
+        },
+        "primary_button_color_label": {
+          "label": "Label"
+        },
+        "primary_button_color_background": {
+          "label": "Background"
+        },
+        "primary_button_color_label_hover": {
+          "label": "Label on hover"
+        },
+        "primary_button_color_background_hover": {
+          "label": "Background on hover"
+        },
+        "header__button_secondary": {
+          "content": "Secondary button"
+        },
+        "secondary_button_color_label": {
+          "label": "Label"
+        },
+        "secondary_button_color_background": {
+          "label": "Background"
+        },
+        "secondary_button_color_label_hover": {
+          "label": "Label on hover"
+        },
+        "secondary_button_color_background_hover": {
+          "label": "Background on hover"
+        },
+        "header__button_tertiary": {
+          "content": "Tertiary button"
+        },
+        "tertiary_button_color_label": {
+          "label": "Label"
+        },
+        "header__badges": {
+          "content": "Badges"
+        },
+        "sale_badge_color": {
+          "label": "Sale badge label"
+        },
+        "sale_badge_bg": {
+          "label": "Sale badge background"
+        },
+        "sold_out_badge_color": {
+          "label": "Sold out badge label"
+        },
+        "sold_out_badge_bg": {
+          "label": "Sold out badge background"
+        },
+        "custom_badge_color": {
+          "label": "Custom badge label"
+        },
+        "custom_badge_bg": {
+          "label": "Custom badge background"
+        },
+        "new_badge_color": {
+          "label": "New badge label"
+        },
+        "new_badge_bg": {
+          "label": "New badge background"
+        },
+        "header__input": {
+          "content": "Input"
+        },
+        "input_color_text": {
+          "label": "Text"
+        },
+        "input_color_background": {
+          "label": "Background"
+        },
+        "header__price": {
+          "content": "Price"
+        },
+        "regular_price_color": {
+          "label": "Regular price"
+        },
+        "old_price_color": {
+          "label": "Compare-at price"
+        },
+        "sale_price_color": {
+          "label": "Sale price"
+        },
+        "header__others": {
+          "content": "Others"
+        },
+        "color_border": {
+          "label": "Border"
+        },
+        "color_scrollbar": {
+          "label": "Scrollbar"
+        },
+        "color_overlay": {
+          "label": "Overlay",
+          "info": "Applied in sections with the overlay opacity setting."
+        },
+        "header__other": {
+          "content": "Other colors"
+        },
+        "color_modal_overlay": {
+          "label": "Modal overlay",
+          "info": "Transparency will be automatically applied."
+        },
+        "header__decor_badges": {
+          "content": "Decor badges"
+        },
+        "decor_badge_1_label": {
+          "label": "Decor badge 1 label"
+        },
+        "decor_badge_1_bg": {
+          "label": "Decor badge 1 background"
+        },
+        "decor_badge_2_label": {
+          "label": "Decor badge 2 label"
+        },
+        "decor_badge_2_bg": {
+          "label": "Decor badge 2 background"
+        },
+        "decor_badge_3_label": {
+          "label": "Decor badge 3 label"
+        },
+        "decor_badge_3_bg": {
+          "label": "Decor badge 3 background"
+        },
+        "header__status": {
+          "content": "Status colors"
+        },
+        "color_success": {
+          "label": "Success",
+          "info": "Stock and success messages"
+        },
+        "color_error": {
+          "label": "Error",
+          "info": "Errors, error borders, table cross"
+        },
+        "accent_text": {
+          "label": "Accent text"
+        },
+        "accent_bg": {
+          "label": "Accent background"
+        }
+      }
+    },
+    "typography": {
+      "name": "Typography",
+      "settings": {
+        "header__body": {
+          "content": "Body"
+        },
+        "header__heading": {
+          "content": "Heading"
+        },
+        "header__subheading": {
+          "content": "Subheading"
+        },
+        "header__button": {
+          "content": "Button"
+        },
+        "header__tag": {
+          "content": "Tag"
+        },
+        "header__menu": {
+          "content": "Menu"
+        },
+        "header__product_name": {
+          "content": "Product name",
+          "info": "Applies to product cards and cart items."
+        },
+        "header__product_price": {
+          "content": "Product price"
+        },
+        "font": {
+          "label": "Font",
+          "info": "Selecting a different font can affect the speed of your store. [Learn more about system fonts](https://help.shopify.com/en/manual/online-store/os/store-speed/improving-speed#fonts)"
+        },
+        "font_size_scale": {
+          "label": "Font size scale"
+        },
+        "line_height": {
+          "label": "Line height"
+        },
+        "letter_spacing": {
+          "label": "Letter spacing"
+        },
+        "heading_h0_scale": {
+          "label": "Largest font size scale"
+        },
+        "heading_h1_scale": {
+          "label": "Extra large font size scale"
+        },
+        "heading_h2_scale": {
+          "label": "Large font size scale"
+        },
+        "heading_h3_scale": {
+          "label": "Medium font size scale"
+        },
+        "heading_h4_scale": {
+          "label": "Small font size scale"
+        },
+        "heading_h5_scale": {
+          "label": "Extra small font size scale"
+        },
+        "heading_h6_scale": {
+          "label": "Smallest font size scale"
+        },
+        "heading_h0_line_height": {
+          "label": "Largest line height"
+        },
+        "heading_h1_line_height": {
+          "label": "Extra large line height"
+        },
+        "heading_h2_line_height": {
+          "label": "Large line height"
+        },
+        "heading_h3_line_height": {
+          "label": "Medium line height"
+        },
+        "heading_h4_line_height": {
+          "label": "Small line height"
+        },
+        "heading_h5_line_height": {
+          "label": "Extra small line height"
+        },
+        "heading_h6_line_height": {
+          "label": "Smallest line height"
+        },
+        "text_transform": {
+          "label": "Text transform",
+          "options_1": {
+            "label": "None"
+          },
+          "options_2": {
+            "label": "Uppercase"
+          },
+          "options_3": {
+            "label": "Lowercase"
+          },
+          "options_4": {
+            "label": "Capitalize"
+          }
+        },
+        "header__badge": {
+          "content": "Badge"
+        }
+      }
+    },
+    "color_swatches": {
+      "name": "Color swatches",
+      "settings": {
+        "enable_color_swatch": {
+          "label": "Enable color swatches",
+          "info": "The theme supports automatic values from [category metafields](https://help.shopify.com/en/manual/custom-data/metafields/category-metafields/using-category-metafields)."
+        },
+        "trigger_swatch": {
+          "label": "Swatch trigger",
+          "info": "Use this field for products without Category metafield colors and to show color swatches on product cards."
+        },
+        "custom_colors": {
+          "label": "Custom colors",
+          "info": "Each color must be in its own line, like \"Red: #ff0000\". You can also use CSS Gradient."
+        }
+      }
+    },
+    "prices": {
+      "name": "Prices",
+      "settings": {
+        "header__currency_code": {
+          "content": "Currency code"
+        },
+        "paragraph__currency_code": {
+          "content": "Show currency codes next to prices. Checkout prices always show currency codes. Example: $1.00 USD."
+        },
+        "currency_code_enabled_product_pages": {
+          "label": "Product pages"
+        },
+        "currency_code_enabled_product_cards": {
+          "label": "Product cards"
+        },
+        "currency_code_enabled_cart_items": {
+          "label": "Cart items"
+        },
+        "currency_code_enabled_cart_drawer_total": {
+          "label": "Cart drawer total"
+        },
+        "currency_code_enabled_cart_page_total": {
+          "label": "Cart page total"
+        }
+      }
+    },
+    "product_card": {
+      "name": "Product card",
+      "settings": {
+        "display_mode_variant_prices": {
+          "label": "Display mode for variant prices",
+          "options__1": {
+            "label": "Min price (From $X)"
+          },
+          "options__2": {
+            "label": "Range ($X - $Y)"
+          },
+          "options__3": {
+            "label": "Max price (Up to $Y)"
+          }
+        },
+        "card_color_swatches_mode": {
+          "label": "Color swatches",
+          "info": "Compact mode shows up to 3 colors.",
+          "options__1": {
+            "label": "None"
+          },
+          "options__2": {
+            "label": "Compact"
+          },
+          "options__3": {
+            "label": "Full"
+          }
+        },
+        "card_image_buttons_color_scheme": {
+          "label": "Image buttons color scheme",
+          "info": "Arrows and quick view icon shown on the image."
+        },
+        "header__badges": {
+          "content": "Badges"
+        },
+        "show_sale_badge": {
+          "label": "Show discount badge"
+        },
+        "sale_badge_type": {
+          "label": "Discount badge type",
+          "options__1": {
+            "label": "Only label"
+          },
+          "options__2": {
+            "label": "Label with percent"
+          }
+        },
+        "show_soldout_badge": {
+          "label": "Show sold out badge"
+        },
+        "show_custom_badges": {
+          "label": "Show custom badges",
+          "info": "Need to add a metafield \"custom.badges\" of type \"Single line text\" in Shopify admin. [About metafields](https://help.shopify.com/en/manual/custom-data/metafields)"
+        },
+        "show_new_badge": {
+          "label": "Show new badge"
+        },
+        "new_badge_days": {
+          "label": "Show period of new badge",
+          "unit": "days",
+          "info": "The number of days is counted from the product publish date."
+        },
+        "header__quickview": {
+          "content": "Quick view"
+        },
+        "quickview_paragraph_1": {
+          "content": "The contents of the quick view modal window will depend on the product page content of the product being viewed."
+        },
+        "quickview_show": {
+          "label": "Enable quick view button"
+        },
+        "quickview_show_on_mobile": {
+          "label": "Show quick view on mobile devices"
+        }
+      }
+    },
+    "recently_viewed": {
+      "name": "Recently viewed",
+      "settings": {
+        "product_record_lifetime": {
+          "label": "Recently viewed product lifetime",
+          "unit": "days"
+        },
+        "save_quick_view": {
+          "label": "Save recently viewed products after quick view"
+        }
+      }
+    },
+    "predictive_search": {
+      "name": "Predictive search",
+      "settings": {
+        "paragraph__1": {
+          "content": "Predictive search can be enabled in the Header section."
+        },
+        "results_limit": {
+          "label": "Results limit",
+          "info": "Maximum results per type."
+        },
+        "header__product": {
+          "content": "Product card"
+        },
+        "header__collection": {
+          "content": "Collection card"
+        },
+        "header__article": {
+          "content": "Article card"
+        }
+      }
+    },
+    "cart": {
+      "name": "Cart",
+      "settings": {
+        "paragraph__1": {
+          "content": "Cart notification and cart drawer not available on the cart page."
+        },
+        "header__notification": {
+          "content": "Cart notification"
+        },
+        "enable_cart_notification": {
+          "label": "Enable cart notification",
+          "info": "Shows information from the most recently added product."
+        },
+        "header__drawer": {
+          "content": "Cart drawer"
+        },
+        "enable_cart_drawer": {
+          "label": "Enable cart drawer"
+        },
+        "show_cart_note_drawer": {
+          "label": "Enable cart note"
+        },
+        "show_discount_code_field_drawer": {
+          "label": "Enable discount code field"
+        },
+        "show_tax_info_drawer": {
+          "label": "Show tax information"
+        },
+        "enable_auto_open_cart_drawer": {
+          "label": "\"Add to cart\" auto-opens drawer"
+        },
+        "header__empty": {
+          "content": "Empty cart settings"
+        },
+        "paragraph_empty": {
+          "content": "These settings apply to the cart drawer and the cart page."
+        },
+        "header__product": {
+          "content": "Product"
+        },
+        "header__shipping_goal": {
+          "content": "Free shipping goal",
+          "info": "It is recommended to [create a discount for free shipping](https://help.shopify.com/en/manual/discounts/discount-types/free-shipping) or [create a free shipping rate](https://help.shopify.com/en/manual/fulfillment/setup/shipping-rates/flat-shipping-rates#create-free-shipping-rates) in the store."
+        },
+        "show_shipping_goal": {
+          "label": "Enable free shipping goal",
+          "info": "Shows above the product list in a non-empty cart."
+        },
+        "message_shipping_goal": {
+          "label": "Message",
+          "default": "🛍️ You're [amount] away from free shipping.",
+          "info": "Use [amount] to display progress towards free shipping."
+        },
+        "min_spend_shipping_goal": {
+          "label": "Minimum spend for free shipping",
+          "info": "In store currency \"Store settings > Store details > Shop currency\". Currency conversion will be applied for the customer."
+        },
+        "success_message_shipping_goal": {
+          "label": "Success message",
+          "default": "🎁️ Congrats! You qualify for free shipping."
+        },
+        "cart_recommended_collections": {
+          "label": "Recommended collections",
+          "info": "Shown in an empty cart."
+        }
+      }
+    },
+    "pagination": {
+      "name": "Pagination",
+      "settings": {
+        "pagination_type": {
+          "label": "Pagination type",
+          "info": "Used on collection, blog and collection list pages. Search results always use Standard.",
+          "options__1": {
+            "label": "Standard"
+          },
+          "options__2": {
+            "label": "Load more"
+          },
+          "options__3": {
+            "label": "Infinite scroll"
+          }
+        }
+      }
+    },
+    "social_media": {
+      "name": "Social media",
+      "settings": {
+        "paragraph__1": {
+          "content": "Enter a valid link, wait for it to be detected, and confirm your entry."
+        },
+        "social_instagram_link": {
+          "label": "Instagram"
+        },
+        "social_facebook_link": {
+          "label": "Facebook"
+        },
+        "social_twitter_link": {
+          "label": "X (Twitter)"
+        },
+        "social_threads_link": {
+          "label": "Threads"
+        },
+        "social_youtube_link": {
+          "label": "YouTube"
+        },
+        "social_tiktok_link": {
+          "label": "TikTok"
+        },
+        "social_linkedin_link": {
+          "label": "LinkedIn"
+        },
+        "social_bluesky_link": {
+          "label": "Bluesky"
+        },
+        "social_snapchat_link": {
+          "label": "Snapchat"
+        },
+        "social_pinterest_link": {
+          "label": "Pinterest"
+        },
+        "social_tumblr_link": {
+          "label": "Tumblr"
+        },
+        "social_vimeo_link": {
+          "label": "Vimeo"
+        }
+      }
+    },
+    "border_radius": {
+      "name": "Border radius",
+      "settings": {
+        "blocks_border_radius": {
+          "label": "Block border radius"
+        },
+        "product_card_border_radius": {
+          "label": "Product card border radius"
+        },
+        "button_border_radius": {
+          "label": "Button border radius"
+        },
+        "inputs_border_radius": {
+          "label": "Input border radius"
+        },
+        "badge_border_radius": {
+          "label": "Badge border radius"
+        },
+        "small_blocks_border_radius": {
+          "label": "Small block border radius"
+        }
+      }
+    },
+    "advanced": {
+      "name": "Advanced",
+      "settings": {
+        "enable_vendor_link": {
+          "label": "Enable product vendor link"
+        },
+        "show_back_to_top": {
+          "label": "Enable back-to-top button"
+        },
+        "show_breadcrumbs": {
+          "label": "Enable breadcrumbs"
+        },
+        "enable_mobile_tap_highlight": {
+          "label": "Enable tap highlight on mobile"
+        },
+        "links_blank": {
+          "label": "Open external links in a new tab",
+          "info": "Applies where the \"Open this link in a new window\" setting is unavailable, e.g., for the Button link field, menu links, and social media links."
+        },
+        "phone_validation": {
+          "label": "Phone number validation",
+          "info": "Applies to all phone number fields in theme forms.",
+          "options__1": {
+            "label": "International"
+          },
+          "options__2": {
+            "label": "Digits and hyphens"
+          },
+          "options__3": {
+            "label": "Digits only"
+          },
+          "options__4": {
+            "label": "No validation"
+          }
+        },
+        "enable_smooth_scroll": {
+          "label": "Enable smooth scrolling",
+          "info": "Softens page scrolling. Automatically off for visitors who reduce motion."
+        }
+      }
+    },
+    "custom_code": {
+      "name": "Custom code",
+      "settings": {
+        "paragraph__1": {
+          "content": "Use these fields to add custom scripts (script tag) or styles (style tag)."
+        },
+        "before_closing_head": {
+          "label": "Before closing head tag"
+        },
+        "after_opening_body": {
+          "label": "After opening body tag"
+        },
+        "before_closing_body": {
+          "label": "Before closing body tag"
+        }
+      }
+    }
   },
-  "options": {
-    "apple": "Apple",
-    "arrow": "ลูกศร",
-    "auto": "อัตโนมัติ",
-    "banana": "กล้วย",
-    "bottle": "ขวด",
-    "box": "กล่อง",
-    "buttons": "ปุ่ม",
-    "carrot": "แคร์รอต",
-    "center": "ตรงกลาง",
-    "chat_bubble": "ฟองคำพูด",
-    "clipboard": "คลิปบอร์ด",
-    "contain": "พอดี",
-    "counter": "ตัวนับ",
-    "cover": "เต็มพื้นที่",
-    "custom": "กำหนดเอง",
-    "dairy_free": "ไม่มีส่วนผสมของนม",
-    "dairy": "ผลิตภัณฑ์นม",
-    "default": "ค่าเริ่มต้น",
-    "dropdowns": "ดรอปดาวน์",
-    "dots": "จุด",
-    "dryer": "เครื่องอบผ้า",
-    "end": "ท้าย",
-    "eye": "ตา",
-    "facebook": "Facebook",
-    "fill": "เติม",
-    "fire": "ไฟ",
-    "fit": "พอดี",
-    "full": "เต็ม",
-    "full_and_page": "พื้นหลังเต็มหน้า เนื้อหากว้างเท่าหน้ากระดาษ",
-    "gluten_free": "ไม่มีกลูเตน",
-    "heading": "ส่วนหัวเรื่อง",
-    "heart": "หัวใจ",
-    "horizontal": "แนวนอน",
-    "instagram": "Instagram",
-    "iron": "เตารีด",
-    "landscape": "แนวนอน",
-    "large": "ใหญ่",
-    "leaf": "ใบไม้",
-    "leather": "หนัง",
-    "lg": "LG",
-    "lightning_bolt": "สายฟ้า",
-    "link": "ลิงก์",
-    "lipstick": "ลิปสติก",
-    "lock": "ล็อก",
-    "lowercase": "ตัวพิมพ์เล็ก",
-    "m": "M",
-    "map_pin": "หมุดแผนที่",
-    "medium": "ปานกลาง",
-    "none": "ไม่มี",
-    "numbers": "ตัวเลข",
-    "nut_free": "ไม่มีส่วนผสมของถั่ว",
-    "outline": "เส้นขอบ",
-    "page": "หน้า",
-    "pants": "กางเกง",
-    "paw_print": "รอยเท้าสัตว์",
-    "pepper": "พริกไทย",
-    "perfume": "น้ำหอม",
-    "pinterest": "Pinterest",
-    "plane": "เครื่องบิน",
-    "plant": "ต้นไม้",
-    "portrait": "แนวตั้ง",
-    "price_tag": "ป้ายราคา",
-    "question_mark": "เครื่องหมายคำถาม",
-    "recycle": "รีไซเคิล",
-    "return": "การคืนสินค้า",
-    "ruler": "ไม้บรรทัด",
-    "s": "S",
-    "sentence": "ประโยค",
-    "serving_dish": "จานเสิร์ฟ",
-    "shirt": "เสื้อเชิ้ต",
-    "shoe": "รองเท้า",
-    "silhouette": "ภาพเงา",
-    "small": "เล็ก",
-    "snapchat": "Snapchat",
-    "snowflake": "เกล็ดหิมะ",
-    "solid": "ทึบ",
-    "space_between": "เว้นวรรคระหว่าง",
-    "square": "สี่เหลี่ยมจัตุรัส",
-    "star": "ดาว",
-    "start": "เริ่มต้น",
-    "stopwatch": "นาฬิกาจับเวลา",
-    "tiktok": "TikTok",
-    "truck": "รถบรรทุก",
-    "tumblr": "Tumblr",
-    "twitter": "X (Twitter)",
-    "uppercase": "ตัวพิมพ์ใหญ่",
-    "vertical": "แนวตั้ง",
-    "vimeo": "Vimeo",
-    "washing": "การซักผ้า",
-    "circle": "วงกลม",
-    "swatches": "ภาพตัวอย่าง",
-    "full_and_page_offset_left": "พื้นหลังเต็มหน้า เนื้อหากว้างเท่าหน้ากระดาษ เยื้องซ้าย",
-    "full_and_page_offset_right": "พื้นหลังเต็มหน้า เนื้อหากว้างเท่าหน้ากระดาษ เยื้องขวา",
-    "offset_left": "เยื้องซ้าย",
-    "offset_right": "เยื้องขวา",
-    "page_center_aligned": "หน้า จัดกึ่งกลาง",
-    "page_left_aligned": "หน้า จัดชิดซ้าย",
-    "page_right_aligned": "หน้า จัดชิดขวา",
-    "button": "ปุ่ม",
-    "caption": "คำบรรยายภาพ",
-    "h1": "ส่วนหัวเรื่อง 1",
-    "h2": "ส่วนหัวเรื่อง 2",
-    "h3": "ส่วนหัวเรื่อง 3",
-    "h4": "ส่วนหัวเรื่อง 4",
-    "h5": "ส่วนหัวเรื่อง 5",
-    "h6": "ส่วนหัวเรื่อง 6",
-    "paragraph": "ย่อหน้า",
-    "primary": "หลัก",
-    "secondary": "รอง",
-    "tertiary": "ระดับที่สาม",
-    "chevron_left": "เชฟรอนซ้าย",
-    "chevron_right": "เชฟรอนขวา",
-    "diamond": "เพชร",
-    "grid": "กริด",
-    "parallelogram": "สี่เหลี่ยมด้านขนาน",
-    "rounded": "โค้งมน",
-    "fit_content": "พอดี",
-    "pills": "ป้าย",
-    "heavy": "หนา",
-    "thin": "บาง",
-    "drawer": "ลิ้นชัก",
-    "preview": "แสดงตัวอย่าง",
-    "text": "ข้อความ",
-    "video_uploaded": "อัปโหลดแล้ว",
-    "video_external_url": "URL ภายนอก",
-    "above_carousel": "เหนือแครูเซล",
-    "all": "ทั้งหมด",
-    "always": "เสมอ",
-    "arrows": "ลูกศร",
-    "arrows_large": "ลูกศรขนาดใหญ่",
-    "balance": "สมดุล",
-    "bento": "Bento",
-    "black": "สีดำ",
-    "bluesky": "Bluesky",
-    "body_large": "เนื้อหา (ใหญ่)",
-    "body_regular": "เนื้อหา (ปกติ)",
-    "body_small": "เนื้อหา (เล็ก)",
-    "bold": "ตัวหนา",
-    "bottom": "ด้านล่าง",
-    "bottom_left": "ล่างซ้าย",
-    "bottom_right": "ล่างขวา",
-    "capitalize": "ตัวพิมพ์ใหญ่ขึ้นต้น",
-    "caret": "แคเร็ต",
-    "carousel": "แครูเซล",
-    "check_box": "ช่องทำเครื่องหมาย",
-    "chevron": "เชฟรอน",
-    "chevron_large": "เชฟรอนขนาดใหญ่",
-    "chevrons": "เชฟรอน",
-    "classic": "คลาสสิก",
-    "collection_images": "รูปภาพคอลเลกชัน",
-    "color": "สี",
-    "complementary": "ที่เสริมกัน",
-    "dissolve": "เลือนหาย",
-    "dotted": "แบบจุด",
-    "editorial": "บทบรรณาธิการ",
-    "extra_large": "ใหญ่พิเศษ",
-    "extra_small": "เล็กพิเศษ",
-    "featured_collections": "คอลเลกชันเด่น",
-    "featured_products": "สินค้าเด่น",
-    "font_primary": "หลัก",
-    "font_secondary": "รอง",
-    "font_tertiary": "ระดับที่สาม",
-    "forward": "ไปข้างหน้า",
-    "full_screen": "เต็มหน้าจอ",
-    "heading_extra_large": "ส่วนหัวเรื่อง (ใหญ่พิเศษ)",
-    "heading_extra_small": "ส่วนหัวเรื่อง (เล็กพิเศษ)",
-    "heading_large": "ส่วนหัวเรื่อง (ใหญ่)",
-    "heading_regular": "ส่วนหัวเรื่อง (ปกติ)",
-    "heading_small": "ส่วนหัวเรื่อง (เล็ก)",
-    "icon": "ไอคอน",
-    "image": "รูปภาพ",
-    "input": "ช่องข้อมูล",
-    "inside_carousel": "ภายในแครูเซล",
-    "inverse": "สีตรงข้าม",
-    "inverse_large": "สีตรงข้ามขนาดใหญ่",
-    "large_arrows": "ลูกศรขนาดใหญ่",
-    "large_chevrons": "เชฟรอนขนาดใหญ่",
-    "left": "ซ้าย",
-    "light": "บาง",
-    "linkedin": "LinkedIn",
-    "loose": "หลวม",
-    "media_first": "สื่อก่อน",
-    "media_second": "สื่อทีหลัง",
-    "modal": "โมดอล",
-    "narrow": "แคบ",
-    "never": "ไม่เลย",
-    "next_to_carousel": "ถัดจากแครูเซล",
-    "normal": "ปกติ",
-    "nowrap": "ไม่ตัดคำ",
-    "off_media": "นอกสื่อ",
-    "on_media": "บนสื่อ",
-    "on_scroll_up": "เมื่อเลื่อนขึ้น",
-    "one_half": "1/2",
-    "one_number": "1",
-    "one_third": "1/3",
-    "pill": "ป้าย",
-    "plus": "บวก",
-    "pretty": "สวยงาม",
-    "price": "ราคา",
-    "primary_style": "สไตล์หลัก",
-    "rectangle": "สี่เหลี่ยมผืนผ้า",
-    "regular": "ปกติ",
-    "related": "ที่เกี่ยวข้อง",
-    "reverse": "ย้อนกลับ",
-    "rich_text": "Rich Text",
-    "right": "ขวา",
-    "secondary_style": "สไตล์รอง",
-    "semibold": "กึ่งตัวหนา",
-    "shaded": "แรเงา",
-    "show_second_image": "แสดงรูปภาพที่สอง",
-    "single": "เดี่ยว",
-    "slide_left": "เลื่อนไปทางซ้าย",
-    "slide_up": "เลื่อนขึ้น",
-    "spotify": "Spotify",
-    "stack": "ซ้อนกัน",
-    "text_only": "ข้อความเท่านั้น",
-    "threads": "Threads",
-    "thumbnails": "ภาพขนาดย่อ",
-    "tight": "ชิด",
-    "top": "ด้านบน",
-    "top_left": "บนซ้าย",
-    "top_right": "มุมขวาบน",
-    "two_number": "2",
-    "two_thirds": "2/3",
-    "underline": "ขีดเส้นใต้",
-    "video": "วิดีโอ",
-    "wide": "กว้าง",
-    "youtube": "YouTube",
-    "aspect_ratio": "อัตราส่วนภาพ",
-    "up": "ขึ้นด้านบน",
-    "down": "ลง",
-    "gradient": "ไล่ระดับสี",
-    "fixed": "คงที่",
-    "pixel": "พิกเซล",
-    "percent": "เปอร์เซ็นต์",
-    "below_image": "ใต้รูปภาพ",
-    "on_image": "บนรูปภาพ",
-    "accent": "สีที่เน้น",
-    "body": "เนื้อหา",
-    "button_primary": "ปุ่มหลัก",
-    "button_secondary": "ปุ่มรอง",
-    "compact": "กะทัดรัด",
-    "crop_to_fit": "ครอบตัดให้พอดี",
-    "hidden": "ซ่อน",
-    "hint": "คำใบ้",
-    "maintain_aspect_ratio": "คงอัตราส่วนภาพ",
-    "off": "ปิด",
-    "social_bluesky": "โซเชียล: Bluesky",
-    "social_facebook": "โซเชียล: Facebook",
-    "social_instagram": "โซเชียล: Instagram",
-    "social_linkedin": "โซเชียล: LinkedIn",
-    "social_pinterest": "โซเชียล: Pinterest",
-    "social_snapchat": "โซเชียล: Snapchat",
-    "social_spotify": "โซเชียล: Spotify",
-    "social_threads": "โซเชียล: Threads",
-    "social_tiktok": "โซเชียล: TikTok",
-    "social_tumblr": "โซเชียล: Tumblr",
-    "social_twitter": "โซเชียล: X (Twitter)",
-    "social_whatsapp": "โซเชียล: WhatsApp",
-    "social_vimeo": "โซเชียล: Vimeo",
-    "social_youtube": "โซเชียล: YouTube",
-    "spotlight": "Spotlight",
-    "standard": "มาตรฐาน",
-    "subheading": "หัวเรื่องย่อย",
-    "blur": "เบลอ",
-    "lift": "ยกขึ้น",
-    "reveal": "เปิดเผย",
-    "scale": "ขยายสเกล",
-    "subtle_zoom": "ซูม",
-    "with_hints": "พร้อมคำใบ้",
-    "below_media": "ใต้สื่อ",
-    "full_frame": "เต็มเฟรม",
-    "icons": "ไอคอน",
-    "input_field": "ช่องกรอกข้อมูล"
+  "blocks": {
+    "categories": {
+      "collection": "Collection",
+      "product": "Product",
+      "article": "Blog post",
+      "basic": "Basic",
+      "badges": "Badges"
+    },
+    "heading_group": {
+      "name": "Heading group"
+    },
+    "subheading": {
+      "name": "Subheading"
+    },
+    "heading": {
+      "name": "Heading",
+      "settings": {
+        "enable_accent_highlight": {
+          "label": "Enable accent highlight"
+        },
+        "animate_accent_highlight": {
+          "label": "Enable accent highlight animation"
+        },
+        "enable_creative_appearance": {
+          "label": "Enable creative appearance"
+        }
+      }
+    },
+    "description": {
+      "name": "Description"
+    },
+    "inline_text": {
+      "name": "Inline text"
+    },
+    "button": {
+      "name": "Button"
+    },
+    "button_group": {
+      "name": "Button group"
+    },
+    "image": {
+      "name": "Image"
+    },
+    "icon": {
+      "name": "Icon",
+      "settings": {
+        "show_metafield_icon": {
+          "label": "Show custom icon from metafield",
+          "info": "Uses the icon from the source below when it is filled, otherwise the icon above."
+        },
+        "metafield_icon": {
+          "label": "Icon name",
+          "info": "Connect a metafield that holds an icon name, like check or organic."
+        },
+        "icon_size": {
+          "label": "Size"
+        },
+        "custom_icon_shape": {
+          "label": "Custom icon shape",
+          "options__1": {
+            "label": "Default"
+          },
+          "options__2": {
+            "label": "Circle"
+          }
+        },
+        "custom_icon_fit": {
+          "label": "Custom icon fit"
+        },
+        "enable_icon_custom_color": {
+          "label": "Enable custom color",
+          "info": "By default, the body text color is applied."
+        },
+        "icon_custom_color": {
+          "label": "Custom color",
+          "info": "Does not apply to custom icons and colored icons."
+        }
+      }
+    },
+    "text_with_icon": {
+      "name": "Icon with text",
+      "settings": {
+        "text": {
+          "default": "Feature Text Here"
+        }
+      }
+    },
+    "overlay_link": {
+      "name": "Overlay link"
+    },
+    "countdown_timer": {
+      "name": "Countdown timer",
+      "settings": {
+        "enable_mock_timer": {
+          "label": "Enable mock timer",
+          "info": "Simulates a countdown."
+        },
+        "mock_end_day": {
+          "label": "Mock day"
+        },
+        "mock_end_hour": {
+          "label": "Mock hour"
+        },
+        "end_year": {
+          "label": "Year"
+        },
+        "end_month": {
+          "label": "Month",
+          "options__1": {
+            "label": "January"
+          },
+          "options__2": {
+            "label": "February"
+          },
+          "options__3": {
+            "label": "March"
+          },
+          "options__4": {
+            "label": "April"
+          },
+          "options__5": {
+            "label": "May"
+          },
+          "options__6": {
+            "label": "June"
+          },
+          "options__7": {
+            "label": "July"
+          },
+          "options__8": {
+            "label": "August"
+          },
+          "options__9": {
+            "label": "September"
+          },
+          "options__10": {
+            "label": "October"
+          },
+          "options__11": {
+            "label": "November"
+          },
+          "options__12": {
+            "label": "December"
+          }
+        },
+        "end_day": {
+          "label": "Day"
+        },
+        "end_hour": {
+          "label": "Hour"
+        },
+        "end_minute": {
+          "label": "Minute"
+        },
+        "timer_font_size": {
+          "label": "Timer font size"
+        },
+        "show_timer_units": {
+          "label": "Show timer units"
+        },
+        "timer_complete_behavior": {
+          "label": "Timer complete behavior",
+          "options_1": {
+            "label": "Hide block"
+          },
+          "options_2": {
+            "label": "Show text"
+          }
+        },
+        "timer_complete_message": {
+          "label": "Timer complete message",
+          "default": "The offer has ended."
+        }
+      }
+    },
+    "divider": {
+      "name": "Divider"
+    },
+    "product_card": {
+      "name": "Product card",
+      "settings": {
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Standard"
+          },
+          "options__2": {
+            "label": "Overlay"
+          }
+        },
+        "header__swatches": {
+          "content": "Color swatches"
+        },
+        "show_color_swatches": {
+          "label": "Show color swatches",
+          "info": "Mode is set in Theme settings > Product card."
+        },
+        "quick_view_position": {
+          "label": "Quick view position",
+          "options__1": {
+            "label": "Inside info"
+          },
+          "options__2": {
+            "label": "Over the image"
+          }
+        },
+        "quick_view_on_hover": {
+          "label": "Show quick view on hover",
+          "info": "Touch devices always show the button."
+        },
+        "color_swatches_on_hover": {
+          "label": "Show color swatches on hover",
+          "info": "Touch devices always show them."
+        }
+      }
+    },
+    "collection_card": {
+      "name": "Collection card",
+      "settings": {
+        "image_info": {
+          "content": "For alternative image, you can use the \"custom.collection_card_alternative_image\" metafield of type \"File\" in Shopify admin. [About metafields](https://help.shopify.com/en/manual/custom-data/metafields)"
+        },
+        "button_label": {
+          "default": "View Collection"
+        },
+        "description": {
+          "info": "120 characters max."
+        }
+      }
+    },
+    "article_card": {
+      "name": "Article card",
+      "settings": {
+        "image_info": {
+          "content": "For alternative image, you can use the \"custom.article_card_alternative_image\" metafield of type \"File\" in Shopify admin. [About metafields](https://help.shopify.com/en/manual/custom-data/metafields)"
+        },
+        "show_excerpt": {
+          "label": "Show excerpt",
+          "info": "120 characters max."
+        },
+        "show_date": {
+          "label": "Show date"
+        },
+        "show_comment_count": {
+          "label": "Show comment count"
+        },
+        "show_tags": {
+          "label": "Show tags"
+        },
+        "show_author": {
+          "label": "Show author"
+        },
+        "show_first_tag_only": {
+          "label": "Show only the first tag"
+        }
+      }
+    },
+    "page_card": {
+      "name": "Page card"
+    },
+    "social_links": {
+      "name": "Social media links",
+      "settings": {
+        "info_text": {
+          "content": "To display the icons, you need to fill in the links in \"Theme settings > Social media\"."
+        },
+        "show_socials": {
+          "label": "Show social media icons"
+        }
+      }
+    },
+    "newsletter_form": {
+      "name": "Newsletter form",
+      "settings": {
+        "paragraph": {
+          "content": "When customers subscribe to emails, customer accounts are created. [Learn more](https://help.shopify.com/en/manual/customers)"
+        },
+        "additional_text": {
+          "label": "Additional text"
+        },
+        "privacy_policy_consent": {
+          "label": "Show privacy policy consent",
+          "info": "The document \"Store settings > Policies > Privacy policy\" must be filled out."
+        }
+      }
+    },
+    "rating": {
+      "name": "Rating",
+      "settings": {
+        "paragraph": {
+          "content": "In a product card or on a product page, the block shows the product rating and rating count saved by a product reviews app. A product without them uses the rating and text below."
+        },
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Full"
+          },
+          "options__2": {
+            "label": "Compact"
+          }
+        },
+        "rating": {
+          "label": "Rating"
+        },
+        "rating_color": {
+          "label": "Rating color"
+        },
+        "text": {
+          "default": "Verified Reviews"
+        }
+      }
+    },
+    "trustpilot": {
+      "name": "Trustpilot",
+      "settings": {
+        "type": {
+          "label": "Type",
+          "options__1": {
+            "label": "Simple"
+          },
+          "options__2": {
+            "label": "Full row"
+          },
+          "options__3": {
+            "label": "Full column"
+          }
+        },
+        "rating": {
+          "label": "Rating"
+        },
+        "reviews_count": {
+          "label": "Number of reviews"
+        }
+      }
+    },
+    "flag_with_text": {
+      "name": "Flag with text",
+      "settings": {
+        "text": {
+          "default": "Made in USA"
+        },
+        "country": {
+          "label": "Country",
+          "options__au": {
+            "label": "Australia"
+          },
+          "options__ca": {
+            "label": "Canada"
+          },
+          "options__cn": {
+            "label": "China"
+          },
+          "options__fr": {
+            "label": "France"
+          },
+          "options__de": {
+            "label": "Germany"
+          },
+          "options__in": {
+            "label": "India"
+          },
+          "options__it": {
+            "label": "Italy"
+          },
+          "options__jp": {
+            "label": "Japan"
+          },
+          "options__mx": {
+            "label": "Mexico"
+          },
+          "options__nl": {
+            "label": "Netherlands"
+          },
+          "options__pl": {
+            "label": "Poland"
+          },
+          "options__pt": {
+            "label": "Portugal"
+          },
+          "options__kr": {
+            "label": "South Korea"
+          },
+          "options__es": {
+            "label": "Spain"
+          },
+          "options__se": {
+            "label": "Sweden"
+          },
+          "options__ch": {
+            "label": "Switzerland"
+          },
+          "options__tr": {
+            "label": "Turkey"
+          },
+          "options__gb": {
+            "label": "United Kingdom"
+          },
+          "options__us": {
+            "label": "United States"
+          },
+          "options__vn": {
+            "label": "Vietnam"
+          }
+        },
+        "flag_width": {
+          "label": "Flag size"
+        }
+      }
+    },
+    "images_with_text": {
+      "name": "Images with text",
+      "settings": {
+        "text": {
+          "default": "Loved by Customers"
+        },
+        "image_1": {
+          "label": "Image 1"
+        },
+        "image_2": {
+          "label": "Image 2"
+        },
+        "image_3": {
+          "label": "Image 3"
+        },
+        "image_4": {
+          "label": "Image 4"
+        },
+        "show_image_1": {
+          "label": "Show image 1"
+        },
+        "show_image_2": {
+          "label": "Show image 2"
+        },
+        "show_image_3": {
+          "label": "Show image 3"
+        },
+        "show_image_4": {
+          "label": "Show image 4"
+        },
+        "image_size": {
+          "label": "Image size"
+        }
+      }
+    },
+    "badges_group": {
+      "name": "Badges group"
+    },
+    "laurel": {
+      "name": "Laurel",
+      "settings": {
+        "enable_icon_custom_color": {
+          "label": "Enable custom icon color",
+          "info": "By default, the text color is applied."
+        },
+        "icon_custom_color": {
+          "label": "Custom icon color"
+        },
+        "text": {
+          "default": "Award Winning"
+        }
+      }
+    },
+    "verified": {
+      "name": "Verified",
+      "settings": {
+        "text": {
+          "default": "Verified Seller"
+        }
+      }
+    },
+    "collection_shaped_image": {
+      "name": "Shaped image"
+    },
+    "shaped_image": {
+      "name": "Shaped image",
+      "settings": {
+        "enable_shape": {
+          "label": "Enable shape"
+        },
+        "shape": {
+          "label": "Shape",
+          "options__1": {
+            "label": "Stacked ovals"
+          },
+          "options__2": {
+            "label": "Tilted ovals"
+          },
+          "options__3": {
+            "label": "Pebble"
+          },
+          "options__4": {
+            "label": "Cloud"
+          },
+          "options__5": {
+            "label": "Flower"
+          },
+          "options__6": {
+            "label": "Scallop"
+          },
+          "options__7": {
+            "label": "Butterfly"
+          },
+          "options__8": {
+            "label": "Wavy square"
+          },
+          "options__9": {
+            "label": "Cushion"
+          },
+          "options__10": {
+            "label": "Clover"
+          }
+        }
+      }
+    },
+    "collection_card_title": {
+      "name": "Title"
+    },
+    "product_card_badge": {
+      "name": "Badge",
+      "settings": {
+        "paragraph": {
+          "content": "To customize badges, go to Theme settings > Product card > Badges."
+        }
+      }
+    },
+    "product_card_media": {
+      "name": "Media",
+      "settings": {
+        "media_type": {
+          "label": "Type",
+          "options__1": {
+            "label": "Standard"
+          },
+          "options__2": {
+            "label": "Slider"
+          }
+        }
+      }
+    },
+    "product_card_vendor": {
+      "name": "Vendor"
+    },
+    "product_card_title": {
+      "name": "Title"
+    },
+    "product_card_price": {
+      "name": "Price"
+    },
+    "product_card_feature": {
+      "name": "Feature"
+    },
+    "product_card_feature_group": {
+      "name": "Feature group"
+    },
+    "collection_card_description": {
+      "name": "Description"
+    },
+    "collection_card_button": {
+      "name": "Button"
+    },
+    "product_card_description": {
+      "name": "Description",
+      "settings": {
+        "text": {
+          "info": "Text over 120 characters is cut and shown without formatting."
+        }
+      }
+    },
+    "featured_heading": {
+      "name": "Featured heading"
+    },
+    "decor_sticker": {
+      "name": "Decor sticker",
+      "settings": {
+        "text": {
+          "default": "Top"
+        },
+        "color_type": {
+          "label": "Color type",
+          "options__1": {
+            "label": "Type 1"
+          },
+          "options__2": {
+            "label": "Type 2"
+          },
+          "options__3": {
+            "label": "Type 3"
+          }
+        },
+        "form_type": {
+          "label": "Form type",
+          "options__1": {
+            "label": "Wave"
+          },
+          "options__2": {
+            "label": "Ellipse"
+          },
+          "options__3": {
+            "label": "Cloud"
+          }
+        },
+        "header__position": {
+          "content": "Position"
+        },
+        "position_x": {
+          "label": "Horizontal position"
+        },
+        "position_y": {
+          "label": "Vertical position"
+        },
+        "angle": {
+          "label": "Rotation"
+        }
+      }
+    },
+    "circular_sticker": {
+      "name": "Circular sticker",
+      "settings": {
+        "size": {
+          "label": "Size"
+        },
+        "direction": {
+          "label": "Rotation direction",
+          "options__1": {
+            "label": "Clockwise"
+          },
+          "options__2": {
+            "label": "Counterclockwise"
+          }
+        },
+        "image": {
+          "info": "Shown only when an image is selected."
+        }
+      }
+    },
+    "image_with_text_group": {
+      "name": "Group",
+      "settings": {
+        "sticker_position": {
+          "label": "Circular sticker position",
+          "info": "Applies when Circular sticker is on with an image.",
+          "options__1": {
+            "label": "Top left"
+          },
+          "options__2": {
+            "label": "Top right"
+          },
+          "options__3": {
+            "label": "Bottom left"
+          },
+          "options__4": {
+            "label": "Bottom right"
+          }
+        }
+      }
+    },
+    "countdown_timer_content": {
+      "name": "Content"
+    },
+    "countdown_timer_media": {
+      "name": "Media",
+      "settings": {
+        "images_count": {
+          "label": "Number of images"
+        },
+        "paragraph": {
+          "content": "Keep all three Shaped image blocks enabled for this block to work correctly. Set how many images show with Number of images."
+        }
+      }
+    },
+    "call_to_action_ticker": {
+      "name": "Ticker"
+    },
+    "call_to_action_group": {
+      "name": "Group"
+    },
+    "showcase_slideshow_slide": {
+      "name": "Slide"
+    }
   },
-  "content": {
-    "advanced": "ขั้นสูง",
-    "background_image": "รูปภาพพื้นหลัง",
-    "background_video": "วิดีโอพื้นหลัง",
-    "block_size": "ขนาดบล็อก",
-    "borders": "เส้นขอบ",
-    "describe_the_video_for": "อธิบายวิดีโอให้กับลูกค้าที่ใช้โปรแกรมอ่านหน้าจอ [ดูข้อมูลเพิ่มเติม](https://help.shopify.com/manual/online-store/themes/theme-structure/theme-features#video-block)",
-    "section_size": "ขนาดของส่วน",
-    "slideshow_width": "ความกว้างของสไลด์",
-    "typography": "การพิมพ์",
-    "width_is_automatically_optimized": "ความกว้างจะปรับให้เหมาะสมสำหรับมือถือโดยอัตโนมัติ",
-    "complementary_products": "ต้องตั้งค่าสินค้าที่เสริมกันโดยใช้แอป Search & Discovery [ดูข้อมูลเพิ่มเติม](https://help.shopify.com/manual/online-store/search-and-discovery)",
-    "mobile_column_optimization": "คอลัมน์จะปรับให้เหมาะสมสำหรับมือถือโดยอัตโนมัติ",
-    "content_width": "ความกว้างของเนื้อหาจะใช้ได้ก็ต่อเมื่อตั้งค่าความกว้างของส่วนเป็นเต็มความกว้างเท่านั้น",
-    "responsive_font_sizes": "ขนาดจะปรับสเกลสำหรับหน้าจอทุกขนาดโดยอัตโนมัติ",
-    "buttons": "ปุ่ม",
-    "swatches": "ภาพตัวอย่าง",
-    "variant_settings": "การตั้งค่าตัวเลือกสินค้า",
-    "background": "พื้นหลัง",
-    "appearance": "ลักษณะที่ปรากฏ",
-    "arrows": "ลูกศร",
-    "body_size": "ขนาดเนื้อหา",
-    "bottom_row_appearance": "ลักษณะที่ปรากฏของแถวล่างสุด",
-    "carousel_navigation": "การนำทางแครูเซล",
-    "carousel_pagination": "การแบ่งหน้าแครูเซล",
-    "copyright": "ลิขสิทธิ์",
-    "edit_logo_in_theme_settings": "แก้ไขโลโก้ใน[การตั้งค่าธีม](/editor?context=theme&category=logo%20and%20favicon)",
-    "edit_price_in_theme_settings": "แก้ไขการจัดรูปแบบราคาใน[การตั้งค่าธีม](/editor?context=theme&category=currency%20code)",
-    "email_signups_create_customer_profiles": "การสมัครใช้งานจะเพิ่ม[โปรไฟล์ลูกค้า](https://help.shopify.com/manual/customers)",
-    "follow_on_shop_eligiblity": "เพื่อให้ปุ่มแสดงผล จะต้องติดตั้งช่องทาง Shop และเปิดใช้งาน Shop Pay [ดูข้อมูลเพิ่มเติม](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/add-shop-buttons)",
-    "fonts": "แบบอักษร",
-    "grid": "กริด",
-    "heading_size": "ขนาดส่วนหัวเรื่อง",
-    "image": "รูปภาพ",
-    "input": "ช่องข้อมูล",
-    "layout": "เลย์เอาต์",
-    "link": "ลิงก์",
-    "links": "ลิงก์",
-    "link_padding": "การเว้นขอบด้านในของลิงก์",
-    "localization": "การปรับให้เข้ากับท้องถิ่น",
-    "logo": "โลโก้",
-    "margin": "ระยะขอบ",
-    "media": "สื่อ",
-    "media_1": "สื่อ 1",
-    "media_2": "สื่อ 2",
-    "menu_appearance_paragraph": "มีผลกับเมนูย่อยบนเดสก์ท็อปและเมนูหลักบนมือถือ",
-    "menu": "เมนู",
-    "mobile_layout": "เลย์เอาต์สำหรับมือถือ",
-    "padding": "การเว้นขอบด้านใน",
-    "padding_desktop": "การเว้นขอบด้านในสำหรับเดสก์ท็อป",
-    "paragraph": "ย่อหน้า",
-    "policies": "นโยบาย",
-    "popup": "ป๊อปอัพ",
-    "search": "การค้นหา",
-    "size": "ขนาด",
-    "social_media": "โซเชียลมีเดีย",
-    "submit_button": "ปุ่มส่ง",
-    "text_presets": "ค่าที่ตั้งไว้ล่วงหน้าของข้อความ",
-    "transparent_background": "พื้นหลังโปร่งใส",
-    "typography_primary": "การพิมพ์หลัก",
-    "typography_secondary": "การพิมพ์รอง",
-    "typography_tertiary": "การพิมพ์ระดับที่สาม",
-    "mobile_size": "ขนาดสำหรับมือถือ",
-    "mobile_width": "ความกว้างสำหรับมือถือ",
-    "width": "ความกว้าง",
-    "cards_layout": "เลย์เอาต์การ์ด",
-    "section_layout": "เลย์เอาต์ของส่วน",
-    "visible_if_collection_has_more_products": "จะแสดงเมื่อคอลเลกชันมีสินค้ามากกว่าที่แสดง",
-    "carousel": "แครูเซล",
-    "colors": "สี",
-    "collection_page": "หน้าคอลเลกชัน",
-    "customer_account": "บัญชีผู้ใช้ของลูกค้า",
-    "edit_empty_state_collection_in_theme_settings": "แก้ไขคอลเลกชันสถานะว่างใน[การตั้งค่าธีม](/editor?context=theme&category=search)",
-    "grid_layout": "เลย์เอาต์แบบกริด",
-    "home_page": "หน้าแรก",
-    "images": "รูปภาพ",
-    "inverse_logo_info": "ใช้เมื่อพื้นหลังของส่วนหัวแบบโปร่งใสถูกตั้งค่าเป็นสีตรงข้าม",
-    "manage_customer_accounts": "[จัดการการแสดงผล](/admin/settings/customer_accounts)ในการตั้งค่าบัญชีผู้ใช้ของลูกค้า ไม่รองรับบัญชีรุ่นเก่า",
-    "manage_policies": "[จัดการนโยบาย](/admin/settings/legal)",
-    "product_page": "หน้าสินค้า",
-    "text": "ข้อความ",
-    "thumbnails": "ภาพขนาดย่อ",
-    "visibility": "การแสดงผล",
-    "app_required_for_ratings": "จำเป็นต้องมีแอปสำหรับรีวิวสินค้า [ดูข้อมูลเพิ่มเติม](https://help.shopify.com/manual/apps)",
-    "icon": "ไอคอน",
-    "manage_store_name": "[จัดการชื่อร้านค้า](/admin/settings/general?edit=storeName)",
-    "resource_reference_collection_card": "แสดงคอลเลกชันจากส่วนหลัก",
-    "resource_reference_collection_card_image": "แสดงรูปภาพจากคอลเลกชันหลัก",
-    "resource_reference_collection_title": "แสดงชื่อจากคอลเลกชันหลัก",
-    "resource_reference_product": "เชื่อมต่อกับสินค้าหลักโดยอัตโนมัติ",
-    "resource_reference_product_card": "แสดงสินค้าจากส่วนหลัก",
-    "resource_reference_product_inventory": "แสดงสินค้าคงคลังจากสินค้าหลัก",
-    "resource_reference_product_price": "แสดงราคาจากสินค้าหลัก",
-    "resource_reference_product_recommendations": "แสดงสินค้าแนะนำตามสินค้าหลัก",
-    "resource_reference_product_review": "แสดงรีวิวจากสินค้าหลัก",
-    "resource_reference_product_swatches": "แสดงภาพตัวอย่างจากสินค้าหลัก",
-    "resource_reference_product_title": "แสดงชื่อจากสินค้าหลัก",
-    "resource_reference_product_variant_picker": "แสดงตัวเลือกสินค้าจากสินค้าหลัก",
-    "product_media": "สื่อของสินค้า",
-    "resource_reference_product_media": "แสดงสื่อจากสินค้าหลัก",
-    "section_link": "ลิงก์ของส่วน",
-    "gift_card_form_description": "ลูกค้าสามารถส่งบัตรของขวัญไปยังอีเมลของผู้รับพร้อมข้อความส่วนตัวได้ [ดูข้อมูลเพิ่มเติม](https://help.shopify.com/manual/products/gift-card-products)",
-    "heading": "ส่วนหัวเรื่อง",
-    "resource_reference_product_custom_property": "เพิ่มช่องข้อมูลที่ปรับแต่งได้เพื่อเก็บข้อมูลที่กำหนดเองซึ่งจะถูกเพิ่มไปยังสินค้าเฉพาะรายการของคำสั่งซื้อนี้ และจะแสดงในรายละเอียดคำสั่งซื้อในภายหลัง",
-    "block_link": "ลิงก์ของบล็อก",
-    "submenu_feature": "ฟีเจอร์เมนูย่อย",
-    "cart_features": "ฟีเจอร์ของตะกร้าสินค้า",
-    "email_signup": "การลงทะเบียนอีเมล",
-    "mobile_media": "สื่อสำหรับมือถือ",
-    "mobile_media_2": "สื่อสำหรับมือถือ 2",
-    "navigation": "การนำทาง",
-    "popover": "ป็อปโอเวอร์",
-    "popover_position": "ตำแหน่งป็อปโอเวอร์",
-    "resource_reference_product_sku": "แสดง SKU จากสินค้าหลัก",
-    "content_layout": "เลย์เอาต์เนื้อหา",
-    "mobile_media_1": "สื่อสำหรับมือถือ 1",
-    "utilities": "ยูทิลิตี",
-    "button_colors": "สีปุ่ม",
-    "cart_bubble": "บับเบิลตะกร้าสินค้า",
-    "type": "ประเภท",
-    "cart_summary_mobile_colors": "บนมือถือ สีของข้อมูลสรุปจะสืบทอดมาจากส่วนตะกร้าสินค้า",
-    "local_pickup_description": "แสดงตำแหน่งที่รับสินค้าที่อยู่ใกล้เคียงเมื่อมีการตั้งค่าการรับสินค้าในพื้นที่สำหรับร้านค้าออนไลน์ [ดูข้อมูลเพิ่มเติม](https://help.shopify.com/en/manual/fulfillment/setup/delivery-methods/pickup-in-store)",
-    "local_pickup": "การรับสินค้าในพื้นที่",
-    "gift_card_products": "สินค้าบัตรของขวัญ",
-    "disclosures": "การเปิดเผยข้อมูล",
-    "disclosures_metafield_content": "คำเตือนด้านความปลอดภัยและข้อมูลตามระเบียบข้อบังคับที่ต้องเปิดเผยสำหรับสินค้านี้",
-    "page_text_color_contrast_info": "ส่วนที่มีสีพื้นหลังแบบกำหนดเองจะใช้สีตัวอักษรนี้เฉพาะเมื่อมีคอนทราสต์ของสีเพียงพอ"
-  },
-  "html_defaults": {
-    "share_information_about_your": "<p>แชร์ข้อมูลเกี่ยวกับแบรนด์ของคุณกับลูกค้า อธิบายสินค้า ประกาศข่าวสาร หรือต้อนรับลูกค้าสู่ร้านค้าของคุณ</p>",
-    "bestseller_h2": "<h2>สินค้าขายดี</h2>",
-    "bestseller_h3": "<h3>สินค้าขายดี</h3>",
-    "bestseller": "<p>สินค้าขายดี</p>",
-    "build_better": "<p>เราเชื่อในการสร้างสรรค์สิ่งที่ดียิ่งขึ้น</p>",
-    "contact_us": "<h2>ติดต่อเรา</h2>",
-    "discover_bestsellers": "<p>ค้นพบสินค้าขายดีที่ครองใจลูกค้าของเราด้วยการผสมผสานที่ลงตัวระหว่างฟังก์ชันการใช้งานและสไตล์</p>",
-    "everythings_starts_with_why": "<p>ทุกสิ่งที่เราทำเริ่มต้นด้วยคำว่าทำไม</p>",
-    "explore_latest_products": "<p>สำรวจสินค้าล่าสุดของเรา</p>",
-    "faq": "<h2>คำถามที่พบบ่อย</h2>",
-    "first_to_know": "<p>รับทราบข้อมูลคอลเลกชันใหม่และข้อเสนอพิเศษก่อนใคร </p>",
-    "free_returns": "<p>คืนสินค้าฟรีภายใน 30 วัน</p>",
-    "free_shipping_over": "<p>จัดส่งฟรีเมื่อซื้อเกิน $50</p>",
-    "goal_for_every_customer": "<p>เป้าหมายของเราคือเพื่อให้ลูกค้าทุกคนพึงพอใจกับการซื้อสินค้าอย่างเต็มที่ หากไม่เป็นเช่นนั้น โปรดแจ้งให้เราทราบ แล้วเราจะพยายามอย่างเต็มที่เพื่อร่วมมือกับคุณในการแก้ไขปัญหา</p>",
-    "home_to_shirts": "<p>หน้าแรก → เสื้อเชิ้ต</p>",
-    "intentional_design": "<h2>การออกแบบอย่างตั้งใจ</h2>",
-    "introducing_p": "<p><em>ขอแนะนำ</em></p>",
-    "latest_products": "<p>ขอแนะนำสินค้าล่าสุดของเราที่ผลิตขึ้นเป็นพิเศษสำหรับฤดูกาลนี้ เลือกซื้อสินค้าชิ้นโปรดของคุณก่อนจะหมด</p>",
-    "made_local_and_global": "<p>สินค้าของเราผลิตทั้งในประเทศและทั่วโลก เราคัดเลือกพาร์ทเนอร์การผลิตของเราอย่างพิถีพิถันเพื่อให้แน่ใจว่าสินค้าของเรามีคุณภาพสูงและราคายุติธรรม</p>",
-    "made_with_care_h2": "<h2>ผลิตด้วยความใส่ใจ</h2>",
-    "made_with_care_extended": "<p>ผลิตด้วยความใส่ใจและเป็นที่รักของลูกค้าอย่างไม่มีเงื่อนไข สินค้าขายดีอันเป็นเอกลักษณ์นี้เหนือความคาดหมายทุกประการ</p>",
-    "made_with_care": "<p>ผลิตด้วยความใส่ใจและเป็นที่รักของลูกค้าอย่างไม่มีเงื่อนไข</p>",
-    "make_things_better_extended": "<p>เราสร้างสรรค์สิ่งที่ใช้งานได้ดีขึ้นและทนทานยิ่งขึ้น สินค้าของเราแก้ปัญหาที่เกิดขึ้นจริงด้วยดีไซน์ที่สะอาดตาและวัสดุที่เชื่อถือได้</p>",
-    "make_things_better": "<p>เราสร้างสรรค์สิ่งที่ใช้งานได้ดีขึ้นและทนทานยิ่งขึ้น</p>",
-    "may_also_like": "<h2>คุณอาจชอบสิ่งนี้เช่นกัน</h2>",
-    "new_arrivals_h1": "<h1>สินค้ามาใหม่</h1>",
-    "new_arrivals_h2": "<h2>สินค้ามาใหม่</h2>",
-    "new_arrivals_h3": "<h3>สินค้ามาใหม่</h3>",
-    "product_launch": "<p>ชมเบื้องหลังการเปิดตัวสินค้าล่าสุดของเรา</p>",
-    "product_story": "<p>หัวใจของสินค้าทุกชิ้นคือเรื่องราวที่ไม่เหมือนใคร ซึ่งขับเคลื่อนด้วยความหลงใหลในคุณภาพและนวัตกรรมของเรา สินค้าแต่ละรายการจะช่วยยกระดับชีวิตประจำวันของคุณและจุดประกายความสุข</p>",
-    "real_people": "<p>คนจริงๆ ที่สร้างสรรค์ผลิตภัณฑ์ที่ยอดเยี่ยม</p>",
-    "related_product": "<h2>สินค้าที่เกี่ยวข้อง</h2>",
-    "return_policy": "<h2>นโยบายการคืนสินค้าคืออะไร</h2>",
-    "reviews": "<p>★★★★★ 368 รีวิว</p>",
-    "shipping_based_on_location": "<p>การจัดส่งจะคำนวณตามตำแหน่งที่ตั้งของคุณและสินค้าในคำสั่งซื้อของคุณ คุณจะทราบราคาค่าจัดส่งก่อนตัดสินใจซื้อเสมอ</p>",
-    "shop_by_collection": "<h3>เลือกซื้อตามคอลเลกชัน</h3>",
-    "signature_products": "<h2>สินค้าอันเป็นเอกลักษณ์ของเรา</h2>",
-    "styled_with": "<h3>จัดสไตล์ด้วย</h3>",
-    "subscribe": "<h2>สมัครรับอีเมลของเรา</h2>",
-    "team_with_goal": "<h2>ทีมที่มีเป้าหมาย</h2>",
-    "unable_to_accept_returns": "<p>เราไม่สามารถรับคืนสินค้าบางรายการได้ สินค้าเหล่านี้จะมีการทำเครื่องหมายไว้อย่างชัดเจนก่อนการซื้อ</p>",
-    "work_quickly_to_ship": "<p>เราจะดำเนินการจัดส่งคำสั่งซื้อของคุณโดยเร็วที่สุด เมื่อคำสั่งซื้อของคุณถูกจัดส่งแล้ว คุณจะได้รับอีเมลพร้อมข้อมูลเพิ่มเติม ระยะเวลาในการจัดส่งจะแตกต่างกันไปขึ้นอยู่กับตำแหน่งที่ตั้งของคุณ</p>",
-    "join_our_email_list": "<h2>เข้าร่วมรายชื่ออีเมลของเรา</h2>",
-    "get_exclusive_deals_and_early_access_to_new_products": "<p>รับข้อเสนอสุดพิเศษและสิทธิ์เข้าถึงสินค้าใหม่ก่อนใคร</p>",
-    "artistry_in_action": "<p>ศิลปะที่นำมาใช้ได้จริง </p>",
-    "authentic_materials": "<p>วัสดุของแท้ ไม่ลดทอนคุณภาพ </p>",
-    "bold_style_recognizable": "<p>สไตล์ที่โดดเด่นและเป็นที่จดจำได้ในทุกที่</p>",
-    "discover_elevated_design": "<p>ค้นพบดีไซน์ที่เหนือระดับ </p>",
-    "expert_construction_finish": "<p>โครงสร้างที่เชี่ยวชาญและการเก็บรายละเอียดอย่างไร้ที่ติ</p>",
-    "made_to_last": "<p>ผลิตมาเพื่อความทนทาน </p>",
-    "pieces_better_with_time": "<p>ชิ้นงานที่ดูดีขึ้นตามกาลเวลาและการใช้งาน </p>",
-    "quality_you_can_feel": "<h2>คุณภาพที่คุณสัมผัสได้</h2>",
-    "uncompromising_standards": "<p>มาตรฐานที่ไม่ลดหย่อน </p>",
-    "shop_collection": "<p>พบกับคอลเลกชันที่เราคัดสรรมาเป็นพิเศษซึ่งมีแต่สินค้ายอดนิยมที่ผสมผสานสไตล์และคุณภาพเข้าไว้ด้วยกัน</p>",
-    "featured_collection_h3": "<h3>คอลเลกชันแนะนำ</h3>"
-  },
-  "text_defaults": {
-    "button_label": "ช้อปเลย",
-    "collapsible_row": "แถวที่พับเก็บได้",
-    "heading": "หัวเรื่อง",
-    "email_signup_button_label": "ติดตาม",
-    "accordion_heading": "หัวเรื่องรูปแบบพับเก็บได้",
-    "contact_form_button_label": "ส่ง",
-    "popup_link": "ลิงก์ป๊อปอัพ",
-    "sign_up": "ลงทะเบียน",
-    "welcome_to_our_store": "ยินดีต้อนรับสู่ร้านค้าของเรา",
-    "be_bold": "จงโดดเด่น",
-    "shop_our_latest_arrivals": "เลือกซื้อสินค้ามาใหม่ล่าสุดของเรา",
-    "are_purchases_final_sale": "การซื้อใดๆ ถือเป็นการขายที่สิ้นสุดหรือไม่",
-    "care_instructions": "คำแนะนำในการดูแลรักษา",
-    "cart": "ตะกร้าสินค้า",
-    "discover_collection": "ค้นพบคอลเลกชัน",
-    "fit": "ความพอดี",
-    "how_much_for_shipping": "ค่าจัดส่งราคาเท่าไร",
-    "learn_more": "ดูข้อมูลเพิ่มเติม",
-    "manufacturing": "การผลิต",
-    "materials": "วัสดุ",
-    "return_policy": "นโยบายการคืนสินค้า",
-    "shipping": "การจัดส่ง",
-    "shop_now_button_label": "ช้อปเลย",
-    "sign_up_button_label": "ลงทะเบียน",
-    "submit_button_label": "ส่ง",
-    "up_the_ante": "ยกระดับ\nไปอีกขั้น",
-    "view_all_button_label": "ดูทั้งหมด",
-    "what_is_return_policy": "นโยบายการคืนสินค้าคืออะไร",
-    "when_will_order_arrive": "ฉันจะได้รับคำสั่งซื้อเมื่อไร",
-    "where_are_products_made": "สินค้าของคุณผลิตที่ไหน",
-    "trending_now": "กำลังเป็นที่นิยม",
-    "shop_the_look": "<h2>Shop the Look</h2>",
-    "bestsellers": "สินค้าขายดี",
-    "featured_collection": "คอลเลกชันเด่น",
-    "new_arrivals": "สินค้ามาใหม่",
-    "disclosures": "การเปิดเผยข้อมูล"
-  },
-  "info": {
-    "video_alt_text": "โปรดอธิบายวิดีโอสำหรับผู้ใช้เทคโนโลยีความช่วยเหลือพิเศษ",
-    "video_autoplay": "วิดีโอจะถูกปิดเสียงตามค่าเริ่มต้น",
-    "video_external": "ใช้ URL ของ YouTube หรือ Vimeo",
-    "carousel_layout_on_mobile": "บนมือถือจะแสดงผลเป็นแคโรเซลเสมอ",
-    "checkout_buttons": "ช่วยให้ผู้ซื้อชำระเงินได้เร็วขึ้นและสามารถปรับปรุงคอนเวอร์ชันได้ [ดูข้อมูลเพิ่มเติม](https://help.shopify.com/manual/online-store/dynamic-checkout)",
-    "custom_heading": "ส่วนหัวเรื่องที่กำหนดเอง",
-    "edit_presets_in_theme_settings": "แก้ไขค่าที่ตั้งไว้ล่วงหน้าใน[การตั้งค่าธีม](/editor?context=theme&category=typography)",
-    "edit_button_style_in_theme_settings": "แก้ไขสไตล์ปุ่มหลักและปุ่มรองใน[การตั้งค่าธีม](/editor?context=theme&category=buttons)",
-    "enable_filtering_info": "ปรับแต่งตัวกรองด้วย[แอป Search & Discovery](https://help.shopify.com/manual/online-store/search-and-discovery/filters)",
-    "manage_countries_regions": "[จัดการประเทศ/ภูมิภาค](/admin/settings/markets)",
-    "manage_languages": "[จัดการภาษา](/admin/settings/languages)",
-    "transparent_background": "โปรดตรวจสอบแต่ละเทมเพลตที่มีการใช้พื้นหลังโปร่งใสเพื่อให้อ่านง่าย",
-    "carousel_hover_behavior_not_supported": "ไม่รองรับการโฮเวอร์ \"แครูเซล\" เมื่อเลือกประเภท \"แครูเซล\" ที่ระดับส่วน",
-    "grid_layout_on_mobile": "ใช้เลย์เอาต์แบบกริดสำหรับมือถือ",
-    "logo_font": "ใช้ได้เฉพาะเมื่อไม่ได้เลือกโลโก้",
-    "aspect_ratio_adjusted": "ปรับเปลี่ยนในบางเลย์เอาต์",
-    "custom_liquid": "เพิ่มส่วนย่อยของแอปหรือโค้ดอื่นๆ เพื่อสร้างการปรับแต่งขั้นสูง [ดูข้อมูลเพิ่มเติม](https://shopify.dev/docs/api/liquid)",
-    "pills_usage": "ใช้สำหรับตัวกรองที่ใช้ รหัสส่วนลด และคำแนะนำในการค้นหา",
-    "applies_on_image_only": "ใช้กับรูปภาพเท่านั้น",
-    "hover_effects": "ใช้กับการ์ดสินค้าและคอลเลกชัน",
-    "hide_logo_on_home_page_help": "โลโก้จะยังคงแสดงอยู่เมื่อส่วนหัวแบบติดหนึบทำงาน",
-    "media_type_info": "ฟีเจอร์มาจากลิงก์ในเมนูของคุณ",
-    "logo_height": "มีผลกับโลโก้ส่วนหัวเท่านั้น",
-    "page_text_color_default_info": "ค่าเริ่มต้นสำหรับส่วนของธีม",
-    "actions_display_style": "ใช้ไอคอนเสมอบนมือถือ",
-    "edit_input_field_in_theme_settings": "แก้ไขช่องกรอกข้อมูลใน[การตั้งค่าธีม](/editor?context=theme&category=input%20fields)",
-    "edit_variants_in_theme_settings": "แก้ไขสไตล์ตัวเลือกสินค้าใน[การตั้งค่าธีม](/editor?context=theme&category=variant%20pickers)"
-  },
-  "categories": {
-    "basic": "พื้นฐาน",
-    "collection": "คอลเลกชัน",
-    "collection_list": "รายการคอลเลกชัน",
-    "footer": "ส่วนท้าย",
-    "forms": "ฟอร์ม",
-    "header": "ส่วนหัว",
-    "layout": "เลย์เอาต์",
-    "links": "ลิงก์",
-    "product": "สินค้า",
-    "product_list": "คอลเลกชันเด่น",
-    "banners": "แบนเนอร์",
-    "collections": "คอลเลกชัน",
-    "custom": "กำหนดเอง",
-    "decorative": "ตกแต่ง",
-    "products": "สินค้า",
-    "other_sections": "อื่นๆ",
-    "storytelling": "การบอกเล่าเรื่องราว",
-    "text": "ข้อความ",
-    "blog_post": "บล็อกโพสต์"
+  "sections": {
+    "categories": {
+      "banners": "Banners",
+      "collections": "Collections",
+      "forms": "Forms",
+      "other": "Other",
+      "header_group": "Header group",
+      "footer_group": "Footer group",
+      "overlay_group": "Overlay group",
+      "products": "Products",
+      "storytelling": "Storytelling"
+    },
+    "all": {
+      "section-padding": {
+        "header": {
+          "content": "Section padding"
+        },
+        "padding_top": {
+          "label": "Top padding"
+        },
+        "padding_bottom": {
+          "label": "Bottom padding"
+        },
+        "options__1": {
+          "label": "No indent"
+        },
+        "options__2": {
+          "label": "Extra small"
+        },
+        "options__3": {
+          "label": "Small"
+        },
+        "options__4": {
+          "label": "Medium"
+        },
+        "options__5": {
+          "label": "Large"
+        },
+        "options__6": {
+          "label": "Extra large"
+        }
+      },
+      "section-margin": {
+        "header": {
+          "content": "Section margin"
+        },
+        "margin_top": {
+          "label": "Top margin"
+        },
+        "margin_bottom": {
+          "label": "Bottom margin"
+        },
+        "options__1": {
+          "label": "No indent"
+        },
+        "options__2": {
+          "label": "Extra small"
+        },
+        "options__3": {
+          "label": "Small"
+        },
+        "options__4": {
+          "label": "Medium"
+        },
+        "options__5": {
+          "label": "Large"
+        },
+        "options__6": {
+          "label": "Extra large"
+        }
+      },
+      "button": {
+        "header_button": {
+          "content": "Button settings"
+        },
+        "button_show": {
+          "label": "Show button"
+        },
+        "button_style": {
+          "label": "Button style",
+          "options__1": {
+            "label": "Primary"
+          },
+          "options__2": {
+            "label": "Secondary"
+          },
+          "options__3": {
+            "label": "Tertiary"
+          },
+          "options__4": {
+            "label": "Custom"
+          }
+        },
+        "button_label": {
+          "label": "Button label",
+          "default": "Button label",
+          "default_shop_now": "Shop Now",
+          "default_shop_all": "Shop All",
+          "default_view_all": "View All",
+          "default_view_more": "View More",
+          "default_view_products": "View Products",
+          "default_view_details": "View Details",
+          "default_read": "Read",
+          "default_read_all": "Read All",
+          "default_learn_more": "Learn More",
+          "default_contact": "Contact",
+          "default_social": "Follow Us Here",
+          "default_shop_collection": "Shop Collection",
+          "default_view_blog": "View Blog",
+          "default_view_product": "View Product"
+        },
+        "button_link": {
+          "label": "Button link"
+        },
+        "button_arrow": {
+          "label": "Show arrow"
+        }
+      },
+      "card": {
+        "header__product_card": {
+          "content": "Product card settings"
+        },
+        "image_ratio": {
+          "label": "Image ratio",
+          "options__1": {
+            "label": "Landscape"
+          },
+          "options__2": {
+            "label": "Portrait"
+          },
+          "options__3": {
+            "label": "Square"
+          },
+          "options__4": {
+            "label": "Adapt to image"
+          },
+          "options__5": {
+            "label": "Adapt to content"
+          },
+          "options__6": {
+            "label": "Wide"
+          }
+        },
+        "image_fit": {
+          "label": "Image fit",
+          "options__1": {
+            "label": "Contain"
+          },
+          "options__2": {
+            "label": "Cover"
+          }
+        },
+        "image_hover_effect": {
+          "label": "Image hover effect",
+          "options__1": {
+            "label": "None"
+          },
+          "options__2": {
+            "label": "Zoom in"
+          },
+          "options__3": {
+            "label": "Show second image"
+          }
+        },
+        "show_vendor": {
+          "label": "Show vendor"
+        },
+        "show_description": {
+          "label": "Show description",
+          "info": "120 characters max."
+        },
+        "show_quick_view": {
+          "label": "Show quick view button",
+          "info": "The setting in \"Theme settings > Product card\" must also be enabled."
+        }
+      },
+      "heading_alignment": {
+        "label": "Heading alignment"
+      },
+      "content_alignment": {
+        "label": "Content alignment"
+      },
+      "horizontal_content_alignment": {
+        "label": "Horizontal content alignment"
+      },
+      "vertical_content_alignment": {
+        "label": "Vertical content alignment",
+        "options__1": {
+          "label": "Top"
+        },
+        "options__2": {
+          "label": "Center"
+        },
+        "options__3": {
+          "label": "Bottom"
+        },
+        "options__4": {
+          "label": "Recommended"
+        },
+        "options__5": {
+          "label": "Stretch"
+        }
+      },
+      "background_type": {
+        "label": "Background type",
+        "options__1": {
+          "label": "Color"
+        },
+        "options__2": {
+          "label": "Image"
+        },
+        "options__3": {
+          "label": "Video"
+        },
+        "options__4": {
+          "label": "Image list"
+        }
+      },
+      "overlay_opacity": {
+        "label": "Overlay opacity"
+      },
+      "overlay_style": {
+        "label": "Overlay style",
+        "options__1": {
+          "label": "Solid"
+        },
+        "options__2": {
+          "label": "Gradient"
+        }
+      },
+      "gradient_direction": {
+        "label": "Gradient direction",
+        "options__1": {
+          "label": "Up"
+        },
+        "options__2": {
+          "label": "Down"
+        }
+      },
+      "enable_overlay_link": {
+        "label": "Enable overlay link"
+      },
+      "overlay_link": {
+        "label": "Overlay link"
+      },
+      "color_scheme": {
+        "label": "Color scheme"
+      },
+      "color_scheme_on_hover": {
+        "label": "Hover color scheme"
+      },
+      "width": {
+        "label": "Width"
+      },
+      "link": {
+        "label": "Link"
+      },
+      "open_link_new_tab": {
+        "label": "Open link in new tab"
+      },
+      "subheading": {
+        "label": "Subheading",
+        "default": "Short Tagline"
+      },
+      "heading": {
+        "label": "Heading",
+        "name": "Heading",
+        "info": "To add an underline, select the text and press Ctrl + U for Windows and Linux or Cmd + U for Mac. If accent highlight is enabled, underline, bold text, italic text and link will be removed from the highlighted text.",
+        "default": "Some Heading"
+      },
+      "heading_size": {
+        "label": "Heading size",
+        "options__1": {
+          "label": "Extra large"
+        },
+        "options__2": {
+          "label": "Large"
+        },
+        "options__3": {
+          "label": "Medium"
+        },
+        "options__4": {
+          "label": "Small"
+        },
+        "options__5": {
+          "label": "Extra small"
+        },
+        "options__6": {
+          "label": "Smallest"
+        },
+        "options__7": {
+          "label": "Recommended"
+        },
+        "options__8": {
+          "label": "Largest"
+        }
+      },
+      "heading_tag": {
+        "label": "Heading level",
+        "info": "Define heading level for SEO.",
+        "options__1": {
+          "label": "H1"
+        },
+        "options__2": {
+          "label": "H2"
+        },
+        "options__3": {
+          "label": "H3"
+        },
+        "options__4": {
+          "label": "H4"
+        },
+        "options__5": {
+          "label": "H5"
+        },
+        "options__6": {
+          "label": "H6"
+        },
+        "options__7": {
+          "label": "No heading tag"
+        }
+      },
+      "heading_font": {
+        "label": "Heading font",
+        "info": "Styles for each type are configured in \"Theme settings > Typography\".",
+        "options__1": {
+          "label": "Heading"
+        },
+        "options__2": {
+          "label": "Body"
+        },
+        "options__3": {
+          "label": "Subheading"
+        },
+        "options__4": {
+          "label": "Tag"
+        },
+        "options__5": {
+          "label": "Menu"
+        }
+      },
+      "heading_text": {
+        "label": "Heading text"
+      },
+      "description": {
+        "label": "Description",
+        "default": "<p>Use this space for more details.</p>"
+      },
+      "text": {
+        "label": "Text",
+        "default": "Use this space for more details."
+      },
+      "text_type": {
+        "label": "Text font",
+        "info": "Styles for each text font are configured in \"Theme settings > Typography\".",
+        "options__1": {
+          "label": "Body"
+        },
+        "options__2": {
+          "label": "Subheading"
+        },
+        "options__3": {
+          "label": "Heading"
+        },
+        "options__4": {
+          "label": "Button"
+        }
+      },
+      "text_size": {
+        "label": "Size",
+        "label_2": "Text size",
+        "options__1": {
+          "label": "Small"
+        },
+        "options__2": {
+          "label": "Medium"
+        },
+        "options__3": {
+          "label": "Large"
+        },
+        "options__4": {
+          "label": "Extra small"
+        },
+        "options__5": {
+          "label": "Extra large"
+        }
+      },
+      "text_color": {
+        "label": "Color",
+        "label_2": "Text color",
+        "options__1": {
+          "label": "Primary"
+        },
+        "options__2": {
+          "label": "Secondary"
+        },
+        "options__3": {
+          "label": "Primary overlay"
+        }
+      },
+      "section_width": {
+        "label": "Section width",
+        "options__1": {
+          "label": "Standard"
+        },
+        "options__2": {
+          "label": "Full width"
+        },
+        "options__3": {
+          "label": "Compact"
+        }
+      },
+      "enable_header_overlay": {
+        "label": "Enable header overlay",
+        "info": "Applies when \"Enable overlay mode\" is on in the header, this section is first on the page, and full width is enabled. Margin top is ignored."
+      },
+      "section_layout": {
+        "label": "Layout",
+        "options__1": {
+          "label": "Grid"
+        },
+        "options__2": {
+          "label": "Slider"
+        },
+        "options__3": {
+          "label": "Stacked"
+        },
+        "options__4": {
+          "label": "Ticker"
+        }
+      },
+      "content_order": {
+        "desktop": {
+          "label": "Desktop content order"
+        },
+        "mobile": {
+          "label": "Mobile content order"
+        },
+        "options__1": {
+          "label": "Content first"
+        },
+        "options__2": {
+          "label": "Media first"
+        }
+      },
+      "border_radius": {
+        "label": "Border radius"
+      },
+      "slider": {
+        "enable_slider": {
+          "label": "Enable slider"
+        },
+        "enable_autoplay": {
+          "label": "Enable autoplay"
+        },
+        "enable_loop": {
+          "label": "Enable loop",
+          "info": "Slides number greater than \"Cards per row\" value is recommended for correct functionality."
+        },
+        "enable_navigation": {
+          "label": "Enable navigation",
+          "info": "Applies to desktop devices.",
+          "info_on_hover": "Shown on desktop, on hover over the slider."
+        },
+        "navigation_position": {
+          "label": "Navigation position",
+          "options__1": {
+            "label": "Above the cards"
+          },
+          "options__2": {
+            "label": "Heading"
+          }
+        },
+        "enable_pagination": {
+          "label": "Enable pagination"
+        },
+        "enable_parallax": {
+          "label": "Enable parallax effect"
+        },
+        "autoplay_pause_on_hover": {
+          "label": "Pause on hover"
+        },
+        "slide_duration": {
+          "label": "Slide autoplay duration",
+          "unit": "s"
+        },
+        "speed": {
+          "label": "Speed"
+        },
+        "direction": {
+          "label": "Direction",
+          "options__1": {
+            "label": "Left to right"
+          },
+          "options__2": {
+            "label": "Right to left"
+          }
+        },
+        "enable_shadows": {
+          "label": "Show edge shadows",
+          "info": "It's not recommended to use with gradient backgrounds."
+        },
+        "animation_type": {
+          "label": "Animation type",
+          "options__1": {
+            "label": "Slide"
+          },
+          "options__2": {
+            "label": "Fade"
+          },
+          "options__3": {
+            "label": "Creative"
+          }
+        },
+        "transition_animation_type": {
+          "label": "Transition animation type"
+        },
+        "navigation_type": {
+          "label": "Navigation type",
+          "options__1": {
+            "label": "None"
+          },
+          "options__2": {
+            "label": "Standard"
+          },
+          "options__3": {
+            "label": "Cursor-follow"
+          }
+        }
+      },
+      "cards_per_row": {
+        "label": "Cards per row"
+      },
+      "enable_image": {
+        "label": "Show image"
+      },
+      "aspect_ratio": {
+        "label": "Aspect ratio",
+        "info": "When \"Adapt to image\" option is selected, the aspect ratio applies to the highest image in the blocks.",
+        "desktop": {
+          "label": "Desktop aspect ratio"
+        },
+        "mobile": {
+          "label": "Mobile aspect ratio"
+        },
+        "adapt_to_image": {
+          "label": "Adapt to image",
+          "info": "When \"Adapt to image\" option is selected, the aspect ratio applies to the highest image in the blocks."
+        },
+        "adapt_to_media": {
+          "label": "Adapt to media",
+          "info": "When \"Adapt to media\" option is selected, the aspect ratio applies to the highest media in the blocks."
+        },
+        "adapt_to_content": {
+          "label": "Adapt to content"
+        },
+        "full_height": {
+          "label": "Full height"
+        }
+      },
+      "image": {
+        "label": "Image"
+      },
+      "mobile_image": {
+        "label": "Mobile image"
+      },
+      "secondary_image": {
+        "label": "Secondary image"
+      },
+      "background_image": {
+        "label": "Background image"
+      },
+      "alternative_image": {
+        "label": "Alternative image"
+      },
+      "image_width": {
+        "label": "Image width",
+        "options__1": {
+          "label": "Standard"
+        },
+        "options__2": {
+          "label": "Compact"
+        },
+        "options__3": {
+          "label": "Full width"
+        }
+      },
+      "image_position": {
+        "label": "Image position",
+        "info": "\"Left\" and \"Right\" positions apply to desktop devices only.",
+        "options__1": {
+          "label": "Left"
+        },
+        "options__2": {
+          "label": "Right"
+        },
+        "options__3": {
+          "label": "Top"
+        },
+        "options__4": {
+          "label": "Bottom"
+        },
+        "options__5": {
+          "label": "Background"
+        }
+      },
+      "video": {
+        "show_video": {
+          "label": "Show video"
+        },
+        "video": {
+          "label": "Video"
+        },
+        "video_url": {
+          "label": "Or embed video from URL",
+          "info": "Shows when no Shopify-hosted video is selected. Accepts YouTube or Vimeo links."
+        },
+        "mobile_video": {
+          "label": "Mobile video"
+        },
+        "mobile_embed_video_url": {
+          "label": "Or embed mobile video from URL",
+          "info": "Shows when no Shopify-hosted mobile video is selected. Accepts YouTube or Vimeo links."
+        }
+      },
+      "enable_icon": {
+        "label": "Show icon"
+      },
+      "custom_icon": {
+        "label": "Custom icon"
+      },
+      "icon_size": {
+        "label": "Icon size"
+      },
+      "icon": {
+        "label": "Icon",
+        "options__none": {
+          "label": "None"
+        },
+        "options__custom": {
+          "label": "Custom"
+        },
+        "options__check": {
+          "label": "Check"
+        },
+        "options__alarm": {
+          "label": "Alarm"
+        },
+        "options__close": {
+          "label": "Close"
+        },
+        "options__cookie": {
+          "label": "Cookie"
+        },
+        "options__fire": {
+          "label": "Fire"
+        },
+        "options__globe": {
+          "label": "Globe"
+        },
+        "options__gluten": {
+          "label": "Gluten free"
+        },
+        "options__ice_cream": {
+          "label": "Ice cream"
+        },
+        "options__laurel_left": {
+          "label": "Laurel left"
+        },
+        "options__laurel_right": {
+          "label": "Laurel right"
+        },
+        "options__minus": {
+          "label": "Minus"
+        },
+        "options__official": {
+          "label": "Official"
+        },
+        "options__organic": {
+          "label": "Organic"
+        },
+        "options__plus": {
+          "label": "Plus"
+        },
+        "options__search": {
+          "label": "Search"
+        },
+        "options__shape_1": {
+          "label": "Shape 1"
+        },
+        "options__shape_2": {
+          "label": "Shape 2"
+        },
+        "options__shape_3": {
+          "label": "Shape 3"
+        },
+        "options__sport": {
+          "label": "Sport"
+        },
+        "options__sugar": {
+          "label": "Sugar free"
+        },
+        "options__trust": {
+          "label": "Trust"
+        }
+      },
+      "enable_animation": {
+        "label": "Enable animation"
+      },
+      "enable_hover_animation": {
+        "label": "Enable hover animation"
+      },
+      "enable_appearance_animation": {
+        "label": "Enable appearance animation"
+      },
+      "border": {
+        "enable_border": {
+          "label": "Enable border"
+        },
+        "enable_border_top": {
+          "label": "Enable border top"
+        },
+        "enable_border_bottom": {
+          "label": "Enable border bottom"
+        }
+      },
+      "share": {
+        "label": "Share",
+        "show_share": {
+          "label": "Show share block"
+        },
+        "share_heading": {
+          "default": "Share"
+        },
+        "share_description": {
+          "default": "Liked it? Send the link to friends or share it on social media with just one click."
+        },
+        "show_share_facebook": {
+          "label": "Facebook"
+        },
+        "show_share_twitter": {
+          "label": "X (Twitter)"
+        },
+        "show_share_pinterest": {
+          "label": "Pinterest",
+          "info": "Shown if there is an image."
+        },
+        "show_share_copy": {
+          "label": "Copy link"
+        }
+      },
+      "background": {
+        "enable_background": {
+          "label": "Enable background"
+        }
+      },
+      "section-spacer": {
+        "header": {
+          "content": "Section spacer"
+        },
+        "spacer_top_type": {
+          "label": "Top spacer type"
+        },
+        "spacer_top_direction": {
+          "label": "Top spacer direction"
+        },
+        "spacer_bottom_type": {
+          "label": "Bottom spacer type"
+        },
+        "spacer_bottom_direction": {
+          "label": "Bottom spacer direction"
+        },
+        "type_options__1": {
+          "label": "None"
+        },
+        "type_options__2": {
+          "label": "Wave"
+        },
+        "type_options__3": {
+          "label": "Double wave"
+        },
+        "type_options__4": {
+          "label": "Bubbles"
+        },
+        "direction_options__1": {
+          "label": "Up"
+        },
+        "direction_options__2": {
+          "label": "Down"
+        }
+      },
+      "visibility": {
+        "label": "Visibility",
+        "options__all": {
+          "label": "All devices"
+        },
+        "options__desktop": {
+          "label": "Desktop only"
+        },
+        "options__mobile": {
+          "label": "Mobile only"
+        }
+      },
+      "circular_sticker_mobile_size": {
+        "content": "Circular sticker is capped at 96px on mobile."
+      },
+      "block-margin": {
+        "header": {
+          "content": "Block margin"
+        }
+      },
+      "popular_searches": {
+        "header": {
+          "content": "Search"
+        },
+        "search_menu": {
+          "label": "Popular searches menu",
+          "info": "Only top-level menu links are displayed."
+        },
+        "search_menu_label": {
+          "label": "Popular searches label",
+          "default": "Trending searches"
+        }
+      }
+    },
+    "header-group": {
+      "name": "Header group"
+    },
+    "announcement-bar": {
+      "name": "Announcement bar",
+      "settings": {
+        "height": {
+          "label": "Height"
+        },
+        "height_mobile": {
+          "label": "Mobile height"
+        },
+        "text": {
+          "label": "Text",
+          "default": "Your promotional message here"
+        },
+        "header__ticker": {
+          "content": "Ticker settings"
+        },
+        "enable_ticker": {
+          "label": "Enable ticker"
+        },
+        "link_label": {
+          "label": "Link label"
+        },
+        "ticker_text_2": {
+          "label": "Ticker text 2"
+        },
+        "ticker_text_3": {
+          "label": "Ticker text 3"
+        }
+      }
+    },
+    "header": {
+      "name": "Header",
+      "settings": {
+        "color_scheme_info": {
+          "info": "Gradient colors are not available for the background."
+        },
+        "menu": {
+          "label": "Main menu",
+          "info": "Main menu is displayed in the header on desktop devices and in the drawer menu on mobile devices."
+        },
+        "layout": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Logo left, Menu left"
+          },
+          "options__2": {
+            "label": "Logo left, Menu center"
+          },
+          "options__3": {
+            "label": "Logo center, Menu left"
+          }
+        },
+        "enable_overlay_mode": {
+          "label": "Enable overlay mode",
+          "info": "Applies when a Media banner, Slideshow, Showcase slideshow or Promo banner with Enable header overlay on is first on the page."
+        },
+        "color_scheme_overlay_mode": {
+          "label": "Overlay mode color scheme"
+        },
+        "enable_clickable_top_level": {
+          "label": "Enable top-level link navigation"
+        },
+        "enable_clickable_top_level_mobile": {
+          "info": "Applies to mobile devices for menu items that have submenus."
+        },
+        "parent_link_info": {
+          "content": "Each submenu starts with a \"View All\" link to its menu item. To hide it, set the item's link to \"#\"."
+        },
+        "sticky_header_type": {
+          "label": "Sticky header",
+          "options__1": {
+            "label": "None"
+          },
+          "options__2": {
+            "label": "On scroll up"
+          },
+          "options__3": {
+            "label": "Always"
+          }
+        },
+        "header__logo": {
+          "content": "Logo settings"
+        },
+        "show_logo": {
+          "label": "Show logo"
+        },
+        "logo": {
+          "label": "Logo image"
+        },
+        "logo_width": {
+          "label": "Logo width"
+        },
+        "h1_logo": {
+          "label": "Use logo as H1 on home page"
+        },
+        "header__search": {
+          "content": "Search settings"
+        },
+        "enable_search": {
+          "label": "Enable search"
+        },
+        "enable_search_modal": {
+          "label": "Enable search modal",
+          "info": "If disabled, the search will be performed on a separate search results page."
+        },
+        "enable_predictive_search": {
+          "label": "Enable predictive search",
+          "info": "Works in the [supported languages](https://shopify.dev/docs/api/ajax/reference/predictive-search#requirements-and-limitations) only."
+        },
+        "search_menu": {
+          "label": "Popular searches menu",
+          "info": "Only top-level menu links are displayed below the search input in the search modal."
+        },
+        "search_menu_label": {
+          "label": "Popular searches label",
+          "default": "Common Searches"
+        },
+        "header__localization": {
+          "content": "Localization settings"
+        },
+        "enable_country_selector": {
+          "label": "Show country/region selector",
+          "info": "To add a country/region, go to your [markets settings](/admin/settings/markets)."
+        },
+        "show_country_flag": {
+          "label": "Show country flag"
+        },
+        "enable_language_selector": {
+          "label": "Show language selector",
+          "info": "To add a language, go to your [language settings](/admin/settings/languages)."
+        },
+        "header__account": {
+          "content": "Account settings"
+        },
+        "enable_account_button": {
+          "label": "Show account button",
+          "info": "Shown when sign-in links are on in [customer accounts settings](/admin/settings/customer_accounts)."
+        },
+        "enable_account_modal_component": {
+          "label": "Enable account pop-up",
+          "info": "When off, the account button links to the login or account page."
+        },
+        "customer_account_menu": {
+          "label": "Customer account menu"
+        },
+        "header__mobile": {
+          "content": "Mobile settings"
+        },
+        "enable_social_on_mobile": {
+          "label": "Show social media links",
+          "info": "To display the icons, you need to fill in the links in \"Theme settings > Social media\"."
+        },
+        "logo_overlay": {
+          "label": "Overlay logo image",
+          "info": "Used only while overlay mode is active."
+        },
+        "header__cart": {
+          "content": "Cart button"
+        },
+        "button_type": {
+          "options__1": {
+            "label": "Text"
+          },
+          "options__2": {
+            "label": "Icon"
+          }
+        },
+        "desktop_button_type": {
+          "label": "Desktop button type"
+        },
+        "cart_desktop_type": {
+          "info": "The cart always shows as an icon on mobile."
+        }
+      },
+      "blocks": {
+        "mega_submenu": {
+          "name": "Mega submenu",
+          "settings": {
+            "mega_submenu_trigger": {
+              "label": "Trigger",
+              "info": "Write the exact name of the menu link."
+            },
+            "info": {
+              "content": "Opens from the Header menu item named in Trigger, in place of its dropdown. Works when a main menu is selected in the Header settings."
+            }
+          }
+        },
+        "mega_submenu_item": {
+          "name": "Item",
+          "settings": {
+            "heading": {
+              "default": "Menu item"
+            },
+            "content_type": {
+              "label": "Content type",
+              "options__1": {
+                "label": "Products"
+              },
+              "options__2": {
+                "label": "Submenu"
+              }
+            },
+            "products": {
+              "label": "Products",
+              "info": "Shown when Content type is Products."
+            },
+            "submenu": {
+              "label": "Submenu",
+              "info": "Only the first level of the menu is shown."
+            }
+          }
+        },
+        "mega_submenu_cards": {
+          "name": "Mega submenu cards"
+        },
+        "bottom_bar": {
+          "name": "Bottom bar",
+          "settings": {
+            "info": {
+              "content": "Shown on desktop only."
+            },
+            "text": {
+              "default": "Use this space to share a short message."
+            }
+          }
+        },
+        "mega_menu": {
+          "name": "Mega menu",
+          "settings": {
+            "info": {
+              "content": "Social links show on desktop only. To show them in the mobile menu, turn on Show social media links in the Header settings."
+            },
+            "image": {
+              "info": "Shown while no item with its own image is hovered."
+            },
+            "show_desktop_spacer": {
+              "label": "Show desktop spacer"
+            },
+            "spacer_type": {
+              "label": "Spacer type"
+            },
+            "image_desktop_only": {
+              "content": "Images in the Mega menu show on desktop only."
+            }
+          }
+        },
+        "mega_menu_item": {
+          "name": "Item",
+          "settings": {
+            "show_image": {
+              "label": "Show image",
+              "info": "Replaces the Mega menu image while the item is hovered. Without an image, a placeholder is shown."
+            }
+          }
+        }
+      }
+    },
+    "overlay-group": {
+      "name": "Overlay group",
+      "all": {
+        "settings": {
+          "popup_id": {
+            "label": "Id"
+          },
+          "style": {
+            "header": {
+              "content": "Style"
+            }
+          },
+          "position": {
+            "label": "Position",
+            "options__1": {
+              "label": "Top left"
+            },
+            "options__2": {
+              "label": "Top"
+            },
+            "options__3": {
+              "label": "Top right"
+            },
+            "options__4": {
+              "label": "Left"
+            },
+            "options__5": {
+              "label": "Center"
+            },
+            "options__6": {
+              "label": "Right"
+            },
+            "options__7": {
+              "label": "Bottom left"
+            },
+            "options__8": {
+              "label": "Bottom"
+            },
+            "options__9": {
+              "label": "Bottom right"
+            }
+          },
+          "animation": {
+            "options__1": {
+              "label": "Fade"
+            },
+            "options__2": {
+              "label": "Slide"
+            },
+            "options__3": {
+              "label": "Zoom"
+            },
+            "options__4": {
+              "label": "Slide and fade"
+            },
+            "options__5": {
+              "label": "Drawer"
+            }
+          },
+          "open_animation": {
+            "label": "Open animation"
+          },
+          "exit_animation": {
+            "label": "Close animation"
+          },
+          "show_overlay": {
+            "label": "Show overlay"
+          },
+          "image": {
+            "header": {
+              "content": "Image"
+            },
+            "image_position": {
+              "label": "Image position",
+              "info": "\"Left\" and \"Right\" positions apply to desktop devices only.",
+              "options__1": {
+                "label": "Left"
+              },
+              "options__2": {
+                "label": "Right"
+              },
+              "options__3": {
+                "label": "Top"
+              },
+              "options__4": {
+                "label": "Bottom"
+              },
+              "options__5": {
+                "label": "Background"
+              }
+            }
+          },
+          "trigger": {
+            "header": {
+              "content": "Triggers"
+            },
+            "options__1": {
+              "label": "Time delay"
+            },
+            "options__2": {
+              "label": "Scroll position"
+            },
+            "options__3": {
+              "label": "Exit intent"
+            },
+            "options__4": {
+              "label": "Manual trigger"
+            },
+            "options__5": {
+              "label": "None"
+            }
+          },
+          "trigger_open": {
+            "label": "Trigger open",
+            "info": "Exit intent reacts to the mouse pointer leaving the page, so touch devices never trigger it."
+          },
+          "trigger_open_delay": {
+            "label": "Open time delay"
+          },
+          "trigger_close": {
+            "label": "Trigger close"
+          },
+          "trigger_close_delay": {
+            "label": "Close time delay"
+          },
+          "scroll_type": {
+            "options__1": {
+              "label": "Px"
+            },
+            "options__2": {
+              "label": "%"
+            }
+          },
+          "open_scroll_type": {
+            "label": "Open scroll type"
+          },
+          "open_scroll_position": {
+            "label": "Open scroll position"
+          },
+          "close_scroll_type": {
+            "label": "Close scroll type"
+          },
+          "close_scroll_position": {
+            "label": "Close scroll position",
+            "info": "It is recommended that the value be greater than the \"Open scroll position\"."
+          },
+          "manual_selector": {
+            "label": "CSS selector for manual trigger",
+            "info": "Opens from every element that matches the selector."
+          },
+          "advanced": {
+            "header": {
+              "content": "Advanced"
+            },
+            "limit_display": {
+              "label": "Limit display",
+              "info": "Show the popup only [n] times. If set to 0, it will be shown without limit."
+            },
+            "limit_cache": {
+              "label": "Limit display cache lifetime (days)"
+            },
+            "mobile_disable": {
+              "label": "Hide on mobile"
+            },
+            "body_scroll_disable": {
+              "label": "Disable page scrolling"
+            }
+          }
+        }
+      },
+      "popup": {
+        "name": "Popup",
+        "settings": {
+          "shape": {
+            "label": "Shape",
+            "info": "Arc sits on the bottom edge of the screen.",
+            "options__1": {
+              "label": "Rectangle"
+            },
+            "options__2": {
+              "label": "Arc"
+            }
+          },
+          "button_full_width": {
+            "label": "Use full width buttons"
+          }
+        },
+        "presets": {
+          "subscribe": {
+            "name": "Popup subscribe",
+            "subheading": "💌 Newsletter",
+            "heading": "Sign up and enjoy 10% off your first order"
+          },
+          "subscribe_image": {
+            "name": "Popup subscribe with image"
+          },
+          "promo": {
+            "name": "Popup promo",
+            "subheading": "New Arrival",
+            "heading": "Milk-free, full flavor",
+            "button_label": "Explore"
+          }
+        }
+      },
+      "age-verification": {
+        "name": "Age verification popup",
+        "settings": {
+          "header__question": {
+            "content": "Question"
+          },
+          "heading": {
+            "label": "Heading",
+            "default": "Confirm Your Age"
+          },
+          "text": {
+            "label": "Text",
+            "default": "<p>Are you over 18 years old?</p>"
+          },
+          "button_label_no": {
+            "label": "Decline button label",
+            "default": "No, I'm not"
+          },
+          "button_label_yes": {
+            "label": "Approve button label",
+            "default": "Yes, I am"
+          },
+          "header__declined": {
+            "content": "Declined"
+          },
+          "heading_declined": {
+            "default": "Access Denied"
+          },
+          "text_declined": {
+            "default": "<p>Access has been denied due to age restrictions.</p>"
+          }
+        }
+      }
+    },
+    "footer-group": {
+      "name": "Footer group"
+    },
+    "footer": {
+      "name": "Footer",
+      "settings": {
+        "enable_country_selector": {
+          "label": "Show currency selector",
+          "info": "To add a currency, go to your [markets settings](/admin/settings/markets)."
+        },
+        "show_country_flag": {
+          "label": "Show country flag"
+        },
+        "enable_language_selector": {
+          "label": "Show language selector",
+          "info": "To add a language, go to your [language settings](/admin/settings/languages)."
+        },
+        "payment_enable": {
+          "info": "To add payment methods, go to your [payments settings](/admin/settings/payments)."
+        },
+        "enable_copyright_date": {
+          "label": "Show date in copyright"
+        },
+        "enable_copyright_shop_name": {
+          "label": "Show shop name in copyright"
+        },
+        "show_policy": {
+          "info": "To add store policies, go to your [policy settings](/admin/settings/legal)."
+        }
+      },
+      "blocks": {
+        "menu": {
+          "name": "Menu"
+        },
+        "link_list": {
+          "name": "Link list",
+          "settings": {
+            "heading": {
+              "label": "Heading",
+              "default": "Quick Links"
+            },
+            "menu": {
+              "label": "Menu",
+              "info": "Displays only top-level menu items."
+            },
+            "default_open": {
+              "label": "Menu on mobile devices is open by default"
+            },
+            "heading_visibility": {
+              "label": "Heading visibility"
+            }
+          }
+        },
+        "info": {
+          "name": "Information"
+        },
+        "logo": {
+          "name": "Logo",
+          "settings": {
+            "logo": {
+              "label": "Logo image"
+            },
+            "logo_width": {
+              "label": "Logo width"
+            }
+          }
+        },
+        "bottom": {
+          "name": "Bottom bar"
+        },
+        "copyright": {
+          "name": "Copyright"
+        },
+        "payment_icons": {
+          "name": "Payment icons"
+        },
+        "localization": {
+          "name": "Localization"
+        },
+        "follow_on_shop": {
+          "name": "Follow on Shop",
+          "settings": {
+            "paragraph": {
+              "content": "Displays the [Follow on Shop](https://help.shopify.com/en/manual/online-store/themes/customizing-themes/add-shop-buttons) button."
+            }
+          }
+        },
+        "policy_links": {
+          "name": "Policy links"
+        },
+        "featured_logo": {
+          "name": "Featured logo",
+          "settings": {
+            "image": {
+              "info": "Fills the letters, or replaces empty text."
+            },
+            "text": {
+              "default": "LOGO"
+            }
+          }
+        },
+        "group": {
+          "name": "Group"
+        }
+      }
+    },
+    "apps": {
+      "name": "Apps",
+      "settings": {
+        "include_margins": {
+          "label": "Enable the container used in the theme"
+        }
+      }
+    },
+    "custom-liquid": {
+      "name": "Custom liquid",
+      "settings": {
+        "custom_liquid": {
+          "label": "Liquid code",
+          "info": "Add app snippets or other code to create advanced customizations. [Learn more](https://shopify.dev/docs/api/liquid)"
+        }
+      }
+    },
+    "main-article": {
+      "name": "Blog post",
+      "settings": {},
+      "blocks": {
+        "hero": {
+          "name": "Hero",
+          "settings": {
+            "header__image": {
+              "content": "Article image"
+            },
+            "alternative_image": {
+              "info": "Connect an article metafield as a dynamic source. A static image is shown for every article that uses this template."
+            }
+          }
+        },
+        "title": {
+          "name": "Title"
+        },
+        "metadata": {
+          "name": "Metadata",
+          "settings": {
+            "show_tags": {
+              "label": "Show tags"
+            },
+            "show_author": {
+              "label": "Show author"
+            },
+            "show_date": {
+              "label": "Show date"
+            }
+          }
+        },
+        "content": {
+          "name": "Content"
+        },
+        "share": {
+          "name": "Share"
+        },
+        "comments": {
+          "name": "Comments",
+          "settings": {
+            "paragraph__1": {
+              "content": "To display the block, comments must be set to allowed in the blog settings in the admin."
+            }
+          }
+        },
+        "group": {
+          "name": "Group"
+        }
+      }
+    },
+    "main-blog": {
+      "name": "Blog",
+      "settings": {
+        "posts_per_page": {
+          "label": "Posts per page"
+        },
+        "show_tag_filter": {
+          "label": "Show tag filter"
+        },
+        "show_decor_sticker": {
+          "label": "Show decor sticker"
+        },
+        "sticker_text": {
+          "label": "Sticker text"
+        }
+      },
+      "blocks": {
+        "hero": {
+          "name": "Hero",
+          "settings": {
+            "tag_filter_all_label": {
+              "label": "All posts label",
+              "default": "All Posts"
+            },
+            "sticker_text": {
+              "default": "Blog"
+            }
+          }
+        },
+        "featured_post": {
+          "name": "Featured post",
+          "settings": {
+            "article": {
+              "label": "Blog post",
+              "info": "Shown on the All tab or when Show tag filter is off, hidden while a tag is selected."
+            },
+            "button_label": {
+              "default": "Read Article"
+            },
+            "sticker_text": {
+              "default": "New"
+            }
+          }
+        }
+      }
+    },
+    "main-cart": {
+      "name": "Cart",
+      "settings": {
+        "blocks_info": {
+          "content": "Displayed when the cart is not empty."
+        },
+        "summary_color_scheme": {
+          "label": "Summary color scheme"
+        }
+      },
+      "blocks": {
+        "shipping_goal": {
+          "name": "Free shipping goal"
+        },
+        "subtotal": {
+          "name": "Subtotal",
+          "settings": {
+            "show_tax_info": {
+              "label": "Show tax information"
+            },
+            "show_installments": {
+              "label": "Show Shop Pay Installments",
+              "info": "Restrictions apply. [Learn more](https://help.shopify.com/en/manual/payments/shop-pay-installments)"
+            }
+          }
+        },
+        "buttons": {
+          "name": "Checkout button"
+        },
+        "cart_note": {
+          "name": "Cart note"
+        },
+        "discount_code_field": {
+          "name": "Discount code field"
+        }
+      }
+    },
+    "main-collection": {
+      "name": "Collection",
+      "settings": {
+        "products_per_page": {
+          "label": "Products per page"
+        },
+        "header__filters": {
+          "content": "Filtering and sorting"
+        },
+        "enable_filtering": {
+          "label": "Enable filtering",
+          "info": "Customize filters with the Search & Discovery app. [Learn more](https://help.shopify.com/manual/online-store/search-and-discovery/filters)"
+        },
+        "desktop_filter_type": {
+          "label": "Filter layout",
+          "options__1": {
+            "label": "Standard"
+          },
+          "options__2": {
+            "label": "Pop-up"
+          },
+          "info": "Below 990px, filters always open in a drawer."
+        },
+        "enable_default_open": {
+          "label": "Filters expanded by default"
+        },
+        "enable_sorting": {
+          "label": "Enable sorting"
+        },
+        "button_style_filters": {
+          "label": "Button-style filters",
+          "info": "One filter name per line. Listed filters show their values as buttons.",
+          "default": "Color\nSize"
+        }
+      },
+      "blocks": {
+        "hero": {
+          "name": "Hero",
+          "settings": {
+            "paragraph": {
+              "content": "To change collection descriptions or collection images, [edit your collections](/admin/collections)."
+            },
+            "header__image": {
+              "content": "Collection image"
+            },
+            "image_products": {
+              "label": "Image for \"Products\" page",
+              "info": "Image for automatically generated page with all products."
+            },
+            "header__quick_filters": {
+              "content": "Quick filters"
+            },
+            "enable_quick_filter": {
+              "label": "Show quick filters"
+            },
+            "quick_filter_type": {
+              "label": "Filter by",
+              "options__1": {
+                "label": "Product type"
+              },
+              "options__2": {
+                "label": "Product tag"
+              },
+              "info": "Product tags open the tag page and reset other filters. [Learn more](https://help.shopify.com/manual/online-store/search-and-discovery/filters)"
+            },
+            "quick_filter_all_label": {
+              "label": "All products label",
+              "default": "All Products"
+            },
+            "alternative_image": {
+              "info": "Connect a collection metafield as a dynamic source. A static image is shown for every collection that uses this template."
+            }
+          }
+        },
+        "title": {
+          "name": "Title"
+        }
+      }
+    },
+    "main-list-collections": {
+      "name": "Collections list",
+      "settings": {
+        "sort": {
+          "label": "Sort collections by:",
+          "options__1": {
+            "label": "Alphabetically, A-Z"
+          },
+          "options__2": {
+            "label": "Alphabetically, Z-A"
+          },
+          "options__3": {
+            "label": "Date, new to old"
+          },
+          "options__4": {
+            "label": "Date, old to new"
+          },
+          "options__5": {
+            "label": "Product count, high to low"
+          },
+          "options__6": {
+            "label": "Product count, low to high"
+          }
+        },
+        "collections_per_page": {
+          "label": "Collections per page"
+        }
+      },
+      "blocks": {
+        "hero": {
+          "name": "Hero"
+        }
+      }
+    },
+    "main-page": {
+      "name": "Page",
+      "settings": {
+        "show_update_date": {
+          "label": "Show updated date",
+          "info": "Shows the page's visibility date, set in Online Store > Pages."
+        }
+      }
+    },
+    "main-404": {
+      "name": "404",
+      "settings": {
+        "show_search_form": {
+          "label": "Show search form"
+        },
+        "show_decor_sticker": {
+          "label": "Show decor sticker"
+        },
+        "button_label": {
+          "info": "Leave empty to use the default label."
+        },
+        "button_link": {
+          "info": "Leave empty to link to the home page."
+        }
+      }
+    },
+    "main-password-footer": {
+      "name": "Password footer",
+      "settings": {}
+    },
+    "main-password-header": {
+      "name": "Password header",
+      "settings": {}
+    },
+    "main-product": {
+      "name": "Product information",
+      "settings": {
+        "desktop_gallery_order": {
+          "label": "Desktop gallery order",
+          "options__1": {
+            "label": "Before details"
+          },
+          "options__2": {
+            "label": "After details"
+          }
+        },
+        "mobile_gallery_order": {
+          "label": "Mobile gallery order",
+          "options__1": {
+            "label": "Before details"
+          },
+          "options__2": {
+            "label": "After details"
+          }
+        },
+        "only_one_block_info": {
+          "content": "Recommended to add only a single block of this type."
+        }
+      },
+      "blocks": {
+        "media_gallery": {
+          "name": "Media gallery",
+          "settings": {
+            "paragraph__1": {
+              "content": "Learn more about [media types](https://help.shopify.com/manual/products/product-media)."
+            },
+            "desktop_gallery_type": {
+              "label": "Desktop gallery type",
+              "options__1": {
+                "label": "Slider"
+              },
+              "options__2": {
+                "label": "Slider with previews"
+              },
+              "options__3": {
+                "label": "Grid"
+              }
+            },
+            "mobile_gallery_type": {
+              "label": "Mobile gallery type",
+              "options__1": {
+                "label": "Slider"
+              },
+              "options__2": {
+                "label": "Slider with previews"
+              },
+              "options__3": {
+                "label": "Grid"
+              }
+            },
+            "desktop_media_ratio": {
+              "label": "Desktop media aspect ratio"
+            },
+            "mobile_media_ratio": {
+              "label": "Mobile media aspect ratio"
+            },
+            "constrain_media_to_screen_height": {
+              "label": "Constrain media to desktop screen height"
+            },
+            "zoom_image_fit_desktop": {
+              "label": "Desktop zoom modal image fit"
+            },
+            "zoom_image_fit_mobile": {
+              "label": "Mobile zoom modal image fit"
+            },
+            "thumbs_aspect_ratio": {
+              "label": "Thumbnails image ratio"
+            },
+            "thumbs_image_fit": {
+              "label": "Thumbnails image fit"
+            },
+            "show_no_media_placeholder": {
+              "label": "Show placeholder if no media"
+            },
+            "show_primary_media_on_page_load": {
+              "label": "Show primary media first on page load",
+              "info": "Ignored if the first media belongs to a variant or a variant is selected."
+            },
+            "variant_media_display": {
+              "label": "Variant display",
+              "info": "When \"Hide unselected variant media\" is selected, the variant image is shown, along with any media not assigned to a specific variant.",
+              "options__1": {
+                "label": "Show all media"
+              },
+              "options__2": {
+                "label": "Hide unselected variant media"
+              },
+              "options__3": {
+                "label": "Show only selected variant media"
+              }
+            },
+            "enable_video_looping": {
+              "label": "Enable video looping"
+            },
+            "enable_video_autoplay": {
+              "label": "Enable video autoplay",
+              "info": "Autoplayed videos play muted."
+            },
+            "enable_image_zoom_mobile": {
+              "label": "Enable image zoom on mobile"
+            },
+            "enable_image_zoom_desktop": {
+              "label": "Enable image zoom on desktop"
+            },
+            "desktop_thumbs_position": {
+              "label": "Desktop thumbnails position",
+              "options__1": {
+                "label": "Left"
+              },
+              "options__2": {
+                "label": "Bottom"
+              }
+            },
+            "enable_loop": {
+              "label": "Enable loop",
+              "info": "Works for products with up to 32 media."
+            },
+            "slider_color_scheme": {
+              "label": "Media color scheme",
+              "info": "Colors the slider arrows."
+            },
+            "show_badge": {
+              "label": "Show badge on media",
+              "info": "One badge, chosen as in the product card: Theme settings > Product card."
+            }
+          }
+        },
+        "details": {
+          "name": "Product details",
+          "settings": {}
+        },
+        "blocks_under_gallery": {
+          "name": "Extended blocks",
+          "settings": {
+            "paragraph__1": {
+              "content": "On desktop devices, these blocks will be displayed below the media gallery. On mobile devices, blocks displayed at the end of the section."
+            }
+          }
+        },
+        "title": {
+          "name": "Title"
+        },
+        "badges": {
+          "name": "Badges",
+          "settings": {
+            "show_product_tags": {
+              "label": "Show product tags"
+            },
+            "show_sale_badge": {
+              "label": "Show discount badge"
+            },
+            "sale_badge_type": {
+              "label": "Discount badge type",
+              "options__1": {
+                "label": "Only label"
+              },
+              "options__2": {
+                "label": "Label with percent"
+              }
+            },
+            "show_soldout_badge": {
+              "label": "Show sold out badge"
+            },
+            "show_new_badge": {
+              "label": "Show new badge"
+            },
+            "new_badge_days": {
+              "label": "Show period of new badge",
+              "unit": "days",
+              "info": "The number of days is counted from the product publish date."
+            },
+            "show_custom_badges": {
+              "label": "Show custom badges",
+              "info": "Need to add a metafield \"custom.badges\" of type \"Single line text\" in Shopify admin. [About metafields](https://help.shopify.com/en/manual/custom-data/metafields)"
+            }
+          }
+        },
+        "price": {
+          "name": "Price",
+          "settings": {
+            "show_tax_info": {
+              "label": "Show tax information"
+            },
+            "show_installments": {
+              "label": "Show Shop Pay Installments",
+              "info": "Restrictions apply. [Learn more](https://help.shopify.com/en/manual/payments/shop-pay-installments)"
+            }
+          }
+        },
+        "description": {
+          "name": "Description"
+        },
+        "sku": {
+          "name": "SKU"
+        },
+        "vendor": {
+          "name": "Vendor"
+        },
+        "inventory": {
+          "name": "Inventory status",
+          "settings": {
+            "paragraph__1": {
+              "content": "Inventory tracked must be enabled in the product or variant settings in [Shopify admin](https://admin.shopify.com/products)."
+            },
+            "show_low_quantity": {
+              "label": "Show low inventory status"
+            },
+            "inventory_threshold": {
+              "label": "Low inventory threshold"
+            },
+            "show_inventory_quantity": {
+              "label": "Show inventory count",
+              "info": "Low inventory status always shows the count."
+            },
+            "show_stock_progress": {
+              "label": "Show stock progress"
+            },
+            "stock_progress_max": {
+              "label": "Full stock quantity",
+              "info": "The bar compares the variant's inventory with this quantity."
+            }
+          }
+        },
+        "variant_picker": {
+          "name": "Variant picker",
+          "settings": {
+            "picker_type": {
+              "label": "Type",
+              "options__1": {
+                "label": "Pills"
+              },
+              "options__2": {
+                "label": "Dropdown"
+              }
+            },
+            "color_swatches_type": {
+              "label": "Color swatches type",
+              "options__1": {
+                "label": "Color"
+              },
+              "options__2": {
+                "label": "Variant image"
+              }
+            },
+            "color_swatches_info": {
+              "content": "If color values are not displayed in the color swatches, you can configure them through \"Theme settings > Color swatches > Custom colors\", or by using [category metafields](https://help.shopify.com/en/manual/custom-data/metafields/category-metafields/using-category-metafields)."
+            },
+            "variant_image_ratio": {
+              "label": "Variant image aspect ratio"
+            },
+            "header__option_popup": {
+              "content": "Option popup"
+            },
+            "enable_option_popup": {
+              "label": "Enable option popup"
+            },
+            "option_popup_color_scheme": {
+              "label": "Popup color scheme"
+            },
+            "option_popup_option_name": {
+              "label": "Option name",
+              "info": "Option name under which the button to open the popup will appear.",
+              "default": "Size"
+            },
+            "option_popup_button_label": {
+              "default": "Size Guide"
+            },
+            "header__linked_products": {
+              "content": "Linked products"
+            },
+            "enable_linked_products": {
+              "label": "Enable linked products",
+              "info": "To enable this functionality, create a product metafield named \"Linked products\" (custom.linked_products) configured as a \"List\" with \"Product\" value."
+            },
+            "linked_products_label": {
+              "label": "Option title",
+              "default": "Color"
+            },
+            "linked_products_paragraph__1": {
+              "content": "Linked products allows displaying linked products as separate options, each leading to its own product page."
+            },
+            "linked_products_paragraph__2": {
+              "content": "Each option shows the product's featured image. A \"Linked product color\" metafield (custom.linked_product_color) fills the tile with that color instead, and a \"Linked product option\" metafield (custom.linked_product_option) adds a label under it. Configure both as \"One\" with a \"Single line text\" value."
+            },
+            "linked_products_paragraph__3": {
+              "content": "The color metafield takes any valid CSS color (e.g., #FF0000 or red). A sold out product stays a link and shows as unavailable."
+            },
+            "option_popup_page": {
+              "info": "Used when the option popup is on. The page content shows inside the popup."
+            }
+          }
+        },
+        "sticky_add_to_cart_bar": {
+          "name": "Sticky add to cart bar",
+          "settings": {
+            "paragraph__1": {
+              "content": "Shown at the bottom of the screen when the \"Buy buttons\" block and the \"Footer\" section are out of the viewport."
+            },
+            "show_on_mobile": {
+              "label": "Show on mobile"
+            }
+          }
+        },
+        "buy_buttons": {
+          "name": "Buy buttons",
+          "settings": {
+            "show_dynamic_checkout": {
+              "label": "Show dynamic checkout buttons",
+              "info": "Using the payment methods available on your store, customers see their preferred option, like PayPal or Apple Pay. [Learn more](https://help.shopify.com/manual/using-themes/change-the-layout/dynamic-checkout)"
+            },
+            "show_quantity_selector": {
+              "label": "Show quantity selector"
+            },
+            "show_gift_card_recipient": {
+              "label": "Show recipient information form for gift card products",
+              "info": "Gift card products can optionally be sent direct to a recipient along with a personal message. [Learn more](https://help.shopify.com/manual/online-store/themes/customizing-themes/add-gift-card-recipient-fields)"
+            },
+            "header__back_in_stock_alert": {
+              "content": "Back-in-stock alert"
+            },
+            "text_back_in_stock_alert": {
+              "content": "When a product is out of stock, a \"Notify Me\" button will appear next to the \"Sold Out\" button. Clicking it opens a form modal. Once submitted, the request is sent to the merchant's email."
+            },
+            "note_back_in_stock_alert": {
+              "content": "Note: Automatic emails to customers are not supported — the merchant must manually contact customers when the product is back in stock."
+            },
+            "enable_back_in_stock_alert": {
+              "label": "Enable back-in-stock alert"
+            }
+          }
+        },
+        "pickup_availability": {
+          "name": "Pickup availability"
+        },
+        "share": {
+          "name": "Share"
+        },
+        "collapsible_info": {
+          "name": "Collapsible content",
+          "settings": {
+            "default_open": {
+              "label": "Opened by default"
+            },
+            "header__heading": {
+              "content": "Heading"
+            },
+            "header__content": {
+              "content": "Content"
+            },
+            "heading": {
+              "default": "Details"
+            },
+            "description": {
+              "default": "<p>Use this block to add extra product details.</p>"
+            }
+          }
+        },
+        "popup": {
+          "name": "Popup",
+          "settings": {
+            "header__open_button": {
+              "content": "Open button"
+            },
+            "open_button_label": {
+              "default": "Popup Button Label"
+            },
+            "header__popup_content": {
+              "content": "Popup content"
+            },
+            "heading": {
+              "default": "Details"
+            },
+            "text": {
+              "label": "Text",
+              "default": "<p>Use this block to add extra product details.</p>"
+            },
+            "page": {
+              "label": "Page",
+              "info": "The content of the selected page will be used inside the popup."
+            }
+          }
+        },
+        "complementary": {
+          "name": "Complementary products",
+          "settings": {
+            "paragraph__1": {
+              "content": "To select complementary products, add the Search & Discovery app. [Learn more](https://help.shopify.com/manual/online-store/search-and-discovery/product-recommendations)"
+            },
+            "paragraph__2": {
+              "content": "Products will be displayed if they are not yet added to the cart."
+            },
+            "heading": {
+              "default": "Pairs Well With"
+            },
+            "products_limit": {
+              "label": "Products to show"
+            },
+            "card_color_scheme": {
+              "label": "Card color scheme"
+            }
+          }
+        },
+        "custom_property": {
+          "name": "Custom property",
+          "settings": {
+            "paragraph__1": {
+              "content": "Custom properties collect customization details that are saved with the product when added to the cart."
+            },
+            "property_label": {
+              "label": "Label",
+              "default": "Special Instructions"
+            },
+            "property_type": {
+              "label": "Type",
+              "options__1": {
+                "label": "Text"
+              },
+              "options__2": {
+                "label": "Checkbox"
+              }
+            },
+            "is_required": {
+              "label": "Input required to add item to cart"
+            }
+          }
+        },
+        "features": {
+          "name": "Features",
+          "presets": {
+            "feature_1": "Free shipping",
+            "feature_2": "Easy returns",
+            "feature_3": "Safe payment"
+          }
+        },
+        "feature": {
+          "name": "Feature",
+          "settings": {
+            "text": {
+              "default": "Feature"
+            }
+          }
+        }
+      }
+    },
+    "main-search": {
+      "name": "Search results",
+      "settings": {
+        "results_per_page": {
+          "label": "Results per page"
+        },
+        "cards_per_row_product": {
+          "label": "Product card per row"
+        },
+        "cards_per_row_article": {
+          "label": "Article card per row"
+        },
+        "cards_per_row_page": {
+          "label": "Page card per row"
+        },
+        "header__popular_searches": {
+          "content": "Popular searches",
+          "info": "Shown before a search and when a search finds nothing."
+        },
+        "header__filters": {
+          "info": "Shown only when the search results include products."
+        }
+      }
+    },
+    "gift-card": {
+      "name": "Gift card",
+      "settings": {
+        "logo": {
+          "label": "Logo"
+        },
+        "logo_width": {
+          "label": "Logo width"
+        },
+        "card_image": {
+          "label": "Card image"
+        }
+      }
+    },
+    "contact-form": {
+      "name": "Contact form",
+      "settings": {
+        "position": {
+          "label": "Layout",
+          "options__1": {
+            "label": "Left"
+          },
+          "options__2": {
+            "label": "Center"
+          },
+          "options__3": {
+            "label": "Right"
+          }
+        },
+        "heading_form": {
+          "label": "Form heading",
+          "default": "Contact Us"
+        },
+        "text_form": {
+          "label": "Form description",
+          "default": "<p>Reach out anytime. We’re here to help with your questions or feedback.</p>"
+        },
+        "show_name_field": {
+          "label": "Show name field"
+        },
+        "show_phone_field": {
+          "label": "Show phone field"
+        },
+        "show_message_field": {
+          "label": "Show message field"
+        },
+        "privacy_policy_consent": {
+          "label": "Show privacy policy consent",
+          "info": "The document \"Store settings > Policies > Privacy policy\" must be filled out."
+        },
+        "additional_text": {
+          "label": "Additional text"
+        },
+        "heading": {
+          "default": "Contact form"
+        },
+        "form_color_scheme": {
+          "label": "Form color scheme"
+        }
+      },
+      "blocks": {
+        "custom_field": {
+          "name": "Custom field",
+          "settings": {
+            "type": {
+              "label": "Type",
+              "options__1": {
+                "label": "Single line text"
+              },
+              "options__2": {
+                "label": "Multi-line text"
+              },
+              "options__3": {
+                "label": "Checkbox"
+              }
+            },
+            "label": {
+              "label": "Label",
+              "info": "Use a unique label to prevent one field from overwriting another.",
+              "default": "Custom field"
+            },
+            "placeholder": {
+              "label": "Placeholder",
+              "default": "Enter Value"
+            },
+            "required": {
+              "label": "Required"
+            }
+          }
+        },
+        "information": {
+          "name": "Contact information"
+        },
+        "information_item": {
+          "name": "Item",
+          "subheading_email": "Email",
+          "subheading_address": "Head of office",
+          "text_default": "Use this space to share your contact details.",
+          "text_address": "Use this space to share your office address."
+        }
+      }
+    },
+    "newsletter": {
+      "name": "Newsletter",
+      "settings": {
+        "paragraph": {
+          "content": "When customers subscribe to emails, customer accounts are created. [Learn more](https://help.shopify.com/en/manual/customers)"
+        },
+        "heading": {
+          "default": "One Simple Subscription"
+        },
+        "description": {
+          "default": "<p>Join our newsletter and be the first to discover new products and deals.</p>"
+        }
+      },
+      "blocks": {
+        "newsletter_form": {
+          "name": "Newsletter form",
+          "settings": {}
+        }
+      }
+    },
+    "page": {
+      "name": "Page",
+      "settings": {
+        "page": {
+          "label": "Page"
+        }
+      }
+    },
+    "rich-text": {
+      "name": "Rich text",
+      "settings": {
+        "subheading": {
+          "default": "Short Tagline"
+        },
+        "heading": {
+          "default": "Tell Your Story Here",
+          "default_accent": "Tell Your Story <span style=\"text-decoration: underline\">Here</span>"
+        },
+        "text": {
+          "default": "<p>Here can be a detailed paragraph that expands on the heading, providing insights, background information, or key details.</p>"
+        }
+      }
+    },
+    "slideshow": {
+      "name": "Slideshow",
+      "settings": {
+        "heading": {
+          "default": "Short Introduction"
+        }
+      },
+      "blocks": {
+        "slide": {
+          "name": "Slide",
+          "settings": {
+            "subheading": {
+              "default": "Tagline"
+            },
+            "heading": {
+              "default": "Slide Title Here"
+            },
+            "description": {
+              "default": "<p>Use this space to provide details about what’s being featured in this slide, whether it’s a new launch, a trending product, or an exclusive deal.</p>"
+            }
+          }
+        }
+      }
+    },
+    "media-banner": {
+      "name": "Media banner",
+      "settings": {
+        "header__media": {
+          "content": "Media settings"
+        },
+        "header__alignment": {
+          "content": "Alignment settings"
+        },
+        "subheading": {
+          "default": "Brief Introduction"
+        },
+        "heading": {
+          "default": "Showcase What Matters Most"
+        }
+      }
+    },
+    "multicolumn": {
+      "name": "Multicolumn",
+      "settings": {
+        "heading": {
+          "default": "How It Works"
+        }
+      },
+      "blocks": {
+        "column": {
+          "name": "Column",
+          "settings": {
+            "heading": {
+              "default": "Feature Title Here",
+              "default_payment": "Safe Payment",
+              "default_shipping": "Worldwide Shipping",
+              "default_support": "24/7 Customer Support"
+            },
+            "description": {
+              "default": "<p>Use this space to describe the purpose of this block, such as showcasing craftsmanship, product benefits, or an exclusive offer.</p>"
+            }
+          }
+        }
+      }
+    },
+    "banner-grid": {
+      "name": "Banner grid",
+      "settings": {
+        "heading": {
+          "default": "Shop Our Favorites"
+        }
+      },
+      "blocks": {
+        "card": {
+          "name": "Card",
+          "settings": {
+            "heading": {
+              "default": "Card Title Here"
+            }
+          }
+        },
+        "content": {
+          "name": "Additional content"
+        }
+      }
+    },
+    "image-with-text": {
+      "name": "Image with text",
+      "settings": {
+        "heading": {
+          "default": "Key Point"
+        },
+        "description": {
+          "default": "<p>Here can be a description explaining the purpose of the image, whether it’s showcasing a product, telling a brand story, or highlighting a campaign.</p>"
+        },
+        "enable_desktop_scroll_effect": {
+          "label": "Enable desktop scroll effect"
+        },
+        "image_info": {
+          "content": "With two or more groups, the desktop scroll effect makes the section one screen tall. If the text of a group doesn't fit the screen, the groups are stacked instead."
+        },
+        "spacer_info": {
+          "content": "Shown when the section has one group."
+        }
+      }
+    },
+    "testimonials": {
+      "name": "Testimonials",
+      "settings": {
+        "heading_group_heading": {
+          "default": "<span style=\"text-decoration: underline\">What</span> Customers Say"
+        },
+        "heading_group_tagline": {
+          "default": "Tag #YourHashtag and show off your favorites"
+        }
+      },
+      "blocks": {
+        "card": {
+          "name": "Testimonial",
+          "settings": {
+            "show_rating": {
+              "label": "Show rating"
+            },
+            "rating": {
+              "label": "Rating"
+            },
+            "rating_color": {
+              "label": "Rating color"
+            },
+            "review_text": {
+              "label": "Text",
+              "default": "A satisfied customer’s words will be displayed here, sharing their genuine experience, personal thoughts, and the positive impact this product has had on their everyday life.",
+              "default__2": "Here can be a short note from a happy customer about what they liked most.",
+              "default__3": "Use this space for a customer review — what they ordered, how it arrived and why they would come back for more.",
+              "default__4": "Here can be a few words about the little details that made the whole experience better than expected."
+            },
+            "author_label": {
+              "label": "Author's name",
+              "default": "Jane D."
+            },
+            "star_type": {
+              "label": "Star type",
+              "options__1": {
+                "label": "Standard"
+              },
+              "options__2": {
+                "label": "Trustpilot"
+              }
+            },
+            "date": {
+              "label": "Date",
+              "default": "28 Feb, 2026"
+            },
+            "heading": {
+              "default": "Great experience!",
+              "default__2": "Love it!",
+              "default__3": "Totally made my day",
+              "default__4": "Even better than I imagined!"
+            },
+            "header__author": {
+              "content": "Author"
+            },
+            "author_position": {
+              "label": "Author position",
+              "default": "Verified customer"
+            },
+            "header__product": {
+              "content": "Product"
+            },
+            "show_product": {
+              "label": "Show product"
+            },
+            "product": {
+              "label": "Product"
+            },
+            "product_color_scheme": {
+              "label": "Product card color scheme"
+            }
+          }
+        }
+      }
+    },
+    "collections-list": {
+      "name": "Collection list",
+      "settings": {
+        "heading": {
+          "default": "Browse Our Collections"
+        },
+        "collections": {
+          "label": "Collections"
+        }
+      }
+    },
+    "featured-blog": {
+      "name": "Featured blog",
+      "settings": {
+        "blog": {
+          "label": "Blog"
+        },
+        "featured_articles": {
+          "label": "Featured articles",
+          "info": "Selected articles override the Blog setting."
+        },
+        "posts_count": {
+          "label": "Posts count"
+        },
+        "heading_group_heading": {
+          "default": "Blog"
+        }
+      }
+    },
+    "featured-product": {
+      "name": "Featured product",
+      "settings": {
+        "product_item": {
+          "label": "Product"
+        },
+        "show_full_details_button": {
+          "label": "Show full details button",
+          "info": "Shown under the product details once a product is selected."
+        }
+      }
+    },
+    "collapsible-content": {
+      "name": "Collapsible content",
+      "settings": {
+        "heading": {
+          "default": "Frequently Asked Questions"
+        },
+        "description": {
+          "label": "Description",
+          "default": "Here can be a brief overview of the information available in this section, explaining its purpose and how users can interact with it."
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Collapsible block",
+          "settings": {
+            "question": {
+              "default": "Here can be a commonly asked question"
+            },
+            "answer": {
+              "default": "<p>Use this space to provide a more detailed and informative response, clearly explaining the topic in simple terms while addressing the main ideas, offering helpful context, and ensuring customers gain a complete understanding of what they need to know.</p>"
+            },
+            "opened": {
+              "label": "Opened by default"
+            }
+          }
+        }
+      }
+    },
+    "popular-products": {
+      "name": "Popular products",
+      "settings": {
+        "heading": {
+          "default": "Popular Products"
+        },
+        "product_list": {
+          "label": "Products"
+        },
+        "enable_filter": {
+          "label": "Enable filtering",
+          "info": "Works only when a Heading group is enabled."
+        },
+        "filter_type": {
+          "label": "Filter by",
+          "info": "You can add a [product type](https://help.shopify.com/manual/products/details/product-type) and [tags](https://help.shopify.com/manual/products/details/tags) in Shopify admin.",
+          "options__1": {
+            "label": "Collections"
+          },
+          "options__2": {
+            "label": "Product type"
+          },
+          "options__3": {
+            "label": "Tags"
+          },
+          "options__4": {
+            "label": "Metafield"
+          }
+        },
+        "text_about_metafield": {
+          "content": "Need to add a metafield \"custom.popular_products_filter\" of type \"Single line text\". [About metafields](https://help.shopify.com/en/manual/custom-data/metafields)"
+        },
+        "show_all_filter": {
+          "label": "Show \"All\" filter option"
+        }
+      }
+    },
+    "recently-viewed": {
+      "name": "Recently viewed",
+      "settings": {
+        "products_limit": {
+          "label": "Products to show"
+        },
+        "heading": {
+          "default": "Recently Viewed"
+        },
+        "hide_if_no_results": {
+          "label": "Hide section if no recently viewed products are found"
+        }
+      }
+    },
+    "quick-order-list": {
+      "name": "Quick order list",
+      "settings": {
+        "variants_per_page": {
+          "label": "Variants per page"
+        },
+        "show_image": {
+          "label": "Show images"
+        },
+        "show_sku": {
+          "label": "Show SKUs"
+        }
+      }
+    },
+    "product-recommendations": {
+      "name": "Product recommendations",
+      "settings": {
+        "paragraph__1": {
+          "content": "Dynamic recommendations use order and product information to change and improve over time. [Learn more](https://help.shopify.com/en/manual/online-store/search-and-discovery/product-recommendations)"
+        },
+        "paragraph__2": {
+          "content": "If the product has no related products set in the Search & Discovery app, the section will be hidden."
+        },
+        "products_limit": {
+          "label": "Products to show"
+        },
+        "heading": {
+          "default": "You May Also Like"
+        }
+      }
+    },
+    "products-grid": {
+      "name": "Sorted product grid",
+      "settings": {
+        "collection": {
+          "label": "Collection"
+        },
+        "product_list": {
+          "label": "Products",
+          "info": "Selected products override the Collection setting."
+        },
+        "text_about_products": {
+          "content": "If no products or collection are selected, all products in the store will be available for the section."
+        },
+        "text_about_dynamic": {
+          "content": "If there are more than 50 products in the store or selected collection, products will be dynamically loaded."
+        },
+        "products_amount": {
+          "label": "Products amount"
+        },
+        "sort": {
+          "label": "Sort products by:",
+          "info": "\"Featured\", \"Best selling\", \"Most relevant\" do not work when products are selected using the \"Products\" setting.",
+          "options__1": {
+            "label": "Alphabetically, A-Z"
+          },
+          "options__2": {
+            "label": "Alphabetically, Z-A"
+          },
+          "options__3": {
+            "label": "Date, new to old"
+          },
+          "options__4": {
+            "label": "Date, old to new"
+          },
+          "options__5": {
+            "label": "Product price, high to low"
+          },
+          "options__6": {
+            "label": "Product price, low to high"
+          },
+          "options__7": {
+            "label": "Featured"
+          },
+          "options__8": {
+            "label": "Best selling"
+          },
+          "options__9": {
+            "label": "Most relevant"
+          }
+        },
+        "heading": {
+          "default": "Products"
+        }
+      }
+    },
+    "logo-list": {
+      "name": "Logo list",
+      "settings": {
+        "heading": {
+          "default": "Our Partners"
+        }
+      },
+      "blocks": {
+        "logo_group": {
+          "name": "Logo group",
+          "settings": {}
+        },
+        "logo_card": {
+          "name": "Logo",
+          "settings": {}
+        }
+      }
+    },
+    "ticker": {
+      "name": "Ticker",
+      "settings": {
+        "text": {
+          "default": "Your Latest Announcement"
+        },
+        "show_divider": {
+          "label": "Show divider"
+        }
+      }
+    },
+    "content-tabs": {
+      "name": "Content tabs",
+      "settings": {
+        "heading": {
+          "default": "Explore Our Content"
+        }
+      },
+      "blocks": {
+        "tab": {
+          "name": "Tab",
+          "settings": {
+            "tab_name": {
+              "label": "Tab name",
+              "info": "Maximum 50 characters.",
+              "default": "Tab name"
+            },
+            "heading": {
+              "default": "Tab heading"
+            },
+            "description": {
+              "default": "<p>This section enhances the browsing experience by providing an interactive way for visitors to explore different sections of your store or website through visually engaging tabs.</p>"
+            },
+            "columns_per_row": {
+              "label": "Columns per row",
+              "info": "Number of inner blocks displayed per row on desktop."
+            }
+          }
+        }
+      }
+    },
+    "before-after": {
+      "name": "Before / After",
+      "settings": {
+        "before_image": {
+          "label": "Before image"
+        },
+        "after_image": {
+          "label": "After image"
+        },
+        "adapt_to_image_ratio_info": {
+          "content": "Section aspect ratio is based on the Before image."
+        },
+        "labels_header": {
+          "content": "Labels"
+        },
+        "show_labels": {
+          "label": "Show labels"
+        },
+        "before_label": {
+          "label": "Before label",
+          "default": "Before"
+        },
+        "after_label": {
+          "label": "After label",
+          "default": "After"
+        },
+        "labels_position": {
+          "label": "Labels position",
+          "options__1": {
+            "label": "Top"
+          },
+          "options__2": {
+            "label": "Bottom"
+          }
+        },
+        "heading": {
+          "default": "See the Difference"
+        },
+        "product_header": {
+          "content": "Product"
+        },
+        "show_product": {
+          "label": "Show product"
+        },
+        "product": {
+          "label": "Product"
+        },
+        "product_color_scheme": {
+          "label": "Product card color scheme"
+        },
+        "product_color_scheme_mobile": {
+          "label": "Product card color scheme mobile"
+        }
+      }
+    },
+    "video-banner": {
+      "name": "Video banner",
+      "settings": {
+        "header__video": {
+          "content": "Video"
+        },
+        "header__playback": {
+          "content": "Playback"
+        },
+        "enable_autoplay": {
+          "label": "Enable video autoplay",
+          "info": "With autoplay off, the play/pause button is always shown."
+        },
+        "enable_loop": {
+          "label": "Enable video looping"
+        },
+        "show_play_pause": {
+          "label": "Show play/pause button"
+        },
+        "show_sound": {
+          "label": "Show sound on/off button"
+        }
+      }
+    },
+    "feature-cards": {
+      "name": "Feature cards",
+      "settings": {
+        "header__cards": {
+          "content": "Card settings"
+        },
+        "heading": {
+          "default": "Our Benefits"
+        }
+      },
+      "blocks": {
+        "card": {
+          "name": "Card",
+          "settings": {
+            "media_type": {
+              "label": "Media type",
+              "options__1": {
+                "label": "Color"
+              },
+              "options__2": {
+                "label": "Image"
+              },
+              "options__3": {
+                "label": "Video"
+              }
+            },
+            "header__media": {
+              "content": "Media settings"
+            },
+            "header__feature_media": {
+              "content": "Feature media settings"
+            },
+            "show_featured_media": {
+              "label": "Show featured media"
+            },
+            "feature_media_over_background": {
+              "label": "Feature media over background"
+            },
+            "feature_media_type": {
+              "label": "Feature media type"
+            },
+            "feature_image": {
+              "label": "Feature image"
+            },
+            "feature_image_1": {
+              "label": "Image 1"
+            },
+            "feature_image_2": {
+              "label": "Image 2"
+            },
+            "feature_image_3": {
+              "label": "Image 3"
+            },
+            "feature_image_4": {
+              "label": "Image 4"
+            },
+            "feature_image_5": {
+              "label": "Image 5"
+            },
+            "feature_video": {
+              "label": "Feature video"
+            },
+            "heading": {
+              "default": "Feature Title Here"
+            },
+            "description": {
+              "default": "<p>Use this space to describe the purpose of this block, such as showcasing craftsmanship, product benefits, or an exclusive offer.</p>"
+            }
+          }
+        }
+      }
+    },
+    "product-hotspots": {
+      "name": "Product hotspots",
+      "settings": {
+        "heading": {
+          "default": "Discover Our Products"
+        },
+        "image_ratio": {
+          "info": "Shared by desktop and mobile so markers stay put."
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Product hotspot",
+          "settings": {
+            "product": {
+              "label": "Product"
+            },
+            "position_x": {
+              "label": "Horizontal position"
+            },
+            "position_y": {
+              "label": "Vertical position"
+            }
+          }
+        }
+      }
+    },
+    "media-content-slider": {
+      "name": "Media content slider",
+      "settings": {
+        "header__content": {
+          "content": "Content settings"
+        },
+        "inner_heading": {
+          "default": "Use this space for a heading"
+        },
+        "inner_description": {
+          "default": "<p>Use this space to share a short description and help customers quickly understand the purpose of this section.</p>"
+        },
+        "enable_auto_delay": {
+          "label": "Match video duration",
+          "info": "When enabled, uploaded video slides use the video duration. Embedded videos still use the slide autoplay duration."
+        }
+      },
+      "blocks": {
+        "slide": {
+          "name": "Slide",
+          "settings": {
+            "header__media": {
+              "content": "Media settings"
+            },
+            "header__feature_media": {
+              "content": "Feature media settings"
+            },
+            "show_featured_media": {
+              "label": "Show featured media"
+            },
+            "feature_media_over_background": {
+              "label": "Feature media over background"
+            },
+            "feature_media_type": {
+              "label": "Feature media type"
+            },
+            "feature_image": {
+              "label": "Feature image"
+            },
+            "feature_video": {
+              "label": "Feature video"
+            },
+            "heading": {
+              "default": "This could be your mission statement"
+            },
+            "description": {
+              "default": "<p>A short explanation of why you do what you do and what you stand for.</p>"
+            }
+          }
+        }
+      }
+    },
+    "brands": {
+      "name": "Brands",
+      "settings": {
+        "heading": {
+          "default": "Our Partners"
+        },
+        "heading_position": {
+          "label": "Desktop heading position",
+          "options__1": {
+            "label": "Top"
+          },
+          "options__2": {
+            "label": "Left"
+          }
+        }
+      },
+      "blocks": {
+        "logo": {
+          "name": "Logo"
+        }
+      }
+    },
+    "media-tabs": {
+      "name": "Media tabs",
+      "settings": {
+        "media_position": {
+          "label": "Desktop media position",
+          "options__1": {
+            "label": "Center"
+          },
+          "options__2": {
+            "label": "Right"
+          },
+          "options__3": {
+            "label": "Left"
+          }
+        },
+        "rating_text": {
+          "default": "10,000+ Happy Customers"
+        }
+      },
+      "presets": {
+        "item_1": {
+          "heading": "Quality First",
+          "description": "<p>Use this space to share what makes this benefit matter to the people who buy from you.</p>"
+        },
+        "item_2": {
+          "heading": "Made To Last",
+          "description": "<p>Use this space to add a short detail about this benefit.</p>"
+        },
+        "item_3": {
+          "heading": "Fast Delivery",
+          "description": "<p>Use this space to add a short detail about this benefit.</p>"
+        },
+        "item_4": {
+          "heading": "Easy Returns",
+          "description": "<p>Use this space to share what makes this benefit matter to the people who buy from you.</p>"
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Item",
+          "settings": {
+            "heading": {
+              "default": "Key Benefit"
+            },
+            "description": {
+              "default": "<p>Use this space to share a short detail that helps customers understand this benefit.</p>"
+            }
+          }
+        }
+      }
+    },
+    "feature-hotspots": {
+      "name": "Feature hotspots",
+      "settings": {
+        "subheading": {
+          "default": "Our Best-Sellers"
+        },
+        "heading": {
+          "default": "Featured Highlights"
+        },
+        "image_ratio": {
+          "info": "Shared by desktop and mobile so markers stay put."
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Hotspot",
+          "settings": {
+            "position_x": {
+              "label": "Horizontal position"
+            },
+            "position_y": {
+              "label": "Vertical position"
+            },
+            "default_open": {
+              "label": "Opened by default"
+            },
+            "heading": {
+              "default": "Feature Title Here"
+            },
+            "description": {
+              "default": "<p>Use this space to describe the detail marked on the image, such as a key ingredient, a benefit or a material.</p>"
+            }
+          }
+        }
+      }
+    },
+    "comparison-table": {
+      "name": "Comparison table",
+      "settings": {
+        "header__features": {
+          "content": "Features"
+        },
+        "paragraph__features": {
+          "content": "An empty feature hides its row."
+        },
+        "feature_1": {
+          "label": "Feature 1",
+          "default": "Quality"
+        },
+        "feature_2": {
+          "label": "Feature 2",
+          "default": "Free shipping"
+        },
+        "feature_3": {
+          "label": "Feature 3",
+          "default": "Money-back guarantee"
+        },
+        "feature_4": {
+          "label": "Feature 4",
+          "default": "Support"
+        },
+        "feature_5": {
+          "label": "Feature 5"
+        },
+        "feature_6": {
+          "label": "Feature 6"
+        },
+        "feature_7": {
+          "label": "Feature 7"
+        },
+        "feature_8": {
+          "label": "Feature 8"
+        },
+        "feature_9": {
+          "label": "Feature 9"
+        },
+        "feature_10": {
+          "label": "Feature 10"
+        },
+        "subheading": {
+          "default": "Why customers choose us"
+        },
+        "heading": {
+          "default": "See the difference"
+        }
+      },
+      "blocks": {
+        "item": {
+          "name": "Item",
+          "settings": {
+            "heading": {
+              "default": "Our Product",
+              "default_alternative_1": "Brand A",
+              "default_alternative_2": "Brand B"
+            },
+            "is_active": {
+              "label": "Active item"
+            },
+            "header__values": {
+              "content": "Values"
+            },
+            "value_type": {
+              "options__1": {
+                "label": "Boolean"
+              },
+              "options__2": {
+                "label": "Text"
+              }
+            },
+            "value_1_type": {
+              "label": "Value 1 type"
+            },
+            "value_1": {
+              "label": "Value 1"
+            },
+            "value_2_type": {
+              "label": "Value 2 type"
+            },
+            "value_2": {
+              "label": "Value 2"
+            },
+            "value_3_type": {
+              "label": "Value 3 type"
+            },
+            "value_3": {
+              "label": "Value 3"
+            },
+            "value_4_type": {
+              "label": "Value 4 type"
+            },
+            "value_4": {
+              "label": "Value 4"
+            },
+            "value_5_type": {
+              "label": "Value 5 type"
+            },
+            "value_5": {
+              "label": "Value 5"
+            },
+            "value_6_type": {
+              "label": "Value 6 type"
+            },
+            "value_6": {
+              "label": "Value 6"
+            },
+            "value_7_type": {
+              "label": "Value 7 type"
+            },
+            "value_7": {
+              "label": "Value 7"
+            },
+            "value_8_type": {
+              "label": "Value 8 type"
+            },
+            "value_8": {
+              "label": "Value 8"
+            },
+            "value_9_type": {
+              "label": "Value 9 type"
+            },
+            "value_9": {
+              "label": "Value 9"
+            },
+            "value_10_type": {
+              "label": "Value 10 type"
+            },
+            "value_10": {
+              "label": "Value 10"
+            },
+            "value_1_text": {
+              "default": "Premium",
+              "default_alternative": "Standard"
+            },
+            "value_4_text": {
+              "default": "24/7",
+              "default_alternative_1": "Business hours",
+              "default_alternative_2": "Email only"
+            },
+            "header__sticker": {
+              "content": "Decor sticker"
+            },
+            "sticker_text": {
+              "default": "Best choice"
+            },
+            "logo": {
+              "label": "Item logo",
+              "info": "Shown instead of the heading."
+            },
+            "logo_width": {
+              "label": "Logo width"
+            }
+          }
+        }
+      }
+    },
+    "benefits": {
+      "name": "Benefits",
+      "blocks": {
+        "item": {
+          "name": "Benefit",
+          "settings": {
+            "heading_primary": {
+              "default": "100%"
+            },
+            "heading_secondary": {
+              "default": "Quality Guaranteed"
+            }
+          }
+        }
+      }
+    },
+    "media-testimonials": {
+      "name": "Media testimonials",
+      "blocks": {
+        "card": {
+          "name": "Media testimonial",
+          "settings": {
+            "header__media": {
+              "content": "Media"
+            },
+            "media_type": {
+              "label": "Media type"
+            },
+            "header__author": {
+              "content": "Author"
+            },
+            "author_name": {
+              "label": "Author name",
+              "default": "@username"
+            },
+            "show_verified_icon": {
+              "label": "Show verified icon"
+            },
+            "author_followers": {
+              "label": "Author followers",
+              "default": "10K Followers"
+            },
+            "text": {
+              "default": "<p>Use this space to share what a customer said about the product in their own words.</p>"
+            },
+            "header__product": {
+              "content": "Product"
+            },
+            "show_product": {
+              "label": "Show product"
+            },
+            "product": {
+              "label": "Product"
+            }
+          }
+        }
+      }
+    },
+    "social-media": {
+      "name": "Social media",
+      "settings": {
+        "cards_layout": {
+          "label": "Cards layout",
+          "options__1": {
+            "label": "Floating"
+          },
+          "options__2": {
+            "label": "Ticker"
+          },
+          "info": "Applies only when the Cards block is enabled."
+        }
+      },
+      "blocks": {
+        "cards": {
+          "name": "Cards"
+        },
+        "card": {
+          "name": "Card",
+          "settings": {
+            "enable_hover_effect": {
+              "label": "Enable hover effect"
+            },
+            "text": {
+              "default": "<p>Use this space for a post your community shared about the brand.</p><p>#YourHashtag</p>"
+            },
+            "author_name": {
+              "label": "Author name",
+              "default": "@username"
+            },
+            "show_verified_icon": {
+              "label": "Show verified icon"
+            },
+            "author_position": {
+              "label": "Author position",
+              "default": "1.2M followers"
+            },
+            "author_image": {
+              "label": "Author image"
+            }
+          }
+        }
+      }
+    },
+    "countdown-timer": {
+      "name": "Countdown timer",
+      "settings": {
+        "content_color_scheme": {
+          "label": "Content color scheme"
+        },
+        "heading": {
+          "default": "Limited Time Offer"
+        }
+      }
+    },
+    "promo-banner": {
+      "name": "Promo banner",
+      "settings": {
+        "media_animation_type": {
+          "label": "Media animation type"
+        }
+      },
+      "blocks": {
+        "slide": {
+          "name": "Slide",
+          "settings": {
+            "content_color_scheme": {
+              "label": "Content color scheme"
+            },
+            "header__sticker_1": {
+              "content": "Decor sticker 1"
+            },
+            "header__sticker_2": {
+              "content": "Decor sticker 2"
+            },
+            "sticker_1_text": {
+              "default": "New"
+            },
+            "sticker_2_text": {
+              "default": "Top pick"
+            },
+            "heading": {
+              "default": "Featured Product",
+              "default_second": "Shop The Collection"
+            },
+            "description": {
+              "default": "<p>Use this space to tell customers what makes this offer worth their attention.</p>"
+            }
+          }
+        },
+        "price": {
+          "name": "Price",
+          "settings": {
+            "label": {
+              "label": "Label",
+              "default": "From"
+            },
+            "price": {
+              "label": "Price"
+            }
+          }
+        }
+      }
+    },
+    "call-to-action": {
+      "name": "Call to action",
+      "presets": {
+        "boxed": {
+          "name": "Boxed call to action"
+        },
+        "image": {
+          "name": "Call to action with image"
+        }
+      },
+      "settings": {
+        "content_color_scheme": {
+          "label": "Content color scheme",
+          "info": "A different scheme fills the content box."
+        },
+        "heading_width": {
+          "label": "Heading width"
+        },
+        "heading": {
+          "default": "Title Here",
+          "default_accent": "Share <span style=\"text-decoration: underline\">What</span> Makes Your Brand Truly Stand Out"
+        },
+        "sticker": {
+          "default__1": "Top pick",
+          "default__2": "Best seller",
+          "default__3": "New"
+        },
+        "text": {
+          "default": "Use this space to tell customers what comes next."
+        },
+        "ticker_item": {
+          "default__1": "Free Shipping",
+          "default__2": "Easy Returns",
+          "default__3": "Secure Checkout",
+          "default__4": "Fast Delivery",
+          "default__5": "Trusted Quality"
+        }
+      }
+    },
+    "showcase-slideshow": {
+      "name": "Showcase slideshow",
+      "settings": {
+        "autoplay_pause_on_hover": {
+          "info": "Pauses only while the pointer is over the text content."
+        },
+        "enable_header_overlay": {
+          "info": "Applies when \"Enable overlay mode\" is on in the header and this section is first on the page. Margin top is ignored."
+        }
+      }
+    }
   }
 }

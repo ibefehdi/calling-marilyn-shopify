@@ -1,0 +1,51 @@
+{% doc %}
+  Renders the simplified product card of the header mega submenu: media (no badges, no quick view),
+  optional vendor, title and price. The media reuses the product-card-media snippet, so its hover
+  effects come from component-product-card.css.
+
+  @param {object} product_resource - Product Liquid object
+  @param {string} [media_ratio] - landscape, portrait or square. Default: square.
+  @param {string} [media_fit] - contain or cover. Default: cover.
+  @param {string} [media_hover_effect] - none, zoom_in or show_second_image. Default: zoom_in.
+  @param {boolean} [show_vendor] - Show the product vendor above the title
+  @param {number} [product_number] - Position of the card in its list
+  @param {string} [uid] - Unique id prefix for the placeholder artwork (the card renders inside hidden panels)
+
+  @example
+  {% render 'product-card-simple', product_resource: product, media_ratio: 'square', uid: block.id %}
+{% enddoc %}
+
+{%- if product_resource != blank -%}
+  <div class="product-card product-card--simple">
+    {% render 'product-card-media',
+      product_resource: product_resource,
+      media_ratio: media_ratio,
+      media_fit: media_fit,
+      media_hover_effect: media_hover_effect,
+      columns: 3,
+      product_number: product_number,
+      uid: uid,
+      pointer_only_link: true
+    %}
+
+    <div class="product-card-simple__information">
+      {%- if show_vendor and product_resource.vendor != blank -%}
+        <div class="product-card-simple__vendor subheading-font">{{- product_resource.vendor | escape -}}</div>
+      {%- endif -%}
+
+      <a
+        href="{{ product_resource.url }}"
+        class="product-card-simple__title product-name-font product-name-font--mini focus-inset"
+      >
+        {{- product_resource.title | escape -}}
+      </a>
+
+      {% render 'price',
+        product: product_resource,
+        display_mode_variant_prices: settings.display_mode_variant_prices,
+        price_class: 'price-font--mini',
+        is_product_card: true
+      %}
+    </div>
+  </div>
+{%- endif -%}

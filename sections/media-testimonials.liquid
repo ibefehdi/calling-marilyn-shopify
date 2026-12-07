@@ -1,0 +1,345 @@
+{{ 'section-media-testimonials.css' | asset_url | stylesheet_tag }}
+{{ 'component-product-card-horizontal.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-media-testimonials.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  {% render 'section-padding' %}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+{% liquid
+  assign has_slider = false
+  if section.settings.section_layout == 'slider' and section.blocks.size > 1
+    assign has_slider = true
+  endif
+
+  assign show_navigation = false
+  if has_slider and section.settings.enable_navigation
+    assign show_navigation = true
+  endif
+%}
+
+<div
+  class="media-testimonials color-{{ section.settings.color_scheme }} background section-{{ section.id }}-padding"
+  {% if has_slider -%}
+    data-section-has-card-slider="true"
+  {%- endif %}
+>
+  <div class="container">
+    {% comment %} render heading group block {% endcomment %}
+    {% content_for 'block', type: '_heading-group', id: 'media-testimonials-heading-group' %}
+
+    {% comment %} render main content {% endcomment %}
+    <div class="section-card-container">
+      <div class="section-card-container-inner">
+        <div
+          class="section-card-slider{% if has_slider %} swiper js-section-card-slider{% endif %}"
+          {% if has_slider -%}
+            data-slides-auto="true"
+            data-swipe-over-media="true"
+            data-navigation="{{ section.settings.enable_navigation }}"
+            data-pagination="{{ section.settings.enable_pagination }}"
+          {%- endif %}
+        >
+          <div class="section-card-wrapper section-card-wrapper--{{ section.settings.section_layout }}{% if has_slider %} swiper-wrapper{% endif %}">
+            {% content_for 'blocks' %}
+          </div>
+        </div>
+
+        {%- if show_navigation -%}
+          <div class="slider-navigation slider-navigation--absolute no-js-hidden">
+            {% render 'slider-buttons' %}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if has_slider and section.settings.enable_pagination -%}
+        {% render 'slider-bullets', slides_count: section.blocks.size %}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.media-testimonials.name",
+  "tag": "section",
+  "class": "media-testimonials-section",
+  "disabled_on": {
+    "templates": ["password"],
+    "groups": ["*"]
+  },
+  "blocks": [
+    {
+      "type": "_media-testimonials-card"
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "select",
+      "id": "section_layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.all.section_layout.options__1.label"
+        },
+        {
+          "value": "slider",
+          "label": "t:sections.all.section_layout.options__2.label"
+        }
+      ],
+      "default": "slider",
+      "label": "t:sections.all.section_layout.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_pagination",
+      "default": true,
+      "label": "t:sections.all.slider.enable_pagination.label",
+      "visible_if": "{{ section.settings.section_layout == 'slider' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_navigation",
+      "default": true,
+      "label": "t:sections.all.slider.enable_navigation.label",
+      "info": "t:sections.all.slider.enable_navigation.info_on_hover",
+      "visible_if": "{{ section.settings.section_layout == 'slider' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_top.label"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.media-testimonials.name",
+      "category": "t:sections.categories.storytelling",
+      "settings": {
+        "color_scheme": "background-1",
+        "section_layout": "slider",
+        "enable_navigation": true,
+        "enable_pagination": true,
+        "padding_top": "xl",
+        "padding_bottom": "xl"
+      },
+      "blocks": [
+        {
+          "type": "_heading-group",
+          "static": true,
+          "id": "media-testimonials-heading-group",
+          "settings": {
+            "content_alignment": "center",
+            "heading_group_button_show": false
+          },
+          "blocks": [
+            {
+              "type": "images-with-text",
+              "settings": {
+                "text": "Loved by 1,000+ happy customers",
+                "text_type": "subheading",
+                "text_color": "primary",
+                "image_size": 36
+              }
+            },
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "<span style=\"text-decoration: underline\">Loved</span> by Our Customers",
+                "heading_size": "h2",
+                "heading_tag": "h2",
+                "enable_accent_highlight": true
+              }
+            },
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "Tag #YourHashtag and show off your favorites",
+                "heading_size": "h5",
+                "heading_tag": "h5"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_media-testimonials-card",
+          "settings": {
+            "color_scheme": "background-5",
+            "media_type": "video",
+            "author_name": "@emilyjane_",
+            "show_verified_icon": true,
+            "author_followers": "1.45M Followers",
+            "text": "<p>I don’t even know how to explain this… it looks so perfect and honestly is even better than I imagined! 😍 Totally made my day.</p><p>#YourHashtag</p>",
+            "show_product": true,
+            "product_image_ratio": "square"
+          }
+        },
+        {
+          "type": "_media-testimonials-card",
+          "settings": {
+            "color_scheme": "background-5",
+            "media_type": "video",
+            "author_name": "@sofia.rivers",
+            "show_verified_icon": true,
+            "author_followers": "820K Followers",
+            "text": "<p>I don’t even know how to explain this… it looks so perfect and honestly is even better than I imagined! 😍 Totally made my day.</p><p>#YourHashtag</p>",
+            "show_product": true,
+            "product_image_ratio": "square"
+          }
+        },
+        {
+          "type": "_media-testimonials-card",
+          "settings": {
+            "color_scheme": "background-5",
+            "media_type": "video",
+            "author_name": "@markbennett",
+            "show_verified_icon": true,
+            "author_followers": "430K Followers",
+            "text": "<p>I don’t even know how to explain this… it looks so perfect and honestly is even better than I imagined! 😍 Totally made my day.</p><p>#YourHashtag</p>",
+            "show_product": true,
+            "product_image_ratio": "square"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

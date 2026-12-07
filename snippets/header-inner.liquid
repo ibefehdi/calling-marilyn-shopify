@@ -1,0 +1,122 @@
+{% doc %}
+  Renders a header inner.
+
+  @param {object} section - Section Liquid object.
+  @param {string} [mega_index] - Mega submenus bound to menu items, built by sections/header.liquid
+  @param {string} [mega_menu_trigger_html] - Desktop Menu button of the static Mega menu block
+  @param {string} [mega_menu_mobile_html] - Mega menu items for the top of the mobile drawer menu
+
+  @example
+  {% render 'header-inner', section: section, mega_index: mega_index %}
+{% enddoc %}
+
+{% liquid
+  assign show_logo = false
+  if section.settings.show_logo
+    assign show_logo = true
+  endif
+
+  assign show_inline_menu = false
+  if section.settings.menu != blank
+    assign show_inline_menu = true
+  endif
+
+  assign has_mega_menu = false
+  assign mega_menu_trigger_class = 'header-mega-menu-trigger'
+  if mega_menu_trigger_html != blank
+    assign has_mega_menu = true
+    if mega_menu_trigger_html contains 'mega-menu-trigger--icon'
+      assign mega_menu_trigger_class = 'header-mega-menu-trigger header-mega-menu-trigger--icon'
+    endif
+  endif
+
+  assign icons_group_class = 'header-elements-group header-elements-group--icons'
+  if section.settings.cart_desktop_type == 'icon'
+    assign icons_group_class = icons_group_class | append: ' header-elements-group--cart-icon'
+  endif
+
+  assign logo_position = 'left'
+  if show_logo and show_inline_menu and section.settings.layout == 'logo-center-menu-left'
+    assign logo_position = 'center'
+  endif
+  if show_logo and has_mega_menu and section.settings.layout == 'logo-center-menu-left'
+    assign logo_position = 'center'
+  endif
+
+  assign menu_position = 'left'
+  if show_logo and show_inline_menu and section.settings.layout == 'logo-left-menu-center'
+    assign menu_position = 'center'
+  endif
+
+  assign header_inner_three_columns = false
+  if show_logo and logo_position != 'left'
+    assign header_inner_three_columns = true
+  endif
+  if show_logo and show_inline_menu and menu_position != 'left'
+    assign header_inner_three_columns = true
+  endif
+%}
+
+<div class="header-inner{% if header_inner_three_columns %} header-inner--grid-three-columns{% endif %}{% if show_logo %} header-inner--layout-{{ section.settings.layout }}{% endif %}">
+  {% comment %}
+    First group: the mobile drawer button, the Mega menu button, the logo (if left) and the inline menu (if left)
+  {% endcomment %}
+  <div
+    class="header-elements-group header-elements-group--start"
+    {% if show_logo and logo_position == 'left' %}
+      data-only-mobile="false"
+    {% elsif show_inline_menu and menu_position == 'left' %}
+      data-only-mobile="false"
+    {% elsif has_mega_menu %}
+      data-only-mobile="false"
+    {% else -%}
+      data-only-mobile="true"
+    {% endif -%}
+  >
+    {% render 'header-mobile-drawer',
+      section: section,
+      mega_index: mega_index,
+      mega_menu_mobile_html: mega_menu_mobile_html
+    %}
+
+    {%- if has_mega_menu -%}
+      <div class="{{ mega_menu_trigger_class }}">{{ mega_menu_trigger_html }}</div>
+    {%- endif -%}
+
+    {%- if show_logo and logo_position == 'left' -%}
+      {% render 'header-logo', section: section, is_h1_logo: section.settings.h1_logo %}
+    {%- endif -%}
+
+    {%- if show_inline_menu and menu_position == 'left' -%}
+      {% render 'header-inline-menu', section: section, mega_index: mega_index %}
+    {%- endif -%}
+  </div>
+
+  {% comment %}
+    Second group: the inline menu (if center) or the logo (if center)
+  {% endcomment %}
+  {%- if show_inline_menu and menu_position == 'center' -%}
+    <div class="header-elements-group header-elements-group--menu">
+      {% render 'header-inline-menu', section: section, mega_index: mega_index %}
+    </div>
+  {%- elsif show_logo and logo_position == 'center' -%}
+    <div class="header-elements-group header-elements-group--logo">
+      {% render 'header-logo', section: section, is_h1_logo: section.settings.h1_logo %}
+    </div>
+  {%- endif -%}
+
+  {% comment %}
+    Third group: localization, search, account and cart
+  {% endcomment %}
+  <div class="{{ icons_group_class }}">
+    <div class="header-icons">
+      {% render 'header-localization', section: section %}
+
+      {% render 'header-search-trigger', section: section %}
+
+      {% render 'header-account', section: section %}
+    </div>
+
+    {% render 'header-cart', section: section %}
+  </div>
+</div>

@@ -1,0 +1,277 @@
+{% doc %}
+  Article hero: the inner blocks (tags, title, description, date) in one aligned column, with the article
+  image above or below them. Static block of sections/main-article.liquid; its Block margin uses the
+  Section margin scale.
+
+  @example
+  {% content_for 'block', type: '_article-hero', id: 'article-hero' %}
+{% enddoc %}
+
+{%- liquid
+  assign article_image = article.image
+
+  if article.id != blank and block.settings.alternative_image != blank
+    assign article_image = block.settings.alternative_image
+  endif
+
+  assign content_alignment = block.settings.horizontal_content_alignment | default: 'center'
+  assign hero_id = 'ArticleHero-' | append: block.id
+  assign hero_selector = '#' | append: hero_id
+-%}
+
+{%- style -%}
+  {% render 'block-margin',
+    selector: hero_selector,
+    margin_top: block.settings.margin_top,
+    margin_bottom: block.settings.margin_bottom
+  %}
+{%- endstyle -%}
+
+{%- capture media_html -%}
+  {%- if block.settings.show_image and article_image != blank -%}
+    {% liquid
+      if block.settings.image_ratio == 'landscape'
+        assign padding_bottom = '56.25%'
+        assign settings_aspect_ratio = 1.77
+      elsif block.settings.image_ratio == 'portrait'
+        assign padding_bottom = '133.33%'
+        assign settings_aspect_ratio = 0.75
+      elsif block.settings.image_ratio == 'adapt'
+        assign padding_bottom = 1 | divided_by: article_image.aspect_ratio | times: 100 | append: '%'
+        assign settings_aspect_ratio = article_image.aspect_ratio
+      else
+        assign padding_bottom = '100%'
+        assign settings_aspect_ratio = 1
+      endif
+
+      assign calc_ratio = 1
+      if article_image.aspect_ratio > settings_aspect_ratio
+        assign calc_ratio = article_image.aspect_ratio | divided_by: settings_aspect_ratio | round: 2
+      endif
+
+      assign media_alt = article.title
+      if article_image.alt != blank
+        assign media_alt = article_image.alt
+      endif
+    %}
+
+    {%- capture media_sizes -%}
+      {%- if block.settings.image_width == 'compact' -%}
+        (min-width: 1400px) calc(1120px * {{ calc_ratio }}), (min-width: 990px) calc((100vw - 128px) * {{ calc_ratio }}), calc((100vw - 40px) * {{ calc_ratio }})
+      {%- else -%}
+        (min-width: 1400px) calc((100vw - 240px) * {{ calc_ratio }}), (min-width: 990px) calc((100vw - 128px) * {{ calc_ratio }}), calc((100vw - 40px) * {{ calc_ratio }})
+      {%- endif -%}
+    {%- endcapture -%}
+
+    <div
+      class="article-hero__media article-hero__media--{{ block.settings.image_width }}"
+      style="--padding-bottom: {{ padding_bottom }};"
+    >
+      {{
+        article_image
+        | image_url: width: article_image.width
+        | image_tag:
+          loading: 'eager',
+          widths: '360, 540, 720, 990, 1200, 1600, 2000, 2400, 2800, 3200, 3500, 3840',
+          sizes: media_sizes,
+          alt: media_alt,
+          class: 'article-hero__media-item'
+      }}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+<div
+  id="{{ hero_id }}"
+  class="article-hero"
+  {{ block.shopify_attributes }}
+>
+  <div class="container">
+    <div class="article-hero__wrapper">
+      {%- if block.settings.image_position == 'top' -%}
+        {{ media_html }}
+      {%- endif -%}
+
+      <div class="article-hero__blocks flex-column-content flex-column-content--horizontal-{{ content_alignment }}">
+        {% content_for 'blocks' %}
+      </div>
+
+      {%- if block.settings.image_position != 'top' -%}
+        {{ media_html }}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-article.blocks.hero.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "_article-block-title"
+    },
+    {
+      "type": "_article-block-metadata"
+    },
+    {
+      "type": "_article-block-group"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text_alignment",
+      "id": "horizontal_content_alignment",
+      "default": "center",
+      "label": "t:sections.all.content_alignment.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-article.blocks.hero.settings.header__image.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "default": true,
+      "label": "t:sections.all.enable_image.label"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:sections.all.image_position.options__3.label"
+        },
+        {
+          "value": "bottom",
+          "label": "t:sections.all.image_position.options__4.label"
+        }
+      ],
+      "default": "top",
+      "label": "t:sections.all.image_position.label",
+      "visible_if": "{{ block.settings.show_image }}"
+    },
+    {
+      "type": "select",
+      "id": "image_width",
+      "options": [
+        {
+          "value": "standard",
+          "label": "t:sections.all.image_width.options__1.label"
+        },
+        {
+          "value": "compact",
+          "label": "t:sections.all.image_width.options__2.label"
+        }
+      ],
+      "default": "compact",
+      "label": "t:sections.all.image_width.label",
+      "visible_if": "{{ block.settings.show_image }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "alternative_image",
+      "label": "t:sections.all.alternative_image.label",
+      "info": "t:sections.main-article.blocks.hero.settings.alternative_image.info",
+      "visible_if": "{{ block.settings.show_image }}"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "t:sections.all.card.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.all.card.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.all.card.image_ratio.options__3.label"
+        },
+        {
+          "value": "adapt",
+          "label": "t:sections.all.card.image_ratio.options__4.label"
+        }
+      ],
+      "default": "landscape",
+      "label": "t:sections.all.card.image_ratio.label",
+      "visible_if": "{{ block.settings.show_image }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.block-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "xl",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "xl",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    }
+  ]
+}
+{% endschema %}

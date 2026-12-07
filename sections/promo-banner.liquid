@@ -1,0 +1,429 @@
+{{ 'section-promo-banner.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-promo-banner.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+{% liquid
+  assign has_slider = false
+  if section.blocks.size > 1
+    assign has_slider = true
+  endif
+
+  assign navigation_type = section.settings.navigation_type
+  assign has_navigation = false
+  if has_slider and navigation_type != 'none'
+    assign has_navigation = true
+  endif
+
+  assign nav_modifier = ''
+  if has_navigation and section.settings.enable_autoplay
+    assign nav_modifier = 'slider-nav-button--progress'
+  endif
+
+  assign slider_id = 'PromoBanner-' | append: section.id
+%}
+
+<div
+  class="promo-banner section-{{ section.id }}"
+  {% if section.settings.enable_header_overlay -%}
+    data-header-overlay="true"
+    data-color-scheme="{{ section.settings.color_scheme }}"
+  {%- endif %}
+>
+  <div class="promo-banner-wrapper color-{{ section.settings.color_scheme }}">
+    {%- if has_slider -%}
+      <div
+        class="promo-banner-media swiper js-promo-banner-media"
+        data-media-animation="{{ section.settings.media_animation_type }}"
+      >
+        <div class="promo-banner-media__track swiper-wrapper"></div>
+      </div>
+    {%- endif -%}
+
+    <div
+      id="{{ slider_id }}"
+      class="promo-banner-slider{% if has_slider %} swiper js-promo-banner-swiper{% endif %}"
+      {% if has_slider %}
+        data-navigation-type="{{ navigation_type }}"
+        data-loop="{{ section.settings.enable_loop }}"
+        data-autoplay="{{ section.settings.enable_autoplay }}"
+        data-autoplay-pause-on-hover="{{ section.settings.autoplay_pause_on_hover }}"
+        data-autoplay-delay="{{ section.settings.slide_duration | times: 1000 }}"
+      {% endif %}
+    >
+      <div class="promo-banner-slider-wrapper{% if has_slider %} swiper-wrapper{% endif %}">
+        {% content_for 'blocks' %}
+      </div>
+    </div>
+
+    {%- if has_navigation -%}
+      {%- if navigation_type == 'standard' -%}
+        <div class="promo-banner-navigation">
+          <div class="promo-banner-navigation__container">
+            {% render 'slider-buttons', modifier: nav_modifier %}
+          </div>
+        </div>
+      {%- else -%}
+        {% render 'cursor-arrow', modifier: nav_modifier %}
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if has_slider and section.settings.enable_pagination -%}
+      <div class="promo-banner-controls">
+        <div class="promo-banner-controls__container">
+          {% render 'slider-bullets', modifier: 'slider-pagination--inline slider-pagination--pill' %}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.promo-banner.name",
+  "tag": "section",
+  "class": "promo-banner-section has-header-overlay",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "blocks": [
+    {
+      "type": "_promo-banner-slide"
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_header_overlay",
+      "default": true,
+      "label": "t:sections.all.enable_header_overlay.label",
+      "info": "t:sections.all.enable_header_overlay.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-3",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "select",
+      "id": "media_animation_type",
+      "options": [
+        {
+          "value": "slide",
+          "label": "t:sections.all.slider.animation_type.options__1.label"
+        },
+        {
+          "value": "fade",
+          "label": "t:sections.all.slider.animation_type.options__2.label"
+        },
+        {
+          "value": "creative",
+          "label": "t:sections.all.slider.animation_type.options__3.label"
+        }
+      ],
+      "default": "fade",
+      "label": "t:sections.promo-banner.settings.media_animation_type.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_loop",
+      "default": true,
+      "label": "t:sections.all.slider.enable_loop.label"
+    },
+    {
+      "type": "select",
+      "id": "navigation_type",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.slider.navigation_type.options__1.label"
+        },
+        {
+          "value": "standard",
+          "label": "t:sections.all.slider.navigation_type.options__2.label"
+        },
+        {
+          "value": "cursor_follow",
+          "label": "t:sections.all.slider.navigation_type.options__3.label"
+        }
+      ],
+      "default": "cursor_follow",
+      "label": "t:sections.all.slider.navigation_type.label",
+      "info": "t:sections.all.slider.enable_navigation.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_pagination",
+      "default": true,
+      "label": "t:sections.all.slider.enable_pagination.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "default": true,
+      "label": "t:sections.all.slider.enable_autoplay.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_pause_on_hover",
+      "default": false,
+      "label": "t:sections.all.slider.autoplay_pause_on_hover.label",
+      "visible_if": "{{ section.settings.enable_autoplay == true }}"
+    },
+    {
+      "type": "range",
+      "id": "slide_duration",
+      "default": 5,
+      "min": 1,
+      "max": 24,
+      "unit": "t:sections.all.slider.slide_duration.unit",
+      "label": "t:sections.all.slider.slide_duration.label",
+      "visible_if": "{{ section.settings.enable_autoplay == true }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.promo-banner.name",
+      "category": "t:sections.categories.banners",
+      "settings": {
+        "enable_header_overlay": true,
+        "color_scheme": "background-3",
+        "media_animation_type": "fade",
+        "enable_loop": true,
+        "navigation_type": "cursor_follow",
+        "enable_pagination": true,
+        "enable_autoplay": true,
+        "autoplay_pause_on_hover": false,
+        "slide_duration": 5,
+        "margin_top": "no-indent",
+        "margin_bottom": "no-indent"
+      },
+      "blocks": [
+        {
+          "type": "_promo-banner-slide",
+          "settings": {
+            "content_color_scheme": "background-1",
+            "background_type": "image",
+            "overlay_opacity": 20,
+            "overlay_style": "solid",
+            "sticker_1_text": "t:sections.promo-banner.blocks.slide.settings.sticker_1_text.default",
+            "sticker_1_color_type": "type-1",
+            "sticker_1_form_type": "wave",
+            "sticker_2_text": "t:sections.promo-banner.blocks.slide.settings.sticker_2_text.default",
+            "sticker_2_color_type": "type-2",
+            "sticker_2_form_type": "ellipse"
+          },
+          "blocks": [
+            {
+              "type": "laurel",
+              "settings": {
+                "text": "t:blocks.laurel.settings.text.default",
+                "text_type": "subheading",
+                "text_color": "primary"
+              }
+            },
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "t:sections.promo-banner.blocks.slide.settings.heading.default",
+                "heading_size": "h4",
+                "heading_tag": "h2",
+                "enable_creative_appearance": true
+              }
+            },
+            {
+              "type": "_promo-banner-price",
+              "settings": {
+                "label": "t:sections.promo-banner.blocks.price.settings.label.default",
+                "price": "$25,00"
+              }
+            },
+            {
+              "type": "description",
+              "settings": {
+                "text": "t:sections.promo-banner.blocks.slide.settings.description.default",
+                "text_size": "base",
+                "text_color": "secondary"
+              }
+            },
+            {
+              "type": "button",
+              "settings": {
+                "button_label": "t:sections.all.button.button_label.default_view_product",
+                "button_style": "primary"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_promo-banner-slide",
+          "settings": {
+            "content_color_scheme": "background-1",
+            "background_type": "image",
+            "overlay_opacity": 20,
+            "overlay_style": "solid",
+            "sticker_1_text": "t:sections.promo-banner.blocks.slide.settings.sticker_1_text.default",
+            "sticker_1_color_type": "type-1",
+            "sticker_1_form_type": "cloud",
+            "sticker_2_text": "t:sections.promo-banner.blocks.slide.settings.sticker_2_text.default",
+            "sticker_2_color_type": "type-2",
+            "sticker_2_form_type": "ellipse"
+          },
+          "blocks": [
+            {
+              "type": "subheading",
+              "settings": {
+                "text": "t:sections.all.subheading.default",
+                "text_color": "primary"
+              }
+            },
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "t:sections.promo-banner.blocks.slide.settings.heading.default_second",
+                "heading_size": "h4",
+                "heading_tag": "h2",
+                "enable_creative_appearance": true
+              }
+            },
+            {
+              "type": "description",
+              "settings": {
+                "text": "t:sections.promo-banner.blocks.slide.settings.description.default",
+                "text_size": "base",
+                "text_color": "secondary"
+              }
+            },
+            {
+              "type": "button",
+              "settings": {
+                "button_label": "t:sections.all.button.button_label.default_shop_collection",
+                "button_style": "primary"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_promo-banner-slide",
+          "settings": {
+            "content_color_scheme": "background-1",
+            "background_type": "image",
+            "overlay_opacity": 20,
+            "overlay_style": "solid",
+            "sticker_1_text": "t:sections.promo-banner.blocks.slide.settings.sticker_1_text.default",
+            "sticker_1_color_type": "type-1",
+            "sticker_1_form_type": "cloud",
+            "sticker_2_text": "t:sections.promo-banner.blocks.slide.settings.sticker_2_text.default",
+            "sticker_2_color_type": "type-2",
+            "sticker_2_form_type": "ellipse"
+          },
+          "blocks": [
+            {
+              "type": "subheading",
+              "settings": {
+                "text": "t:sections.all.subheading.default",
+                "text_color": "primary"
+              }
+            },
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "t:sections.promo-banner.blocks.slide.settings.heading.default_second",
+                "heading_size": "h4",
+                "heading_tag": "h2",
+                "enable_creative_appearance": true
+              }
+            },
+            {
+              "type": "description",
+              "settings": {
+                "text": "t:sections.promo-banner.blocks.slide.settings.description.default",
+                "text_size": "base",
+                "text_color": "secondary"
+              }
+            },
+            {
+              "type": "button",
+              "settings": {
+                "button_label": "t:sections.all.button.button_label.default_shop_collection",
+                "button_style": "primary"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

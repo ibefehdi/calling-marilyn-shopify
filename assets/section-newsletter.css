@@ -1,0 +1,38 @@
+.newsletter {
+  --newsletter-block-gap: 2.4rem;
+  --newsletter-form-gap: 3.2rem;
+}
+@media (min-width: 990px) {
+  .newsletter {
+    --newsletter-form-gap: 4rem;
+  }
+}
+.newsletter__content {
+  position: relative;
+  width: 100%;
+  gap: var(--newsletter-block-gap);
+}
+.newsletter__content > * {
+  margin-block: 0;
+}
+.newsletter__content .block-subheading,
+.newsletter__content .block-heading {
+  width: 100%;
+  max-width: 77rem;
+}
+@media (min-width: 1400px) {
+  .newsletter__content .block-subheading,
+  .newsletter__content .block-heading {
+    max-width: 96rem;
+  }
+}
+.newsletter__content .block-description,
+.newsletter__content .block-inline-text {
+  max-width: min(63rem, 100%);
+}
+.newsletter__content .block-newsletter-form {
+  width: min(100%, 52rem);
+}
+.newsletter__content > .block-newsletter-form:not(:first-child), .newsletter__content > .block-button:not(:first-child) {
+  margin-top: calc(var(--newsletter-form-gap) - var(--newsletter-block-gap));
+}

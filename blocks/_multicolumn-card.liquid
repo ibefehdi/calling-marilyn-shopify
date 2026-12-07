@@ -1,0 +1,72 @@
+<div class="multicolumn-card" {{ block.shopify_attributes }}>
+  {% content_for 'block', type: '_overlay-link', id: 'multicolumn-card-overlay-link' %}
+
+  <div class="multicolumn-card__inner flex-column-content--horizontal-{{ block.settings.horizontal_content_alignment }}">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.multicolumn.blocks.column.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text_alignment",
+      "id": "horizontal_content_alignment",
+      "default": "center",
+      "label": "t:sections.all.content_alignment.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "subheading"
+    },
+    {
+      "type": "icon"
+    },
+    {
+      "type": "heading"
+    },
+    {
+      "type": "description"
+    },
+    {
+      "type": "button"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.multicolumn.blocks.column.name",
+      "blocks": [
+        {
+          "type": "icon",
+          "settings": {
+            "icon": "shape_1",
+            "icon_size": 80
+          }
+        },
+        {
+          "type": "heading",
+          "settings": {
+            "heading": "t:sections.multicolumn.blocks.column.settings.heading.default",
+            "heading_size": "h5",
+            "heading_tag": "h3"
+          }
+        },
+        {
+          "type": "description",
+          "settings": {
+            "text": "t:sections.multicolumn.blocks.column.settings.description.default",
+            "text_size": "sm",
+            "text_color": "secondary"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+{% doc %}
+  Renders the Back to top button: the slider arrow turned up on the primary button colours, shown once the page
+  has scrolled past one screen (scroll-top.js).
+
+  @example
+  {% render 'scroll-top' %}
+{% enddoc %}
+
+<button
+  type="button"
+  class="scroll-top focus-inset no-js-hidden"
+  aria-label="{{- 'accessibility.scroll_to_top' | t -}}"
+>
+  <span class="scroll-top__icons" aria-hidden="true">
+    <span class="scroll-top__icon">{% render 'icon-arrow-slider' %}</span>
+    <span class="scroll-top__icon">{% render 'icon-arrow-slider' %}</span>
+  </span>
+  <span class="animated-button-circle" aria-hidden="true"></span>
+</button>

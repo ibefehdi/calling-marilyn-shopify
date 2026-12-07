@@ -1,0 +1,35 @@
+{%- liquid
+  assign icon_size = block.settings.icon_size | default: 24
+-%}
+
+<div class="block-social-list" style="--social-icon-size: {{ icon_size }}px;" {{ block.shopify_attributes }}>
+  {%- render 'social-list-icons' -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.social_links.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks.social_links.settings.info_text.content"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24,
+      "label": "t:sections.all.icon_size.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.social_links.name"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,108 @@
+{%- doc -%}
+  One tab of the Media tabs section.
+
+  The block prints its media part, an HTML separator and its content part, so the section can
+  capture the whole blocks output and place the two parts in different places: every media part
+  goes into the shared stage, every content part into the grid around it.
+
+  @example
+  {% comment %} listed in the section schema "blocks" array {% endcomment %}
+  { "type": "_media-tabs-item" }
+{%- enddoc -%}
+
+{%- liquid
+  assign block_index = section.blocks | find_index: 'id', block.id | default: 0
+  assign item_number = block_index | plus: 1
+
+  assign active_class = ''
+  if block_index == 0
+    assign active_class = ' is-active'
+  endif
+
+  assign placeholder_index = block_index | modulo: 3 | plus: 1
+  assign placeholder_name = 'hero-apparel-' | append: placeholder_index
+-%}
+<!-- media-tabs-item -->
+<div class="media-tabs__media-layer{{ active_class }}" data-media-tabs-layer>
+  {% content_for 'block',
+    type: '_shaped-image',
+    id: 'media-tabs-item-shaped-image',
+    card_index: block_index,
+    placeholder: placeholder_name,
+    uid: block.id
+  %}
+</div>
+<!-- media-tabs-part -->
+<div
+  class="media-tabs__item media-tabs__item--{{ item_number }}{{ active_class }}"
+  data-media-tabs-item
+  data-media-tabs-index="{{ block_index }}"
+  {{ block.shopify_attributes }}
+>
+  {% content_for 'block', type: '_overlay-link', id: 'media-tabs-item-overlay-link' %}
+
+  <div class="media-tabs__item-headline">
+    {% content_for 'block', type: 'icon', id: 'media-tabs-item-icon' %}
+    {% content_for 'block', type: 'heading', id: 'media-tabs-item-heading' %}
+  </div>
+
+  {% content_for 'block', type: 'description', id: 'media-tabs-item-description' %}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.media-tabs.blocks.item.name",
+  "tag": null,
+  "presets": [
+    {
+      "name": "t:sections.media-tabs.blocks.item.name",
+      "blocks": [
+        {
+          "type": "_shaped-image",
+          "static": true,
+          "id": "media-tabs-item-shaped-image",
+          "settings": {
+            "enable_shape": true,
+            "shape": "pebble",
+            "image_ratio": "square"
+          }
+        },
+        {
+          "type": "icon",
+          "static": true,
+          "id": "media-tabs-item-icon",
+          "settings": {
+            "icon": "check",
+            "icon_size": 80
+          }
+        },
+        {
+          "type": "heading",
+          "static": true,
+          "id": "media-tabs-item-heading",
+          "settings": {
+            "heading": "t:sections.media-tabs.blocks.item.settings.heading.default",
+            "heading_size": "h4",
+            "heading_tag": "h3"
+          }
+        },
+        {
+          "type": "description",
+          "static": true,
+          "id": "media-tabs-item-description",
+          "settings": {
+            "text": "t:sections.media-tabs.blocks.item.settings.description.default",
+            "text_size": "sm",
+            "text_color": "secondary"
+          }
+        },
+        {
+          "type": "_overlay-link",
+          "static": true,
+          "id": "media-tabs-item-overlay-link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

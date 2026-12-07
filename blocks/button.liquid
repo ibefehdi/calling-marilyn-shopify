@@ -1,154 +1,54 @@
-{% render 'button', link: block.settings.link %}
+{%- if block.settings.button_label != blank -%}
+  <div class="block-button" {{ block.shopify_attributes }}>
+    {% render 'button',
+      btn_label: block.settings.button_label,
+      btn_link: block.settings.button_link,
+      btn_style: block.settings.button_style
+    %}
+  </div>
+{%- endif -%}
 
 {% schema %}
 {
-  "name": "t:names.button",
+  "name": "t:blocks.button.name",
   "tag": null,
   "settings": [
     {
       "type": "text",
-      "id": "label",
-      "label": "t:settings.label",
-      "default": "t:text_defaults.button_label"
+      "id": "button_label",
+      "label": "t:sections.all.button.button_label.label",
+      "default": "t:sections.all.button.button_label.default_shop_now"
     },
     {
       "type": "url",
-      "id": "link",
-      "label": "t:settings.link"
-    },
-    {
-      "type": "checkbox",
-      "id": "open_in_new_tab",
-      "label": "t:settings.open_new_tab",
-      "default": false
+      "id": "button_link",
+      "label": "t:sections.all.button.button_link.label"
     },
     {
       "type": "select",
-      "id": "style_class",
-      "label": "t:settings.style",
+      "id": "button_style",
       "options": [
         {
-          "value": "button",
-          "label": "t:options.primary"
+          "value": "primary",
+          "label": "t:sections.all.button.button_style.options__1.label"
         },
         {
-          "value": "button-secondary",
-          "label": "t:options.secondary"
+          "value": "secondary",
+          "label": "t:sections.all.button.button_style.options__2.label"
         },
         {
-          "value": "button-unstyled",
-          "label": "t:options.link"
-        },
-        {
-          "value": "button-custom",
-          "label": "t:options.custom"
+          "value": "tertiary",
+          "label": "t:sections.all.button.button_style.options__3.label"
         }
       ],
-      "default": "button",
-      "info": "t:info.edit_button_style_in_theme_settings"
-    },
-    {
-      "type": "header",
-      "content": "t:content.button_colors",
-      "visible_if": "{{ block.settings.style_class == \"button-custom\" }}"
-    },
-    {
-      "type": "color",
-      "id": "custom_button_background",
-      "label": "t:settings.background",
-      "default": "{{ settings.color_palette.foreground }}",
-      "alpha": true,
-      "visible_if": "{{ block.settings.style_class == 'button-custom' }}"
-    },
-    {
-      "type": "color",
-      "id": "custom_button_text",
-      "label": "t:settings.text",
-      "default": "{{ settings.color_palette.background }}",
-      "alpha": true,
-      "visible_if": "{{ block.settings.style_class == 'button-custom' }}"
-    },
-    {
-      "type": "color",
-      "id": "custom_button_border",
-      "label": "t:settings.borders",
-      "default": "{{ settings.color_palette.background }}",
-      "alpha": true,
-      "visible_if": "{{ block.settings.style_class == 'button-custom' }}"
-    },
-    {
-      "type": "color",
-      "id": "link_text_color",
-      "label": "t:settings.link_text_color",
-      "placeholder": "t:settings.default",
-      "visible_if": "{{ block.settings.style_class == 'button-unstyled' }}"
-    },
-    {
-      "type": "header",
-      "content": "t:content.size"
-    },
-    {
-      "type": "select",
-      "id": "width",
-      "label": "t:settings.width_desktop",
-      "options": [
-        {
-          "value": "fit-content",
-          "label": "t:options.fit_content"
-        },
-        {
-          "value": "custom",
-          "label": "t:options.custom"
-        }
-      ],
-      "default": "fit-content"
-    },
-    {
-      "type": "range",
-      "id": "custom_width",
-      "label": "t:settings.custom_width",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "default": 100,
-      "visible_if": "{{ block.settings.width == \"custom\" }}"
-    },
-    {
-      "type": "select",
-      "id": "width_mobile",
-      "label": "t:settings.width_mobile",
-      "options": [
-        {
-          "value": "fit-content",
-          "label": "t:options.fit_content"
-        },
-        {
-          "value": "custom",
-          "label": "t:options.custom"
-        }
-      ],
-      "default": "fit-content"
-    },
-    {
-      "type": "range",
-      "id": "custom_width_mobile",
-      "label": "t:settings.custom_width",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "default": 100,
-      "visible_if": "{{ block.settings.width_mobile == \"custom\" }}"
+      "default": "primary",
+      "label": "t:sections.all.button.button_style.label"
     }
   ],
   "presets": [
     {
-      "name": "t:names.button",
-      "category": "t:categories.basic",
-      "settings": {
-        "link": "shopify://collections/all"
-      }
+      "name": "t:blocks.button.name",
+      "category": "t:blocks.categories.basic"
     }
   ]
 }

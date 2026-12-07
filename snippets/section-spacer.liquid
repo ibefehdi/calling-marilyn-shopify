@@ -1,0 +1,205 @@
+{% doc %}
+  Renders the shaped spacers that replace the flat fill of a section's margin bands.
+
+  Each band (the `padding-top` / `padding-bottom` that `section-margin` puts on the section wrapper)
+  gets one SVG stretched to the band height and painted in the section's own color scheme
+  background, so the section body reads as flowing into the margin with a curved edge.
+
+  Render it as a direct child of the section wrapper, before the section root element. The snippet
+  reads `color_scheme`, `margin_top` and `margin_bottom` from the host section settings, like
+  `section-margin` does (a section without a scheme of its own passes `color_scheme`); a band is
+  skipped when its type is `none`, its margin is `no-indent`, or the scheme is `background-1`.
+  With a `no-indent` bottom margin the section's scheme background also fills the area around the
+  curve of the next section's top band, so a wave between two coloured sections reads as designed.
+
+  @param {string} spacer_top_type - none | wave | wave-2 | bubbles
+  @param {string} spacer_top_direction - up | down (up = the curve as designed, down = its vertical mirror)
+  @param {string} spacer_bottom_type - none | wave | wave-2 | bubbles
+  @param {string} spacer_bottom_direction - up | down
+  @param {string} [color_scheme] - Scheme id for the bands when the section has no `color_scheme` setting of its own.
+
+  @example
+  {% render 'section-spacer',
+    spacer_top_type: section.settings.spacer_top_type,
+    spacer_top_direction: section.settings.spacer_top_direction,
+    spacer_bottom_type: section.settings.spacer_bottom_type,
+    spacer_bottom_direction: section.settings.spacer_bottom_direction
+  %}
+{% enddoc %}
+
+{%- capture top_path -%}{% render 'section-spacer-path', type: spacer_top_type %}{%- endcapture -%}
+{%- capture bottom_path -%}{% render 'section-spacer-path', type: spacer_bottom_type %}{%- endcapture -%}
+
+{%- liquid
+  assign top_path = top_path | strip
+  assign bottom_path = bottom_path | strip
+  assign scheme = section.settings.color_scheme.id
+  if color_scheme != blank
+    assign scheme = color_scheme
+  endif
+  assign margin_top = section.settings.margin_top
+  assign margin_bottom = section.settings.margin_bottom
+
+  assign show_top = false
+  if top_path != blank and margin_top != 'no-indent' and margin_top != blank
+    assign show_top = true
+  endif
+
+  assign show_bottom = false
+  if bottom_path != blank and margin_bottom != 'no-indent' and margin_bottom != blank
+    assign show_bottom = true
+  endif
+
+  if scheme == 'background-1'
+    assign show_top = false
+    assign show_bottom = false
+  endif
+
+  # Every path fills the area BELOW its curve. The fill must touch the section body, so the top
+  # band uses the path as is and the bottom band its complement (even-odd with a full rect);
+  # `down` mirrors the curve, which swaps the filled side and therefore the complement too.
+  assign flip_top = false
+  if spacer_top_direction == 'down'
+    assign flip_top = true
+  endif
+  assign invert_top = flip_top
+
+  assign flip_bottom = false
+  if spacer_bottom_direction == 'down'
+    assign flip_bottom = true
+  endif
+  assign invert_bottom = true
+  if flip_bottom
+    assign invert_bottom = false
+  endif
+
+  # A coloured body that runs to the section's bottom edge lends its colour to the next section's
+  # top band, so that band's curve reads against this section instead of the page background.
+  assign lend_backdrop = false
+  if scheme != blank and scheme != 'background-1'
+    if margin_bottom == 'no-indent' or margin_bottom == blank
+      assign lend_backdrop = true
+    endif
+  endif
+-%}
+
+{%- if lend_backdrop -%}
+  {%- assign backdrop = settings.color_schemes[scheme].settings.color_background -%}
+  {%- style -%}
+    #shopify-section-{{ section.id }} + .shopify-section > .section-spacer--top {
+      background: rgb({{ backdrop.red }}, {{ backdrop.green }}, {{ backdrop.blue }});
+    }
+  {%- endstyle -%}
+{%- endif -%}
+
+{%- if show_top or show_bottom -%}
+  {%- liquid
+    case margin_top
+      when 's'
+        assign top_sm = '4rem'
+        assign top_md = '4rem'
+        assign top_lg = '4rem'
+      when 'm'
+        assign top_sm = '4.8rem'
+        assign top_md = '5.6rem'
+        assign top_lg = '6.4rem'
+      when 'l'
+        assign top_sm = '5.6rem'
+        assign top_md = '6.4rem'
+        assign top_lg = '11.1rem'
+      when 'xl'
+        assign top_sm = '8rem'
+        assign top_md = '11.2rem'
+        assign top_lg = '14.4rem'
+      else
+        assign top_sm = '2.4rem'
+        assign top_md = '2.4rem'
+        assign top_lg = '2.4rem'
+    endcase
+
+    case margin_bottom
+      when 's'
+        assign bottom_sm = '4rem'
+        assign bottom_md = '4rem'
+        assign bottom_lg = '4rem'
+      when 'm'
+        assign bottom_sm = '4.8rem'
+        assign bottom_md = '5.6rem'
+        assign bottom_lg = '6.4rem'
+      when 'l'
+        assign bottom_sm = '5.6rem'
+        assign bottom_md = '6.4rem'
+        assign bottom_lg = '11.1rem'
+      when 'xl'
+        assign bottom_sm = '8rem'
+        assign bottom_md = '11.2rem'
+        assign bottom_lg = '14.4rem'
+      else
+        assign bottom_sm = '2.4rem'
+        assign bottom_md = '2.4rem'
+        assign bottom_lg = '2.4rem'
+    endcase
+  -%}
+
+  {%- style -%}
+    #shopify-section-{{ section.id }} {
+      position: relative;
+      --section-spacer-top: {{ top_sm }};
+      --section-spacer-bottom: {{ bottom_sm }};
+    }
+
+    @media screen and (min-width: 750px) {
+      #shopify-section-{{ section.id }} {
+        --section-spacer-top: {{ top_md }};
+        --section-spacer-bottom: {{ bottom_md }};
+      }
+    }
+
+    @media screen and (min-width: 1440px) {
+      #shopify-section-{{ section.id }} {
+        --section-spacer-top: {{ top_lg }};
+        --section-spacer-bottom: {{ bottom_lg }};
+      }
+    }
+  {%- endstyle -%}
+
+  {%- if show_top -%}
+    <div
+      class="section-spacer section-spacer--top color-{{ scheme }}{% if flip_top %} section-spacer--flip{% endif %}"
+      aria-hidden="true"
+    >
+      <svg
+        class="section-spacer__shape"
+        viewBox="0 0 1920 111"
+        preserveAspectRatio="none"
+        focusable="false"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          fill-rule="evenodd"
+          d="{% if invert_top %}M0 0H1920V111H0Z{% endif %}{{ top_path }}"
+        />
+      </svg>
+    </div>
+  {%- endif -%}
+
+  {%- if show_bottom -%}
+    <div
+      class="section-spacer section-spacer--bottom color-{{ scheme }}{% if flip_bottom %} section-spacer--flip{% endif %}"
+      aria-hidden="true"
+    >
+      <svg
+        class="section-spacer__shape"
+        viewBox="0 0 1920 111"
+        preserveAspectRatio="none"
+        focusable="false"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          fill-rule="evenodd"
+          d="{% if invert_bottom %}M0 0H1920V111H0Z{% endif %}{{ bottom_path }}"
+        />
+      </svg>
+    </div>
+  {%- endif -%}
+{%- endif -%}

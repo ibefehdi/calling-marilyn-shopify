@@ -1,0 +1,97 @@
+{% doc %}
+  Renders an image inside a shape-masked (or plain ratio) box.
+
+  @param {object} [image] - Image Liquid object. Placeholder renders when blank.
+  @param {boolean} [enable_shape] - Apply the mask shape. Default: true.
+  @param {string} [shape] - Mask shape handle. Default: stacked-ovals.
+  @param {string} [image_ratio] - Box ratio (square, portrait, landscape). Default: square.
+  @param {string} [image_fit] - Image fit when the shape is off (contain, cover). Default: cover.
+  @param {number} [columns] - Cards per row (used to calc optimal image size). Default: 3.
+  @param {string} [placeholder_name] - placeholder_svg_tag name for the blank state. Default: collection-apparel-1.
+  @param {string} [uid] - Unique id prefix for the placeholder artwork. Pass it whenever the box can render inside a hidden container.
+  @param {string} [media_alt] - Image alt fallback.
+  @param {string} [block_attributes] - block.shopify_attributes.
+
+  @example
+  {% render 'shaped-image', image: collection.featured_image %}
+{% enddoc %}
+
+{% liquid
+  assign has_shape = true
+  if enable_shape == false
+    assign has_shape = false
+  endif
+
+  assign shape_type = shape | default: 'stacked-ovals'
+  assign fit = image_fit | default: 'cover'
+  if has_shape
+    assign fit = 'cover'
+  endif
+
+  assign columns_number = columns | default: 3
+  assign placeholder = placeholder_name | default: 'collection-apparel-1'
+
+  case image_ratio
+    when 'landscape'
+      assign padding_bottom = '75%'
+      assign settings_aspect_ratio = 1.33
+    when 'portrait'
+      assign padding_bottom = '133.33%'
+      assign settings_aspect_ratio = 0.75
+    else
+      assign padding_bottom = '100%'
+      assign settings_aspect_ratio = 1
+  endcase
+%}
+
+<div
+  class="shaped-image{% if has_shape %} shaped-image--masked shaped-image--{{ shape_type }}{% endif %}"
+  style="--padding-bottom: {{ padding_bottom }}; --shaped-image-fit: {{ fit }};"
+  {% if block_attributes != blank %}
+    {{ block_attributes }}
+  {% endif %}
+>
+  {%- if image != blank -%}
+    {% liquid
+      assign calc_ratio = 1
+      if fit == 'cover' and image.aspect_ratio > settings_aspect_ratio
+        assign calc_ratio = image.aspect_ratio | divided_by: settings_aspect_ratio | round: 2
+      endif
+
+      assign image_alt = media_alt
+      if image.alt != blank
+        assign image_alt = image.alt
+      endif
+    %}
+    {%- capture media_style -%}object-fit: {{ fit }};{%- endcapture -%}
+
+    {%- capture media_sizes -%}
+      {%- if columns_number >= 4 -%}
+        (min-width: 1200px) calc({{ calc_ratio }} * (100vw - 40px) / 4),
+      {%- endif -%}
+      {%- if columns_number >= 3 -%}
+        (min-width: 990px) calc({{ calc_ratio }} * ((100vw - 40px) / 3)),
+      {%- endif -%}
+      {%- if columns_number >= 2 -%}
+        (min-width: 576px) calc({{ calc_ratio }} * ((100vw - 40px) / 2)),
+      {%- endif -%}
+      calc({{ calc_ratio }} * (100vw - 40px))
+    {%- endcapture -%}
+
+    {{
+      image
+      | image_url: width: image.width
+      | image_tag:
+        loading: 'lazy',
+        class: 'shaped-image__media-item',
+        widths: '360, 540, 720, 990, 1200, 1600, 2000, 2400, 2800, 3200',
+        sizes: media_sizes,
+        style: media_style,
+        alt: image_alt
+    }}
+  {%- elsif uid != blank -%}
+    {% render 'placeholder-svg', name: placeholder, uid: uid, class: 'placeholder-svg shaped-image__media-item' %}
+  {%- else -%}
+    {{ placeholder | placeholder_svg_tag: 'placeholder-svg shaped-image__media-item' }}
+  {%- endif -%}
+</div>

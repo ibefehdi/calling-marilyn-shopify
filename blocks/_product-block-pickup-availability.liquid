@@ -1,0 +1,71 @@
+{%- assign product = closest.product -%}
+{%- if product != blank -%}
+  {%- liquid
+    assign current_variant = product.selected_or_first_available_variant
+    assign pick_up_availabilities = current_variant.store_availabilities | where: 'pick_up_enabled', true
+
+    # store_availabilities is defined only for the selected / first available variant, so with several
+    # variants the element must stay in the DOM for a variant switch to fill it
+    assign show_block = false
+    if pick_up_availabilities.size > 0 or product.variants_count > 1
+      assign show_block = true
+    endif
+  -%}
+  {%- if show_block -%}
+    <div class="pickup-availability" {{ block.shopify_attributes }}>
+      <pickup-availability
+        class="product__pickup-availabilities no-js-hidden"
+        {% if current_variant.available and pick_up_availabilities.size > 0 %}
+          available
+        {% endif %}
+        data-section="{{ section.id }}"
+        data-root-url="{{ routes.root_url }}"
+        data-variant-id="{{ current_variant.id }}"
+        data-has-only-default-variant="{{ product.has_only_default_variant }}"
+      >
+        <template>
+          <pickup-availability-preview class="pickup-availability-preview">
+            <div>
+              <p class="body-sm">
+                {{- 'products.product.pickup_availability.unavailable' | t -}}
+              </p>
+              {% assign refresh_btn_label = 'products.product.pickup_availability.refresh' | t %}
+              {% render 'button',
+                btn_label: refresh_btn_label,
+                btn_style: 'tertiary',
+                type: 'button',
+                class: 'pickup-availability-refresh'
+              %}
+            </div>
+          </pickup-availability-preview>
+        </template>
+      </pickup-availability>
+      {{ 'component-pickup-availability.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'pickup-availability.js' | asset_url }}" defer="defer"></script>
+    </div>
+  {%- endif -%}
+{%- else -%}
+  {% comment %} PLACEHOLDER WHEN NO PRODUCT IS SELECTED {% endcomment %}
+  <div class="pickup-availability" {{ block.shopify_attributes }}>
+    <p class="body-sm">{{- 'products.product.pickup_availability.unavailable' | t -}}</p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-product.blocks.pickup_availability.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-product.settings.only_one_block_info.content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main-product.blocks.pickup_availability.name",
+      "category": "t:blocks.categories.product"
+    }
+  ]
+}
+{% endschema %}

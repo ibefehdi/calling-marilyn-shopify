@@ -1,0 +1,49 @@
+{%- doc -%}
+  Footer bottom bar only: joins adjacent bottom-bar blocks into one row so the bar
+  distributes the remaining groups with justify-content: space-between.
+
+  @example
+  Added inside the `_footer-bottom` block.
+{%- enddoc -%}
+
+{%- capture content_html -%}{% content_for 'blocks' %}{%- endcapture -%}
+{%- assign has_content = content_html | strip -%}
+
+{%- if has_content != blank -%}
+  <div class="footer-group" {{ block.shopify_attributes }}>
+    {{ content_html }}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.footer.blocks.group.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_footer-copyright"
+    },
+    {
+      "type": "_footer-payment-icons"
+    },
+    {
+      "type": "_footer-localization"
+    },
+    {
+      "type": "_footer-follow-on-shop"
+    },
+    {
+      "type": "_footer-policy-links"
+    },
+    {
+      "type": "_social-links"
+    }
+  ],
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:sections.footer.blocks.group.name"
+    }
+  ]
+}
+{% endschema %}

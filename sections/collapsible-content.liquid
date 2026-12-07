@@ -1,0 +1,390 @@
+{{ 'section-collapsible-content.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-collapsible-content.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  {% render 'section-padding' %}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+{% render 'section-spacer',
+  spacer_top_type: section.settings.spacer_top_type,
+  spacer_top_direction: section.settings.spacer_top_direction,
+  spacer_bottom_type: section.settings.spacer_bottom_type,
+  spacer_bottom_direction: section.settings.spacer_bottom_direction
+%}
+
+<div class="collapsible-content color-{{ section.settings.color_scheme }} background section-{{ section.id }}-padding">
+  <div class="collapsible-content__wrapper container">
+    {% content_for 'block', type: '_heading-group', id: 'collapsible-content-heading-group' %}
+
+    <div class="collapsible-content__blocks">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.collapsible-content.name",
+  "tag": "section",
+  "class": "collapsible-content-section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "_collapsible-content-item"
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_top.label"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-spacer.header.content",
+      "visible_if": "{{ section.settings.color_scheme != 'background-1' and section.settings.margin_top != 'no-indent' or section.settings.margin_bottom != 'no-indent' }}"
+    },
+    {
+      "type": "select",
+      "id": "spacer_top_type",
+      "default": "none",
+      "label": "t:sections.all.section-spacer.spacer_top_type.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.section-spacer.type_options__1.label"
+        },
+        {
+          "value": "wave",
+          "label": "t:sections.all.section-spacer.type_options__2.label"
+        },
+        {
+          "value": "wave-2",
+          "label": "t:sections.all.section-spacer.type_options__3.label"
+        },
+        {
+          "value": "bubbles",
+          "label": "t:sections.all.section-spacer.type_options__4.label"
+        }
+      ],
+      "visible_if": "{{ section.settings.color_scheme != 'background-1' and section.settings.margin_top != 'no-indent' }}"
+    },
+    {
+      "type": "select",
+      "id": "spacer_top_direction",
+      "default": "up",
+      "label": "t:sections.all.section-spacer.spacer_top_direction.label",
+      "options": [
+        {
+          "value": "up",
+          "label": "t:sections.all.section-spacer.direction_options__1.label"
+        },
+        {
+          "value": "down",
+          "label": "t:sections.all.section-spacer.direction_options__2.label"
+        }
+      ],
+      "visible_if": "{{ section.settings.color_scheme != 'background-1' and section.settings.margin_top != 'no-indent' and section.settings.spacer_top_type != 'none' }}"
+    },
+    {
+      "type": "select",
+      "id": "spacer_bottom_type",
+      "default": "none",
+      "label": "t:sections.all.section-spacer.spacer_bottom_type.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.section-spacer.type_options__1.label"
+        },
+        {
+          "value": "wave",
+          "label": "t:sections.all.section-spacer.type_options__2.label"
+        },
+        {
+          "value": "wave-2",
+          "label": "t:sections.all.section-spacer.type_options__3.label"
+        },
+        {
+          "value": "bubbles",
+          "label": "t:sections.all.section-spacer.type_options__4.label"
+        }
+      ],
+      "visible_if": "{{ section.settings.color_scheme != 'background-1' and section.settings.margin_bottom != 'no-indent' }}"
+    },
+    {
+      "type": "select",
+      "id": "spacer_bottom_direction",
+      "default": "up",
+      "label": "t:sections.all.section-spacer.spacer_bottom_direction.label",
+      "options": [
+        {
+          "value": "up",
+          "label": "t:sections.all.section-spacer.direction_options__1.label"
+        },
+        {
+          "value": "down",
+          "label": "t:sections.all.section-spacer.direction_options__2.label"
+        }
+      ],
+      "visible_if": "{{ section.settings.color_scheme != 'background-1' and section.settings.margin_bottom != 'no-indent' and section.settings.spacer_bottom_type != 'none' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.collapsible-content.name",
+      "category": "t:sections.categories.storytelling",
+      "settings": {
+        "color_scheme": "background-1",
+        "padding_top": "xl",
+        "padding_bottom": "xl",
+        "margin_top": "no-indent",
+        "margin_bottom": "no-indent",
+        "spacer_top_type": "none",
+        "spacer_bottom_type": "none"
+      },
+      "blocks": [
+        {
+          "type": "_heading-group",
+          "static": true,
+          "id": "collapsible-content-heading-group",
+          "settings": {
+            "content_alignment": "center",
+            "heading_group_button_show": false
+          },
+          "blocks": [
+            {
+              "type": "subheading",
+              "name": "t:sections.all.subheading.label",
+              "settings": {
+                "text": "t:sections.all.subheading.default"
+              }
+            },
+            {
+              "type": "heading",
+              "name": "t:blocks.featured_heading.name",
+              "settings": {
+                "heading": "t:sections.collapsible-content.settings.heading.default",
+                "heading_size": "h2",
+                "heading_tag": "h2",
+                "enable_accent_highlight": false,
+                "animate_accent_highlight": false,
+                "enable_creative_appearance": false
+              }
+            }
+          ]
+        },
+        {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "t:sections.collapsible-content.blocks.item.settings.question.default",
+            "answer": "t:sections.collapsible-content.blocks.item.settings.answer.default",
+            "question_size": "h5",
+            "question_tag": "h3",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": true
+          }
+        },
+        {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "t:sections.collapsible-content.blocks.item.settings.question.default",
+            "answer": "t:sections.collapsible-content.blocks.item.settings.answer.default",
+            "question_size": "h5",
+            "question_tag": "h3",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": false
+          }
+        },
+        {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "t:sections.collapsible-content.blocks.item.settings.question.default",
+            "answer": "t:sections.collapsible-content.blocks.item.settings.answer.default",
+            "question_size": "h5",
+            "question_tag": "h3",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": false
+          }
+        },
+        {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "t:sections.collapsible-content.blocks.item.settings.question.default",
+            "answer": "t:sections.collapsible-content.blocks.item.settings.answer.default",
+            "question_size": "h5",
+            "question_tag": "h3",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": false
+          }
+        },
+        {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "t:sections.collapsible-content.blocks.item.settings.question.default",
+            "answer": "t:sections.collapsible-content.blocks.item.settings.answer.default",
+            "question_size": "h5",
+            "question_tag": "h3",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": false
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "button_label": "t:sections.all.button.button_label.default_view_all",
+            "button_style": "primary"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

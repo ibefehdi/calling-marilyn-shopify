@@ -1,0 +1,212 @@
+{%- doc -%}
+  One social feed card of the Social media section. Floating shows the image only; Ticker can flip
+  the card on hover to a content face with the post text and its author.
+
+  @example
+  {% comment %} listed in the _social-media-cards block schema "blocks" array {% endcomment %}
+  { "type": "_social-media-card" }
+{%- enddoc -%}
+
+{%- liquid
+  # The flip is opted into here and SCOPED to the Ticker layout in CSS, so Floating keeps the
+  # image-only card without this block having to resolve the layout setting itself.
+  assign enable_flip = false
+  if block.settings.enable_hover_effect
+    assign enable_flip = true
+  endif
+
+  # A nested block has no forloop, so the sibling ordinal comes from the trailing index of the block
+  # id (…_0, …_1, …) and falls back to the id hash when the id carries no index.
+  assign card_index = -1
+  assign id_tail = block.id | split: '_' | last
+  assign digits = '0123456789' | split: ''
+  for digit in digits
+    if digit == id_tail
+      assign card_index = forloop.index0
+      break
+    endif
+  endfor
+  if card_index < 0
+    assign id_seed = block.id | md5 | slice: -1
+    assign hex_digits = '0123456789abcdef' | split: ''
+    for hex_digit in hex_digits
+      if hex_digit == id_seed
+        assign card_index = forloop.index0
+        break
+      endif
+    endfor
+  endif
+  if card_index < 0
+    assign card_index = 0
+  endif
+  assign media_index = card_index | modulo: 4 | plus: 1
+  assign placeholder_name = 'collection-apparel-' | append: media_index
+
+  assign card_image = block.settings.image
+  assign calc_ratio = 1
+  if card_image.aspect_ratio > 0.8
+    assign calc_ratio = card_image.aspect_ratio | divided_by: 0.8 | round: 2
+  endif
+
+  assign has_author = false
+  if block.settings.author_name != blank or block.settings.author_position != blank or block.settings.author_image != blank
+    assign has_author = true
+  endif
+-%}
+
+{%- capture media_sizes -%}
+  (min-width: 990px) calc({{ calc_ratio }} * 33rem), calc({{ calc_ratio }} * 60vw)
+{%- endcapture -%}
+
+{%- comment -%}
+  The parent Cards block splits its captured blocks output on this marker to place every card in
+  its own Floating slot — keep it the first thing the block renders.
+{%- endcomment -%}
+<!-- social-media-card -->
+<div
+  class="social-media-card{% if enable_flip %} social-media-card--flip{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  <div class="social-media-card__inner">
+    <div class="social-media-card__face social-media-card__face--media">
+      {%- if card_image != blank -%}
+        {{
+          card_image
+          | image_url: width: card_image.width
+          | image_tag:
+            class: 'social-media-card__image',
+            widths: '180, 240, 330, 480, 660, 990',
+            sizes: media_sizes,
+            loading: 'lazy'
+        }}
+      {%- else -%}
+        {% render 'placeholder-svg',
+          name: placeholder_name,
+          uid: block.id,
+          class: 'placeholder-svg social-media-card__image'
+        %}
+      {%- endif -%}
+    </div>
+
+    {%- if enable_flip -%}
+      <div class="social-media-card__face social-media-card__face--content color-{{ block.settings.color_scheme }} background">
+        {%- if block.settings.text != blank -%}
+          <div class="social-media-card__text rte body-sm">
+            {{- block.settings.text -}}
+          </div>
+        {%- endif -%}
+
+        {%- if has_author -%}
+          <div class="social-media-card__author">
+            {%- if block.settings.author_image != blank -%}
+              {%- liquid
+                assign author_image = block.settings.author_image
+                assign author_ratio = 1
+                if author_image.aspect_ratio > 1
+                  assign author_ratio = author_image.aspect_ratio | round: 2
+                endif
+              -%}
+              {%- capture author_sizes -%}calc({{ author_ratio }} * 6rem){%- endcapture -%}
+              {{
+                author_image
+                | image_url: width: author_image.width
+                | image_tag:
+                  class: 'social-media-card__author-image',
+                  widths: '60, 120, 180, 240',
+                  sizes: author_sizes,
+                  loading: 'lazy'
+              }}
+            {%- endif -%}
+
+            {%- if block.settings.author_name != blank or block.settings.author_position != blank -%}
+              <div class="social-media-card__author-info">
+                {%- if block.settings.author_name != blank -%}
+                  <div class="social-media-card__author-nickname">
+                    <span class="social-media-card__author-name body-sm">
+                      {{- block.settings.author_name -}}
+                    </span>
+                    {%- if block.settings.show_verified_icon -%}
+                      {%- render 'icon-verified' -%}
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+                {%- if block.settings.author_position != blank -%}
+                  <span class="social-media-card__author-position body-xs">
+                    {{- block.settings.author_position -}}
+                  </span>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.social-media.blocks.card.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.all.image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_hover_effect",
+      "default": true,
+      "label": "t:sections.social-media.blocks.card.settings.enable_hover_effect.label",
+      "visible_if": "{{ section.settings.cards_layout == 'ticker' }}"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-3",
+      "label": "t:sections.all.color_scheme.label",
+      "visible_if": "{{ section.settings.cards_layout == 'ticker' and block.settings.enable_hover_effect }}"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.all.text.label",
+      "default": "t:sections.social-media.blocks.card.settings.text.default",
+      "visible_if": "{{ section.settings.cards_layout == 'ticker' and block.settings.enable_hover_effect }}"
+    },
+    {
+      "type": "text",
+      "id": "author_name",
+      "label": "t:sections.social-media.blocks.card.settings.author_name.label",
+      "default": "t:sections.social-media.blocks.card.settings.author_name.default",
+      "visible_if": "{{ section.settings.cards_layout == 'ticker' and block.settings.enable_hover_effect }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_verified_icon",
+      "default": true,
+      "label": "t:sections.social-media.blocks.card.settings.show_verified_icon.label",
+      "visible_if": "{{ section.settings.cards_layout == 'ticker' and block.settings.enable_hover_effect }}"
+    },
+    {
+      "type": "text",
+      "id": "author_position",
+      "label": "t:sections.social-media.blocks.card.settings.author_position.label",
+      "default": "t:sections.social-media.blocks.card.settings.author_position.default",
+      "visible_if": "{{ section.settings.cards_layout == 'ticker' and block.settings.enable_hover_effect }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "author_image",
+      "label": "t:sections.social-media.blocks.card.settings.author_image.label",
+      "visible_if": "{{ section.settings.cards_layout == 'ticker' and block.settings.enable_hover_effect }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.social-media.blocks.card.name"
+    }
+  ]
+}
+{% endschema %}

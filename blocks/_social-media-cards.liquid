@@ -1,0 +1,152 @@
+{%- doc -%}
+  The card set of the Social media section. Floating drifts the cards horizontally over the section
+  background in the design's scattered arrangement; Ticker runs them as a marquee row under the
+  section content. Both ride the shared marquee-ticker element. The layout itself is a SECTION
+  setting, so the section and the nested Card blocks can both react to it.
+
+  @example
+  {% content_for 'block', type: '_social-media-cards', id: 'social-media-cards' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign layout = section.settings.cards_layout | default: 'floating'
+
+  assign marquee_direction = 'normal'
+  if block.settings.ticker_direction == 'ltr'
+    assign marquee_direction = 'reverse'
+  endif
+-%}
+
+{%- capture cards_html -%}{% content_for 'blocks' %}{%- endcapture -%}
+
+{%- if layout == 'ticker' -%}
+  <div class="social-media-cards social-media-cards--ticker" {{ block.shopify_attributes }}>
+    {%- if cards_html != blank -%}
+      <marquee-ticker
+        class="social-media-cards__track{% if block.settings.enable_ticker_shadows %} marquee-ticker--shadows{% endif %}"
+        data-speed="{{ block.settings.ticker_speed }}"
+        data-stop-on-hover="{{ block.settings.ticker_stop_on_hover }}"
+        style="--marquee-direction: {{ marquee_direction }};"
+      >
+        <div class="marquee__wrapper">
+          <div class="marquee__content">
+            <div class="social-media-cards__items marquee__items">
+              {{ cards_html }}
+            </div>
+          </div>
+        </div>
+      </marquee-ticker>
+    {%- endif -%}
+  </div>
+{%- else -%}
+  {%- liquid
+    # Every Card block starts with a marker comment, so the captured blocks output splits into one
+    # entry per card. The design arrangement has a fixed number of slots per loop period; fewer
+    # cards than slots repeat the available cards, more cards add further periods to the strip.
+    assign slot_count = 6
+    assign cards = '' | split: ''
+    assign card_parts = cards_html | split: '<!-- social-media-card -->'
+    for card_part in card_parts
+      if card_part != blank
+        assign card_item = card_part | split: '<!-- social-media-card -->'
+        assign cards = cards | concat: card_item
+      endif
+    endfor
+
+    assign period_count = cards.size | plus: slot_count | minus: 1 | divided_by: slot_count
+    if period_count < 1
+      assign period_count = 1
+    endif
+  -%}
+
+  <div class="social-media-cards social-media-cards--floating" {{ block.shopify_attributes }}>
+    {%- if cards.size > 0 -%}
+      <marquee-ticker
+        class="social-media-cards__track"
+        data-speed="{{ block.settings.ticker_speed }}"
+        data-stop-on-hover="false"
+        style="--marquee-direction: {{ marquee_direction }}; --social-media-periods: {{ period_count }};"
+      >
+        <div class="marquee__wrapper">
+          <div class="marquee__content">
+            <div class="social-media-cards__strip marquee__items">
+              {%- for period in (1..period_count) -%}
+                <div class="social-media-cards__period">
+                  {%- for slot in (1..slot_count) -%}
+                    {%- liquid
+                      assign slot_index = period | minus: 1 | times: slot_count | plus: slot | minus: 1
+                      assign card_index = slot_index | modulo: cards.size
+                    -%}
+                    <div
+                      class="social-media-cards__slot"
+                      {% if slot_index >= cards.size %}
+                        aria-hidden="true"
+                      {% endif %}
+                    >
+                      {{ cards[card_index] }}
+                    </div>
+                  {%- endfor -%}
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+      </marquee-ticker>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.social-media.blocks.cards.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_social-media-card"
+    }
+  ],
+  "settings": [
+    {
+      "type": "select",
+      "id": "ticker_direction",
+      "options": [
+        {
+          "value": "ltr",
+          "label": "t:sections.all.slider.direction.options__1.label"
+        },
+        {
+          "value": "rtl",
+          "label": "t:sections.all.slider.direction.options__2.label"
+        }
+      ],
+      "default": "rtl",
+      "label": "t:sections.all.slider.direction.label"
+    },
+    {
+      "type": "range",
+      "id": "ticker_speed",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "default": 8,
+      "unit": "x",
+      "label": "t:sections.all.slider.speed.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "ticker_stop_on_hover",
+      "default": true,
+      "label": "t:sections.all.slider.autoplay_pause_on_hover.label",
+      "visible_if": "{{ section.settings.cards_layout == 'ticker' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_ticker_shadows",
+      "default": false,
+      "label": "t:sections.all.slider.enable_shadows.label",
+      "info": "t:sections.all.slider.enable_shadows.info",
+      "visible_if": "{{ section.settings.cards_layout == 'ticker' }}"
+    }
+  ]
+}
+{% endschema %}

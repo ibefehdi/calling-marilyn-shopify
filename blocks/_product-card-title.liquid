@@ -1,0 +1,70 @@
+{%- liquid
+  assign product_resource = closest.product
+  assign heading_tag = block.settings.card_heading_tag | default: 'h3'
+-%}
+
+<{{ heading_tag }} class="product-card__name product-name-font" {{ block.shopify_attributes }}>
+  {%- if product_resource != blank -%}
+    <a
+      class="focus-inset"
+      href="{{ product_resource.url | default: '#' }}"
+      aria-label="{{- product_resource.title | escape -}}"
+    >
+      {{- product_resource.title | escape -}}
+    </a>
+  {%- else -%}
+    {{- 'products.product.title_placeholder' | t -}}
+  {%- endif -%}
+</{{ heading_tag }}>
+
+{% schema %}
+{
+  "name": "t:blocks.product_card_title.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "card_heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_tag.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_tag.options__2.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_tag.options__3.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_tag.options__4.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_tag.options__5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_tag.options__6.label"
+        },
+        {
+          "value": "div",
+          "label": "t:sections.all.heading_tag.options__7.label"
+        }
+      ],
+      "default": "h3",
+      "label": "t:sections.all.heading_tag.label",
+      "info": "t:sections.all.heading_tag.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.product_card_title.name",
+      "category": "t:blocks.categories.product"
+    }
+  ]
+}
+{% endschema %}

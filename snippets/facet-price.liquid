@@ -1,0 +1,166 @@
+{% doc %}
+  Renders the price range filter of the facets: a disclosure with the two-handle slider and the
+  From / To fields, with Reset beside the summary while a price is set.
+
+  @param {object} filter - Filter Liquid object (type price_range).
+  @param {string} filter_index - Index of the filter, keys the re-render in facets.js.
+  @param {string} section_id - ID of the section, keeps the ids unique.
+  @param {boolean} [open] - Render the disclosure open.
+
+  @example
+  {% render 'facet-price', filter: filter, filter_index: forloop.index, section_id: section.id %}
+{% enddoc %}
+
+{%- liquid
+  assign currencies_using_comma_decimals = 'ANG,ARS,BRL,BYN,BYR,CLF,CLP,COP,CRC,CZK,DKK,EUR,HRK,HUF,IDR,ISK,MZN,NOK,PLN,RON,RUB,SEK,TRY,UYU,VES,VND' | split: ','
+  assign uses_comma_decimals = false
+  if currencies_using_comma_decimals contains cart.currency.iso_code
+    assign uses_comma_decimals = true
+  endif
+
+  if uses_comma_decimals
+    assign max_price = filter.range_max | money_without_currency | replace: '.', '' | replace: ',', '.'
+  else
+    assign max_price = filter.range_max | money_without_currency | replace: ',', ''
+  endif
+
+  # The sliders step in whole units, so a max with cents (49.99) would stop the To handle a step short
+  # of the track end; they run to the max rounded up instead.
+  assign slider_max = max_price | ceil
+
+  assign current_price_min = 0
+  assign range_min = 0
+  if filter.min_value.value
+    if uses_comma_decimals
+      assign current_price_min = filter.min_value.value | money_without_currency | replace: '.', '' | replace: ',', '.'
+    else
+      assign current_price_min = filter.min_value.value | money_without_currency | replace: ',', ''
+    endif
+    assign range_min = current_price_min | times: 100.0 | divided_by: slider_max
+  endif
+
+  assign current_price_max = slider_max
+  assign range_max = 100
+  if filter.max_value.value
+    if uses_comma_decimals
+      assign current_price_max = filter.max_value.value | money_without_currency | replace: '.', '' | replace: ',', '.'
+    else
+      assign current_price_max = filter.max_value.value | money_without_currency | replace: ',', ''
+    endif
+    assign range_max = current_price_max | times: 100.0 | divided_by: slider_max
+  endif
+
+  assign is_active = false
+  if filter.min_value.value != null or filter.max_value.value != null
+    assign is_active = true
+  endif
+
+  assign id_prefix = 'Filter-' | append: section_id | append: '-' | append: filter_index
+  assign details_id = 'Details-' | append: filter_index | append: '-' | append: section_id
+  assign display_id = 'Facet-' | append: filter_index | append: '-' | append: section_id
+-%}
+
+<div
+  class="facets__filter js-filter{% if is_active %} facets__filter--active{% endif %}"
+  data-index="{{ filter_index }}"
+>
+  <details
+    id="{{ details_id }}"
+    class="facets__disclosure facets__disclosure--price"
+    {% if open %}
+      open
+    {% endif %}
+  >
+    <summary class="facets__summary focus-inset">
+      <span class="facets__summary-title subheading-font">
+        {{- filter.label | escape -}}
+      </span>
+      {% render 'collapsible-toggle', modifier: 'collapsible-toggle--plain' %}
+    </summary>
+
+    <div id="{{ display_id }}" class="facets__display">
+      <price-range class="facets__price">
+        <div
+          class="facets__range no-js-hidden"
+          style="--range-min: {{ range_min }}%; --range-max: {{ range_max }}%;"
+        >
+          <label class="visually-hidden" for="{{ id_prefix }}-Min">
+            {{- 'templates.collection.facets.from' | t -}}
+          </label>
+          <input
+            type="range"
+            value="{{ current_price_min }}"
+            min="0"
+            max="{{ slider_max }}"
+            step="1"
+            class="field__range"
+            id="{{ id_prefix }}-Min"
+          >
+          <label class="visually-hidden" for="{{ id_prefix }}-Max">
+            {{- 'templates.collection.facets.to' | t -}}
+          </label>
+          <input
+            type="range"
+            value="{{ current_price_max }}"
+            min="0"
+            max="{{ slider_max }}"
+            step="1"
+            class="field__range"
+            id="{{ id_prefix }}-Max"
+          >
+        </div>
+
+        <div class="facets__price-wrapper">
+          <div class="field">
+            <span class="field__currency" aria-hidden="true">{{ cart.currency.symbol }}</span>
+            <label class="visually-hidden" for="{{ id_prefix }}-GTE">
+              {{- 'templates.collection.facets.from' | t -}}
+            </label>
+            <input
+              class="field__input body-base"
+              name="{{ filter.min_value.param_name }}"
+              id="{{ id_prefix }}-GTE"
+              {% if filter.min_value.value %}
+                value="{{ current_price_min }}"
+              {% endif %}
+              type="number"
+              placeholder="0"
+              min="0"
+              max="{{ max_price }}"
+            >
+          </div>
+          <div class="field">
+            <span class="field__currency" aria-hidden="true">{{ cart.currency.symbol }}</span>
+            <label class="visually-hidden" for="{{ id_prefix }}-LTE">
+              {{- 'templates.collection.facets.to' | t -}}
+            </label>
+            <input
+              class="field__input body-base"
+              name="{{ filter.max_value.param_name }}"
+              id="{{ id_prefix }}-LTE"
+              {% if filter.max_value.value %}
+                value="{{ current_price_max }}"
+              {% endif %}
+              type="number"
+              min="0"
+              placeholder="{{ max_price }}"
+              max="{{ max_price }}"
+            >
+          </div>
+        </div>
+      </price-range>
+    </div>
+  </details>
+
+  {%- if is_active -%}
+    <facet-remove class="facets__reset-wrapper">
+      <a
+        href="{{ filter.url_to_remove }}"
+        class="facets__reset underlined-link body-xs body-weight-up"
+        aria-label="{{ 'templates.collection.facets.reset_filter' | t: filter: filter.label | escape }}"
+      >
+        {{- 'templates.collection.facets.reset' | t -}}
+      </a>
+    </facet-remove>
+  {%- endif -%}
+</div>

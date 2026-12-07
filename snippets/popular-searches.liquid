@@ -1,0 +1,44 @@
+{% doc %}
+  Renders the Popular searches list under a search form: an optional label and the top-level links
+  of a menu, each with the search icon. Nothing renders when the menu is blank or has no links.
+
+  @param {object} menu - The link_list setting value.
+  @param {string} [label] - Label shown above the links.
+  @param {string} uid - Unique id part (section.id) for the label id.
+  @param {string} [class] - Extra classes for the wrapper.
+
+  @example
+  {% render 'popular-searches', menu: section.settings.search_menu, label: section.settings.search_menu_label, uid: section.id %}
+{% enddoc %}
+
+{%- if menu != blank and menu.links.size > 0 -%}
+  {%- assign label_id = 'PopularSearchesLabel-' | append: uid -%}
+  <div class="popular-searches{% if class != blank %} {{ class }}{% endif %}">
+    {%- if label != blank -%}
+      <p id="{{ label_id }}" class="popular-searches__label subheading-font">{{ label | escape }}</p>
+    {%- endif -%}
+    <ul
+      class="popular-searches__list list-unstyled"
+      {% if label != blank %}
+        aria-labelledby="{{ label_id }}"
+      {% endif %}
+    >
+      {%- for popular_link in menu.links -%}
+        <li class="popular-searches__item">
+          <a
+            href="{{ popular_link.url }}"
+            {% if settings.links_blank and popular_link.type == 'http_link' %}
+              {% unless popular_link.url contains shop.domain %}
+                target="_blank"
+              {% endunless %}
+            {% endif %}
+            class="popular-searches__link body-sm focus-inset"
+          >
+            {%- render 'icon-search' -%}
+            <span>{{- popular_link.title | escape -}}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}

@@ -1,0 +1,904 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "call_to_action": {
+      "type": "call-to-action",
+      "blocks": {
+        "call-to-action-circular-sticker": {
+          "type": "_circular-sticker",
+          "static": true,
+          "settings": {
+            "size": 160,
+            "direction": "clockwise",
+            "image_fit": "contain"
+          }
+        },
+        "subheading": {
+          "type": "subheading",
+          "settings": {
+            "text": "About Us",
+            "icon": "trust",
+            "text_color": "primary"
+          }
+        },
+        "featured_heading": {
+          "type": "_featured-heading",
+          "settings": {
+            "heading": "We <span style=\"text-decoration: underline\">Create</span> Things Worth Sharing",
+            "heading_size": "h1",
+            "heading_tag": "h1",
+            "enable_accent_highlight": true,
+            "animate_accent_highlight": false,
+            "enable_creative_appearance": false
+          },
+          "blocks": {
+            "decor_sticker_1": {
+              "type": "_decor-sticker",
+              "settings": {
+                "text": "New In",
+                "color_type": "type-1",
+                "form_type": "wave",
+                "position_x": 14,
+                "position_y": 48,
+                "angle": -14
+              }
+            },
+            "decor_sticker_2": {
+              "type": "_decor-sticker",
+              "settings": {
+                "text": "Fan Favorite",
+                "color_type": "type-2",
+                "form_type": "ellipse",
+                "position_x": 88,
+                "position_y": 46,
+                "angle": 8
+              }
+            },
+            "decor_sticker_3": {
+              "type": "_decor-sticker",
+              "settings": {
+                "text": "Must Have",
+                "color_type": "type-3",
+                "form_type": "ellipse",
+                "position_x": 60,
+                "position_y": 76,
+                "angle": -3
+              }
+            }
+          },
+          "block_order": [
+            "decor_sticker_1",
+            "decor_sticker_2",
+            "decor_sticker_3"
+          ]
+        },
+        "image": {
+          "type": "image",
+          "settings": {
+            "image_ratio": "landscape",
+            "image_fit": "cover",
+            "image_width": 100
+          }
+        }
+      },
+      "block_order": [
+        "subheading",
+        "featured_heading",
+        "image"
+      ],
+      "settings": {
+        "color_scheme": "background-1",
+        "content_color_scheme": "background-1",
+        "padding_top": "xl",
+        "padding_bottom": "xl",
+        "margin_top": "no-indent",
+        "margin_bottom": "no-indent"
+      }
+    },
+    "image_with_text": {
+      "type": "image-with-text",
+      "blocks": {
+        "image-with-text-group": {
+          "type": "_image-with-text-group",
+          "settings": {
+            "color_scheme": "background-5",
+            "desktop_order": "content_first",
+            "mobile_order": "content_first",
+            "sticker_position": "top-right",
+            "horizontal_content_alignment": "center",
+            "vertical_content_alignment": "center"
+          },
+          "blocks": {
+            "image-with-text-shaped-image": {
+              "type": "_shaped-image",
+              "static": true,
+              "settings": {
+                "enable_shape": true,
+                "shape": "stacked-ovals",
+                "image_ratio": "square"
+              }
+            },
+            "image-with-text-circular-sticker": {
+              "type": "_circular-sticker",
+              "static": true,
+              "settings": {
+                "size": 160,
+                "direction": "clockwise",
+                "image_fit": "contain"
+              }
+            },
+            "subheading": {
+              "type": "subheading",
+              "settings": {
+                "text": "Short Tagline",
+                "text_color": "primary"
+              }
+            },
+            "featured_heading": {
+              "type": "_featured-heading",
+              "settings": {
+                "heading": "Made with Care",
+                "heading_size": "h1",
+                "heading_tag": "h2"
+              },
+              "blocks": {
+                "decor_sticker_1": {
+                  "type": "_decor-sticker",
+                  "settings": {
+                    "text": "Top Pick",
+                    "color_type": "type-1",
+                    "form_type": "wave",
+                    "position_x": 12,
+                    "position_y": 62,
+                    "angle": -14
+                  }
+                },
+                "decor_sticker_2": {
+                  "type": "_decor-sticker",
+                  "settings": {
+                    "text": "Best Seller",
+                    "color_type": "type-2",
+                    "form_type": "ellipse",
+                    "position_x": 88,
+                    "position_y": 100,
+                    "angle": 8
+                  }
+                }
+              },
+              "block_order": [
+                "decor_sticker_1",
+                "decor_sticker_2"
+              ]
+            },
+            "description": {
+              "type": "description",
+              "settings": {
+                "text": "<p>Here can be a description explaining the purpose of the image, whether it’s showcasing a product, telling a brand story, or highlighting a campaign.</p>",
+                "text_size": "base",
+                "text_color": "primary"
+              }
+            }
+          },
+          "block_order": [
+            "subheading",
+            "featured_heading",
+            "description"
+          ]
+        }
+      },
+      "block_order": [
+        "image-with-text-group"
+      ],
+      "settings": {
+        "enable_desktop_scroll_effect": true,
+        "padding_top": "xl",
+        "padding_bottom": "xl",
+        "margin_top": "l",
+        "margin_bottom": "no-indent",
+        "spacer_top_type": "wave",
+        "spacer_top_direction": "up",
+        "spacer_bottom_type": "none"
+      }
+    },
+    "media_tabs": {
+      "type": "media-tabs",
+      "blocks": {
+        "media-tabs-heading-group": {
+          "type": "_heading-group",
+          "static": true,
+          "settings": {
+            "content_alignment": "center",
+            "heading_group_button_show": false
+          },
+          "blocks": {
+            "rating": {
+              "type": "rating",
+              "settings": {
+                "layout": "compact",
+                "rating": 4.9,
+                "text": "10,000+ Happy Customers",
+                "text_type": "subheading",
+                "text_color": "primary"
+              }
+            },
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "Why Choose Us",
+                "heading_size": "h2",
+                "heading_tag": "h2"
+              }
+            }
+          },
+          "block_order": [
+            "rating",
+            "heading"
+          ]
+        },
+        "media-tabs-item_1": {
+          "type": "_media-tabs-item",
+          "settings": {},
+          "blocks": {
+            "media-tabs-item-shaped-image": {
+              "type": "_shaped-image",
+              "static": true,
+              "settings": {
+                "enable_shape": true,
+                "shape": "pebble",
+                "image_ratio": "square"
+              }
+            },
+            "media-tabs-item-icon": {
+              "type": "icon",
+              "static": true,
+              "settings": {
+                "icon_size": 80,
+                "icon": "check"
+              }
+            },
+            "media-tabs-item-heading": {
+              "type": "heading",
+              "static": true,
+              "settings": {
+                "heading": "Quality First",
+                "heading_size": "h4",
+                "heading_tag": "h3"
+              }
+            },
+            "media-tabs-item-description": {
+              "type": "description",
+              "static": true,
+              "settings": {
+                "text": "<p>Use this space to share what makes this benefit matter to the people who buy from you.</p>",
+                "text_size": "sm",
+                "text_color": "secondary"
+              }
+            },
+            "media-tabs-item-overlay-link": {
+              "type": "_overlay-link",
+              "static": true,
+              "settings": {}
+            }
+          },
+          "block_order": []
+        },
+        "media-tabs-item_2": {
+          "type": "_media-tabs-item",
+          "settings": {},
+          "blocks": {
+            "media-tabs-item-shaped-image": {
+              "type": "_shaped-image",
+              "static": true,
+              "settings": {
+                "enable_shape": true,
+                "shape": "cloud",
+                "image_ratio": "square"
+              }
+            },
+            "media-tabs-item-icon": {
+              "type": "icon",
+              "static": true,
+              "settings": {
+                "icon_size": 80,
+                "icon": "trust"
+              }
+            },
+            "media-tabs-item-heading": {
+              "type": "heading",
+              "static": true,
+              "settings": {
+                "heading": "Made To Last",
+                "heading_size": "h4",
+                "heading_tag": "h3"
+              }
+            },
+            "media-tabs-item-description": {
+              "type": "description",
+              "static": true,
+              "settings": {
+                "text": "<p>Use this space to add a short detail about this benefit.</p>",
+                "text_size": "sm",
+                "text_color": "secondary"
+              }
+            },
+            "media-tabs-item-overlay-link": {
+              "type": "_overlay-link",
+              "static": true,
+              "settings": {}
+            }
+          },
+          "block_order": []
+        },
+        "media-tabs-item_3": {
+          "type": "_media-tabs-item",
+          "settings": {},
+          "blocks": {
+            "media-tabs-item-shaped-image": {
+              "type": "_shaped-image",
+              "static": true,
+              "settings": {
+                "enable_shape": true,
+                "shape": "clover",
+                "image_ratio": "square"
+              }
+            },
+            "media-tabs-item-icon": {
+              "type": "icon",
+              "static": true,
+              "settings": {
+                "icon_size": 80,
+                "icon": "globe"
+              }
+            },
+            "media-tabs-item-heading": {
+              "type": "heading",
+              "static": true,
+              "settings": {
+                "heading": "Fast Delivery",
+                "heading_size": "h4",
+                "heading_tag": "h3"
+              }
+            },
+            "media-tabs-item-description": {
+              "type": "description",
+              "static": true,
+              "settings": {
+                "text": "<p>Use this space to add a short detail about this benefit.</p>",
+                "text_size": "sm",
+                "text_color": "secondary"
+              }
+            },
+            "media-tabs-item-overlay-link": {
+              "type": "_overlay-link",
+              "static": true,
+              "settings": {}
+            }
+          },
+          "block_order": []
+        },
+        "media-tabs-item_4": {
+          "type": "_media-tabs-item",
+          "settings": {},
+          "blocks": {
+            "media-tabs-item-shaped-image": {
+              "type": "_shaped-image",
+              "static": true,
+              "settings": {
+                "enable_shape": true,
+                "shape": "tilted-ovals",
+                "image_ratio": "square"
+              }
+            },
+            "media-tabs-item-icon": {
+              "type": "icon",
+              "static": true,
+              "settings": {
+                "icon_size": 80,
+                "icon": "check"
+              }
+            },
+            "media-tabs-item-heading": {
+              "type": "heading",
+              "static": true,
+              "settings": {
+                "heading": "Easy Returns",
+                "heading_size": "h4",
+                "heading_tag": "h3"
+              }
+            },
+            "media-tabs-item-description": {
+              "type": "description",
+              "static": true,
+              "settings": {
+                "text": "<p>Use this space to share what makes this benefit matter to the people who buy from you.</p>",
+                "text_size": "sm",
+                "text_color": "secondary"
+              }
+            },
+            "media-tabs-item-overlay-link": {
+              "type": "_overlay-link",
+              "static": true,
+              "settings": {}
+            }
+          },
+          "block_order": []
+        }
+      },
+      "block_order": [
+        "media-tabs-item_1",
+        "media-tabs-item_2",
+        "media-tabs-item_3",
+        "media-tabs-item_4"
+      ],
+      "settings": {
+        "color_scheme": "background-3",
+        "media_position": "left",
+        "padding_top": "xl",
+        "padding_bottom": "xl",
+        "margin_top": "l",
+        "margin_bottom": "no-indent",
+        "spacer_top_type": "wave",
+        "spacer_top_direction": "up",
+        "spacer_bottom_type": "none"
+      }
+    },
+    "ticker": {
+      "type": "ticker",
+      "blocks": {
+        "ticker-heading-group": {
+          "type": "_heading-group",
+          "static": true,
+          "settings": {
+            "content_alignment": "center",
+            "heading_group_button_show": false
+          }
+        },
+        "heading_1": {
+          "type": "heading",
+          "settings": {
+            "heading": "Your Latest Announcement",
+            "heading_size": "h4",
+            "heading_tag": "div"
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "Free Shipping",
+            "heading_size": "h4",
+            "heading_tag": "div"
+          }
+        },
+        "heading_3": {
+          "type": "heading",
+          "settings": {
+            "heading": "New Arrivals",
+            "heading_size": "h4",
+            "heading_tag": "div"
+          }
+        },
+        "heading_4": {
+          "type": "heading",
+          "settings": {
+            "heading": "Best Sellers",
+            "heading_size": "h4",
+            "heading_tag": "div"
+          }
+        }
+      },
+      "block_order": [
+        "heading_1",
+        "heading_2",
+        "heading_3",
+        "heading_4"
+      ],
+      "settings": {
+        "color_scheme": "background-2",
+        "show_divider": true,
+        "ticker_direction": "rtl",
+        "ticker_speed": 15,
+        "ticker_stop_on_hover": true,
+        "enable_ticker_shadows": false,
+        "padding_top": "s",
+        "padding_bottom": "s",
+        "margin_top": "no-indent",
+        "margin_bottom": "no-indent",
+        "spacer_top_type": "none",
+        "spacer_bottom_type": "none"
+      }
+    },
+    "comparison_table": {
+      "type": "comparison-table",
+      "blocks": {
+        "comparison-table-heading-group": {
+          "type": "_heading-group",
+          "static": true,
+          "settings": {
+            "content_alignment": "center",
+            "heading_group_button_show": false
+          },
+          "blocks": {
+            "subheading": {
+              "type": "subheading",
+              "settings": {
+                "text": "94% Come Back for More",
+                "icon": "trust",
+                "text_color": "primary"
+              }
+            },
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "How We Compare",
+                "heading_size": "h2",
+                "heading_tag": "h2"
+              }
+            }
+          },
+          "block_order": [
+            "subheading",
+            "heading"
+          ]
+        },
+        "item_1": {
+          "type": "_comparison-table-item",
+          "settings": {
+            "heading": "Our Product",
+            "heading_size": "h5",
+            "heading_tag": "h3",
+            "is_active": true,
+            "value_1_type": "text",
+            "value_1_text": "Premium",
+            "value_2_type": "boolean",
+            "value_2_boolean": true,
+            "value_3_type": "boolean",
+            "value_3_boolean": true,
+            "value_4_type": "text",
+            "value_4_text": "24/7",
+            "sticker_text": "Best choice",
+            "sticker_color_type": "type-1",
+            "sticker_form_type": "ellipse"
+          }
+        },
+        "item_2": {
+          "type": "_comparison-table-item",
+          "settings": {
+            "heading": "Brand A",
+            "heading_size": "h5",
+            "heading_tag": "h3",
+            "is_active": false,
+            "value_1_type": "text",
+            "value_1_text": "Standard",
+            "value_2_type": "boolean",
+            "value_2_boolean": false,
+            "value_3_type": "boolean",
+            "value_3_boolean": false,
+            "value_4_type": "text",
+            "value_4_text": "Business hours"
+          }
+        },
+        "item_3": {
+          "type": "_comparison-table-item",
+          "settings": {
+            "heading": "Brand B",
+            "heading_size": "h5",
+            "heading_tag": "h3",
+            "is_active": false,
+            "value_1_type": "text",
+            "value_1_text": "Standard",
+            "value_2_type": "boolean",
+            "value_2_boolean": false,
+            "value_3_type": "boolean",
+            "value_3_boolean": false,
+            "value_4_type": "text",
+            "value_4_text": "Email only"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3"
+      ],
+      "settings": {
+        "color_scheme": "background-1",
+        "feature_1": "Quality",
+        "feature_2": "Free shipping",
+        "feature_3": "Easy returns",
+        "feature_4": "Support",
+        "padding_top": "xl",
+        "padding_bottom": "xl",
+        "margin_top": "no-indent",
+        "margin_bottom": "no-indent"
+      }
+    },
+    "multicolumn": {
+      "type": "multicolumn",
+      "blocks": {
+        "multicolumn-heading-group": {
+          "type": "_heading-group",
+          "static": true,
+          "settings": {
+            "content_alignment": "center",
+            "heading_group_button_show": false,
+            "heading_group_button_label": "Learn More",
+            "heading_group_button_link": "",
+            "heading_group_button_style": "tertiary"
+          }
+        },
+        "multicolumn_card_1": {
+          "type": "_multicolumn-card",
+          "settings": {
+            "horizontal_content_alignment": "center"
+          },
+          "blocks": {
+            "icon": {
+              "type": "icon",
+              "settings": {
+                "icon_size": 80,
+                "icon": "shape_1"
+              }
+            },
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "Safe Payment",
+                "heading_size": "h5",
+                "heading_tag": "h3"
+              }
+            },
+            "description": {
+              "type": "description",
+              "settings": {
+                "text": "<p>Use this space to describe the purpose of this block, such as showcasing craftsmanship, product benefits, or an exclusive offer.</p>",
+                "text_size": "sm",
+                "text_color": "secondary"
+              }
+            }
+          },
+          "block_order": [
+            "icon",
+            "heading",
+            "description"
+          ]
+        },
+        "multicolumn_card_2": {
+          "type": "_multicolumn-card",
+          "settings": {
+            "horizontal_content_alignment": "center"
+          },
+          "blocks": {
+            "icon": {
+              "type": "icon",
+              "settings": {
+                "icon_size": 80,
+                "icon": "shape_2"
+              }
+            },
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "Worldwide Shipping",
+                "heading_size": "h5",
+                "heading_tag": "h3"
+              }
+            },
+            "description": {
+              "type": "description",
+              "settings": {
+                "text": "<p>Use this space to describe the purpose of this block, such as showcasing craftsmanship, product benefits, or an exclusive offer.</p>",
+                "text_size": "sm",
+                "text_color": "secondary"
+              }
+            }
+          },
+          "block_order": [
+            "icon",
+            "heading",
+            "description"
+          ]
+        },
+        "multicolumn_card_3": {
+          "type": "_multicolumn-card",
+          "settings": {
+            "horizontal_content_alignment": "center"
+          },
+          "blocks": {
+            "icon": {
+              "type": "icon",
+              "settings": {
+                "icon_size": 80,
+                "icon": "shape_3"
+              }
+            },
+            "heading": {
+              "type": "heading",
+              "settings": {
+                "heading": "24/7 Customer Support",
+                "heading_size": "h5",
+                "heading_tag": "h3"
+              }
+            },
+            "description": {
+              "type": "description",
+              "settings": {
+                "text": "<p>Use this space to describe the purpose of this block, such as showcasing craftsmanship, product benefits, or an exclusive offer.</p>",
+                "text_size": "sm",
+                "text_color": "secondary"
+              }
+            }
+          },
+          "block_order": [
+            "icon",
+            "heading",
+            "description"
+          ]
+        }
+      },
+      "block_order": [
+        "multicolumn_card_1",
+        "multicolumn_card_2",
+        "multicolumn_card_3"
+      ],
+      "settings": {
+        "color_scheme": "background-1",
+        "cards_per_row": 3,
+        "padding_top": "no-indent",
+        "padding_bottom": "xl",
+        "margin_top": "no-indent",
+        "margin_bottom": "no-indent",
+        "spacer_top_type": "none",
+        "spacer_bottom_type": "none"
+      }
+    },
+    "collapsible_content": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible-content-heading-group": {
+          "type": "_heading-group",
+          "static": true,
+          "settings": {
+            "content_alignment": "center",
+            "heading_group_button_show": false
+          },
+          "blocks": {
+            "featured_heading": {
+              "type": "_featured-heading",
+              "settings": {
+                "heading": "Frequently Asked Questions",
+                "heading_size": "h2",
+                "heading_tag": "h2",
+                "enable_accent_highlight": false,
+                "animate_accent_highlight": false,
+                "enable_creative_appearance": false
+              },
+              "blocks": {
+                "decor_sticker": {
+                  "type": "_decor-sticker",
+                  "settings": {
+                    "text": "FAQ",
+                    "color_type": "type-1",
+                    "form_type": "wave",
+                    "position_x": 20,
+                    "position_y": 80,
+                    "angle": -10
+                  }
+                }
+              },
+              "block_order": [
+                "decor_sticker"
+              ]
+            }
+          },
+          "block_order": [
+            "featured_heading"
+          ]
+        },
+        "item_1": {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "Here can be a commonly asked question",
+            "question_size": "h5",
+            "question_tag": "h3",
+            "answer": "<p>Use this space to provide a more detailed and informative response, clearly explaining the topic in simple terms while addressing the main ideas, offering helpful context, and ensuring customers gain a complete understanding of what they need to know.</p>",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": true
+          }
+        },
+        "item_2": {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "Here can be a commonly asked question",
+            "question_size": "h5",
+            "question_tag": "h3",
+            "answer": "<p>Use this space to provide a more detailed and informative response, clearly explaining the topic in simple terms while addressing the main ideas, offering helpful context, and ensuring customers gain a complete understanding of what they need to know.</p>",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": false
+          }
+        },
+        "item_3": {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "Here can be a commonly asked question",
+            "question_size": "h5",
+            "question_tag": "h3",
+            "answer": "<p>Use this space to provide a more detailed and informative response, clearly explaining the topic in simple terms while addressing the main ideas, offering helpful context, and ensuring customers gain a complete understanding of what they need to know.</p>",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": false
+          }
+        },
+        "item_4": {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "Here can be a commonly asked question",
+            "question_size": "h5",
+            "question_tag": "h3",
+            "answer": "<p>Use this space to provide a more detailed and informative response, clearly explaining the topic in simple terms while addressing the main ideas, offering helpful context, and ensuring customers gain a complete understanding of what they need to know.</p>",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": false
+          }
+        },
+        "item_5": {
+          "type": "_collapsible-content-item",
+          "settings": {
+            "question": "Here can be a commonly asked question",
+            "question_size": "h5",
+            "question_tag": "h3",
+            "answer": "<p>Use this space to provide a more detailed and informative response, clearly explaining the topic in simple terms while addressing the main ideas, offering helpful context, and ensuring customers gain a complete understanding of what they need to know.</p>",
+            "text_size": "base",
+            "text_color": "secondary",
+            "opened": false
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "View All",
+            "button_link": "",
+            "button_style": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "button"
+      ],
+      "settings": {
+        "color_scheme": "background-4",
+        "padding_top": "xl",
+        "padding_bottom": "xl",
+        "margin_top": "l",
+        "margin_bottom": "l",
+        "spacer_top_type": "wave",
+        "spacer_top_direction": "up",
+        "spacer_bottom_type": "wave",
+        "spacer_bottom_direction": "up"
+      }
+    }
+  },
+  "order": [
+    "call_to_action",
+    "image_with_text",
+    "media_tabs",
+    "ticker",
+    "comparison_table",
+    "multicolumn",
+    "collapsible_content"
+  ]
+}

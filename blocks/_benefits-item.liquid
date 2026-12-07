@@ -1,0 +1,63 @@
+{%- doc -%}
+  One benefit of the Benefits section: two static Heading blocks inside an accent card.
+
+  The desktop slot comes from the block index, so a fourth benefit reuses the first slot —
+  which is what the scroll animation relies on when it pushes the oldest card out. The card
+  plays its own heading effects (section-benefits.js) as it lands, not when the stage scrolls in.
+
+  @example
+  {% comment %} listed in the section schema "blocks" array {% endcomment %}
+  { "type": "_benefits-item" }
+{%- enddoc -%}
+
+{%- liquid
+  assign block_index = section.blocks | find_index: 'id', block.id | default: 0
+  assign slot_index = block_index | modulo: 3 | plus: 1
+-%}
+
+<div
+  class="benefits-item benefits-item--slot-{{ slot_index }}"
+  style="--benefits-item-order: {{ block_index }};"
+  data-benefits-item
+  data-heading-reveal-manual
+  {{ block.shopify_attributes }}
+>
+  <div class="benefits-item__inner" data-benefits-item-inner>
+    {% content_for 'block', type: 'heading', id: 'benefits-item-heading-primary' %}
+    {% content_for 'block', type: 'heading', id: 'benefits-item-heading-secondary' %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.benefits.blocks.item.name",
+  "tag": null,
+  "presets": [
+    {
+      "name": "t:sections.benefits.blocks.item.name",
+      "blocks": [
+        {
+          "type": "heading",
+          "static": true,
+          "id": "benefits-item-heading-primary",
+          "settings": {
+            "heading": "t:sections.benefits.blocks.item.settings.heading_primary.default",
+            "heading_size": "h2",
+            "heading_tag": "div"
+          }
+        },
+        {
+          "type": "heading",
+          "static": true,
+          "id": "benefits-item-heading-secondary",
+          "settings": {
+            "heading": "t:sections.benefits.blocks.item.settings.heading_secondary.default",
+            "heading_size": "h3",
+            "heading_tag": "div"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

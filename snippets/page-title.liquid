@@ -1,0 +1,19 @@
+{% doc %}
+  Renders a page title.
+
+  @param {string} title - Page title.
+  @param {string} [title_tag] - HTML tag for the page title.
+  @param {string} [title_size] - Size of the page title.
+  @param {string} [alignment] - Alignment of the page title.
+
+  @example
+  {% render 'page-title', title: title %}
+{% enddoc %}
+
+{% if title != blank %}
+  <div class="page-title{% if alignment != blank %} page-title--align-{{ alignment }}{% endif %}">
+    <{{ title_tag | default: 'h1' }} class="{{ title_size | default: 'h2' }}">
+      {{- title | escape -}}
+    </{{ title_tag | default: 'h1' }}>
+  </div>
+{% endif %}

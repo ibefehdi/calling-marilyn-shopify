@@ -1,0 +1,184 @@
+{%- liquid
+  assign product = closest.product
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+
+<div
+  class="product__price"
+  data-id="Price-{{ section.id }}"
+  role="status"
+  {% if settings.quickview_show %}
+    data-show-inside-quick-view="true"
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  <div class="product__price-inner">
+    {% liquid
+      assign is_placeholder_sale_price = false
+      assign show_soldout_badge = false
+      assign show_sale_badge = false
+
+      if current_variant.available == false and block.settings.show_soldout_badge
+        assign show_soldout_badge = true
+      elsif block.settings.show_sale_badge
+        if current_variant.compare_at_price > current_variant.price and current_variant.available
+          assign show_sale_badge = true
+        endif
+
+        if product == blank
+          assign show_sale_badge = true
+          assign is_placeholder_sale_price = true
+        endif
+      endif
+
+      assign has_volume_pricing = false
+      if product.quantity_price_breaks_configured? and current_variant.quantity_price_breaks.size > 0
+        assign has_volume_pricing = true
+      endif
+    %}
+
+    {%- render 'price', product: product, use_variant: true, is_placeholder_sale_price: is_placeholder_sale_price -%}
+
+    {%- if show_soldout_badge -%}
+      <span class="badge badge--sold-out badge-font" aria-hidden="true">
+        {{- 'products.product.sold_out' | t -}}
+      </span>
+    {%- elsif show_sale_badge -%}
+      <span class="product__offer-badge body-xs" aria-hidden="true">
+        {%- if block.settings.sale_badge_type == 'sale' -%}
+          {{- 'products.product.on_sale' | t -}}
+        {%- else -%}
+          {%- if product != blank -%}
+            {%- assign sale_value = current_variant.compare_at_price
+              | minus: current_variant.price
+              | times: 100.0
+              | divided_by: current_variant.compare_at_price
+              | round
+            -%}
+          {%- else -%}
+            {%- assign sale_value = 15 -%}
+          {%- endif -%}
+          {{- 'products.product.save_percent_html' | t: percent: sale_value -}}
+        {%- endif -%}
+      </span>
+    {%- endif -%}
+
+    {%- if block.settings.show_custom_badges and product.metafields.custom.badges != blank -%}
+      {%- if product.metafields.custom.badges.list? -%}
+        {%- for badge in product.metafields.custom.badges.value -%}
+          <span class="badge badge--custom badge-font" aria-hidden="true">
+            {{- badge -}}
+          </span>
+        {%- endfor -%}
+      {%- else -%}
+        <span class="badge badge--custom badge-font" aria-hidden="true">
+          {{- product.metafields.custom.badges -}}
+        </span>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+
+  {%- if has_volume_pricing == true -%}
+    <div class="product__volume-pricing-note body-xs">
+      {{- 'products.product.price.volume_pricing_note' | t -}}
+    </div>
+  {%- endif -%}
+
+  {%- if block.settings.show_tax_info == true -%}
+    {%- liquid
+      if cart.duties_included and cart.taxes_included
+        assign tax_note = 'products.product.duties_and_taxes_included' | t
+      elsif cart.taxes_included
+        assign tax_note = 'products.product.taxes_included' | t
+      elsif cart.duties_included
+        assign tax_note = 'products.product.duties_included' | t
+      endif
+
+      if shop.shipping_policy.body != blank
+        assign shipping_note = 'products.product.shipping_policy' | t
+        assign tax_note = tax_note | append: ' ' | append: shipping_note | strip
+      endif
+    -%}
+    {%- if tax_note != blank -%}
+      <div class="tax-note body-xs">{{ tax_note }}</div>
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if product != blank and block.settings.show_installments == true -%}
+    <div class="product__installment body-xs richtext-link-inside">
+      {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
+      {%- form 'product', product, id: product_form_installment_id, class: 'installment' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {{ form | payment_terms }}
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-product.blocks.price.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-product.settings.only_one_block_info.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tax_info",
+      "default": true,
+      "label": "t:sections.main-product.blocks.price.settings.show_tax_info.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_installments",
+      "default": true,
+      "label": "t:sections.main-product.blocks.price.settings.show_installments.label",
+      "info": "t:sections.main-product.blocks.price.settings.show_installments.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sale_badge",
+      "default": true,
+      "label": "t:sections.main-product.blocks.badges.settings.show_sale_badge.label"
+    },
+    {
+      "type": "select",
+      "id": "sale_badge_type",
+      "label": "t:sections.main-product.blocks.badges.settings.sale_badge_type.label",
+      "options": [
+        {
+          "value": "sale",
+          "label": "t:sections.main-product.blocks.badges.settings.sale_badge_type.options__1.label"
+        },
+        {
+          "value": "percentage",
+          "label": "t:sections.main-product.blocks.badges.settings.sale_badge_type.options__2.label"
+        }
+      ],
+      "default": "percentage",
+      "visible_if": "{{ block.settings.show_sale_badge == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_soldout_badge",
+      "default": false,
+      "label": "t:sections.main-product.blocks.badges.settings.show_soldout_badge.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_custom_badges",
+      "default": false,
+      "label": "t:sections.main-product.blocks.badges.settings.show_custom_badges.label",
+      "info": "t:sections.main-product.blocks.badges.settings.show_custom_badges.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main-product.blocks.price.name",
+      "category": "t:blocks.categories.product"
+    }
+  ]
+}
+{% endschema %}

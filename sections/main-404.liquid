@@ -1,193 +1,274 @@
-{% liquid
-  if section.settings.background_color != blank
-    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
-  endif
-%}
+{% comment %}
+  Main section styles load in <head> of theme.liquid via _template-styles.liquid
+{% endcomment %}
 
-<div
-  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
-></div>
-<div
-  class="
-    section section--{{ section.settings.section_width }}{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}
-    {% if section.settings.section_height != "" %} {{ section.settings.section_height | prepend: "section--height-" }}{% endif %}
-  "
->
-  <div>
-    <div
-      class="
-        spacing-style
-        layout-panel-flex
-        layout-panel-flex--column
-        section-content-wrapper
-        mobile-column
-      "
-      style="
-        {% render 'layout-panel-style', settings: section.settings %}
-        {% render 'spacing-style', settings: section.settings %}
-      "
-    >
-      {% content_for 'blocks' %}
+{%- style -%}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+<div class="main-404">
+  <div class="container">
+    <div class="main-404__wrapper">
+      <div class="main-404__headline">
+        {%- if section.settings.show_decor_sticker -%}
+          <div class="block-decor-sticker main-404__sticker">
+            {% render 'decor-sticker',
+              text: '404',
+              color_type: section.settings.sticker_color_type,
+              form_type: section.settings.sticker_form_type
+            %}
+          </div>
+        {%- endif -%}
+
+        <h1 class="main-404__title h2">{{ 'templates.404.title' | t }}</h1>
+
+        {%- if section.settings.description != blank -%}
+          <div class="main-404__description rte rte--color-secondary rte--align-center">
+            {{- section.settings.description -}}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_button -%}
+          {% liquid
+            assign button_link = routes.root_url
+            if section.settings.button_link != blank
+              assign button_link = section.settings.button_link
+            endif
+            assign button_label = 'templates.404.button_label' | t
+            if section.settings.button_label != blank
+              assign button_label = section.settings.button_label
+            endif
+          %}
+          {% render 'button',
+            btn_label: button_label,
+            btn_link: button_link,
+            btn_style: section.settings.button_style,
+            class: 'main-404__button'
+          %}
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_search_form -%}
+        <div class="main-404__search search-field-line">
+          {% render 'search-form',
+            input_id: 'Search-404',
+            enable_predictive_search: false,
+            show_submit_button: false,
+            show_submit_icon: true
+          %}
+
+          {% render 'popular-searches',
+            menu: section.settings.search_menu,
+            label: section.settings.search_menu_label,
+            uid: section.id
+          %}
+        </div>
+      {%- endif -%}
     </div>
   </div>
 </div>
 
 {% schema %}
 {
-  "name": "t:names.404",
-  "class": "section-wrapper",
-  "blocks": [
-    {
-      "type": "@theme"
-    },
-    {
-      "type": "@app"
-    },
-    {
-      "type": "_divider"
-    }
-  ],
+  "name": "t:sections.main-404.name",
+  "tag": "section",
+  "limit": 1,
+  "class": "main-404-section",
   "settings": [
     {
-      "type": "select",
-      "id": "content_direction",
-      "label": "t:settings.direction",
-      "options": [
-        {
-          "value": "column",
-          "label": "t:options.vertical"
-        }
-      ],
-      "default": "column",
-      "visible_if": "{{ section.settings.horizontal_alignment_flex_direction_column == 'fake-value' }}"
+      "type": "richtext",
+      "id": "description",
+      "label": "t:sections.all.description.label"
     },
     {
       "type": "header",
-      "content": "t:content.layout"
+      "content": "t:blocks.decor_sticker.name"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_decor_sticker",
+      "default": true,
+      "label": "t:sections.main-404.settings.show_decor_sticker.label"
     },
     {
       "type": "select",
-      "id": "section_width",
-      "label": "t:settings.width",
+      "id": "sticker_color_type",
       "options": [
         {
-          "value": "page-width",
-          "label": "t:options.page"
+          "value": "type-1",
+          "label": "t:blocks.decor_sticker.settings.color_type.options__1.label"
         },
         {
-          "value": "full-width",
-          "label": "t:options.full"
+          "value": "type-2",
+          "label": "t:blocks.decor_sticker.settings.color_type.options__2.label"
+        },
+        {
+          "value": "type-3",
+          "label": "t:blocks.decor_sticker.settings.color_type.options__3.label"
         }
       ],
-      "default": "page-width"
+      "default": "type-2",
+      "label": "t:blocks.decor_sticker.settings.color_type.label",
+      "visible_if": "{{ section.settings.show_decor_sticker }}"
     },
     {
       "type": "select",
-      "id": "section_height",
-      "label": "t:settings.height",
+      "id": "sticker_form_type",
       "options": [
         {
-          "value": "",
-          "label": "t:options.auto"
+          "value": "wave",
+          "label": "t:blocks.decor_sticker.settings.form_type.options__1.label"
         },
         {
-          "value": "small",
-          "label": "t:options.small"
+          "value": "ellipse",
+          "label": "t:blocks.decor_sticker.settings.form_type.options__2.label"
         },
         {
-          "value": "medium",
-          "label": "t:options.medium"
-        },
-        {
-          "value": "large",
-          "label": "t:options.large"
-        },
-        {
-          "value": "full-screen",
-          "label": "t:options.full_screen"
+          "value": "cloud",
+          "label": "t:blocks.decor_sticker.settings.form_type.options__3.label"
         }
       ],
-      "default": ""
-    },
-    {
-      "type": "select",
-      "id": "horizontal_alignment_flex_direction_column",
-      "label": "t:settings.alignment",
-      "options": [
-        {
-          "value": "flex-start",
-          "label": "t:options.left"
-        },
-        {
-          "value": "center",
-          "label": "t:options.center"
-        },
-        {
-          "value": "flex-end",
-          "label": "t:options.right"
-        }
-      ],
-      "default": "center"
-    },
-    {
-      "type": "select",
-      "id": "vertical_alignment_flex_direction_column",
-      "label": "t:settings.position",
-      "options": [
-        {
-          "value": "flex-start",
-          "label": "t:options.top"
-        },
-        {
-          "value": "center",
-          "label": "t:options.center"
-        },
-        {
-          "value": "flex-end",
-          "label": "t:options.bottom"
-        }
-      ],
-      "default": "center"
-    },
-    {
-      "type": "range",
-      "id": "gap",
-      "label": "t:settings.gap",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 12
-    },
-    {
-      "type": "color",
-      "id": "background_color",
-      "label": "t:settings.background_color",
-      "placeholder": "t:settings.default"
+      "default": "cloud",
+      "label": "t:blocks.decor_sticker.settings.form_type.label",
+      "visible_if": "{{ section.settings.show_decor_sticker }}"
     },
     {
       "type": "header",
-      "content": "t:content.padding"
+      "content": "t:sections.all.button.header_button.content"
     },
     {
-      "type": "range",
-      "id": "padding-block-start",
-      "label": "t:settings.top",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "type": "checkbox",
+      "id": "show_button",
+      "default": false,
+      "label": "t:sections.all.button.button_show.label"
     },
     {
-      "type": "range",
-      "id": "padding-block-end",
-      "label": "t:settings.bottom",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.all.button.button_label.label",
+      "info": "t:sections.main-404.settings.button_label.info",
+      "visible_if": "{{ section.settings.show_button }}"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.all.button.button_link.label",
+      "info": "t:sections.main-404.settings.button_link.info",
+      "visible_if": "{{ section.settings.show_button }}"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.button.button_style.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.button.button_style.options__2.label"
+        },
+        {
+          "value": "tertiary",
+          "label": "t:sections.all.button.button_style.options__3.label"
+        }
+      ],
+      "default": "primary",
+      "label": "t:sections.all.button.button_style.label",
+      "visible_if": "{{ section.settings.show_button }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.popular_searches.header.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search_form",
+      "default": true,
+      "label": "t:sections.main-404.settings.show_search_form.label"
+    },
+    {
+      "type": "link_list",
+      "id": "search_menu",
+      "default": "main-menu",
+      "label": "t:sections.all.popular_searches.search_menu.label",
+      "info": "t:sections.all.popular_searches.search_menu.info",
+      "visible_if": "{{ section.settings.show_search_form }}"
+    },
+    {
+      "type": "text",
+      "id": "search_menu_label",
+      "default": "t:sections.all.popular_searches.search_menu_label.default",
+      "label": "t:sections.all.popular_searches.search_menu_label.label",
+      "visible_if": "{{ section.settings.show_search_form and section.settings.search_menu != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "xl",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
     }
   ]
 }

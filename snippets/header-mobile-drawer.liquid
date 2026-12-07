@@ -1,0 +1,87 @@
+{% doc %}
+  Renders the mobile drawer: the menu (Mega menu items first), social links and the localization selects.
+
+  @param {object} section - Header section object
+  @param {string} [mega_index] - Mega submenus bound to menu items, built by sections/header.liquid
+  @param {string} [mega_menu_mobile_html] - Mega menu items rendered by blocks/_header-mega-menu.liquid
+
+  @example
+  {% render 'header-mobile-drawer', section: section, mega_index: mega_index %}
+{% enddoc %}
+
+<header-mobile-drawer data-only-mobile="true">
+  <details class="menu-drawer-container">
+    {% comment %} RENDER MENU ICON {% endcomment %}
+    <summary
+      class="menu-drawer__button js-menu-drawer-open focus-inset"
+      aria-label="{{ 'sections.header.menu' | t }}"
+    >
+      {% render 'icon-hamburger' %}
+    </summary>
+
+    {% comment %} RENDER MENU MODAL {% endcomment %}
+    <div
+      id="menu-drawer"
+      class="menu-drawer color-{{ section.settings.header_color_scheme }}"
+      tabindex="-1"
+      data-lenis-prevent
+    >
+      <div class="menu-drawer__top no-js-hidden">
+        {%- if section.settings.show_logo -%}
+          {% render 'header-logo', section: section, class: 'header-logo--in-drawer', is_h1_logo: false %}
+        {%- endif -%}
+
+        {% render 'modal-close-button', class: 'js-menu-drawer-close' %}
+      </div>
+
+      <div class="menu-drawer__container has-vertical-scrollbar">
+        {%- if section.settings.menu != blank or mega_menu_mobile_html != blank -%}
+          {% render 'header-mobile-menu',
+            section: section,
+            enable_clickable_top_level: section.settings.enable_clickable_top_level_mobile,
+            mega_index: mega_index,
+            mega_menu_mobile_html: mega_menu_mobile_html
+          %}
+        {%- endif -%}
+
+        {%- if section.settings.enable_social_on_mobile -%}
+          <div
+            class="menu-drawer__social"
+            style="--social-icon-size: 24px;"
+          >
+            {% render 'social-list-icons' %}
+          </div>
+        {%- endif -%}
+
+        <div class="menu-drawer__bottom">
+          {%- liquid
+            assign has_country_selector = false
+            if section.settings.enable_country_selector and localization.available_countries.size > 1
+              assign has_country_selector = true
+            endif
+
+            assign has_language_selector = false
+            if section.settings.enable_language_selector and localization.available_languages.size > 1
+              assign has_language_selector = true
+            endif
+          -%}
+
+          {%- if has_country_selector or has_language_selector -%}
+            <div class="menu-drawer__localization">
+              {%- if has_country_selector -%}
+                {% render 'localization-select-region',
+                  unique_id: 'HeaderCountryMobile',
+                  show_country_flag: section.settings.show_country_flag
+                %}
+              {%- endif -%}
+
+              {%- if has_language_selector -%}
+                {% render 'localization-select-language', unique_id: 'HeaderLanguageMobile' %}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </details>
+</header-mobile-drawer>

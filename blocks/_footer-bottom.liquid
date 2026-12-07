@@ -1,0 +1,57 @@
+{%- doc -%}
+  Static block for the footer bottom bar. The content comes from nested blocks;
+  the block setting keeps the optional top border.
+
+  @example
+  {% content_for 'block', type: '_footer-bottom', id: 'footer-bottom' %}
+{%- enddoc -%}
+
+{%- capture content_html -%}{% content_for 'blocks' %}{%- endcapture -%}
+{%- assign has_content = content_html | strip -%}
+
+{%- if has_content != blank -%}
+  <div
+    class="footer__bottom{% if block.settings.enable_border_top %} footer__bottom--border-top{% endif %}"
+    {{ block.shopify_attributes }}
+  >
+    {{ content_html }}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.footer.blocks.bottom.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_footer-group"
+    },
+    {
+      "type": "_footer-copyright"
+    },
+    {
+      "type": "_footer-payment-icons"
+    },
+    {
+      "type": "_footer-localization"
+    },
+    {
+      "type": "_footer-follow-on-shop"
+    },
+    {
+      "type": "_footer-policy-links"
+    },
+    {
+      "type": "_social-links"
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_border_top",
+      "default": true,
+      "label": "t:sections.all.border.enable_border_top.label"
+    }
+  ]
+}
+{% endschema %}

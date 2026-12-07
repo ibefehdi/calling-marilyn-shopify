@@ -1,0 +1,162 @@
+.benefits {
+  --benefits-heading-reserve: 24rem;
+}
+@media only screen and (min-width: 750px) {
+  .benefits {
+    --benefits-heading-reserve: 30rem;
+    --benefits-stage-size: min(101rem, 60cqw, calc(100vh - var(--benefits-heading-reserve)));
+  }
+  @supports (height: 100svh) {
+    .benefits {
+      --benefits-stage-size: min(101rem, 60cqw, calc(100svh - var(--benefits-heading-reserve)));
+    }
+  }
+}
+.benefits__pin {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.benefits__pin > .container {
+  width: 100%;
+  container-type: inline-size;
+}
+.benefits__stage {
+  position: relative;
+  width: min(100%, 52vh, 100vh - var(--benefits-heading-reserve));
+  width: min(100%, 52svh, 100svh - var(--benefits-heading-reserve));
+  margin-inline: auto;
+}
+@media only screen and (min-width: 750px) {
+  .benefits__stage {
+    width: var(--benefits-stage-size);
+  }
+}
+.benefits__media {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
+.benefits__sticker {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  transform: translateZ(0);
+}
+.benefits__sticker--top-left, .benefits__sticker--top-right {
+  top: -5rem;
+}
+.benefits__sticker--bottom-left, .benefits__sticker--bottom-right {
+  bottom: -3.2rem;
+}
+.benefits__sticker--top-left, .benefits__sticker--bottom-left {
+  inset-inline-start: 23%;
+}
+.benefits__sticker--top-right, .benefits__sticker--bottom-right {
+  inset-inline-end: 25%;
+}
+@media (max-width: 749px) {
+  .benefits__sticker .circular-sticker {
+    width: min(var(--circular-sticker-size, 16rem), 9.6rem);
+    height: min(var(--circular-sticker-size, 16rem), 9.6rem);
+  }
+}
+.benefits__items {
+  position: absolute;
+  inset: 0;
+}
+
+.benefits-item {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: calc(var(--benefits-item-order, 0) + 1);
+}
+@media only screen and (min-width: 750px) {
+  .benefits-item {
+    inset-inline-end: auto;
+    inset-inline-start: var(--benefits-slot-x, 0%);
+    top: var(--benefits-slot-y, 0%);
+    width: 55.45%;
+    transform: none;
+  }
+}
+.benefits-item--slot-1 {
+  --benefits-slot-x: -33.17%;
+  --benefits-slot-y: 34.85%;
+}
+.benefits-item--slot-2 {
+  --benefits-slot-x: 50%;
+  --benefits-slot-y: 61.49%;
+}
+.benefits-item--slot-3 {
+  --benefits-slot-x: 75.74%;
+  --benefits-slot-y: 13.37%;
+}
+.benefits-item__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 2rem;
+  text-align: center;
+  background-color: rgb(var(--accent-bg));
+  border-radius: var(--border-radius-block);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+@media only screen and (min-width: 750px) {
+  .benefits-item__inner {
+    gap: calc(var(--benefits-stage-size) * 0.0158);
+    padding: calc(var(--benefits-stage-size) * 0.0396);
+  }
+}
+.benefits-item .block-heading {
+  color: rgb(var(--accent-text));
+}
+@media only screen and (min-width: 750px) {
+  .benefits-item .block-heading.h0 {
+    font-size: calc(var(--font-heading-h0-scale) * var(--benefits-stage-size) * 0.1743);
+  }
+  .benefits-item .block-heading.h1 {
+    font-size: calc(var(--font-heading-h1-scale) * var(--benefits-stage-size) * 0.1188);
+  }
+  .benefits-item .block-heading.h2 {
+    font-size: calc(var(--font-heading-h2-scale) * var(--benefits-stage-size) * 0.0851);
+  }
+  .benefits-item .block-heading.h3 {
+    font-size: calc(var(--font-heading-h3-scale) * var(--benefits-stage-size) * 0.0495);
+  }
+  .benefits-item .block-heading.h4 {
+    font-size: calc(var(--font-heading-h4-scale) * var(--benefits-stage-size) * 0.0356);
+  }
+  .benefits-item .block-heading.h5 {
+    font-size: calc(var(--font-heading-h5-scale) * var(--benefits-stage-size) * 0.0257);
+  }
+  .benefits-item .block-heading.h6 {
+    font-size: calc(var(--font-heading-h6-scale) * var(--benefits-stage-size) * 0.0198);
+  }
+}
+.benefits-item .heading-accent__text {
+  --heading-accent-plate: rgb(var(--accent-text));
+  color: rgb(var(--accent-bg));
+}
+
+html.js .benefits:not(.benefits--ready) .benefits-item {
+  opacity: 0;
+}
+
+.benefits:not(.benefits--animated) .benefits-item:nth-child(n+2) {
+  display: none;
+}
+@media only screen and (min-width: 750px) {
+  .benefits:not(.benefits--animated) .benefits-item:nth-child(n+2) {
+    display: block;
+  }
+}
+
+.benefits:not(.benefits--animated) .benefits-item:nth-child(n+4) {
+  display: none;
+}

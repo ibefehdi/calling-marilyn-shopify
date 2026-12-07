@@ -1,0 +1,515 @@
+{{ 'section-feature-hotspots.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'hotspots.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'section-feature-hotspots.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  {% render 'section-padding' %}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+{% liquid
+  assign section_image = section.settings.image
+  assign image_ratio = section.settings.image_ratio
+
+  if image_ratio == 'adapt'
+    if section_image != blank
+      assign settings_aspect_ratio = section_image.aspect_ratio
+    else
+      assign settings_aspect_ratio = 1.78
+    endif
+  else
+    assign ratio_parts = image_ratio | split: '/'
+    assign ratio_width = ratio_parts[0] | append: '.0'
+    assign settings_aspect_ratio = ratio_width | divided_by: ratio_parts[1] | round: 2
+  endif
+
+  assign ratio_padding = 1 | divided_by: settings_aspect_ratio | times: 100 | round: 2
+
+  assign image_loading = 'lazy'
+  assign fetch_priority = 'auto'
+  if section.index == 1
+    assign image_loading = 'eager'
+    assign fetch_priority = 'high'
+  endif
+
+  assign calc_ratio = 1
+  if section_image != blank and section_image.aspect_ratio > settings_aspect_ratio
+    assign calc_ratio = section_image.aspect_ratio | divided_by: settings_aspect_ratio | round: 2
+  endif
+%}
+
+<div class="feature-hotspots section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} background">
+  <div class="container">
+    {% content_for 'block', type: '_heading-group', id: 'feature-hotspots-heading-group' %}
+  </div>
+
+  <div class="feature-hotspots__media" style="--feature-hotspots-ratio: {{ ratio_padding }}%;">
+    {%- capture sizes -%}calc(100vw * {{ calc_ratio }}){%- endcapture -%}
+    {% render 'image-render',
+      image: section_image,
+      placeholder: 'hero-apparel-1',
+      uid: section.id,
+      class: 'feature-hotspots__media-item',
+      sizes: sizes,
+      widths: '360, 540, 720, 990, 1200, 1600, 2000, 2400, 2800, 3200, 3840',
+      loading: image_loading,
+      fetchpriority: fetch_priority,
+      width: 1600,
+      height: 701
+    %}
+
+    <div class="hotspots-layer feature-hotspots__items">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.feature-hotspots.name",
+  "tag": "section",
+  "class": "feature-hotspots-section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "blocks": [
+    {
+      "type": "_feature-hotspots-item"
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-5",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.all.image.label"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "1/1",
+          "label": "1:1"
+        },
+        {
+          "value": "2/1",
+          "label": "2:1"
+        },
+        {
+          "value": "3/2",
+          "label": "3:2"
+        },
+        {
+          "value": "4/3",
+          "label": "4:3"
+        },
+        {
+          "value": "16/9",
+          "label": "16:9"
+        },
+        {
+          "value": "21/9",
+          "label": "21:9"
+        },
+        {
+          "value": "4/5",
+          "label": "4:5"
+        },
+        {
+          "value": "3/4",
+          "label": "3:4"
+        },
+        {
+          "value": "adapt",
+          "label": "t:sections.all.aspect_ratio.adapt_to_media.label"
+        }
+      ],
+      "default": "16/9",
+      "label": "t:sections.all.aspect_ratio.label",
+      "info": "t:sections.feature-hotspots.settings.image_ratio.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "default": "xl",
+      "label": "t:sections.all.section-padding.padding_top.label",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "default": "no-indent",
+      "label": "t:sections.all.section-padding.padding_bottom.label",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_bottom.label",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.feature-hotspots.name",
+      "category": "t:sections.categories.storytelling",
+      "settings": {
+        "color_scheme": "background-5",
+        "image_ratio": "16/9",
+        "padding_top": "xl",
+        "padding_bottom": "no-indent"
+      },
+      "blocks": [
+        {
+          "type": "_heading-group",
+          "static": true,
+          "id": "feature-hotspots-heading-group",
+          "settings": {
+            "content_alignment": "center",
+            "heading_group_button_show": false
+          },
+          "blocks": [
+            {
+              "type": "subheading",
+              "settings": {
+                "text": "t:sections.all.subheading.default",
+                "text_color": "primary"
+              }
+            },
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "t:sections.feature-hotspots.settings.heading.default",
+                "heading_size": "h1",
+                "heading_tag": "h2"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_feature-hotspots-item",
+          "settings": {
+            "color_scheme": "background-1",
+            "position_x": 50,
+            "position_y": 44,
+            "default_open": true
+          },
+          "blocks": [
+            {
+              "type": "icon",
+              "static": true,
+              "id": "feature-hotspots-item-icon",
+              "settings": {
+                "icon": "shape_1",
+                "icon_size": 64
+              }
+            },
+            {
+              "type": "heading",
+              "static": true,
+              "id": "feature-hotspots-item-heading",
+              "settings": {
+                "heading": "Premium Quality",
+                "heading_size": "h4",
+                "heading_tag": "h3"
+              }
+            },
+            {
+              "type": "description",
+              "static": true,
+              "id": "feature-hotspots-item-description",
+              "settings": {
+                "text": "<p>Use this space to describe the detail marked on the image.</p>",
+                "text_size": "base",
+                "text_color": "primary"
+              }
+            },
+            {
+              "type": "button",
+              "static": true,
+              "id": "feature-hotspots-item-button",
+              "settings": {
+                "button_label": "t:sections.all.button.button_label.default_view_product",
+                "button_link": "/collections/all",
+                "button_style": "primary"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_feature-hotspots-item",
+          "settings": {
+            "color_scheme": "background-1",
+            "position_x": 29,
+            "position_y": 34,
+            "default_open": false
+          },
+          "blocks": [
+            {
+              "type": "icon",
+              "static": true,
+              "id": "feature-hotspots-item-icon",
+              "settings": {
+                "icon": "shape_2",
+                "icon_size": 64
+              }
+            },
+            {
+              "type": "heading",
+              "static": true,
+              "id": "feature-hotspots-item-heading",
+              "settings": {
+                "heading": "Thoughtful Design",
+                "heading_size": "h4",
+                "heading_tag": "h3"
+              }
+            },
+            {
+              "type": "description",
+              "static": true,
+              "id": "feature-hotspots-item-description",
+              "settings": {
+                "text": "<p>Here can be a short note about a material, a benefit or a feature.</p>",
+                "text_size": "base",
+                "text_color": "primary"
+              }
+            },
+            {
+              "type": "button",
+              "static": true,
+              "id": "feature-hotspots-item-button",
+              "settings": {
+                "button_label": "t:sections.all.button.button_label.default_view_product",
+                "button_link": "/collections/all",
+                "button_style": "primary"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_feature-hotspots-item",
+          "settings": {
+            "color_scheme": "background-1",
+            "position_x": 24,
+            "position_y": 67,
+            "default_open": false
+          },
+          "blocks": [
+            {
+              "type": "icon",
+              "static": true,
+              "id": "feature-hotspots-item-icon",
+              "settings": {
+                "icon": "shape_3",
+                "icon_size": 64
+              }
+            },
+            {
+              "type": "heading",
+              "static": true,
+              "id": "feature-hotspots-item-heading",
+              "settings": {
+                "heading": "Made to Last",
+                "heading_size": "h4",
+                "heading_tag": "h3"
+              }
+            },
+            {
+              "type": "description",
+              "static": true,
+              "id": "feature-hotspots-item-description",
+              "settings": {
+                "text": "<p>Use this space to highlight what makes this detail special.</p>",
+                "text_size": "base",
+                "text_color": "primary"
+              }
+            },
+            {
+              "type": "button",
+              "static": true,
+              "id": "feature-hotspots-item-button",
+              "settings": {
+                "button_label": "t:sections.all.button.button_label.default_view_product",
+                "button_link": "/collections/all",
+                "button_style": "primary"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_feature-hotspots-item",
+          "settings": {
+            "color_scheme": "background-1",
+            "position_x": 46,
+            "position_y": 67,
+            "default_open": false
+          },
+          "blocks": [
+            {
+              "type": "icon",
+              "static": true,
+              "id": "feature-hotspots-item-icon",
+              "settings": {
+                "icon": "shape_3",
+                "icon_size": 64
+              }
+            },
+            {
+              "type": "heading",
+              "static": true,
+              "id": "feature-hotspots-item-heading",
+              "settings": {
+                "heading": "Made to Last",
+                "heading_size": "h4",
+                "heading_tag": "h3"
+              }
+            },
+            {
+              "type": "description",
+              "static": true,
+              "id": "feature-hotspots-item-description",
+              "settings": {
+                "text": "<p>Use this space to highlight what makes this detail special.</p>",
+                "text_size": "base",
+                "text_color": "primary"
+              }
+            },
+            {
+              "type": "button",
+              "static": true,
+              "id": "feature-hotspots-item-button",
+              "settings": {
+                "button_label": "t:sections.all.button.button_label.default_view_product",
+                "button_link": "/collections/all",
+                "button_style": "primary"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

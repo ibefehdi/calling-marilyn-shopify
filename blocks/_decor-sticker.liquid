@@ -1,0 +1,144 @@
+{%- doc -%}
+  Decorative sticker placed over its parent at the given x/y position and angle.
+  The parent container must be a positioning context (position: relative).
+
+  @example
+  {% content_for 'block', type: '_decor-sticker', id: 'decor-sticker' %}
+{%- enddoc -%}
+
+{% liquid
+  capture sticker_styles
+    echo '--decor-sticker-x: ' | append: block.settings.position_x | append: '%; '
+    echo '--decor-sticker-y: ' | append: block.settings.position_y | append: '%; '
+    echo '--decor-sticker-angle: ' | append: block.settings.angle | append: ';'
+  endcapture
+
+  assign wrapper_class = 'block-decor-sticker'
+  if block.settings.visibility == 'desktop'
+    assign wrapper_class = wrapper_class | append: ' block-decor-sticker--desktop-only'
+  elsif block.settings.visibility == 'mobile'
+    assign wrapper_class = wrapper_class | append: ' block-decor-sticker--mobile-only'
+  endif
+%}
+
+<div class="{{ wrapper_class }}" style="{{ sticker_styles }}" {{ block.shopify_attributes }}>
+  {% render 'decor-sticker',
+    text: block.settings.text,
+    color_type: block.settings.color_type,
+    form_type: block.settings.form_type
+  %}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.decor_sticker.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:sections.all.text.label",
+      "default": "t:blocks.decor_sticker.settings.text.default"
+    },
+    {
+      "type": "select",
+      "id": "color_type",
+      "options": [
+        {
+          "value": "type-1",
+          "label": "t:blocks.decor_sticker.settings.color_type.options__1.label"
+        },
+        {
+          "value": "type-2",
+          "label": "t:blocks.decor_sticker.settings.color_type.options__2.label"
+        },
+        {
+          "value": "type-3",
+          "label": "t:blocks.decor_sticker.settings.color_type.options__3.label"
+        }
+      ],
+      "default": "type-1",
+      "label": "t:blocks.decor_sticker.settings.color_type.label"
+    },
+    {
+      "type": "select",
+      "id": "form_type",
+      "options": [
+        {
+          "value": "wave",
+          "label": "t:blocks.decor_sticker.settings.form_type.options__1.label"
+        },
+        {
+          "value": "ellipse",
+          "label": "t:blocks.decor_sticker.settings.form_type.options__2.label"
+        },
+        {
+          "value": "cloud",
+          "label": "t:blocks.decor_sticker.settings.form_type.options__3.label"
+        }
+      ],
+      "default": "wave",
+      "label": "t:blocks.decor_sticker.settings.form_type.label"
+    },
+    {
+      "type": "select",
+      "id": "visibility",
+      "options": [
+        {
+          "value": "all",
+          "label": "t:sections.all.visibility.options__all.label"
+        },
+        {
+          "value": "desktop",
+          "label": "t:sections.all.visibility.options__desktop.label"
+        },
+        {
+          "value": "mobile",
+          "label": "t:sections.all.visibility.options__mobile.label"
+        }
+      ],
+      "default": "all",
+      "label": "t:sections.all.visibility.label"
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.decor_sticker.settings.header__position.content"
+    },
+    {
+      "type": "range",
+      "id": "position_x",
+      "min": -50,
+      "max": 150,
+      "step": 2,
+      "unit": "%",
+      "default": 50,
+      "label": "t:blocks.decor_sticker.settings.position_x.label"
+    },
+    {
+      "type": "range",
+      "id": "position_y",
+      "min": -50,
+      "max": 150,
+      "step": 2,
+      "unit": "%",
+      "default": 50,
+      "label": "t:blocks.decor_sticker.settings.position_y.label"
+    },
+    {
+      "type": "range",
+      "id": "angle",
+      "min": -45,
+      "max": 45,
+      "step": 1,
+      "unit": "deg",
+      "default": 0,
+      "label": "t:blocks.decor_sticker.settings.angle.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.decor_sticker.name"
+    }
+  ]
+}
+{% endschema %}

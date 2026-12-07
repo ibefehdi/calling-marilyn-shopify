@@ -1,0 +1,643 @@
+{{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  {% render 'section-padding' %}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+{%- capture heading_group_html -%}
+  {% content_for 'block', type: '_heading-group', id: 'contact-form-heading-group' %}
+{%- endcapture -%}
+{%- capture custom_fields_html -%}{% content_for 'blocks' %}{%- endcapture -%}
+{%- capture information_html -%}
+  {% content_for 'block', type: '_contact-form-information', id: 'contact-form-information' %}
+{%- endcapture -%}
+
+{%- liquid
+  assign contact_form_id = 'ContactForm-' | append: section.id
+  assign alignment = section.settings.content_alignment | default: 'center'
+
+  # Name and Phone share a row on desktop only when both are shown
+  assign half_class = ''
+  if section.settings.show_name_field and section.settings.show_phone_field
+    assign half_class = ' contact-form__field--half'
+  endif
+
+  assign email_placeholder = 'templates.contact.form.email_placeholder' | t | append: ' *'
+-%}
+
+<div class="contact-form color-{{ section.settings.color_scheme }} background section-{{ section.id }}-padding">
+  <div class="container">
+    {{ heading_group_html }}
+
+    <div class="contact-form__box color-{{ section.settings.form_color_scheme }} background{% if section.settings.enable_image %} contact-form__box--with-image{% endif %}">
+      {%- if section.settings.enable_image -%}
+        <div class="contact-form__media">
+          {%- if section.settings.image != blank -%}
+            {% render 'image-render',
+              image: section.settings.image,
+              class: 'contact-form__media-image',
+              sizes: '(min-width: 1200px) 360px, (min-width: 750px) 32vw, 100vw'
+            %}
+          {%- else -%}
+            {{ 'hero-apparel-1' | placeholder_svg_tag: 'contact-form__media-image placeholder-svg' }}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <div class="contact-form__content">
+        {%- if section.settings.heading_form != blank or section.settings.text_form != blank -%}
+          <div class="contact-form__top flex-column-content flex-column-content--horizontal-{{ alignment }}">
+            {%- if section.settings.heading_form != blank -%}
+              <{{ section.settings.heading_tag | default: 'h3' }} class="contact-form__title {{ section.settings.heading_size }}">
+                {{- section.settings.heading_form -}}
+              </{{ section.settings.heading_tag | default: 'h3' }}>
+            {%- endif -%}
+
+            {%- if section.settings.text_form != blank -%}
+              <div class="contact-form__text rte rte--color-secondary">
+                {{- section.settings.text_form -}}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- form 'contact', id: contact_form_id, class: 'contact-form__form' -%}
+          {%- if form.posted_successfully? -%}
+            <div class="form-message form-message--success body-sm" role="status" tabindex="-1">
+              {% render 'icon-success' %}
+              {{ 'templates.contact.form.post_success' | t }}
+            </div>
+          {%- endif -%}
+
+          <div class="contact-form__fields">
+            {% comment %} Name {% endcomment %}
+            {%- if section.settings.show_name_field -%}
+              <div class="field contact-form__field{{ half_class }}">
+                <input
+                  class="field__input focus-inset"
+                  autocomplete="name"
+                  type="text"
+                  id="{{ contact_form_id }}-name"
+                  name="contact[{{ 'templates.contact.form.name' | t }}]"
+                  value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+                  placeholder="{{- 'templates.contact.form.name_placeholder' | t -}}"
+                >
+                <label for="{{ contact_form_id }}-name" class="subheading-font visually-hidden">
+                  {{- 'templates.contact.form.name' | t -}}
+                </label>
+              </div>
+            {%- endif -%}
+
+            {% comment %} Phone {% endcomment %}
+            {%- if section.settings.show_phone_field -%}
+              <div class="field contact-form__field{{ half_class }}">
+                <input
+                  class="field__input focus-inset"
+                  autocomplete="tel"
+                  type="tel"
+                  dir="ltr"
+                  id="{{ contact_form_id }}-phone"
+                  name="contact[{{ 'templates.contact.form.phone' | t }}]"
+                  value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+                  pattern="{% render 'phone-input-pattern' %}"
+                  placeholder="{{- 'templates.contact.form.phone_placeholder' | t -}}"
+                >
+                <label for="{{ contact_form_id }}-phone" class="subheading-font visually-hidden">
+                  {{- 'templates.contact.form.phone' | t -}}
+                </label>
+              </div>
+            {%- endif -%}
+
+            {% comment %} Email {% endcomment %}
+            <div class="field field--with-error contact-form__field">
+              <input
+                autocomplete="email"
+                type="email"
+                dir="ltr"
+                pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                id="{{ contact_form_id }}-email"
+                class="field__input focus-inset"
+                name="contact[email]"
+                spellcheck="false"
+                autocapitalize="off"
+                value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                aria-required="true"
+                {% if form.errors contains 'email' %}
+                  aria-invalid="true"
+                  aria-describedby="{{ contact_form_id }}-email-error"
+                {% endif %}
+                placeholder="{{ email_placeholder | escape }}"
+                required
+              >
+              <label for="{{ contact_form_id }}-email" class="subheading-font visually-hidden">
+                {{- 'templates.contact.form.email' | t -}}
+              </label>
+              {%- if form.errors contains 'email' -%}
+                <small id="{{ contact_form_id }}-email-error">
+                  <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+                  <span class="form-message">
+                    {{- form.errors.translated_fields.email | capitalize }}
+                    {{ form.errors.messages.email -}}
+                  </span>
+                </small>
+              {%- endif -%}
+            </div>
+
+            {% comment %} Message {% endcomment %}
+            {%- if section.settings.show_message_field -%}
+              <div class="field contact-form__field">
+                <textarea
+                  id="{{ contact_form_id }}-body"
+                  class="text-area field__input contact-form__textarea"
+                  name="contact[{{ 'templates.contact.form.comment' | t }}]"
+                  placeholder="{{- 'templates.contact.form.comment_placeholder' | t -}}"
+                >
+                  {{- form.body -}}
+                </textarea>
+                <label for="{{ contact_form_id }}-body" class="subheading-font visually-hidden">
+                  {{- 'templates.contact.form.comment' | t -}}
+                </label>
+              </div>
+            {%- endif -%}
+
+            {% comment %} Custom fields {% endcomment %}
+            {{ custom_fields_html }}
+
+            {% comment %} Privacy policy consent {% endcomment %}
+            {%- if section.settings.privacy_policy_consent and shop.privacy_policy != blank -%}
+              <div class="field--terms contact-form__field">
+                <div class="field field--checkbox field--with-error">
+                  <input
+                    type="checkbox"
+                    class="focus-inset"
+                    name="terms"
+                    id="{{ contact_form_id }}-terms"
+                    {% if form.errors contains 'terms' %}
+                      aria-invalid="true"
+                      aria-describedby="{{ contact_form_id }}-terms-error"
+                    {% endif %}
+                    required
+                    oninvalid="this.classList.add('is-invalid')"
+                    onchange="this.classList.remove('is-invalid')"
+                  >
+                  <label for="{{ contact_form_id }}-terms">
+                    <span class="field__checkbox">{% render 'icon-selected' %}</span>
+                    <span class="field__label body-sm">
+                      {{- 'templates.contact.form.accept_terms' | t }}
+                      <a
+                        href="{{ shop.privacy_policy.url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="focus-inset"
+                      >
+                        {{- shop.privacy_policy.title -}}
+                      </a>
+                      {%- # no space before the required asterisk (::after), or it wraps onto a line of its own -%}
+                    </span>
+                  </label>
+                  {%- if form.errors contains 'terms' -%}
+                    <span id="{{ contact_form_id }}-terms-error" class="form-message">
+                      {{- 'templates.contact.form.terms_error' | t -}}
+                    </span>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <div class="contact-form__bottom flex-column-content flex-column-content--horizontal-{{ alignment }}">
+            {% assign btn_label = 'templates.contact.form.send' | t %}
+            {% render 'button', btn_label: btn_label, btn_style: 'primary', type: 'submit' %}
+
+            {%- if section.settings.additional_text != blank -%}
+              <div class="contact-form__additional-text richtext-link-inside-secondary body-sm">
+                {{- section.settings.additional_text -}}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endform -%}
+      </div>
+    </div>
+
+    {{ information_html }}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.contact-form.name",
+  "tag": "section",
+  "class": "contact-form-section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "blocks": [
+    {
+      "type": "_contact-custom-field"
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "form_color_scheme",
+      "default": "background-2",
+      "label": "t:sections.contact-form.settings.form_color_scheme.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_image",
+      "default": false,
+      "label": "t:sections.all.enable_image.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.all.image.label",
+      "visible_if": "{{ section.settings.enable_image }}"
+    },
+    {
+      "type": "text",
+      "id": "heading_form",
+      "label": "t:sections.contact-form.settings.heading_form.label",
+      "default": "t:sections.contact-form.settings.heading_form.default"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_size.options__6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_size.options__5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__1.label"
+        }
+      ],
+      "default": "h4",
+      "label": "t:sections.all.heading_size.label",
+      "visible_if": "{{ section.settings.heading_form != blank }}"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_tag.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_tag.options__2.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_tag.options__3.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_tag.options__4.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_tag.options__5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_tag.options__6.label"
+        },
+        {
+          "value": "div",
+          "label": "t:sections.all.heading_tag.options__7.label"
+        }
+      ],
+      "default": "h3",
+      "label": "t:sections.all.heading_tag.label",
+      "info": "t:sections.all.heading_tag.info",
+      "visible_if": "{{ section.settings.heading_form != blank }}"
+    },
+    {
+      "type": "richtext",
+      "id": "text_form",
+      "label": "t:sections.contact-form.settings.text_form.label",
+      "default": "t:sections.contact-form.settings.text_form.default"
+    },
+    {
+      "type": "text_alignment",
+      "id": "content_alignment",
+      "default": "center",
+      "label": "t:sections.all.content_alignment.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_name_field",
+      "default": true,
+      "label": "t:sections.contact-form.settings.show_name_field.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone_field",
+      "default": true,
+      "label": "t:sections.contact-form.settings.show_phone_field.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_message_field",
+      "default": true,
+      "label": "t:sections.contact-form.settings.show_message_field.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "privacy_policy_consent",
+      "default": true,
+      "label": "t:sections.contact-form.settings.privacy_policy_consent.label",
+      "info": "t:sections.contact-form.settings.privacy_policy_consent.info"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "additional_text",
+      "label": "t:sections.contact-form.settings.additional_text.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-padding.padding_top.label"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-padding.padding_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "s",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.contact-form.name",
+      "category": "t:sections.categories.forms",
+      "settings": {
+        "color_scheme": "background-1",
+        "form_color_scheme": "background-2",
+        "enable_image": false,
+        "heading_form": "Contact Us",
+        "heading_size": "h4",
+        "heading_tag": "h3",
+        "text_form": "",
+        "content_alignment": "center",
+        "show_name_field": true,
+        "show_phone_field": true,
+        "show_message_field": true,
+        "privacy_policy_consent": true,
+        "padding_top": "no-indent",
+        "padding_bottom": "no-indent",
+        "margin_top": "xl",
+        "margin_bottom": "l"
+      },
+      "blocks": [
+        {
+          "type": "_heading-group",
+          "static": true,
+          "id": "contact-form-heading-group",
+          "settings": {
+            "content_alignment": "center",
+            "heading_group_button_show": false
+          },
+          "blocks": [
+            {
+              "type": "_featured-heading",
+              "settings": {
+                "heading": "Get in Touch Anytime",
+                "heading_size": "h2",
+                "heading_tag": "h2",
+                "enable_accent_highlight": false,
+                "animate_accent_highlight": false,
+                "enable_creative_appearance": false
+              },
+              "blocks": [
+                {
+                  "type": "_decor-sticker",
+                  "settings": {
+                    "text": "Say Hello",
+                    "color_type": "type-2",
+                    "form_type": "cloud",
+                    "position_x": 50,
+                    "position_y": 0,
+                    "angle": -7
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "_contact-form-information",
+          "static": true,
+          "id": "contact-form-information",
+          "settings": {
+            "content_alignment": "center"
+          },
+          "blocks": [
+            {
+              "type": "_contact-form-information-item",
+              "blocks": [
+                {
+                  "type": "subheading",
+                  "static": true,
+                  "id": "contact-form-information-subheading",
+                  "settings": {
+                    "text": "t:sections.contact-form.blocks.information_item.subheading_email",
+                    "text_color": "primary"
+                  }
+                },
+                {
+                  "type": "inline-text",
+                  "static": true,
+                  "id": "contact-form-information-text",
+                  "settings": {
+                    "text": "customer@shopname.com",
+                    "text_type": "body",
+                    "text_size": "base",
+                    "text_color": "secondary"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "_contact-form-information-item",
+              "blocks": [
+                {
+                  "type": "subheading",
+                  "static": true,
+                  "id": "contact-form-information-subheading",
+                  "settings": {
+                    "text": "t:sections.contact-form.blocks.information_item.subheading_address",
+                    "text_color": "primary"
+                  }
+                },
+                {
+                  "type": "inline-text",
+                  "static": true,
+                  "id": "contact-form-information-text",
+                  "settings": {
+                    "text": "t:sections.contact-form.blocks.information_item.text_address",
+                    "text_type": "body",
+                    "text_size": "base",
+                    "text_color": "secondary"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

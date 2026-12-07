@@ -1,0 +1,267 @@
+{% doc %}
+  Item of the header Mega menu: a large link, with an optional submenu (its first level) that unfolds under it,
+  and an optional image that replaces the Mega menu image while the item is hovered or focused. The block prints
+  three parts that blocks/_header-mega-menu.liquid splits by markers: the desktop row, its image
+  (<!-- mega-menu-media -->) and its row of the mobile drawer menu (<!-- mega-menu-mobile -->).
+{% enddoc %}
+
+{%- liquid
+  assign item_id = 'MegaMenuItem-' | append: block.id
+  assign submenu_id = 'MegaMenuSubmenu-' | append: block.id
+  assign mobile_submenu_id = 'MegaMenuMobileSubmenu-' | append: block.id
+
+  assign submenu_links = blank
+  if block.settings.submenu != blank and block.settings.submenu.links.size > 0
+    assign submenu_links = block.settings.submenu.links
+  endif
+
+  assign title = block.settings.heading | default: block.settings.submenu.title
+  assign link = block.settings.link
+
+  # In the mobile drawer the title of an item with a submenu follows its link when the header setting says so;
+  # otherwise a View all row on top of the submenu leads to it, as in the submenus of the Header menu
+  assign mobile_title_is_link = false
+  if link != blank and section.settings.enable_clickable_top_level_mobile
+    assign mobile_title_is_link = true
+  endif
+-%}
+
+<li
+  class="mega-menu__item"
+  data-mega-menu-item
+  {% if block.settings.show_image %}
+    data-media-id="{{ item_id }}"
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  <div class="mega-menu__row">
+    {%- if link != blank -%}
+      <a
+        href="{{ link }}"
+        class="mega-menu__link h3 focus-inset"
+        {% if settings.links_blank and link.type == 'external_link' %}
+          target="_blank"
+          rel="noopener noreferrer"
+        {% endif %}
+      >
+        <span class="mega-reveal mega-reveal--underline mega-reveal--underline-thick">
+          <span class="mega-reveal__inner heading-reveal" data-heading-reveal-manual>{{- title | escape -}}</span>
+        </span>
+      </a>
+    {%- elsif submenu_links != blank -%}
+      <button
+        type="button"
+        class="mega-menu__link mega-menu__link--toggle button--unstyled h3 focus-inset"
+        aria-expanded="false"
+        aria-controls="{{ submenu_id }}"
+        data-mega-menu-toggle
+      >
+        <span class="mega-reveal mega-reveal--underline mega-reveal--underline-thick">
+          <span class="mega-reveal__inner heading-reveal" data-heading-reveal-manual>{{- title | escape -}}</span>
+        </span>
+      </button>
+    {%- else -%}
+      <span class="mega-menu__link h3">
+        <span class="mega-reveal">
+          <span class="mega-reveal__inner heading-reveal" data-heading-reveal-manual>{{- title | escape -}}</span>
+        </span>
+      </span>
+    {%- endif -%}
+
+    {%- if submenu_links != blank -%}
+      <button
+        type="button"
+        class="mega-menu__toggle button--unstyled focus-inset"
+        aria-expanded="false"
+        aria-controls="{{ submenu_id }}"
+        aria-label="{{ 'sections.header.open_submenu' | t: title: title }}"
+        data-mega-menu-toggle
+        {% if link == blank %}
+          tabindex="-1"
+          aria-hidden="true"
+        {% endif %}
+      >
+        <span class="mega-reveal">
+          <span class="mega-reveal__inner">{%- render 'icon-chevron' -%}</span>
+        </span>
+      </button>
+    {%- endif -%}
+  </div>
+
+  {%- if submenu_links != blank -%}
+    <div id="{{ submenu_id }}" class="mega-menu__submenu">
+      <div class="mega-menu__submenu-inner">
+        <ul class="mega-menu__sublist list-unstyled">
+          {%- for childlink in submenu_links -%}
+            <li>
+              {% comment %} Documented menu link `type`: `http_link` = an external URL or a product type / vendor collection {% endcomment %}
+              <a
+                href="{{ childlink.url }}"
+                {% if settings.links_blank and childlink.type == 'http_link' %}
+                  {% unless childlink.url contains shop.domain %}
+                    target="_blank"
+                  {% endunless %}
+                {% endif %}
+                class="mega-menu__sublink h6 focus-inset"
+                {% if childlink.current and childlink.url != routes.root_url %}
+                  aria-current="page"
+                {% endif %}
+              >
+                <span class="menu-underline">{{- childlink.title | escape -}}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  {%- endif -%}
+</li>
+
+{%- if block.settings.show_image -%}
+  <!-- mega-menu-media -->
+  <div class="mega-menu__media-item" data-media-for="{{ item_id }}">
+    {%- if block.settings.image != blank -%}
+      {{
+        block.settings.image
+        | image_url: width: 2400
+        | image_tag:
+          loading: 'lazy',
+          class: 'mega-menu__media-img',
+          widths: '720, 990, 1200, 1600, 2000, 2400',
+          sizes: '(min-width: 1160px) calc(100vw - 600px), 1px',
+          alt: block.settings.image.alt
+      }}
+    {%- else -%}
+      <!-- mega-menu-placeholder -->
+    {%- endif -%}
+  </div>
+  <!-- /mega-menu-media -->
+{%- endif -%}
+
+<!-- mega-menu-mobile -->
+<li class="header-mobile-menu__item header-mobile-menu__item--mega-menu{% if submenu_links != blank %} header-mobile-menu__item--submenu{% endif %}">
+  {%- if submenu_links != blank -%}
+    <details class="header-mobile-menu__details">
+      <summary class="header-mobile-menu__summary focus-inset">
+        {%- if mobile_title_is_link -%}
+          <a
+            href="{{ link }}"
+            class="header-mobile-menu__link menu-font focus-inset"
+            {% if settings.links_blank and link.type == 'external_link' %}
+              target="_blank"
+              rel="noopener noreferrer"
+            {% endif %}
+          >
+            <span>{{- title | escape -}}</span>
+          </a>
+        {%- else -%}
+          <span class="header-mobile-menu__link menu-font">
+            <span>{{- title | escape -}}</span>
+          </span>
+        {%- endif -%}
+        <span class="header-mobile-menu__icon" aria-hidden="true">
+          {%- render 'icon-chevron' -%}
+        </span>
+      </summary>
+      <div id="{{ mobile_submenu_id }}" class="header-mobile-menu__subnav">
+        <ul class="header-mobile-menu__subnav-list list-unstyled">
+          {%- if link != blank and mobile_title_is_link == false -%}
+            <li class="header-mobile-menu__subnav-item body-sm">
+              <a
+                href="{{ link }}"
+                class="header-mobile-menu__subnav-link focus-inset"
+                {% if settings.links_blank and link.type == 'external_link' %}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                {% endif %}
+              >
+                <span>
+                  {{- 'sections.header.view_all' | t -}}
+                  <span class="visually-hidden"> {{ title | escape }}</span>
+                </span>
+              </a>
+            </li>
+          {%- endif -%}
+          {%- for childlink in submenu_links -%}
+            <li class="header-mobile-menu__subnav-item body-sm">
+              <a
+                href="{{ childlink.url }}"
+                {% if settings.links_blank and childlink.type == 'http_link' %}
+                  {% unless childlink.url contains shop.domain %}
+                    target="_blank"
+                  {% endunless %}
+                {% endif %}
+                class="header-mobile-menu__subnav-link focus-inset"
+                {% if childlink.current and childlink.url != routes.root_url %}
+                  aria-current="page"
+                {% endif %}
+              >
+                <span>{{- childlink.title | escape -}}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </details>
+  {%- elsif link != blank -%}
+    <a
+      href="{{ link }}"
+      class="header-mobile-menu__link header-mobile-menu__link--only menu-font focus-inset"
+      {% if settings.links_blank and link.type == 'external_link' %}
+        target="_blank"
+        rel="noopener noreferrer"
+      {% endif %}
+    >
+      <span>{{- title | escape -}}</span>
+    </a>
+  {%- else -%}
+    <span class="header-mobile-menu__link menu-font">
+      <span>{{- title | escape -}}</span>
+    </span>
+  {%- endif -%}
+</li>
+<!-- /mega-menu-mobile -->
+
+{% schema %}
+{
+  "name": "t:sections.header.blocks.mega_menu_item.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "t:sections.header.blocks.mega_submenu_item.settings.heading.default"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.all.link.label"
+    },
+    {
+      "type": "link_list",
+      "id": "submenu",
+      "label": "t:sections.header.blocks.mega_submenu_item.settings.submenu.label",
+      "info": "t:sections.header.blocks.mega_submenu_item.settings.submenu.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "default": false,
+      "label": "t:sections.header.blocks.mega_menu_item.settings.show_image.label",
+      "info": "t:sections.header.blocks.mega_menu_item.settings.show_image.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.all.image.label",
+      "visible_if": "{{ block.settings.show_image }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.header.blocks.mega_menu_item.name"
+    }
+  ]
+}
+{% endschema %}

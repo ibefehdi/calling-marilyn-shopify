@@ -1,0 +1,64 @@
+<div
+  class="block-divider{% if block.settings.enable_border %} block-divider--border{% endif %}"
+  style="margin-top: {{ block.settings.margin_top }}px;margin-bottom: {{ block.settings.margin_bottom }}px;"
+  aria-hidden="true"
+  {{ block.shopify_attributes }}
+></div>
+
+{% stylesheet %}
+  .block-divider {
+    height: 0.01rem;
+    max-height: 0.01rem;
+    width: 100%;
+  }
+  .block-divider--border {
+    border-bottom: 0.1rem solid rgb(var(--color-border));
+  }
+  .block-divider:empty {
+    display: block;
+  }
+  .block-divider + * {
+    margin-top: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.divider.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "default": true,
+      "label": "t:sections.all.border.enable_border.label"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 24,
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 24,
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.divider.name",
+      "category": "t:blocks.categories.basic"
+    }
+  ]
+}
+{% endschema %}

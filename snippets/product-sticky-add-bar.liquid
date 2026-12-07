@@ -1,0 +1,109 @@
+{% doc %}
+  Renders a sticky add to cart bar on the product page: it shows once the main Add to cart button leaves the screen.
+
+  @param {object} product - Liquid product object
+  @param {object} section_obj - Section object
+  @param {object} block_obj - Block object
+
+  @example
+  {% render 'product-sticky-add-bar', product: product, section_obj: section, block_obj: block %}
+{% enddoc %}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign sticky_media = current_variant.featured_media | default: product.featured_media
+  assign btn_add_to_cart_label = 'products.product.add_to_cart' | t
+  assign btn_sold_out_label = 'products.product.sold_out' | t
+-%}
+
+<div
+  class="product-sticky-add-bar container{% if block_obj.settings.show_on_mobile == false %} product-sticky-add-bar--hidden-on-mobile{% endif %} no-js-hidden"
+  {{ block_obj.shopify_attributes }}
+>
+  <div class="product-sticky-add-bar__container color-{{ block_obj.settings.color_scheme }}">
+    <div class="product-sticky-add-bar__media" data-id="MediaSticky-{{ section_obj.id }}">
+      {%- if sticky_media != blank -%}
+        {{
+          sticky_media.preview_image
+          | image_url: width: 180
+          | image_tag:
+            loading: 'lazy',
+            widths: '90, 180, 270',
+            sizes: '90px',
+            alt: '',
+            class: 'product-sticky-add-bar__image'
+        }}
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'placeholder-svg product-sticky-add-bar__image' }}
+      {%- endif -%}
+    </div>
+
+    <div class="product-sticky-add-bar__info">
+      <div class="product-sticky-add-bar__title product-name-font product-name-font--mini">{{- product.title -}}</div>
+
+      <div class="product-sticky-add-bar__price" data-id="PriceSticky-{{ section_obj.id }}">
+        {%- render 'price', product: product, use_variant: true, price_class: 'price-font--mini' -%}
+      </div>
+
+      <div class="product-form__error-message-wrapper body-xs" role="alert" hidden>
+        {% render 'icon-error' %}
+        <span class="product-form__error-message"></span>
+      </div>
+    </div>
+
+    <div class="product-sticky-add-bar__controls">
+      <product-form class="product-form">
+        {% assign product_form_id = 'sticky-bar-product-form-' | append: section_obj.id %}
+        {%- form 'product',
+          product,
+          id: product_form_id,
+          class: 'form',
+          novalidate: 'novalidate',
+          data-type: 'add-to-cart-form'
+        -%}
+          <input
+            type="hidden"
+            name="id"
+            value="{{ current_variant.id }}"
+            {% if current_variant.available == false %}
+              disabled
+            {% endif %}
+          >
+          {% render 'product-hidden-quantity-input', product: product %}
+          <button
+            class="product-sticky-add-bar__btn button button--primary button--with-icon focus-inset"
+            id="{{ product_form_id }}-submit"
+            type="submit"
+            name="add"
+            {% if current_variant.available == false %}
+              disabled
+              aria-disabled="true"
+              data-status="sold-out"
+            {% endif %}
+          >
+            <span class="button-loader hidden">{% render 'icon-loading' %}</span>
+            <span class="button__content">
+              <span class="button__label-wrapper">
+                {%- if current_variant.available -%}
+                  <span class="button__label js-change-button-text" data-label="{{ btn_add_to_cart_label }}">
+                    {{- btn_add_to_cart_label -}}
+                  </span>
+                {%- else -%}
+                  <span class="button__label js-change-button-text" data-label="{{ btn_sold_out_label }}">
+                    {{- btn_sold_out_label -}}
+                  </span>
+                {%- endif -%}
+              </span>
+              <span class="button__icons" aria-hidden="true">
+                <span class="button__icon">{% render 'icon-arrow-slider' %}</span>
+                <span class="button__icon">{% render 'icon-arrow-slider' %}</span>
+              </span>
+              <span class="product-sticky-add-bar__cart-icon" aria-hidden="true">{% render 'icon-cart' %}</span>
+            </span>
+            <span class="animated-button-circle" aria-hidden="true"></span>
+          </button>
+        {%- endform -%}
+      </product-form>
+    </div>
+  </div>
+</div>

@@ -1,120 +1,311 @@
-{%- doc -%}
-  This snippet is used to render a product card.
-  It is used in the product block, featured product block, and the product card block.
-  The product object is null or when placeholders are rendered.
+{% doc %}
+  Renders a product card. Blank product_resource renders the placeholder state
+  with the same structure and functionality.
 
-  @param {object} product - The product object
-  @param {object} children - The children of the product card
-  @param {object} [block] - The block object
-  @param {number} [product_card_gap] - The gap between the product card children (overrides block settings)
-  @param {string} [product_view_context] - The context in which the product card is being rendered. Used for standard events.
-{%- enddoc -%}
+  @param {object} [product_resource] - Product Liquid object
+  @param {object} [section_obj] - Section Liquid object
+  @param {string} [layout] - Card layout (standard, overlay). Default: standard.
+  @param {string} [color_scheme] - Card color scheme id. Default: background-2.
+  @param {string} [content_alignment] - The content alignment. Default: left.
+  @param {boolean} [quick_view] - Show quick view button. Default: true.
+  @param {string} [quick_view_position] - Quick view button position (info, image). Default: info.
+  @param {boolean} [quick_view_on_hover] - Show quick view on hover only (image position, fine pointer). Default: false.
+  @param {boolean} [quick_view_mobile] - Show quick view on mobile. Default: true.
+  @param {boolean} [show_color_swatches] - Show color swatches over the image. Default: true.
+  @param {boolean} [color_swatches_on_hover] - Reveal the color swatches on hover only (fine pointer). Default: false.
+  @param {string} [media_ratio] - Fallback media ratio when no media block HTML is passed. Default: square.
+  @param {string} [media_fit] - Fallback media fit. Default: cover.
+  @param {string} [media_hover_effect] - Fallback media hover effect. Default: zoom_in.
+  @param {string} [media_type] - Fallback media type. Default: standard.
+  @param {string} [card_heading_tag] - Fallback card heading tag. Default: h3.
+  @param {number} [product_number] - The number of the product in forloop.
+  @param {string} [uid] - Unique id prefix for the placeholder artwork. Pass it whenever the card can render inside a hidden container.
+  @param {number} [columns] - The number of columns to display. Default: 1.
+  @param {string} [columns_mobile] - The number of columns to display on mobile. Default: "1".
+  @param {string} [media_html] - HTML of the _product-card-media static block (fallback markup renders when blank).
+  @param {string} [badges_html] - HTML of the _product-card-badge static block (fallback markup renders when blank).
+  @param {string} [info_blocks_html] - HTML of the card info blocks (fallback title and price render when blank).
+  @param {boolean} [from_blocks] - The card is built from theme blocks, so a blank media_html or badges_html means the merchant hid that block and no fallback renders. Default: false.
+  @param {string} [block_attributes] - block.shopify_attributes.
 
-{% assign block_settings = block.settings %}
-
-{% style %}
-  {% if request.visual_preview_mode %}
-    product-card[data-product-transition] {
-      width: 100%;
-      min-width: 250px;
-    }
-  {% endif %}
-{% endstyle %}
+  @example
+  {% render 'product-card', product_resource: product %}
+{% enddoc %}
 
 {% liquid
-  assign has_quick_add = false
-  if settings.quick_add and product.available
-    assign has_quick_add = true
+  assign card_layout = layout | default: 'standard'
+  assign card_scheme = color_scheme | default: 'background-2'
+  assign product_number = product_number | default: 1
+
+  # A placeholder card previews a sale, full price or sold out product. Its price block cannot
+  # tell which card it sits in, so the card carries the state for the price styles.
+  assign placeholder_state_class = ''
+  if product_resource == blank
+    capture placeholder_state
+      render 'product-card-placeholder-state', product_number: product_number
+    endcapture
+    assign placeholder_state = placeholder_state | strip
+    assign placeholder_state_class = ' product-card--placeholder-' | append: placeholder_state
   endif
 
-  assign has_mobile_quick_add = false
-  if has_quick_add and settings.mobile_quick_add
-    assign has_mobile_quick_add = true
+  assign has_quick_view_button = false
+  if quick_view != false and settings.quickview_show
+    assign has_quick_view_button = true
   endif
 
-  assign product_card_id = 'product-card-link-' | append: block.id | append: '-' | append: product.id
-  assign product_card_gap_value = product_card_gap | default: block_settings.product_card_gap
+  assign qv_position = quick_view_position | default: 'info'
+  assign qv_mobile = true
+  if quick_view_mobile == false
+    assign qv_mobile = false
+  endif
+  assign qv_on_hover = false
+  if quick_view_on_hover == true and qv_position == 'image'
+    assign qv_on_hover = true
+  endif
 
-  # variant_to_link drives the featured image used by the main-product view transition.
-  assign variant_to_link = product.selected_or_first_available_variant
+  # the round quick view icon sits on the image, so it takes the image buttons scheme
+  assign qv_scheme_class = ''
+  if qv_position == 'image' and settings.card_image_buttons_color_scheme != blank
+    assign qv_scheme_class = ' color-' | append: settings.card_image_buttons_color_scheme.id
+  endif
 
-  if settings.transition_to_main_product
-    assign featured_image = variant_to_link.featured_image
-    if featured_image == blank
-      assign featured_image = product.featured_media.preview_image
+  assign swatches_enabled = true
+  if show_color_swatches == false
+    assign swatches_enabled = false
+  endif
+
+  assign swatches_on_hover = false
+  if color_swatches_on_hover == true
+    assign swatches_on_hover = true
+  endif
+
+  assign has_color_swatches = false
+  assign color_swatches_already_found = false
+  assign color_option = blank
+  if swatches_enabled and settings.enable_color_swatch and settings.card_color_swatches_mode != 'none' and settings.trigger_swatch != blank
+    if product_resource != blank
+      if product_resource.has_only_default_variant == false
+        for option_temp in product_resource.options_with_values
+          assign color_triggers_temp = settings.trigger_swatch | strip | newline_to_br | split: '<br />'
+          assign name_option = option_temp.name | handle | strip
+          for color_trigger_temp in color_triggers_temp
+            assign color_trigger_temp_handled = color_trigger_temp | handle | strip
+            if name_option == color_trigger_temp_handled and color_swatches_already_found == false
+              assign has_color_swatches = true
+              assign color_option = option_temp
+              assign color_swatches_already_found = true
+            endif
+          endfor
+        endfor
+      endif
+    else
+      assign has_color_swatches = true
+      assign placeholder_number = product_number | modulo: 4 | plus: 1
+      if placeholder_number == 1
+        assign placeholder_swatches = '#755547, #D094A7' | split: ','
+      elsif placeholder_number == 2
+        assign placeholder_swatches = '#E8E8E8' | split: ','
+      elsif placeholder_number == 3
+        assign placeholder_swatches = '#C6AA1F, #9B2131' | split: ','
+      else
+        assign placeholder_swatches = '#9F9255, #D094A7, #5B728F' | split: ','
+      endif
     endif
-
-    if featured_image != blank
-      assign featured_media_url = featured_image | image_url: width: 500
-    endif
-  endif
-
-  assign onboarding = false
-  if product.id == empty or product == blank
-    assign onboarding = true
-  endif
-
-  if block_settings.background_color != blank
-    render 'contrast-override', background_color: block_settings.background_color, text_color: block_settings.text_color, section_id: block.id
   endif
 %}
 
-<product-card
-  class="product-card size-style"
-  style="{% render 'size-style', settings: block_settings %}"
-  data-product-id="{{ product.id }}"
-  id="product-card-{{ block.id }}"
-  {% if settings.transition_to_main_product %}
-    data-product-transition="true"
-    data-featured-media-url="{{ featured_media_url }}"
-    on:click="/handleViewTransition"
-  {% endif %}
-  {{ block.shopify_attributes }}
-  {% if onboarding %}
-    data-placeholder="true"
-  {% endif %}
-  {%- unless onboarding -%}
-    {% # theme-check-disable-next-line UnknownFilter %}
-    view-event-payload="{{ product | standard_event_data: 'view', context: product_view_context | escape }}"
-  {%- endunless -%}
->
-  <a
-    id="{{ product_card_id | md5 }}"
-    {% unless onboarding %}
-      {% # Link to product.url so algorithmic variant relevance and tracking params are maintained. %}
-      href="{{ product.url }}"
-    {% endunless %}
-    class="product-card__link"
-    ref="productCardLink"
-    aria-label="{{ product.title | escape }}"
-  ></a>
-  <div
-    class="
-      product-card__content
-      layout-panel-flex
-      layout-panel-flex--column
-      product-grid__card
-      spacing-style
-      border-style
-      gap-style
-      {% if block_settings.background_color != blank %} color-custom-{{ block.id }}{% endif %}
-    "
-    style="
-      {% render 'border-override', settings: block_settings %}
-      {% render 'layout-panel-style', settings: block_settings %}
-      {% render 'spacing-style', settings: block_settings %}
-      {% render 'gap-style', value: product_card_gap_value, name: 'product-card-gap' %}
-      --quick-add-display: {% if has_quick_add %}flex{% else %}none{% endif %};
-      --quick-add-mobile-display: {% if has_mobile_quick_add %}flex{% else %}none{% endif %};
-      --quick-add-mobile-opacity: {% if has_mobile_quick_add %}1{% else %}0{% endif %};
-      {% if block_settings.padding-inline-start > 0 %}--zoom-out-padding-inline-start: min(var(--padding-xs), {{ block_settings.padding-inline-start | times: 0.7}}px);{% endif %}
-      {% if block_settings.padding-inline-end > 0 %}--zoom-out-padding-inline-end: min(var(--padding-xs), {{ block_settings.padding-inline-end | times: 0.7}}px);{% endif %}
-      {% if block_settings.padding-block-start > 0 %}--zoom-out-padding-block-start: min(var(--padding-xs), {{ block_settings.padding-block-start | times: 0.7}}px);{% endif %}
-      {% if block_settings.padding-block-end > 0 %}--zoom-out-padding-block-end: min(var(--padding-xs), {{ block_settings.padding-block-end | times: 0.7}}px);{% endif %}
-    "
-  >
-    {{ children }}
-  </div>
-</product-card>
+{%- if has_quick_view_button and product_resource != blank -%}
+  {%- assign first_3d_model = product_resource.media | where: 'media_type', 'model' | first -%}
+  {%- if first_3d_model -%}
+    {{ 'component-product-model.css' | asset_url | stylesheet_tag }}
+    <link
+      rel="stylesheet"
+      href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css"
+      media="print"
+      onload="this.media='all'"
+    >
+    <link
+      rel="stylesheet"
+      href="{{ 'component-model-viewer-ui.css' | asset_url }}"
+      media="print"
+      onload="this.media='all'"
+    >
 
-{% render 'product-card-styles' %}
+    <script type="application/json" id="ProductJSON-{{ section_obj.id }}-{{ product_resource.id }}">
+      {{ product_resource.media | where: 'media_type', 'model' | json }}
+    </script>
+  {%- endif -%}
+{%- endif -%}
+
+{%- capture quick_view_html -%}
+  {%- if has_quick_view_button -%}
+    {%- liquid
+      # Info-position button carries the standard trailing arrow (button--with-icon);
+      # image position keeps the round quick view icon.
+      assign qv_with_arrow = false
+      if qv_position == 'info'
+        assign qv_with_arrow = true
+      endif
+    -%}
+    <div class="product-card__quick-view product-card__quick-view--{{ qv_position }}{% if qv_mobile == false %} product-card__quick-view--mobile-false{% endif %}{% if qv_on_hover %} product-card__quick-view--hover{% endif %}{{ qv_scheme_class }} no-js-hidden">
+      {%- if product_resource != blank -%}
+        {% render 'quick-view-modal-template', product_resource: product_resource, with_arrow_icon: qv_with_arrow %}
+      {%- else -%}
+        {% assign quick_view_btn_label = 'general.product_card.quick_view_button' | t %}
+        {%- capture quick_view_btn_attrs -%}
+          aria-disabled="true"
+        {%- endcapture -%}
+
+        {%- if qv_with_arrow -%}
+          {% render 'button',
+            btn_label: quick_view_btn_label,
+            btn_style: 'primary',
+            type: 'button',
+            btn_attributes: quick_view_btn_attrs
+          %}
+        {%- else -%}
+          {%- capture additional_layout -%}
+            <span class="button__icons" aria-hidden="true">
+              <span class="button__icon">{% render 'icon-quick-view-mobile' %}</span>
+              <span class="button__icon">{% render 'icon-quick-view-mobile' %}</span>
+            </span>
+          {%- endcapture -%}
+
+          {% render 'button',
+            btn_label: quick_view_btn_label,
+            btn_style: 'primary',
+            type: 'button',
+            btn_attributes: quick_view_btn_attrs,
+            additional_layout: additional_layout
+          %}
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture swatches_html -%}
+  {%- if has_color_swatches -%}
+    <div class="product-card__color-swatches product-card__color-swatches--{{ settings.card_color_swatches_mode }}{% if swatches_on_hover %} product-card__color-swatches--hover{% endif %}">
+      {%- if product_resource != blank -%}
+        {% render 'product-variant-options',
+          product: product_resource,
+          option: color_option,
+          section_obj: section_obj,
+          forloop_index: product_number,
+          is_product_card: true,
+          has_color_swatch: true
+        %}
+      {%- else -%}
+        {%- for placeholder_swatch in placeholder_swatches -%}
+          {%- assign placeholder_swatch_color = placeholder_swatch | strip -%}
+          <div class="color-swatch" style="--swatch-color: {{ placeholder_swatch_color }};">
+            <span class="color-swatch-view"></span>
+            <span class="visually-hidden">{{- placeholder_swatch_color -}}</span>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture floating_quick_view -%}
+  {%- if qv_position == 'image' -%}{{ quick_view_html }}{%- endif -%}
+{%- endcapture -%}
+
+{%- capture floating_html -%}
+  {%- if swatches_html != blank or floating_quick_view != blank -%}
+    <div class="product-card__floating">
+      {{ swatches_html }}
+      {{ floating_quick_view }}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture information_html -%}
+  <div class="product-card__information product-card__information--align-{{ content_alignment | default: 'left' }} flex-column-content--horizontal-{{ content_alignment | default: 'left' }}">
+    {%- if info_blocks_html != blank -%}
+      {{ info_blocks_html }}
+    {%- else -%}
+      <{{ card_heading_tag | default: 'h3' }} class="product-card__name product-name-font">
+        {%- if product_resource != blank -%}
+          <a
+            class="focus-inset"
+            href="{{ product_resource.url | default: '#' }}"
+            aria-label="{{- product_resource.title | escape -}}"
+          >
+            {{- product_resource.title | escape -}}
+          </a>
+        {%- else -%}
+          {{- 'products.product.title_placeholder' | t -}}
+        {%- endif -%}
+      </{{ card_heading_tag | default: 'h3' }}>
+
+      <div class="product-card__price">
+        {%- liquid
+          assign fallback_price_placeholder = false
+          if product_resource == blank
+            assign fallback_price_placeholder = true
+          endif
+        -%}
+        {% render 'price',
+          product: product_resource,
+          is_placeholder: fallback_price_placeholder,
+          display_mode_variant_prices: settings.display_mode_variant_prices,
+          is_product_card: true
+        %}
+      </div>
+    {%- endif -%}
+
+    {%- if qv_position == 'info' -%}
+      {{ quick_view_html }}
+    {%- endif -%}
+  </div>
+{%- endcapture -%}
+
+{% comment %} Card-specific functionality (media slider, swatch switching, variant media) lives in the ProductCard class in global.js. {% endcomment %}
+<product-card
+  class="product-card product-card--{{ card_layout }} color-{{ card_scheme }}{% if columns_mobile == '2' %} product-card--mobile-2{% endif %}{{ placeholder_state_class }}"
+  {% if product_resource.url != blank %}
+    data-product-url="{{ product_resource.url }}"
+  {% endif %}
+  {% if block_attributes != blank %}
+    {{ block_attributes }}
+  {% endif %}
+>
+  <div class="product-card__top">
+    {%- if media_html != blank or from_blocks -%}
+      {{ media_html }}
+    {%- else -%}
+      {% render 'product-card-media',
+        product_resource: product_resource,
+        media_ratio: media_ratio,
+        media_fit: media_fit,
+        media_hover_effect: media_hover_effect,
+        media_type: media_type,
+        columns: columns,
+        product_number: product_number,
+        uid: uid
+      %}
+    {%- endif -%}
+
+    {%- if badges_html != blank or from_blocks -%}
+      {{ badges_html }}
+    {%- else -%}
+      {% render 'product-card-badges', product_resource: product_resource, product_number: product_number %}
+    {%- endif -%}
+
+    {%- if card_layout == 'overlay' -%}
+      <div class="product-card__overlay-content">
+        {{ floating_html }}
+        {{ information_html }}
+      </div>
+    {%- else -%}
+      {{ floating_html }}
+    {%- endif -%}
+  </div>
+
+  {%- if card_layout != 'overlay' -%}
+    {{ information_html }}
+  {%- endif -%}
+</product-card>

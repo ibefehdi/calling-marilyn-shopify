@@ -1,0 +1,296 @@
+{% liquid
+  assign product = closest.product
+
+  assign btn_add_to_cart_label = 'products.product.add_to_cart' | t
+  assign btn_sold_out_label = 'products.product.sold_out' | t
+
+  assign show_quantity_selector = block.settings.show_quantity_selector
+%}
+
+{%- if product != blank -%}
+  <div
+    class="product__buy-buttons"
+    data-id="ProductButtons-{{ section.id }}"
+    {% if settings.quickview_show %}
+      data-show-inside-quick-view="true"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {%- liquid
+      assign product_form_id = 'product-form-' | append: section.id
+      assign quantity_input_id = 'Quantity-' | append: section.id | append: '-' | append: block.id
+
+      assign gift_card_recipient_feature_active = false
+      if block.settings.show_gift_card_recipient and product.gift_card?
+        assign gift_card_recipient_feature_active = true
+      endif
+
+      assign show_dynamic_checkout = false
+      if block.settings.show_dynamic_checkout
+        assign show_dynamic_checkout = true
+      endif
+    -%}
+
+    <product-form class="product-form" data-hide-errors="{{ gift_card_recipient_feature_active }}">
+      <div class="product-form__error-message-wrapper" role="alert" hidden>
+        {% render 'icon-error' %}
+        <span class="product-form__error-message"></span>
+      </div>
+      {%- form 'product', product, id: product_form_id, data-type: 'add-to-cart-form' -%}
+        <input
+          type="hidden"
+          name="id"
+          value="{{ product.selected_or_first_available_variant.id }}"
+          {% if product.selected_or_first_available_variant.available == false %}
+            disabled
+          {% endif %}
+        >
+
+        {%- unless show_quantity_selector -%}
+          {% comment %} Keep outside the b2b/quantity wrappers replaced on variant change {% endcomment %}
+          {% render 'product-hidden-quantity-input', product: product %}
+        {%- endunless -%}
+
+        {%- if gift_card_recipient_feature_active -%}
+          {%- render 'gift-card-recipient-form', product: product, form_obj: form, section_id: section.id -%}
+        {%- endif -%}
+
+        {%- liquid
+          # Check if variant has quantity pricing
+          assign has_volume_pricing = false
+          if product.quantity_price_breaks_configured? and product.selected_or_first_available_variant.quantity_price_breaks.size > 0
+            assign has_volume_pricing = true
+          endif
+
+          assign has_price_rules = false
+          if product.selected_or_first_available_variant.quantity_rule.increment > 1 or product.selected_or_first_available_variant.quantity_rule.min > 1 or product.selected_or_first_available_variant.quantity_rule.max != null
+            assign has_price_rules = true
+          endif
+
+          assign has_quantity_pricing = false
+          if show_quantity_selector
+            if has_volume_pricing or has_price_rules
+              assign has_quantity_pricing = true
+            endif
+          endif
+        -%}
+
+        <div
+          class="product-form__buttons"
+          {% if has_quantity_pricing %}
+            data-has-quantity-pricing="true"
+          {% endif %}
+        >
+          {% comment %} render b2b elements (volume pricing and quantity rules) {% endcomment %}
+          {%- if has_quantity_pricing -%}
+            {% render 'product-quantity-pricing-elements',
+              product_resource: product,
+              has_volume_pricing: has_volume_pricing,
+              has_price_rules: has_price_rules
+            %}
+          {%- endif -%}
+
+          {% comment %} render quantity input and submit button {% endcomment %}
+          <div class="product-form__buttons-row">
+            {%- if show_quantity_selector -%}
+              <div class="product-form__quantity no-js-hidden">
+                {%- assign cart_qty = cart | item_count_for_variant: product.selected_or_first_available_variant.id -%}
+                <quantity-input class="quantity">
+                  <label
+                    class="visually-hidden"
+                    for="{{ quantity_input_id }}"
+                  >
+                    {{- 'products.product.quantity.label' | t -}}
+                  </label>
+                  <button class="quantity__button no-js-hidden focus-inset" name="minus" type="button">
+                    <span class="visually-hidden">
+                      {{- 'products.product.quantity.decrease' | t: product: product.title -}}
+                    </span>
+                    {% render 'icon-minus' %}
+                  </button>
+                  <input
+                    id="{{ quantity_input_id }}"
+                    class="quantity__input focus-inset"
+                    type="number"
+                    name="quantity"
+                    data-cart-quantity="{{ cart_qty }}"
+                    data-min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+                    min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+                    {% if product.selected_or_first_available_variant.quantity_rule.max %}
+                      data-max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
+                      max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
+                    {% endif %}
+                    step="{{ product.selected_or_first_available_variant.quantity_rule.increment }}"
+                    value="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+                    form="{{ product_form_id }}"
+                  >
+                  <button class="quantity__button no-js-hidden focus-inset" name="plus" type="button">
+                    <span class="visually-hidden">
+                      {{- 'products.product.quantity.increase' | t: product: product.title -}}
+                    </span>
+                    {% render 'icon-plus' %}
+                  </button>
+                </quantity-input>
+              </div>
+            {%- endif -%}
+
+            <button
+              type="submit"
+              name="add"
+              class="product-form__submit button button--primary button--with-icon focus-inset"
+              {% if product.selected_or_first_available_variant.available == false %}
+                disabled
+                aria-disabled="true"
+                data-status="sold-out"
+              {% endif %}
+            >
+              <span class="button-loader hidden">{% render 'icon-loading' %}</span>
+              <span class="button__content">
+                <span class="button__label-wrapper">
+                  {%- if product.selected_or_first_available_variant.available -%}
+                    <span class="button__label js-change-button-text" data-label="{{ btn_add_to_cart_label }}">
+                      {{- btn_add_to_cart_label -}}
+                    </span>
+                  {%- else -%}
+                    <span class="button__label js-change-button-text" data-label="{{ btn_sold_out_label }}">
+                      {{- btn_sold_out_label -}}
+                    </span>
+                  {%- endif -%}
+                </span>
+                <span class="button__icons" aria-hidden="true">
+                  <span class="button__icon">{% render 'icon-arrow-slider' %}</span>
+                  <span class="button__icon">{% render 'icon-arrow-slider' %}</span>
+                </span>
+              </span>
+              <span class="animated-button-circle" aria-hidden="true"></span>
+            </button>
+
+            {%- if block.settings.enable_back_in_stock_alert -%}
+              {% render 'product-back-in-stock-alert', section_id: section.id %}
+            {%- endif -%}
+          </div>
+
+          {% comment %} render dynamic checkout buttons {% endcomment %}
+          {%- if show_dynamic_checkout -%}
+            <div class="product-form__checkout no-js-hidden">
+              {{ form | payment_button }}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endform -%}
+    </product-form>
+  </div>
+
+  {%- if block.settings.enable_back_in_stock_alert -%}
+    {% render 'product-back-in-stock-alert-drawer', product: product, section_id: section.id %}
+    <script
+      src="{{ 'product-back-in-stock.js' | asset_url }}"
+      defer="defer"
+      data-back-in-stock-alert-script
+    ></script>
+  {%- endif -%}
+{%- else -%}
+  {% comment %} PLACEHOLDER WHEN NO PRODUCT IS SELECTED IN FEATURED PRODUCT SECTION {% endcomment %}
+  <div class="product__buy-buttons" {{ block.shopify_attributes }}>
+    <div class="product-form">
+      <div class="product-form__buttons">
+        <div class="product-form__buttons-row">
+          {%- if show_quantity_selector -%}
+            <div class="product-form__quantity">
+              <div class="quantity">
+                <button class="quantity__button focus-inset" type="button" aria-disabled="true" disabled>
+                  {% render 'icon-minus' %}
+                </button>
+                <div
+                  class="quantity__input"
+                  style="display: flex; align-items: center; justify-content: center;"
+                >
+                  1
+                </div>
+                <button class="quantity__button focus-inset" type="button" aria-disabled="true" disabled>
+                  {% render 'icon-plus' %}
+                </button>
+              </div>
+            </div>
+          {%- endif -%}
+
+          <button
+            class="product-form__submit button button--primary button--with-icon focus-inset"
+            disabled
+            aria-disabled="true"
+          >
+            <span class="button__content">
+              <span class="button__label-wrapper">
+                <span class="button__label" data-label="{{ btn_add_to_cart_label }}">
+                  {{ btn_add_to_cart_label }}
+                </span>
+              </span>
+              <span class="button__icons" aria-hidden="true">
+                <span class="button__icon">{% render 'icon-arrow-slider' %}</span>
+                <span class="button__icon">{% render 'icon-arrow-slider' %}</span>
+              </span>
+            </span>
+            <span class="animated-button-circle" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-product.blocks.buy_buttons.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-product.settings.only_one_block_info.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "default": true,
+      "label": "t:sections.main-product.blocks.buy_buttons.settings.show_dynamic_checkout.label",
+      "info": "t:sections.main-product.blocks.buy_buttons.settings.show_dynamic_checkout.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity_selector",
+      "default": true,
+      "label": "t:sections.main-product.blocks.buy_buttons.settings.show_quantity_selector.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_gift_card_recipient",
+      "default": false,
+      "label": "t:sections.main-product.blocks.buy_buttons.settings.show_gift_card_recipient.label",
+      "info": "t:sections.main-product.blocks.buy_buttons.settings.show_gift_card_recipient.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-product.blocks.buy_buttons.settings.header__back_in_stock_alert.content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-product.blocks.buy_buttons.settings.text_back_in_stock_alert.content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-product.blocks.buy_buttons.settings.note_back_in_stock_alert.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_back_in_stock_alert",
+      "default": false,
+      "label": "t:sections.main-product.blocks.buy_buttons.settings.enable_back_in_stock_alert.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main-product.blocks.buy_buttons.name",
+      "category": "t:blocks.categories.product"
+    }
+  ]
+}
+{% endschema %}

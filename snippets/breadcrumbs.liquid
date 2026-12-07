@@ -1,0 +1,112 @@
+<div id="breadcrumbs" class="container">
+  <nav
+    class="breadcrumb body-sm"
+    role="navigation"
+    aria-label="{{ 'accessibility.breadcrumbs' | t }}"
+  >
+    <a
+      href="{{ routes.root_url }}"
+      title="{{ 'general.breadcrumbs.home' | t }}"
+      class="breadcrumb__link focus-inset"
+      aria-label="{{ 'general.breadcrumbs.home' | t }}"
+    >
+      {{- 'general.breadcrumbs.home' | t -}}
+    </a>
+
+    {%- if request.page_type == 'page' -%}
+      {%- assign previous_page = page.metafields.custom.previous_page.value -%}
+      {%- if previous_page.url != blank and previous_page.title != blank -%}
+        <span class="breadcrumb__delimiter" aria-hidden="true">{% render 'icon-chevron' %}</span>
+        <a href="{{ previous_page.url }}" class="breadcrumb__link focus-inset">{{- previous_page.title -}}</a>
+      {%- endif -%}
+      <span class="breadcrumb__delimiter" aria-hidden="true">{% render 'icon-chevron' %}</span>
+      <span class="breadcrumb__current">{{- page.title -}}</span>
+
+    {%- elsif request.page_type == 'cart' -%}
+      <span class="breadcrumb__delimiter" aria-hidden="true">{% render 'icon-chevron' %}</span>
+      <span class="breadcrumb__current">{{ 'general.breadcrumbs.cart' | t }}</span>
+
+    {%- elsif request.page_type == 'article' -%}
+      <span class="breadcrumb__delimiter" aria-hidden="true">{% render 'icon-chevron' %}</span>
+      <a href="{{ blog.url }}" class="breadcrumb__link focus-inset">{{- blog.title -}}</a>
+      <span class="breadcrumb__delimiter" aria-hidden="true">{% render 'icon-chevron' %}</span>
+      <span class="breadcrumb__current">{{- page_title -}}</span>
+
+    {%- elsif request.page_type == 'product' -%}
+      <span class="breadcrumb__delimiter" aria-hidden="true">{% render 'icon-chevron' %}</span>
+      {% liquid
+        assign first_collection = product.collections | first
+        if first_collection != blank and first_collection.handle == 'all' and product.collections[1] != blank
+          assign first_collection = product.collections[1]
+        endif
+      %}
+      {%- if first_collection != blank -%}
+        <a href="{{ first_collection.url }}" class="breadcrumb__link focus-inset">
+          {{- first_collection.title -}}
+        </a>
+      {%- else -%}
+        <a href="{{ routes.all_products_collection_url }}" class="breadcrumb__link focus-inset">
+          {{- 'general.breadcrumbs.shop' | t -}}
+        </a>
+      {%- endif -%}
+      <span class="breadcrumb__delimiter" aria-hidden="true">{% render 'icon-chevron' %}</span>
+      <span class="breadcrumb__current">{{- product.title -}}</span>
+
+    {%- elsif request.page_type == 'collection' -%}
+      <span class="breadcrumb__delimiter" aria-hidden="true">{% render 'icon-chevron' %}</span>
+      {%- if current_tags != blank -%}
+        <a href="{{ routes.collections_url }}" class="breadcrumb__link focus-inset">
+          {{- 'general.breadcrumbs.collections' | t -}}
+        </a>
+        <span class="breadcrumb__delimiter" aria-hidden="true">{% render 'icon-chevron' %}</span>
+        <a href="{{ collection.url }}" class="breadcrumb__link focus-inset">
+          {{- collection.title -}}
+        </a>
+        <span class="breadcrumb__delimiter" aria-hidden="true">{% render 'icon-chevron' %}</span>
+        <span class="breadcrumb__current">{{- current_tags | join: ' + ' -}}</span>
+      {%- else -%}
+        <a href="{{ routes.collections_url }}" class="breadcrumb__link focus-inset">
+          {{- 'general.breadcrumbs.collections' | t -}}
+        </a>
+        <span class="breadcrumb__delimiter" aria-hidden="true">{% render 'icon-chevron' %}</span>
+        <span class="breadcrumb__current">{{- page_title -}}</span>
+      {%- endif -%}
+
+    {%- elsif request.page_type == 'blog' -%}
+      <span class="breadcrumb__delimiter" aria-hidden="true">{% render 'icon-chevron' %}</span>
+      {%- if current_tags != blank -%}
+        <a href="{{ blog.url }}" class="breadcrumb__link focus-inset">{{- blog.title -}}</a>
+        <span class="breadcrumb__delimiter" aria-hidden="true">{% render 'icon-chevron' %}</span>
+        <span class="breadcrumb__current">{{- current_tags | join: ' + ' -}}</span>
+      {%- else -%}
+        <span class="breadcrumb__current">{{- blog.title -}}</span>
+      {%- endif -%}
+
+    {%- elsif request.page_type == 'search' -%}
+      <span class="breadcrumb__delimiter" aria-hidden="true">{% render 'icon-chevron' %}</span>
+      {% if search.performed %}
+        <span class="breadcrumb__current">{{ 'general.breadcrumbs.search_results' | t }}</span>
+      {% else %}
+        <span class="breadcrumb__current">{{- page_title -}}</span>
+      {% endif %}
+
+    {%- else -%}
+      <span class="breadcrumb__delimiter" aria-hidden="true">{% render 'icon-chevron' %}</span>
+      <span class="breadcrumb__current">{{- page_title -}}</span>
+    {%- endif -%}
+  </nav>
+
+  <script>
+    (function () {
+      // Rendered by the layout, so the element outlives section re-renders: one observer is enough.
+      const breadcrumbs = document.getElementById('breadcrumbs');
+      if (!breadcrumbs || breadcrumbs._heightObserver) return;
+
+      breadcrumbs._heightObserver = new ResizeObserver(() => {
+        const breadcrumbsHeight = breadcrumbs.getBoundingClientRect().height;
+        document.documentElement.style.setProperty('--breadcrumbs-height', `${breadcrumbsHeight}px`);
+      });
+      breadcrumbs._heightObserver.observe(breadcrumbs);
+    })();
+  </script>
+</div>

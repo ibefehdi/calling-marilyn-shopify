@@ -1,0 +1,114 @@
+{%- doc -%}
+  Static media block for the product card.
+
+  @param {number} [product_number] - Number of the product in forloop (drives the placeholder variety)
+  @param {number} [products_per_row] - Number of products per row (used to calc optimal image size)
+  @param {number} [products_per_row_mobile] - Number of products per row on mobile (used to calc optimal image size)
+
+  @example
+  {% content_for 'block', type: '_product-card-media', id: 'product-card-media' %}
+{%- enddoc -%}
+
+{% liquid
+  assign product_resource = closest.product
+  assign product_number = product_number | default: 1
+  assign products_per_row = products_per_row | default: 4
+
+  # the same static block id repeats across the product loop, so the artwork uid also carries the product number
+  assign card_uid = block.id | append: '-' | append: product_number
+%}
+
+{% render 'product-card-media',
+  product_resource: product_resource,
+  media_ratio: block.settings.image_ratio,
+  media_fit: block.settings.image_fit,
+  media_hover_effect: block.settings.image_hover_effect,
+  media_type: block.settings.media_type,
+  columns: products_per_row,
+  columns_mobile: products_per_row_mobile,
+  product_number: product_number,
+  uid: card_uid,
+  block_attributes: block.shopify_attributes
+%}
+
+{% schema %}
+{
+  "name": "t:blocks.product_card_media.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "media_type",
+      "options": [
+        {
+          "value": "standard",
+          "label": "t:blocks.product_card_media.settings.media_type.options__1.label"
+        },
+        {
+          "value": "slider",
+          "label": "t:blocks.product_card_media.settings.media_type.options__2.label"
+        }
+      ],
+      "default": "standard",
+      "label": "t:blocks.product_card_media.settings.media_type.label"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "t:sections.all.card.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.all.card.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.all.card.image_ratio.options__3.label"
+        }
+      ],
+      "default": "square",
+      "label": "t:sections.all.card.image_ratio.label"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "t:sections.all.card.image_fit.label",
+      "options": [
+        {
+          "value": "contain",
+          "label": "t:sections.all.card.image_fit.options__1.label"
+        },
+        {
+          "value": "cover",
+          "label": "t:sections.all.card.image_fit.options__2.label"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "select",
+      "id": "image_hover_effect",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.card.image_hover_effect.options__1.label"
+        },
+        {
+          "value": "zoom_in",
+          "label": "t:sections.all.card.image_hover_effect.options__2.label"
+        },
+        {
+          "value": "show_second_image",
+          "label": "t:sections.all.card.image_hover_effect.options__3.label"
+        }
+      ],
+      "default": "zoom_in",
+      "label": "t:sections.all.card.image_hover_effect.label",
+      "visible_if": "{{ block.settings.media_type != 'slider' }}"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,37 @@
+{% doc %}
+  Renders the first row of a mobile submenu: a "View all" link to the menu item that opens it, so an item whose
+  title only opens its submenu can still be visited. The item's title is added for screen readers. The callers
+  render it when `enable_clickable_top_level` is off and the item's link is not "#".
+
+  @param {object} link - The menu item that opens the submenu
+
+  @example
+  {% render 'header-mobile-menu-parent-link', link: link %}
+{% enddoc %}
+
+{%- liquid
+  assign is_current = false
+  if link.current and link.url != routes.root_url
+    assign is_current = true
+  endif
+-%}
+
+<li class="header-mobile-menu__subnav-item{% if is_current %} header-mobile-menu__subnav-item--current{% endif %} body-sm">
+  <a
+    href="{{ link.url }}"
+    class="header-mobile-menu__subnav-link focus-inset"
+    {% if settings.links_blank and link.type == 'http_link' %}
+      {% unless link.url contains shop.domain %}
+        target="_blank"
+      {% endunless %}
+    {% endif %}
+    {% if is_current %}
+      aria-current="page"
+    {% endif %}
+  >
+    <span>
+      {{- 'sections.header.view_all' | t -}}
+      <span class="visually-hidden"> {{ link.title | escape }}</span>
+    </span>
+  </a>
+</li>

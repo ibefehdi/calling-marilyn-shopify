@@ -1,0 +1,74 @@
+.recipient-form {
+  position: relative;
+  display: block;
+  margin-bottom: 1.6rem;
+  width: 100%;
+  text-align: start;
+}
+.recipient-form input[type=checkbox] {
+  position: absolute;
+  opacity: 1;
+  width: 2.4rem;
+  height: 2.4rem;
+  top: 0;
+  inset-inline-start: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+.recipient-form .recipient-checkbox {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.recipient-form .recipient-fields {
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.recipient-form .recipient-fields hr {
+  margin: 0.8rem 0;
+  width: 100%;
+}
+.recipient-form .recipient-fields__field-help {
+  color: rgb(var(--color-foreground-secondary));
+  margin: 0.4rem 0 0;
+}
+.recipient-form .form-message {
+  font-size: 1.2rem;
+  line-height: 1;
+  color: rgb(var(--color-foreground));
+  margin: 0.8rem 0 0;
+}
+.recipient-form .form-message .icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.recipient-form .form-message-list {
+  margin: 0.8rem 0 0;
+}
+.recipient-form .error-message {
+  font-size: 1.2rem;
+}
+.no-js .recipient-form input[type=checkbox],
+.no-js .recipient-form .recipient-checkbox {
+  display: none !important;
+}
+.js .recipient-form .recipient-fields {
+  display: none;
+}
+.js .recipient-form input[type=checkbox]:checked ~ .recipient-fields {
+  display: flex;
+  animation: recipientFormOpen var(--duration-default) ease;
+}
+@keyframes recipientFormOpen {
+  0% {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0rem);
+  }
+}

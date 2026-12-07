@@ -1,0 +1,40 @@
+{% doc %}
+  Renders the accessible name of a link that has no text of its own (an overlay link).
+  Name: `title`, else the picked resource title, else the external site host, else a generic label.
+  External links also get the "Opens external website." note.
+
+  @param {object} link - The `url` setting value
+  @param {string} [title] - Text that describes the link, e.g. the card heading or the image alt
+
+  @example
+  {% render 'link-aria-label', link: block.settings.link, title: block.settings.heading %}
+{% enddoc %}
+
+{%- liquid
+  # `type` and `object` of a url setting are undocumented, see snippets/button.liquid
+  assign is_external = false
+  if link.type == 'external_link'
+    assign is_external = true
+  endif
+
+  assign label = title | strip_html | strip
+  if label == blank
+    assign label = link.object.title
+  endif
+  if label == blank and is_external
+    assign label = link | split: '://' | last | split: '/' | first | split: '?' | first | remove_first: 'www.'
+  endif
+
+  if label != blank
+    echo label | escape_once
+    if is_external
+      echo '. '
+    endif
+  elsif is_external == false
+    echo 'accessibility.store_page' | t
+  endif
+
+  if is_external
+    echo 'accessibility.link_external' | t
+  endif
+-%}

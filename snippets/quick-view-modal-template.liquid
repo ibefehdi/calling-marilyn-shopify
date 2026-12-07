@@ -1,0 +1,84 @@
+{% doc %}
+  Renders the quick view opener and its modal. The modal is filled from the product page markup by
+  src/js/quick-view.js. It wears the shared theme modal styles (theme-modal.scss): from 990px a card centered
+  over the overlay, below it the search drawer from the inline end.
+
+  @param {object} [product_resource] - Product Liquid object
+  @param {string} [overwrite_btn_label] - Overwrite button label.
+  @param {string} [overwrite_btn_style] - Overwrite button style. Default: primary
+  @param {boolean} [with_arrow_icon] - Render the standard trailing arrow instead of the quick view icon. Default: false
+
+  @example
+  {% render 'quick-view-modal-template', product_resource: product_resource %}
+{% enddoc %}
+
+{% liquid
+  assign quick_view_btn_label = 'general.product_card.quick_view_button' | t
+  assign quick_view_btn_style = overwrite_btn_style | default: 'primary'
+
+  if overwrite_btn_label != blank
+    assign quick_view_btn_label = overwrite_btn_label
+  endif
+
+  assign full_details_btn_label = 'products.product.view_full_details' | t
+%}
+
+<modal-opener data-modal="#QuickView-{{ product_resource.id }}">
+  {%- capture quick_view_btn_attrs -%}
+    aria-haspopup="dialog"
+    data-product-url="{{ product_resource.url }}"
+  {%- endcapture -%}
+  {%- if with_arrow_icon -%}
+    {% render 'button',
+      btn_label: quick_view_btn_label,
+      btn_style: quick_view_btn_style,
+      type: 'button',
+      btn_attributes: quick_view_btn_attrs,
+      has_button_loader: true
+    %}
+  {%- else -%}
+    {%- capture additional_layout -%}
+      <span class="button__icons" aria-hidden="true">
+        <span class="button__icon">{% render 'icon-quick-view-mobile' %}</span>
+        <span class="button__icon">{% render 'icon-quick-view-mobile' %}</span>
+      </span>
+    {%- endcapture -%}
+
+    {% render 'button',
+      btn_label: quick_view_btn_label,
+      btn_style: quick_view_btn_style,
+      type: 'button',
+      btn_attributes: quick_view_btn_attrs,
+      has_button_loader: true,
+      additional_layout: additional_layout
+    %}
+  {%- endif -%}
+</modal-opener>
+
+<quick-view-modal id="QuickView-{{ product_resource.id }}" class="quick-view-modal theme-modal no-js-hidden">
+  <div id="ModalCloseOverlay-{{ product_resource.id }}" class="quick-view-modal__overlay theme-modal__overlay"></div>
+  <div
+    role="dialog"
+    aria-modal="true"
+    aria-label="{{ 'products.product.choose_product_options' | t: product_name: product_resource.title | escape }}"
+    class="quick-view-modal__content theme-modal__dialog"
+    tabindex="-1"
+    data-lenis-prevent
+  >
+    {% assign id_close_button = 'ModalCloseBtn-' | append: product_resource.id %}
+    {% render 'modal-close-button', id: id_close_button, class: 'modal-close-button--corner quick-view-modal__close' %}
+
+    <div class="quick-view-modal__content-wrapper">
+      <div
+        id="QuickViewInfo-{{ product_resource.id }}"
+        class="quick-view__content-info"
+      ></div>
+    </div>
+
+    <template data-full-details-button="true">
+      <div class="quick-view-modal__full-details">
+        {% render 'button', btn_label: full_details_btn_label, btn_link: product_resource.url, btn_style: 'tertiary' %}
+      </div>
+    </template>
+  </div>
+</quick-view-modal>

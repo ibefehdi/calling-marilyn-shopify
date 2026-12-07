@@ -1,0 +1,108 @@
+{% doc %}
+  Renders the standard desktop dropdown (2nd level) with the flyouts of its items (3rd level). It slides down from
+  under the header like the mega submenu. Every row is a link in the menu font; the flyout of a 2nd-level item with
+  children opens beside it on hover and keyboard focus. Each level scrolls when it is taller than its max height.
+
+  @param {object} link - Liquid link object
+  @param {object} [section] - Liquid section object
+  @param {string} [submenu_id] - Id the menu trigger points to with aria-controls
+
+  @example
+  {% render 'header-inline-submenu', link: link, section: section, submenu_id: 'HeaderSubmenu-1' %}
+{% enddoc %}
+
+{%- liquid
+  assign nested_id_prefix = submenu_id | default: 'HeaderSubmenu' | append: '-'
+  assign color_scheme_class = 'color-' | append: section.settings.header_color_scheme
+-%}
+
+<div
+  {% if submenu_id != blank %}
+    id="{{ submenu_id }}"
+  {% endif %}
+  class="header-inline-submenu {{ color_scheme_class }}"
+>
+  <ul class="header-inline-submenu__list has-vertical-scrollbar list-unstyled">
+    {%- for childlink in link.links -%}
+      {%- liquid
+        assign is_current = false
+        if childlink.current and childlink.url != routes.root_url
+          assign is_current = true
+        endif
+
+        assign has_children = false
+        if childlink.links != blank
+          assign has_children = true
+        endif
+
+        assign nested_id = nested_id_prefix | append: forloop.index
+      -%}
+
+      <li class="header-inline-submenu__item{% if has_children %} header-inline-submenu__item--has-children{% endif %}">
+        {% comment %} Documented menu link `type`: `http_link` = an external URL or a product type / vendor collection {% endcomment %}
+        <a
+          href="{{ childlink.url }}"
+          {% if settings.links_blank and childlink.type == 'http_link' %}
+            {% unless childlink.url contains shop.domain %}
+              target="_blank"
+            {% endunless %}
+          {% endif %}
+          class="header-inline-submenu__link menu-font focus-inset{% if is_current %} is-active{% endif %}"
+          {% if is_current %}
+            aria-current="page"
+          {% endif %}
+          {% if has_children %}
+            aria-expanded="false"
+            aria-controls="{{ nested_id }}"
+          {% endif %}
+        >
+          <span class="header-inline-submenu__link-title">
+            <span class="menu-underline">{{- childlink.title | escape -}}</span>
+          </span>
+
+          {%- if has_children -%}
+            <span class="header-inline-submenu__icon" aria-hidden="true">
+              {%- render 'icon-chevron' -%}
+            </span>
+          {%- endif -%}
+        </a>
+
+        {%- if has_children -%}
+          <div
+            id="{{ nested_id }}"
+            class="header-inline-submenu header-inline-submenu--nested {{ color_scheme_class }}"
+          >
+            <ul class="header-inline-submenu__list has-vertical-scrollbar list-unstyled">
+              {%- for grandchildlink in childlink.links -%}
+                {%- liquid
+                  assign is_grandchild_current = false
+                  if grandchildlink.current and grandchildlink.url != routes.root_url
+                    assign is_grandchild_current = true
+                  endif
+                -%}
+                <li class="header-inline-submenu__item">
+                  <a
+                    href="{{ grandchildlink.url }}"
+                    {% if settings.links_blank and grandchildlink.type == 'http_link' %}
+                      {% unless grandchildlink.url contains shop.domain %}
+                        target="_blank"
+                      {% endunless %}
+                    {% endif %}
+                    class="header-inline-submenu__link menu-font focus-inset{% if is_grandchild_current %} is-active{% endif %}"
+                    {% if is_grandchild_current %}
+                      aria-current="page"
+                    {% endif %}
+                  >
+                    <span class="header-inline-submenu__link-title">
+                      <span class="menu-underline">{{- grandchildlink.title | escape -}}</span>
+                    </span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>

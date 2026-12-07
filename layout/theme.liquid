@@ -1,162 +1,154 @@
 <!doctype html>
 <html
-  {% if request.design_mode %}
-    class="shopify-design-mode"
-  {% endif %}
+  class="no-js"
   lang="{{ request.locale.iso_code }}"
+  dir="{{ request.locale.direction | default: 'ltr' }}"
 >
   <head>
-    {%- if settings.favicon != blank -%}
-      <link
-        rel="icon"
-        type="image/png"
-        href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
-      >
-    {%- else -%}
-      <link
-        rel="icon"
-        type="image/png"
-        href="{{ 'cm-favicon.png' | asset_url }}"
-      >
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
+    {% render '_favicon' %}
+
+    {%- unless settings.heading_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    <meta
+      name="description"
+      content="{% if page_description %}{{ page_description | escape }}{% else %}{{ shop.description | escape }}{% endif %}{% if current_page != 1 %} - Page {{ current_page }}{% endif %}"
+    >
+
+    {% render 'meta-tags' %}
+
+    <script src="{{ 'swiper-bundle.min.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'gsap.min.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'gsap-scroll-trigger.min.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+    {%- if settings.enable_smooth_scroll -%}
+      <script src="{{ 'lenis.min.js' | asset_url }}" defer="defer"></script>
+      <script src="{{ 'smooth-scroll.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
 
-    {% comment %}
-      Opt into cross-document (MPA) view transitions and hold first paint until #MainContent
-      parses, so the transition runs consistently.
-      Both are gated on the same settings as the view-transitions.js opt-out switch (see snippets/scripts.liquid).
-    {% endcomment %}
-    {% if settings.transition_to_main_product or settings.page_transition_enabled %}
-      {% style %}
-        @media (prefers-reduced-motion: no-preference) {
-          @view-transition {
-            navigation: auto;
-          }
-        }
-      {% endstyle %}
-      <link
-        rel="expect"
-        href="#MainContent"
-        blocking="render"
-        id="view-transition-render-blocker"
-      >
-    {% endif %}
-
-    {%- render 'meta-tags' -%}
-    {%- render 'stylesheets' -%}
-    {%- render 'fonts' -%}
-    {%- render 'scripts' -%}
-    {%- render 'theme-styles-variables' -%}
-    {%- render 'color-palette' -%}
-    {%- render 'cm-brand-styles' -%}
-
-    {% if request.design_mode %}
-      {%- render 'theme-editor' -%}
-    {% endif %}
-
+    {% comment %} DYNAMICALLY RETURNS ALL SCRIPTS REQUIRED BY SHOPIFY {% endcomment %}
     {{ content_for_header }}
+
+    {% comment %} FONTS {% endcomment %}
+    {% render '_fonts' %}
+
+    {% comment %} COLOR VARIABLES {% endcomment %}
+    {% render '_color-vars' %}
+
+    {% comment %} BASIC VARIABLES AND STYLES {% endcomment %}
+    {% render '_base-vars-styles' %}
+
+    {% comment %} ACCOUNT COMPONENT VARIABLES {% endcomment %}
+    {% render '_shopify-account-vars' %}
+
+    {% comment %} SWIPER MIN CSS {% endcomment %}
+    {{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
+
+    {% comment %} BASIC STYLES {% endcomment %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    {% comment %} FONTS PRELOAD {% endcomment %}
+    {% render '_fonts-preload' %}
+
+    {% comment %} TEMPLATE STYLES {% endcomment %}
+    {% render '_template-styles' %}
+
+    {% comment %} CART NOTIFICATION & CART DRAWER {% endcomment %}
+    {% comment %} If cart drawer is disabled, cart assets load in main-cart.liquid {% endcomment %}
+    {%- if settings.enable_cart_drawer or settings.enable_cart_notification -%}
+      {{ 'component-cart-drawer.css' | asset_url | stylesheet_tag }}
+      {{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+
+    {% comment %} QUICK VIEW STYLES {% endcomment %}
+    {%- if settings.quickview_show -%}
+      {{- 'component-product-details.css' | asset_url | stylesheet_tag -}}
+      {% comment %} the modal is hidden by .theme-modal (base.css) until it opens, so its layout styles do not hold the first paint {% endcomment %}
+      <link rel="stylesheet" href="{{ 'quick-view.css' | asset_url }}" media="print" onload="this.media='all'">
+      <noscript>{{ 'quick-view.css' | asset_url | stylesheet_tag }}</noscript>
+      <script src="{{ 'quick-view.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      // set before the first paint: a heading the script splits (.heading-reveal) stays hidden until it rises
+      document.documentElement.classList.add('js-heading-effects');
+      if (Shopify.designMode) {
+        document.documentElement.classList.add('shopify-design-mode');
+      }
+    </script>
+
+    {%- if settings.show_back_to_top -%}
+      <script src="{{ 'scroll-top.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+
+    {%- if settings.custom_liquid_before_closing_head != blank -%}
+      {{ settings.custom_liquid_before_closing_head }}
+    {%- endif -%}
   </head>
 
-  <body class="cm-brand page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
-    {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
+  <body class="">
+    {%- if settings.custom_liquid_after_opening_body != blank -%}
+      {{ settings.custom_liquid_after_opening_body }}
+    {%- endif -%}
 
-    {% render 'chat-drawer' %}
+    <a class="skip-to-content-link visually-hidden focus-media" href="#MainContent">
+      {{- 'accessibility.skip_to_text' | t -}}
+    </a>
 
-    <div class="page-wrapper">
-      <div id="header-group">
-        {% sections 'header-group' %}
-      </div>
+    {% sections 'header-group' %}
 
-      <script>
-        // Inline header height and menu style calculations to prevent layout shift
-        // Note: Updates in calculateHeaderGroupHeight(), updateTransparentHeaderOffset() and setHeaderMenuStyle() utilities.js should be kept in sync with this function
-        (function setHeaderHeighCustomProperties() {
-          /*
-           * Header calculation functions for maintaining CSS variables
-           * Mimic calculateHeaderGroupHeight() in utilities.js
-           */
-          const header = document.querySelector('header-component');
-          const headerGroup = document.querySelector('#header-group');
-          const hasHeaderSection = headerGroup?.querySelector('.header-section');
+    {% sections 'overlay-group' %}
 
-          if (!header || !headerGroup) return;
+    {%- if settings.show_breadcrumbs -%}
+      {%- if request.page_type != 'index' and page.metafields.custom.hide_breadcrumbs.value != true -%}
+        {% render 'breadcrumbs' %}
+      {%- endif -%}
+    {%- endif -%}
 
-          const headerTopRow = header.querySelector('.header__row--top');
-          const headerHeight = header.offsetHeight;
+    <main id="MainContent" class="content-for-layout focus-none" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
 
-          // Calculate the total height of the header group
-          let headerGroupHeight = 0;
-          const children = headerGroup.children;
-          for (let i = 0; i < children.length; i++) {
-            const element = children[i];
-            if (element === header || !(element instanceof HTMLElement)) continue;
-            headerGroupHeight += element.offsetHeight;
-          }
+    {% sections 'footer-group' %}
 
-          // Check for transparent header special case
-          if (header.hasAttribute('transparent') && header.parentElement?.nextElementSibling) {
-            headerGroupHeight += headerHeight;
-          }
+    {%- if settings.show_back_to_top -%}
+      {% render 'scroll-top' %}
+    {%- endif -%}
 
-          // Set CSS variables
-          document.body.style.setProperty('--header-height', `${headerHeight}px`);
-          document.body.style.setProperty('--header-group-height', `${headerGroupHeight}px`);
+    {%- if request.page_type != 'cart' and settings.enable_cart_drawer -%}
+      {%- render 'cart-drawer' -%}
+    {%- endif -%}
 
-          if (headerTopRow) {
-            window.requestAnimationFrame(function () {
-              document.body.style.setProperty('--top-row-height', `${headerTopRow.offsetHeight}px`);
-            });
-          }
+    {%- if request.page_type != 'cart' and settings.enable_cart_notification -%}
+      {%- render 'cart-notification' -%}
+    {%- endif -%}
 
-          /**
-           * Updates CSS custom properties for transparent header offset calculation
-           * Mimic updateTransparentHeaderOffset() in utilities.js
-           */
+    <ul hidden>
+      <li id="a11y-refresh-page-message">{{- 'accessibility.refresh_page' | t -}}</li>
+      <li id="a11y-new-window-message">{{ 'accessibility.link_new_window' | t }}</li>
+    </ul>
 
-          if (!hasHeaderSection || !header?.hasAttribute('transparent')) {
-            document.body.style.setProperty('--transparent-header-offset-boolean', '0');
-            return;
-          }
+    {% render '_support-scripts' %}
 
-          const hasImmediateSection = hasHeaderSection.nextElementSibling?.classList.contains('shopify-section');
-
-          const shouldApplyOffset = !hasImmediateSection ? '1' : '0';
-          document.body.style.setProperty('--transparent-header-offset-boolean', shouldApplyOffset);
-        })();
-
-        (function setHeaderMenuStyle() {
-          const headerComponent = document.querySelector('#header-component');
-          if (headerComponent) {
-            const isTouchDevice = 'ontouchstart' in window && navigator.maxTouchPoints > 0;
-            const overflowList = headerComponent?.querySelector('overflow-list');
-            const hasReachedMinimum = overflowList && overflowList.hasAttribute('minimum-reached');
-            headerComponent.dataset.menuStyle = isTouchDevice || hasReachedMinimum ? 'drawer' : 'menu';
-          }
-        })();
-      </script>
-
-      <main
-        id="MainContent"
-        class="content-for-layout"
-        role="main"
-        data-page-transition-enabled="{{ settings.page_transition_enabled }}"
-        data-product-transition="{{ settings.transition_to_main_product }}"
-        data-template="{{ template }}"
-      >
-        {{ content_for_layout }}
-      </main>
-
-      <footer>
-        {% sections 'footer-group' %}
-      </footer>
-    </div>
-
-    {% render 'cart-drawer', render_wrapper: true %}
-    {% render 'theme-drawer' %}
-
-    {% render 'search-modal' %}
-
-    {% if settings.quick_add or settings.mobile_quick_add %}
-      {% render 'quick-add-modal' %}
-    {% endif %}
+    {%- if settings.custom_liquid_before_closing_body != blank -%}
+      {{ settings.custom_liquid_before_closing_body }}
+    {%- endif -%}
   </body>
 </html>

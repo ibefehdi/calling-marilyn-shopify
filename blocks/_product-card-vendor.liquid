@@ -1,0 +1,31 @@
+{%- liquid
+  assign product_resource = closest.product
+-%}
+
+{%- if product_resource == blank -%}
+  <div class="product-card__vendor subheading-font" {{ block.shopify_attributes }}>
+    {{- 'products.product.vendor_placeholder' | t -}}
+  </div>
+{%- elsif product_resource.vendor != blank -%}
+  <div class="product-card__vendor subheading-font" {{ block.shopify_attributes }}>
+    {%- if settings.enable_vendor_link -%}
+      {{- product_resource.vendor | link_to_vendor: class: 'focus-inset' -}}
+    {%- else -%}
+      {{- product_resource.vendor -}}
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.product_card_vendor.name",
+  "tag": null,
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:blocks.product_card_vendor.name",
+      "category": "t:blocks.categories.product"
+    }
+  ]
+}
+{% endschema %}

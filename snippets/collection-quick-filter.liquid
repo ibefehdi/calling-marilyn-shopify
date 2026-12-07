@@ -1,0 +1,144 @@
+{% doc %}
+  Renders the quick filters of a collection (product type or product tags) as the global small tabs.
+  Product type filters live in their own facet form, so facets.js applies them without a reload;
+  product tags are links to the tag pages.
+
+  @param {object} collection_resource - Collection Liquid object.
+  @param {object} settings - Settings of the hero block: enable_quick_filter, quick_filter_type, quick_filter_all_label, content_alignment.
+
+  @example
+  {% render 'collection-quick-filter', collection_resource: collection, settings: block.settings %}
+{% enddoc %}
+
+{%- if settings.enable_quick_filter == true -%}
+  {%- liquid
+    assign all_button_label = settings.quick_filter_all_label
+    if all_button_label == blank
+      assign all_button_label = 'templates.collection.facets.all' | t
+    endif
+    assign quick_filters_alignment = settings.content_alignment | default: 'center'
+  -%}
+
+  {%- if settings.quick_filter_type == 'product_type' -%}
+    {%- liquid
+      assign count = 0
+      for filter in collection_resource.filters
+        if filter.type == 'list' and filter.param_name == 'filter.p.product_type'
+          assign count = filter.values.size
+        endif
+      endfor
+    -%}
+    {%- if count > 1 -%}
+      {% comment %} The section loads facets.js only with filtering or sorting on; the quick filter needs it too. {% endcomment %}
+      <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+      <facet-filters-form class="collection-quick-filters collection-quick-filters--{{ quick_filters_alignment }}">
+        <form id="FacetFiltersFormProductType" class="collection-quick-filters__form">
+          <div
+            class="collection-quick-filters__items js-filter"
+            data-index="quick-product-type-filters"
+          >
+            {%- for filter in collection_resource.filters -%}
+              {%- if filter.type == 'list' and filter.param_name == 'filter.p.product_type' -%}
+                <facet-remove class="collection-quick-filters__item">
+                  <a
+                    href="{{ filter.url_to_remove }}"
+                    class="tab-button tab-button--sm focus-inset{% if filter.active_values.size == 0 %} tab-button--active{% endif %}"
+                    {% if filter.active_values.size == 0 %}
+                      aria-current="true"
+                    {% endif %}
+                  >
+                    <span class="tab-button__label-wrapper">
+                      <span class="tab-button__label" data-label="{{ all_button_label | escape }}">
+                        {{- all_button_label | escape -}}
+                      </span>
+                    </span>
+                  </a>
+                </facet-remove>
+
+                {%- for value in filter.values -%}
+                  {%- liquid
+                    assign quick_input_id = 'QuickFilter-' | append: forloop.index
+                    assign is_disabled = false
+                    if value.count == 0 and value.active == false
+                      assign is_disabled = true
+                    endif
+                  -%}
+                  <div class="collection-quick-filters__item{% if is_disabled %} collection-quick-filters__item--disabled{% endif %}">
+                    <input
+                      type="checkbox"
+                      class="visually-hidden"
+                      name="{{ value.param_name }}"
+                      value="{{ value.value }}"
+                      id="{{ quick_input_id }}"
+                      {% if value.active %}
+                        checked
+                      {% endif %}
+                      {% if is_disabled %}
+                        disabled
+                      {% endif %}
+                    >
+                    <label
+                      for="{{ quick_input_id }}"
+                      class="tab-button tab-button--sm{% if value.active %} tab-button--active{% endif %}"
+                    >
+                      <span class="tab-button__label-wrapper">
+                        <span class="tab-button__label" data-label="{{ value.label | escape }}">
+                          {{- value.label | escape -}}
+                        </span>
+                      </span>
+                    </label>
+                  </div>
+                {%- endfor -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </form>
+      </facet-filters-form>
+    {%- endif -%}
+  {%- elsif settings.quick_filter_type == 'product_tags' -%}
+    {%- if collection_resource.all_tags.size > 0 -%}
+      <nav
+        class="collection-quick-filters collection-quick-filters--{{ quick_filters_alignment }}"
+        aria-label="{{ 'templates.collection.facets.filters' | t }}"
+      >
+        <div class="collection-quick-filters__items">
+          <a
+            href="{{ collection_resource.url }}"
+            class="tab-button tab-button--sm focus-inset{% if current_tags == blank %} tab-button--active{% endif %}"
+            {% if current_tags == blank %}
+              aria-current="page"
+            {% endif %}
+          >
+            <span class="tab-button__label-wrapper">
+              <span class="tab-button__label" data-label="{{ all_button_label | escape }}">
+                {{- all_button_label | escape -}}
+              </span>
+            </span>
+          </a>
+
+          {%- for tag in collection_resource.all_tags -%}
+            {%- liquid
+              assign tag_is_active = false
+              if current_tags contains tag
+                assign tag_is_active = true
+              endif
+            -%}
+            <a
+              href="{% if tag_is_active %}{{ collection_resource.url }}{% else %}{{ collection_resource.url }}/{{ tag | handleize }}{% endif %}"
+              class="tab-button tab-button--sm focus-inset{% if tag_is_active %} tab-button--active{% endif %}"
+              {% if tag_is_active %}
+                aria-current="page"
+              {% endif %}
+            >
+              <span class="tab-button__label-wrapper">
+                <span class="tab-button__label" data-label="{{ tag | escape }}">
+                  {{- tag | escape -}}
+                </span>
+              </span>
+            </a>
+          {%- endfor -%}
+        </div>
+      </nav>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

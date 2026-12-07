@@ -1,0 +1,665 @@
+{{ 'section-image-with-text.css' | asset_url | stylesheet_tag }}
+{{ 'section-showcase-slideshow.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'gsap-morph-svg.min.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'section-showcase-slideshow.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  {% render 'section-padding' %}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+{% liquid
+  assign autoplay_delay = section.settings.slide_duration | times: 1000
+%}
+
+{% render 'section-spacer',
+  spacer_top_type: section.settings.spacer_top_type,
+  spacer_top_direction: section.settings.spacer_top_direction,
+  spacer_bottom_type: section.settings.spacer_bottom_type,
+  spacer_bottom_direction: section.settings.spacer_bottom_direction
+%}
+
+<div
+  class="showcase-slideshow image-with-text color-{{ section.settings.color_scheme }} background"
+  data-showcase-slideshow
+  data-autoplay="{{ section.settings.enable_autoplay }}"
+  data-autoplay-pause-on-hover="{{ section.settings.autoplay_pause_on_hover }}"
+  data-autoplay-delay="{{ autoplay_delay }}"
+  data-uid="{{ section.id }}"
+  {% if section.settings.enable_header_overlay -%}
+    data-header-overlay="true"
+    data-color-scheme="{{ section.settings.color_scheme }}"
+  {%- endif %}
+>
+  <div class="showcase-slideshow__stage">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.showcase-slideshow.name",
+  "tag": "section",
+  "class": "showcase-slideshow-section has-header-overlay",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "blocks": [
+    {
+      "type": "_showcase-slideshow-slide"
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_header_overlay",
+      "default": true,
+      "label": "t:sections.all.enable_header_overlay.label",
+      "info": "t:sections.showcase-slideshow.settings.enable_header_overlay.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-5",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "select",
+      "id": "desktop_order",
+      "label": "t:sections.all.content_order.desktop.label",
+      "options": [
+        {
+          "value": "content_first",
+          "label": "t:sections.all.content_order.options__1.label"
+        },
+        {
+          "value": "media_first",
+          "label": "t:sections.all.content_order.options__2.label"
+        }
+      ],
+      "default": "content_first"
+    },
+    {
+      "type": "select",
+      "id": "mobile_order",
+      "label": "t:sections.all.content_order.mobile.label",
+      "options": [
+        {
+          "value": "content_first",
+          "label": "t:sections.all.content_order.options__1.label"
+        },
+        {
+          "value": "media_first",
+          "label": "t:sections.all.content_order.options__2.label"
+        }
+      ],
+      "default": "content_first"
+    },
+    {
+      "type": "text_alignment",
+      "id": "horizontal_content_alignment",
+      "default": "center",
+      "label": "t:sections.all.horizontal_content_alignment.label"
+    },
+    {
+      "type": "select",
+      "id": "vertical_content_alignment",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:sections.all.vertical_content_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.all.vertical_content_alignment.options__2.label"
+        },
+        {
+          "value": "bottom",
+          "label": "t:sections.all.vertical_content_alignment.options__3.label"
+        }
+      ],
+      "default": "center",
+      "label": "t:sections.all.vertical_content_alignment.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "default": true,
+      "label": "t:sections.all.slider.enable_autoplay.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay_pause_on_hover",
+      "default": true,
+      "label": "t:sections.all.slider.autoplay_pause_on_hover.label",
+      "info": "t:sections.showcase-slideshow.settings.autoplay_pause_on_hover.info",
+      "visible_if": "{{ section.settings.enable_autoplay == true }}"
+    },
+    {
+      "type": "range",
+      "id": "slide_duration",
+      "default": 5,
+      "min": 1,
+      "max": 24,
+      "unit": "t:sections.all.slider.slide_duration.unit",
+      "label": "t:sections.all.slider.slide_duration.label",
+      "visible_if": "{{ section.settings.enable_autoplay == true }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "m",
+      "label": "t:sections.all.section-padding.padding_top.label"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "m",
+      "label": "t:sections.all.section-padding.padding_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-spacer.header.content",
+      "visible_if": "{{ section.settings.margin_top != 'no-indent' or section.settings.margin_bottom != 'no-indent' }}"
+    },
+    {
+      "type": "select",
+      "id": "spacer_top_type",
+      "default": "none",
+      "label": "t:sections.all.section-spacer.spacer_top_type.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.section-spacer.type_options__1.label"
+        },
+        {
+          "value": "wave",
+          "label": "t:sections.all.section-spacer.type_options__2.label"
+        },
+        {
+          "value": "wave-2",
+          "label": "t:sections.all.section-spacer.type_options__3.label"
+        },
+        {
+          "value": "bubbles",
+          "label": "t:sections.all.section-spacer.type_options__4.label"
+        }
+      ],
+      "visible_if": "{{ section.settings.margin_top != 'no-indent' }}"
+    },
+    {
+      "type": "select",
+      "id": "spacer_top_direction",
+      "default": "up",
+      "label": "t:sections.all.section-spacer.spacer_top_direction.label",
+      "options": [
+        {
+          "value": "up",
+          "label": "t:sections.all.section-spacer.direction_options__1.label"
+        },
+        {
+          "value": "down",
+          "label": "t:sections.all.section-spacer.direction_options__2.label"
+        }
+      ],
+      "visible_if": "{{ section.settings.margin_top != 'no-indent' and section.settings.spacer_top_type != 'none' }}"
+    },
+    {
+      "type": "select",
+      "id": "spacer_bottom_type",
+      "default": "none",
+      "label": "t:sections.all.section-spacer.spacer_bottom_type.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.all.section-spacer.type_options__1.label"
+        },
+        {
+          "value": "wave",
+          "label": "t:sections.all.section-spacer.type_options__2.label"
+        },
+        {
+          "value": "wave-2",
+          "label": "t:sections.all.section-spacer.type_options__3.label"
+        },
+        {
+          "value": "bubbles",
+          "label": "t:sections.all.section-spacer.type_options__4.label"
+        }
+      ],
+      "visible_if": "{{ section.settings.margin_bottom != 'no-indent' }}"
+    },
+    {
+      "type": "select",
+      "id": "spacer_bottom_direction",
+      "default": "up",
+      "label": "t:sections.all.section-spacer.spacer_bottom_direction.label",
+      "options": [
+        {
+          "value": "up",
+          "label": "t:sections.all.section-spacer.direction_options__1.label"
+        },
+        {
+          "value": "down",
+          "label": "t:sections.all.section-spacer.direction_options__2.label"
+        }
+      ],
+      "visible_if": "{{ section.settings.margin_bottom != 'no-indent' and section.settings.spacer_bottom_type != 'none' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.showcase-slideshow.name",
+      "category": "t:sections.categories.banners",
+      "settings": {
+        "enable_header_overlay": true,
+        "color_scheme": "background-5",
+        "desktop_order": "content_first",
+        "mobile_order": "content_first",
+        "horizontal_content_alignment": "center",
+        "vertical_content_alignment": "center",
+        "enable_autoplay": true,
+        "autoplay_pause_on_hover": false,
+        "slide_duration": 5,
+        "padding_top": "m",
+        "padding_bottom": "m",
+        "margin_top": "no-indent",
+        "margin_bottom": "l"
+      },
+      "blocks": [
+        {
+          "type": "_showcase-slideshow-slide",
+          "settings": {
+            "sticker_position": "top-right"
+          },
+          "blocks": [
+            {
+              "type": "_shaped-image",
+              "static": true,
+              "id": "showcase-slideshow-shaped-image",
+              "settings": {
+                "enable_shape": true,
+                "shape": "clover",
+                "image_ratio": "square"
+              }
+            },
+            {
+              "type": "_circular-sticker",
+              "static": true,
+              "id": "showcase-slideshow-circular-sticker",
+              "settings": {
+                "size": 160,
+                "direction": "clockwise",
+                "image_fit": "contain"
+              }
+            },
+            {
+              "type": "flag-with-text",
+              "settings": {
+                "country": "US",
+                "flag_width": 20,
+                "text": "Made in United States",
+                "text_type": "subheading",
+                "text_color": "primary",
+                "enable_border": false,
+                "enable_background": false
+              }
+            },
+            {
+              "type": "_featured-heading",
+              "settings": {
+                "heading": "Everyday Essentials",
+                "heading_size": "h1",
+                "heading_tag": "h2"
+              },
+              "blocks": [
+                {
+                  "type": "_decor-sticker",
+                  "settings": {
+                    "text": "Top Pick",
+                    "color_type": "type-1",
+                    "form_type": "cloud",
+                    "position_x": 6,
+                    "position_y": 72,
+                    "angle": -14
+                  }
+                },
+                {
+                  "type": "_decor-sticker",
+                  "settings": {
+                    "text": "Best Seller",
+                    "color_type": "type-2",
+                    "form_type": "ellipse",
+                    "position_x": 94,
+                    "position_y": 100,
+                    "angle": 8
+                  }
+                }
+              ]
+            },
+            {
+              "type": "inline-text",
+              "settings": {
+                "text": "Use this space for a short tagline.",
+                "text_type": "heading",
+                "heading_size": "h5",
+                "text_color": "primary"
+              }
+            },
+            {
+              "type": "button",
+              "settings": {
+                "button_label": "Shop Collection",
+                "button_link": "shopify://collections/all",
+                "button_style": "primary"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_showcase-slideshow-slide",
+          "settings": {
+            "sticker_position": "top-right"
+          },
+          "blocks": [
+            {
+              "type": "_shaped-image",
+              "static": true,
+              "id": "showcase-slideshow-shaped-image",
+              "settings": {
+                "enable_shape": true,
+                "shape": "scallop",
+                "image_ratio": "square"
+              }
+            },
+            {
+              "type": "_circular-sticker",
+              "static": true,
+              "id": "showcase-slideshow-circular-sticker",
+              "settings": {
+                "size": 160,
+                "direction": "clockwise",
+                "image_fit": "contain"
+              }
+            },
+            {
+              "type": "flag-with-text",
+              "settings": {
+                "country": "US",
+                "flag_width": 20,
+                "text": "Made in United States",
+                "text_type": "subheading",
+                "text_color": "primary",
+                "enable_border": false,
+                "enable_background": false
+              }
+            },
+            {
+              "type": "_featured-heading",
+              "settings": {
+                "heading": "Made with Care",
+                "heading_size": "h1",
+                "heading_tag": "h2"
+              },
+              "blocks": [
+                {
+                  "type": "_decor-sticker",
+                  "settings": {
+                    "text": "New In",
+                    "color_type": "type-3",
+                    "form_type": "cloud",
+                    "position_x": 8,
+                    "position_y": 70,
+                    "angle": -14
+                  }
+                },
+                {
+                  "type": "_decor-sticker",
+                  "settings": {
+                    "text": "Fan Favorite",
+                    "color_type": "type-2",
+                    "form_type": "ellipse",
+                    "position_x": 92,
+                    "position_y": 100,
+                    "angle": 8
+                  }
+                }
+              ]
+            },
+            {
+              "type": "inline-text",
+              "settings": {
+                "text": "Use this space for a short tagline.",
+                "text_type": "heading",
+                "heading_size": "h5",
+                "text_color": "primary"
+              }
+            },
+            {
+              "type": "button",
+              "settings": {
+                "button_label": "Shop Collection",
+                "button_link": "shopify://collections/all",
+                "button_style": "primary"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_showcase-slideshow-slide",
+          "settings": {
+            "sticker_position": "top-right"
+          },
+          "blocks": [
+            {
+              "type": "_shaped-image",
+              "static": true,
+              "id": "showcase-slideshow-shaped-image",
+              "settings": {
+                "enable_shape": true,
+                "shape": "flower",
+                "image_ratio": "square"
+              }
+            },
+            {
+              "type": "_circular-sticker",
+              "static": true,
+              "id": "showcase-slideshow-circular-sticker",
+              "settings": {
+                "size": 160,
+                "direction": "clockwise",
+                "image_fit": "contain"
+              }
+            },
+            {
+              "type": "flag-with-text",
+              "settings": {
+                "country": "US",
+                "flag_width": 20,
+                "text": "Made in United States",
+                "text_type": "subheading",
+                "text_color": "primary",
+                "enable_border": false,
+                "enable_background": false
+              }
+            },
+            {
+              "type": "_featured-heading",
+              "settings": {
+                "heading": "Fresh Finds",
+                "heading_size": "h1",
+                "heading_tag": "h2"
+              },
+              "blocks": [
+                {
+                  "type": "_decor-sticker",
+                  "settings": {
+                    "text": "Must Have",
+                    "color_type": "type-3",
+                    "form_type": "ellipse",
+                    "position_x": 8,
+                    "position_y": 70,
+                    "angle": -14
+                  }
+                },
+                {
+                  "type": "_decor-sticker",
+                  "settings": {
+                    "text": "Top Pick",
+                    "color_type": "type-1",
+                    "form_type": "cloud",
+                    "position_x": 92,
+                    "position_y": 100,
+                    "angle": 8
+                  }
+                }
+              ]
+            },
+            {
+              "type": "inline-text",
+              "settings": {
+                "text": "Use this space for a short tagline.",
+                "text_type": "heading",
+                "heading_size": "h5",
+                "text_color": "primary"
+              }
+            },
+            {
+              "type": "button",
+              "settings": {
+                "button_label": "Shop Collection",
+                "button_link": "shopify://collections/all",
+                "button_style": "primary"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

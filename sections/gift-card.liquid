@@ -1,0 +1,175 @@
+<header class="gift-card-header">
+  <div class="container">
+    {% render 'header-logo', section: section %}
+  </div>
+</header>
+
+<section class="gift-card">
+  <div class="container gift-card__content">
+    <h1 class="gift-card__heading h2">{{ 'gift_cards.issued.heading' | t }}</h1>
+
+    <div class="gift-card__price-wrapper">
+      <div class="gift-card__price">
+        <p class="price-font">
+          <bdi>{{ gift_card.initial_value | money_with_currency }}</bdi>
+        </p>
+        {%- if gift_card.enabled == false or gift_card.expired -%}
+          <p class="gift-card__label badge badge--sold-out badge-font">
+            {{- 'gift_cards.issued.expired' | t -}}
+          </p>
+        {%- endif -%}
+      </div>
+      {%- if gift_card.balance != gift_card.initial_value -%}
+        {%- assign gift_card_balance = gift_card.balance | money_with_currency | prepend: '<bdi>' | append: '</bdi>' -%}
+        <p class="gift-card__price-remaining">
+          {{- 'gift_cards.issued.remaining_html' | t: balance: gift_card_balance -}}
+        </p>
+      {%- endif -%}
+      {%- if gift_card.expires_on -%}
+        {%- assign expires_on_formatted = gift_card.expires_on | date: format: 'date' -%}
+        <p class="gift-card__price-expiration">
+          {{- 'gift_cards.issued.expiration_date_html' | t: expires_on: expires_on_formatted -}}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <div class="gift-card__image">
+      {%- if section.settings.card_image != blank -%}
+        {%- liquid
+          assign card_image = section.settings.card_image
+          assign calc_ratio = 1
+          if card_image.aspect_ratio > 1.5
+            assign calc_ratio = card_image.aspect_ratio | divided_by: 1.5 | round: 2
+          endif
+        -%}
+        {%- capture card_image_sizes -%}(min-width: 576px) calc({{ calc_ratio }} * 400px), calc({{ calc_ratio }} * (100vw - 40px)){%- endcapture -%}
+        {{
+          card_image
+          | image_url: width: 1600
+          | image_tag: widths: '360, 400, 720, 800, 1200, 1600', sizes: card_image_sizes, alt: card_image.alt
+        }}
+      {%- else -%}
+        <img
+          src="{{ 'gift-card/card.svg' | shopify_asset_url }}"
+          alt=""
+          width="570"
+          height="380"
+        >
+      {%- endif -%}
+    </div>
+
+    <div class="gift-card__redeem">
+      <p class="gift-card__code body-font body-weight-up">
+        <bdi>{{ gift_card.code | format_code }}</bdi>
+      </p>
+      <p class="gift-card__redeem-text body-sm">{{ 'gift_cards.issued.how_to_use_code' | t }}</p>
+
+      <div class="gift-card__buttons no-print">
+        {% liquid
+          assign copy_btn_label = 'gift_cards.issued.copy_code' | t
+          assign print_btn_label = 'gift_cards.issued.print_card' | t
+        %}
+        <div class="gift-card__copy">
+          <span class="gift-card__copy-status visually-hidden" role="status"></span>
+
+          {%- capture copy_btn_attributes -%}
+            data-code="{{ gift_card.code | escape }}"
+          {%- endcapture -%}
+          {%- capture copy_btn_done -%}
+            <span class="gift-card__copy-done" aria-hidden="true">
+              {%- render 'icon-success' -%}
+              {{- 'gift_cards.issued.copy_code_success' | t -}}
+            </span>
+          {%- endcapture -%}
+          {% render 'button',
+            btn_label: copy_btn_label,
+            btn_style: 'primary',
+            type: 'button',
+            class: 'gift-card__copy-button',
+            btn_attributes: copy_btn_attributes,
+            additional_layout: copy_btn_done
+          %}
+        </div>
+
+        {%- capture print_btn_attributes -%}
+          onclick="window.print();"
+        {%- endcapture -%}
+        {% render 'button',
+          btn_label: print_btn_label,
+          btn_style: 'secondary',
+          type: 'button',
+          btn_attributes: print_btn_attributes
+        %}
+      </div>
+    </div>
+
+    <div class="gift-card__qr">
+      <p class="gift-card__qr-text body-sm">{{ 'gift_cards.issued.scan_qr_code' | t }}</p>
+      <div class="gift-card__qr-code" data-identifier="{{ gift_card.qr_identifier }}"></div>
+    </div>
+
+    {%- if gift_card.pass_url -%}
+      <a href="{{ gift_card.pass_url }}" class="gift-card__apple-wallet no-print">
+        <img
+          src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}"
+          width="120"
+          height="40"
+          alt="{{ 'gift_cards.issued.add_to_apple_wallet' | t }}"
+          loading="lazy"
+        >
+      </a>
+    {%- endif -%}
+
+    <div class="gift-card__store-link no-print">
+      {% liquid
+        assign store_btn_label = 'gift_cards.issued.visit_store' | t
+      %}
+      {%- capture store_btn_attributes -%}
+        target="_blank"
+        rel="noopener"
+        aria-describedby="a11y-new-window-message"
+      {%- endcapture -%}
+      {% render 'button',
+        btn_label: store_btn_label,
+        btn_link: shop.url,
+        btn_style: 'primary',
+        type: 'button',
+        btn_attributes: store_btn_attributes
+      %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.gift-card.name",
+  "class": "gift-card-section",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["gift_card"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:sections.gift-card.settings.logo.label"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 16,
+      "max": 360,
+      "step": 4,
+      "default": 100,
+      "unit": "px",
+      "label": "t:sections.gift-card.settings.logo_width.label",
+      "visible_if": "{{ section.settings.logo != blank }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_image",
+      "label": "t:sections.gift-card.settings.card_image.label"
+    }
+  ]
+}
+{% endschema %}

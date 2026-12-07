@@ -1,0 +1,115 @@
+{% doc %}
+  Renders a discount code field.
+
+  @param {object} cart - Cart Liquid object.
+  @param {string} section_id - Parent section ID.
+  @param {boolean} [has_label] - Show label for inner modal inside cart drawer.
+  @param {string} [label_class] - Type class of the visible label, defaults to 'h5'.
+  @param {boolean} [has_close_button] - Render the inner modal close button beside the label.
+
+  @example
+  {% render 'cart-discount-code', cart: cart, section_id: section.id %}
+{% enddoc %}
+
+{% liquid
+  assign discount_codes = cart.cart_level_discount_applications | where: 'type', 'discount_code' | map: 'title'
+  for item in cart.items
+    for allocation in item.line_level_discount_allocations
+      if allocation.discount_application.type == 'discount_code'
+        assign discount_codes = item.line_level_discount_allocations | slice: forloop.index0 | map: 'discount_application' | map: 'title' | concat: discount_codes
+      endif
+    endfor
+  endfor
+
+  assign discount_codes = discount_codes | uniq
+%}
+
+<cart-discount-code
+  class="cart-discount-code"
+  {% if section_id != blank %}
+    data-section-id="{{ section_id }}"
+  {% endif %}
+>
+  <form
+    onsubmit="return false;"
+    class="cart-discount-code__form"
+  >
+    {%- capture discount_code_label -%}
+      <label
+        for="CartDiscountCode"
+        class="{% if has_label == true %}cart-discount-code__label {{ label_class | default: 'h5' }}{% else %}hidden{% endif %}"
+      >
+        {{- 'general.cart.discount_code_label' | t -}}
+      </label>
+    {%- endcapture -%}
+
+    {%- if has_close_button == true -%}
+      <div class="cart-discount-code__headline">
+        {{ discount_code_label }}
+        {% render 'modal-close-button', class: 'cart-drawer-inner-modal__close' %}
+      </div>
+    {%- else -%}
+      {{ discount_code_label }}
+    {%- endif -%}
+
+    <div class="cart-discount-code__field field">
+      <input
+        id="CartDiscountCode"
+        class="field__input"
+        type="text"
+        name="discount"
+        dir="ltr"
+        placeholder="{{- 'general.cart.discount_code_placeholder' | t -}}"
+      >
+
+      {% assign submit_btn_label = 'general.cart.discount_code_submit' | t %}
+      {% render 'button',
+        btn_label: submit_btn_label,
+        btn_style: 'primary',
+        type: 'submit',
+        class: 'cart-discount-code__submit no-js-hidden',
+        show_icon: false,
+        has_button_loader: true
+      %}
+    </div>
+  </form>
+
+  <div class="cart-discount-code__error body-xs hidden" role="alert">
+    <small
+      class="cart-discount-code__error-text body-xs hidden"
+      data-discount-error="code"
+    >
+      {{- 'general.cart.discount_code_error' | t -}}
+    </small>
+    <small
+      class="cart-discount-code__error-text body-xs hidden"
+      data-discount-error="shipping"
+    >
+      {{- 'general.cart.shipping_discount_error' | t -}}
+    </small>
+  </div>
+
+  <ul class="cart-discount-code__codes list-unstyled">
+    {%- for discount_code in discount_codes -%}
+      <li
+        class="cart-discount-code__pill"
+        data-discount-code="{{ discount_code }}"
+        aria-label="{{ 'general.cart.discount_code_applied' | t: code: discount_code }}"
+      >
+        <button
+          type="button"
+          class="cart-discount-code__pill-button button--unstyled focus-inset"
+          aria-label="{{ 'general.cart.remove_discount_code' | t: code: discount_code }}"
+          title="{{ 'general.cart.remove_discount_code' | t: code: discount_code }}"
+        >
+          <span class="body-xs">
+            <bdi>
+              {{- discount_code -}}
+            </bdi>
+          </span>
+          {% render 'icon-reset' %}
+        </button>
+      </li>
+    {%- endfor -%}
+  </ul>
+</cart-discount-code>

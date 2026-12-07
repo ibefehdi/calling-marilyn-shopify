@@ -1,0 +1,469 @@
+{{ 'section-testimonials.css' | asset_url | stylesheet_tag }}
+{{ 'component-product-card-horizontal.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.section_layout == 'ticker' -%}
+  <script src="{{ 'marquee-ticker.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- style -%}
+  {% render 'section-padding' %}
+  {% render 'section-margin' %}
+{%- endstyle -%}
+
+{% liquid
+  assign section_layout = section.settings.section_layout | default: 'ticker'
+
+  assign has_slider = false
+  if section_layout == 'slider' and section.blocks.size > 1
+    assign has_slider = true
+  endif
+
+  assign show_navigation = false
+  if has_slider and section.settings.enable_navigation
+    assign show_navigation = true
+  endif
+
+  assign marquee_direction = 'normal'
+  if section.settings.ticker_direction == 'ltr'
+    assign marquee_direction = 'reverse'
+  endif
+%}
+
+{%- capture heading_group_html -%}
+  {% content_for 'block', type: '_heading-group', id: 'testimonials-heading-group' %}
+{%- endcapture -%}
+
+{%- capture blocks_html -%}{% content_for 'blocks' %}{%- endcapture -%}
+
+<div
+  class="testimonials testimonials--{{ section_layout }} color-{{ section.settings.color_scheme }} background section-{{ section.id }}-padding"
+  {% if has_slider -%}
+    data-section-has-card-slider="true"
+  {%- endif %}
+>
+  <div class="container">
+    {% comment %} render heading group block {% endcomment %}
+    {{ heading_group_html }}
+  </div>
+
+  {%- if section_layout == 'ticker' -%}
+    <marquee-ticker
+      class="testimonials__ticker{% if section.settings.enable_ticker_shadows %} marquee-ticker--shadows{% endif %}"
+      data-speed="{{ section.settings.ticker_speed }}"
+      data-stop-on-hover="{{ section.settings.ticker_stop_on_hover }}"
+      style="--marquee-direction: {{ marquee_direction }};"
+    >
+      <div class="marquee__wrapper">
+        <div class="marquee__content">
+          <div class="testimonials__ticker-items marquee__items">
+            {{- blocks_html -}}
+          </div>
+        </div>
+      </div>
+    </marquee-ticker>
+  {%- else -%}
+    <div class="container">
+      <div class="section-card-container">
+        <div class="section-card-container-inner">
+          <div
+            class="section-card-slider{% if has_slider %} swiper js-section-card-slider{% endif %}"
+            {% if has_slider %}
+              data-slides-per-row="{{ section.settings.cards_per_row }}"
+              data-slides-wide="true"
+              data-navigation="{{ section.settings.enable_navigation }}"
+              data-pagination="{{ section.settings.enable_pagination }}"
+            {% endif %}
+          >
+            <div class="section-card-wrapper section-card-wrapper--{{ section.settings.cards_per_row }} section-card-wrapper--wide section-card-wrapper--{{ section_layout }}{% if has_slider %} swiper-wrapper{% endif %}">
+              {{- blocks_html -}}
+            </div>
+          </div>
+
+          {%- if show_navigation -%}
+            <div class="slider-navigation slider-navigation--absolute no-js-hidden">
+              {% render 'slider-buttons' %}
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- if has_slider and section.settings.enable_pagination -%}
+          {% render 'slider-bullets',
+            slides_count: section.blocks.size,
+            slides_per_row: section.settings.cards_per_row,
+            wide: true
+          %}
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.testimonials.name",
+  "tag": "section",
+  "class": "testimonials-section",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "blocks": [
+    {
+      "type": "_testimonials-card"
+    }
+  ],
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "select",
+      "id": "section_layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.all.section_layout.options__1.label"
+        },
+        {
+          "value": "slider",
+          "label": "t:sections.all.section_layout.options__2.label"
+        },
+        {
+          "value": "ticker",
+          "label": "t:sections.all.section_layout.options__4.label"
+        }
+      ],
+      "default": "ticker",
+      "label": "t:sections.all.section_layout.label"
+    },
+    {
+      "type": "range",
+      "id": "cards_per_row",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 3,
+      "label": "t:sections.all.cards_per_row.label",
+      "visible_if": "{{ section.settings.section_layout != 'ticker' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_pagination",
+      "default": true,
+      "label": "t:sections.all.slider.enable_pagination.label",
+      "visible_if": "{{ section.settings.section_layout == 'slider' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_navigation",
+      "default": true,
+      "label": "t:sections.all.slider.enable_navigation.label",
+      "info": "t:sections.all.slider.enable_navigation.info_on_hover",
+      "visible_if": "{{ section.settings.section_layout == 'slider' }}"
+    },
+    {
+      "type": "select",
+      "id": "ticker_direction",
+      "options": [
+        {
+          "label": "t:sections.all.slider.direction.options__1.label",
+          "value": "ltr"
+        },
+        {
+          "label": "t:sections.all.slider.direction.options__2.label",
+          "value": "rtl"
+        }
+      ],
+      "default": "rtl",
+      "label": "t:sections.all.slider.direction.label",
+      "visible_if": "{{ section.settings.section_layout == 'ticker' }}"
+    },
+    {
+      "type": "range",
+      "id": "ticker_speed",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "default": 8,
+      "unit": "x",
+      "label": "t:sections.all.slider.speed.label",
+      "visible_if": "{{ section.settings.section_layout == 'ticker' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "ticker_stop_on_hover",
+      "default": true,
+      "label": "t:sections.all.slider.autoplay_pause_on_hover.label",
+      "visible_if": "{{ section.settings.section_layout == 'ticker' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_ticker_shadows",
+      "default": false,
+      "label": "t:sections.all.slider.enable_shadows.label",
+      "info": "t:sections.all.slider.enable_shadows.info",
+      "visible_if": "{{ section.settings.section_layout == 'ticker' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_top.label"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_bottom.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.testimonials.name",
+      "category": "t:sections.categories.storytelling",
+      "settings": {
+        "color_scheme": "background-1",
+        "section_layout": "ticker",
+        "cards_per_row": 3,
+        "enable_navigation": true,
+        "enable_pagination": true,
+        "ticker_direction": "rtl",
+        "ticker_speed": 8,
+        "ticker_stop_on_hover": true,
+        "padding_top": "l",
+        "padding_bottom": "l"
+      },
+      "blocks": [
+        {
+          "type": "_heading-group",
+          "static": true,
+          "id": "testimonials-heading-group",
+          "settings": {
+            "content_alignment": "center",
+            "heading_group_button_show": false
+          },
+          "blocks": [
+            {
+              "type": "subheading",
+              "settings": {
+                "text": "t:sections.all.subheading.default",
+                "text_color": "primary"
+              }
+            },
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "t:sections.testimonials.settings.heading_group_heading.default",
+                "heading_size": "h2",
+                "heading_tag": "h2",
+                "enable_accent_highlight": true
+              }
+            },
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "t:sections.testimonials.settings.heading_group_tagline.default",
+                "heading_size": "h5",
+                "heading_tag": "div"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_testimonials-card",
+          "settings": {
+            "color_scheme": "background-5",
+            "product_color_scheme": "background-1",
+            "show_rating": true,
+            "star_type": "trustpilot",
+            "rating": 5,
+            "date": "t:sections.testimonials.blocks.card.settings.date.default",
+            "heading": "t:sections.testimonials.blocks.card.settings.heading.default",
+            "review_text": "t:sections.testimonials.blocks.card.settings.review_text.default",
+            "author_label": "t:sections.testimonials.blocks.card.settings.author_label.default",
+            "author_position": "t:sections.testimonials.blocks.card.settings.author_position.default",
+            "show_product": true,
+            "product_image_ratio": "square"
+          }
+        },
+        {
+          "type": "_testimonials-card",
+          "settings": {
+            "color_scheme": "background-5",
+            "product_color_scheme": "background-1",
+            "show_rating": true,
+            "star_type": "trustpilot",
+            "rating": 4.5,
+            "date": "t:sections.testimonials.blocks.card.settings.date.default",
+            "heading": "t:sections.testimonials.blocks.card.settings.heading.default__2",
+            "review_text": "t:sections.testimonials.blocks.card.settings.review_text.default__2",
+            "author_label": "t:sections.testimonials.blocks.card.settings.author_label.default",
+            "author_position": "t:sections.testimonials.blocks.card.settings.author_position.default",
+            "show_product": true,
+            "product_image_ratio": "square"
+          }
+        },
+        {
+          "type": "_testimonials-card",
+          "settings": {
+            "color_scheme": "background-5",
+            "product_color_scheme": "background-1",
+            "show_rating": true,
+            "star_type": "trustpilot",
+            "rating": 5,
+            "date": "t:sections.testimonials.blocks.card.settings.date.default",
+            "heading": "t:sections.testimonials.blocks.card.settings.heading.default__3",
+            "review_text": "t:sections.testimonials.blocks.card.settings.review_text.default__3",
+            "author_label": "t:sections.testimonials.blocks.card.settings.author_label.default",
+            "author_position": "t:sections.testimonials.blocks.card.settings.author_position.default",
+            "show_product": true,
+            "product_image_ratio": "square"
+          }
+        },
+        {
+          "type": "_testimonials-card",
+          "settings": {
+            "color_scheme": "background-5",
+            "product_color_scheme": "background-1",
+            "show_rating": true,
+            "star_type": "trustpilot",
+            "rating": 4.5,
+            "date": "t:sections.testimonials.blocks.card.settings.date.default",
+            "heading": "t:sections.testimonials.blocks.card.settings.heading.default__4",
+            "review_text": "t:sections.testimonials.blocks.card.settings.review_text.default__4",
+            "author_label": "t:sections.testimonials.blocks.card.settings.author_label.default",
+            "author_position": "t:sections.testimonials.blocks.card.settings.author_position.default",
+            "show_product": true,
+            "product_image_ratio": "square"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

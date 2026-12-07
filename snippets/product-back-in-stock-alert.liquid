@@ -1,0 +1,36 @@
+{% doc %}
+  Renders Notify Me button in buy buttons block.
+
+  @param {string} section_id - Section ID
+
+  @example
+  {% render 'product-back-in-stock-alert', section_id: section.id %}
+{% enddoc %}
+
+{%- liquid
+  assign subscription_form_id = 'BackInStockAlertForm-' | append: section_id
+  assign button_label = 'products.product.back_in_stock_alert.sold_out_button_label' | t
+-%}
+
+<div class="back-in-stock-alert">
+  <button
+    type="button"
+    id="Button-{{ subscription_form_id }}"
+    class="back-in-stock-alert-open-btn button button--secondary focus-inset"
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls="BackInStockAlertModal-{{ section_id }}"
+    data-theme-modal-open="BackInStockAlertModal-{{ section_id }}"
+    title="{{- 'products.product.back_in_stock_alert.sold_out_button_hover_text' | t -}}"
+  >
+    <span class="button__content">
+      {% render 'icon-success' %}
+
+      <span class="button__label-wrapper">
+        <span class="button__label" data-label="{{- button_label -}}">
+          {{- button_label -}}
+        </span>
+      </span>
+    </span>
+  </button>
+</div>

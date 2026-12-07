@@ -1,0 +1,238 @@
+{%- liquid
+  assign flag_country = localization.available_countries | where: 'iso_code', block.settings.country | first
+  assign flag_handle = block.settings.country | downcase
+
+  assign flag_width = block.settings.flag_width
+  assign flag_width_4x = flag_width | times: 4
+
+  assign text_color_value = 'rgb(var(--color-foreground-secondary))'
+  if block.settings.text_color == 'primary'
+    assign text_color_value = 'rgb(var(--color-foreground))'
+  elsif block.settings.text_color == 'primary_overlay'
+    assign text_color_value = 'rgba(var(--color-foreground), 0.8)'
+  endif
+-%}
+<div
+  class="block-flag-with-text"
+  style="--flag-with-text-flag-width: {{ flag_width }}px;"
+  {{ block.shopify_attributes }}
+>
+  <span
+    class="badge-block block-flag-with-text__inner{% if block.settings.enable_border %} badge-block--border{% endif %}{% if block.settings.enable_background %} badge-block--background{% endif %}"
+    style="color: {{ text_color_value }};"
+  >
+    <span class="block-flag-with-text__flag" aria-hidden="true">
+      {%- if flag_country -%}
+        {{-
+          flag_country
+          | image_url: width: flag_width_4x, height: flag_width_4x, crop: 'center'
+          | image_tag: class: 'block-flag-with-text__flag-image', alt: flag_handle, loading: 'lazy'
+        -}}
+      {%- else -%}
+        <img
+          class="block-flag-with-text__flag-image"
+          src="https://cdn.shopify.com/static/images/flags/{{ flag_handle }}.svg"
+          alt="{{ flag_handle }}"
+          width="{{ flag_width }}"
+          height="{{ flag_width }}"
+          loading="lazy"
+        >
+      {%- endif -%}
+    </span>
+    {%- if block.settings.text != blank -%}
+      <span class="{{ block.settings.text_type }}-font block-flag-with-text__text richtext-link-inside{% if block.settings.text_color == 'secondary' %}-secondary{% endif %}">
+        {{- block.settings.text -}}
+      </span>
+    {%- endif -%}
+  </span>
+</div>
+
+{% stylesheet %}
+  .block-flag-with-text {
+    display: flex;
+  }
+  .block-flag-with-text__inner {
+    gap: 0.8rem;
+  }
+  .block-flag-with-text .block-flag-with-text__text {
+    color: inherit;
+  }
+  .block-flag-with-text__flag {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .block-flag-with-text__flag-image {
+    width: var(--flag-with-text-flag-width);
+    height: var(--flag-with-text-flag-width);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:blocks.flag_with_text.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "country",
+      "label": "t:blocks.flag_with_text.settings.country.label",
+      "options": [
+        {
+          "value": "AU",
+          "label": "t:blocks.flag_with_text.settings.country.options__au.label"
+        },
+        {
+          "value": "CA",
+          "label": "t:blocks.flag_with_text.settings.country.options__ca.label"
+        },
+        {
+          "value": "CN",
+          "label": "t:blocks.flag_with_text.settings.country.options__cn.label"
+        },
+        {
+          "value": "FR",
+          "label": "t:blocks.flag_with_text.settings.country.options__fr.label"
+        },
+        {
+          "value": "DE",
+          "label": "t:blocks.flag_with_text.settings.country.options__de.label"
+        },
+        {
+          "value": "IN",
+          "label": "t:blocks.flag_with_text.settings.country.options__in.label"
+        },
+        {
+          "value": "IT",
+          "label": "t:blocks.flag_with_text.settings.country.options__it.label"
+        },
+        {
+          "value": "JP",
+          "label": "t:blocks.flag_with_text.settings.country.options__jp.label"
+        },
+        {
+          "value": "MX",
+          "label": "t:blocks.flag_with_text.settings.country.options__mx.label"
+        },
+        {
+          "value": "NL",
+          "label": "t:blocks.flag_with_text.settings.country.options__nl.label"
+        },
+        {
+          "value": "PL",
+          "label": "t:blocks.flag_with_text.settings.country.options__pl.label"
+        },
+        {
+          "value": "PT",
+          "label": "t:blocks.flag_with_text.settings.country.options__pt.label"
+        },
+        {
+          "value": "KR",
+          "label": "t:blocks.flag_with_text.settings.country.options__kr.label"
+        },
+        {
+          "value": "ES",
+          "label": "t:blocks.flag_with_text.settings.country.options__es.label"
+        },
+        {
+          "value": "SE",
+          "label": "t:blocks.flag_with_text.settings.country.options__se.label"
+        },
+        {
+          "value": "CH",
+          "label": "t:blocks.flag_with_text.settings.country.options__ch.label"
+        },
+        {
+          "value": "TR",
+          "label": "t:blocks.flag_with_text.settings.country.options__tr.label"
+        },
+        {
+          "value": "GB",
+          "label": "t:blocks.flag_with_text.settings.country.options__gb.label"
+        },
+        {
+          "value": "US",
+          "label": "t:blocks.flag_with_text.settings.country.options__us.label"
+        },
+        {
+          "value": "VN",
+          "label": "t:blocks.flag_with_text.settings.country.options__vn.label"
+        }
+      ],
+      "default": "US"
+    },
+    {
+      "type": "range",
+      "id": "flag_width",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 20,
+      "label": "t:blocks.flag_with_text.settings.flag_width.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:sections.all.text.label",
+      "default": "t:blocks.flag_with_text.settings.text.default"
+    },
+    {
+      "type": "select",
+      "id": "text_type",
+      "options": [
+        {
+          "value": "body",
+          "label": "t:sections.all.text_type.options__1.label"
+        },
+        {
+          "value": "subheading",
+          "label": "t:sections.all.text_type.options__2.label"
+        }
+      ],
+      "default": "subheading",
+      "label": "t:sections.all.text_type.label",
+      "info": "t:sections.all.text_type.info"
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.text_color.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.text_color.options__2.label"
+        },
+        {
+          "value": "primary_overlay",
+          "label": "t:sections.all.text_color.options__3.label"
+        }
+      ],
+      "default": "secondary",
+      "label": "t:sections.all.text_color.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border",
+      "default": false,
+      "label": "t:sections.all.border.enable_border.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background",
+      "default": false,
+      "label": "t:sections.all.background.enable_background.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.flag_with_text.name",
+      "category": "t:blocks.categories.badges"
+    }
+  ]
+}
+{% endschema %}

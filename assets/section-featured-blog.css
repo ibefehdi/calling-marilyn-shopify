@@ -1,0 +1,8 @@
+.featured-blog .section-card-wrapper--grid {
+  row-gap: 2.4rem;
+}
+@media (min-width: 576px) {
+  .featured-blog .section-card-wrapper--grid {
+    row-gap: var(--section-card-gap);
+  }
+}

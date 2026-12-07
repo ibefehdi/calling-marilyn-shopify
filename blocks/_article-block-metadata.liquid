@@ -1,0 +1,99 @@
+{% liquid
+  assign article = closest.article
+
+  assign show_tags = block.settings.show_tags
+  assign show_author = block.settings.show_author
+  assign show_date = block.settings.show_date
+
+  assign has_tags = false
+  if show_tags and article.tags != blank
+    assign has_tags = true
+  endif
+
+  assign metadata_modifier = ''
+  if has_tags and show_author == false and show_date == false
+    assign metadata_modifier = ' article-metadata--tags'
+  endif
+
+  # outside a blog page the blog URL is the article URL minus its own handle
+  assign tags_blog_url = blog.url
+  if tags_blog_url == blank and article.url != blank
+    assign article_url_end = article.url | split: '/' | last | prepend: '/'
+    assign tags_blog_url = article.url | remove_last: article_url_end
+  endif
+%}
+
+{%- if has_tags or show_author or show_date -%}
+  <div
+    class="article-metadata{{ metadata_modifier }}"
+    {{ block.shopify_attributes }}
+  >
+    {%- if has_tags -%}
+      <ul class="article-metadata__tags list-unstyled">
+        {%- for tag in article.tags -%}
+          <li class="article-metadata__tag badge-font">
+            {% liquid
+              assign tag_handled = tag | handle
+              assign blog_filter_url = tags_blog_url | append: '/tagged/' | append: tag_handled
+            %}
+            <a
+              class="focus-inset"
+              href="{{ blog_filter_url }}"
+              aria-label="{{ tag | escape }}"
+            >
+              {{- tag | escape -}}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if show_author -%}
+      <span class="article-metadata__author subheading-font">
+        {{- article.author -}}
+      </span>
+    {%- endif -%}
+
+    {%- if show_date -%}
+      <span class="article-metadata__date subheading-font">
+        {%- comment -%} The date takes its direction from its own text, so a Latin month keeps its order on an RTL page {%- endcomment -%}
+        <span dir="auto">
+          {{- article.published_at | time_tag: '%-d %b, %Y', datetime: '%Y-%m-%d' -}}
+        </span>
+      </span>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-article.blocks.metadata.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "default": true,
+      "label": "t:sections.main-article.blocks.metadata.settings.show_tags.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "default": true,
+      "label": "t:sections.main-article.blocks.metadata.settings.show_author.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "default": true,
+      "label": "t:sections.main-article.blocks.metadata.settings.show_date.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main-article.blocks.metadata.name",
+      "category": "t:blocks.categories.article"
+    }
+  ]
+}
+{% endschema %}

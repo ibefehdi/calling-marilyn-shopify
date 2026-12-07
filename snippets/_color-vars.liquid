@@ -1,0 +1,82 @@
+{% style %}
+  {% for scheme in settings.color_schemes -%}
+    {% assign scheme_classes = scheme_classes | append: ', .color-' | append: scheme.id %}
+
+    {% capture scheme_colors %}
+      --color-foreground: {{ scheme.settings.color_foreground.red }}, {{ scheme.settings.color_foreground.green }}, {{ scheme.settings.color_foreground.blue }};
+      --color-foreground-secondary: {{ scheme.settings.color_foreground_secondary.red }}, {{ scheme.settings.color_foreground_secondary.green }}, {{ scheme.settings.color_foreground_secondary.blue }};
+
+      --color-background: {{ scheme.settings.color_background.red }}, {{ scheme.settings.color_background.green }}, {{ scheme.settings.color_background.blue }};
+      --color-background-secondary: {{ scheme.settings.color_background_secondary.red }}, {{ scheme.settings.color_background_secondary.green }}, {{ scheme.settings.color_background_secondary.blue }};
+      {% if scheme.settings.gradient_background != empty %}
+        --gradient-background: {{ scheme.settings.gradient_background }};
+      {% else %}
+        --gradient-background: {{ scheme.settings.color_background }};
+      {% endif %}
+
+      --primary-button-color-label: {{ scheme.settings.primary_button_color_label.red }}, {{ scheme.settings.primary_button_color_label.green }}, {{ scheme.settings.primary_button_color_label.blue }};
+      --primary-button-color-bg: {{ scheme.settings.primary_button_color_background.red }}, {{ scheme.settings.primary_button_color_background.green }}, {{ scheme.settings.primary_button_color_background.blue }};
+      --primary-button-color-label-hover: {{ scheme.settings.primary_button_color_label_hover.red }}, {{ scheme.settings.primary_button_color_label_hover.green }}, {{ scheme.settings.primary_button_color_label_hover.blue }};
+      --primary-button-color-bg-hover: {{ scheme.settings.primary_button_color_background_hover.red }}, {{ scheme.settings.primary_button_color_background_hover.green }}, {{ scheme.settings.primary_button_color_background_hover.blue }};
+
+      --secondary-button-color-label: {{ scheme.settings.secondary_button_color_label.red }}, {{ scheme.settings.secondary_button_color_label.green }}, {{ scheme.settings.secondary_button_color_label.blue }};
+      --secondary-button-color-bg: {{ scheme.settings.secondary_button_color_background.red }}, {{ scheme.settings.secondary_button_color_background.green }}, {{ scheme.settings.secondary_button_color_background.blue }};
+      --secondary-button-color-label-hover: {{ scheme.settings.secondary_button_color_label_hover.red }}, {{ scheme.settings.secondary_button_color_label_hover.green }}, {{ scheme.settings.secondary_button_color_label_hover.blue }};
+      --secondary-button-color-bg-hover: {{ scheme.settings.secondary_button_color_background_hover.red }}, {{ scheme.settings.secondary_button_color_background_hover.green }}, {{ scheme.settings.secondary_button_color_background_hover.blue }};
+
+      --tertiary-button-color-label: {{ scheme.settings.tertiary_button_color_label.red }}, {{ scheme.settings.tertiary_button_color_label.green }}, {{ scheme.settings.tertiary_button_color_label.blue }};
+
+      --sold-out-badge-color: {{ scheme.settings.sold_out_badge_color.red }}, {{ scheme.settings.sold_out_badge_color.green }}, {{ scheme.settings.sold_out_badge_color.blue }};
+      --sold-out-badge-bg: {{ scheme.settings.sold_out_badge_bg.red }}, {{ scheme.settings.sold_out_badge_bg.green }}, {{ scheme.settings.sold_out_badge_bg.blue }};
+      --sale-badge-color: {{ scheme.settings.sale_badge_color.red }}, {{ scheme.settings.sale_badge_color.green }}, {{ scheme.settings.sale_badge_color.blue }};
+      --sale-badge-bg: {{ scheme.settings.sale_badge_bg.red }}, {{ scheme.settings.sale_badge_bg.green }}, {{ scheme.settings.sale_badge_bg.blue }};
+      --custom-badge-color: {{ scheme.settings.custom_badge_color.red }}, {{ scheme.settings.custom_badge_color.green }}, {{ scheme.settings.custom_badge_color.blue }};
+      --custom-badge-bg: {{ scheme.settings.custom_badge_bg.red }}, {{ scheme.settings.custom_badge_bg.green }}, {{ scheme.settings.custom_badge_bg.blue }};
+      --new-badge-color: {{ scheme.settings.new_badge_color.red }}, {{ scheme.settings.new_badge_color.green }}, {{ scheme.settings.new_badge_color.blue }};
+      --new-badge-bg: {{ scheme.settings.new_badge_bg.red }}, {{ scheme.settings.new_badge_bg.green }}, {{ scheme.settings.new_badge_bg.blue }};
+      --accent-text: {{ scheme.settings.accent_text.red }}, {{ scheme.settings.accent_text.green }}, {{ scheme.settings.accent_text.blue }};
+      --accent-bg: {{ scheme.settings.accent_bg.red }}, {{ scheme.settings.accent_bg.green }}, {{ scheme.settings.accent_bg.blue }};
+
+      --decor-badge-1-label: {{ scheme.settings.decor_badge_1_label.red }}, {{ scheme.settings.decor_badge_1_label.green }}, {{ scheme.settings.decor_badge_1_label.blue }};
+      --decor-badge-1-bg: {{ scheme.settings.decor_badge_1_bg.red }}, {{ scheme.settings.decor_badge_1_bg.green }}, {{ scheme.settings.decor_badge_1_bg.blue }};
+      --decor-badge-2-label: {{ scheme.settings.decor_badge_2_label.red }}, {{ scheme.settings.decor_badge_2_label.green }}, {{ scheme.settings.decor_badge_2_label.blue }};
+      --decor-badge-2-bg: {{ scheme.settings.decor_badge_2_bg.red }}, {{ scheme.settings.decor_badge_2_bg.green }}, {{ scheme.settings.decor_badge_2_bg.blue }};
+      --decor-badge-3-label: {{ scheme.settings.decor_badge_3_label.red }}, {{ scheme.settings.decor_badge_3_label.green }}, {{ scheme.settings.decor_badge_3_label.blue }};
+      --decor-badge-3-bg: {{ scheme.settings.decor_badge_3_bg.red }}, {{ scheme.settings.decor_badge_3_bg.green }}, {{ scheme.settings.decor_badge_3_bg.blue }};
+
+      --input-color-text: {{ scheme.settings.input_color_text.red }}, {{ scheme.settings.input_color_text.green }}, {{ scheme.settings.input_color_text.blue }};
+      --input-color-bg: {{ scheme.settings.input_color_background.red }}, {{ scheme.settings.input_color_background.green }}, {{ scheme.settings.input_color_background.blue }};
+
+      --color-price-regular: {{ scheme.settings.regular_price_color.red }}, {{ scheme.settings.regular_price_color.green }}, {{ scheme.settings.regular_price_color.blue }};
+      --color-price-old: {{ scheme.settings.old_price_color.red }}, {{ scheme.settings.old_price_color.green }}, {{ scheme.settings.old_price_color.blue }};
+      --color-price-sale: {{ scheme.settings.sale_price_color.red }}, {{ scheme.settings.sale_price_color.green }}, {{ scheme.settings.sale_price_color.blue }};
+
+      --color-border: {{ scheme.settings.color_border.red }}, {{ scheme.settings.color_border.green }}, {{ scheme.settings.color_border.blue }};
+      --color-scrollbar: {{ scheme.settings.color_scrollbar.red }}, {{ scheme.settings.color_scrollbar.green }}, {{ scheme.settings.color_scrollbar.blue }};
+      --color-overlay: {{ scheme.settings.color_overlay.red }}, {{ scheme.settings.color_overlay.green }}, {{ scheme.settings.color_overlay.blue }};
+
+      --color-success: {{ scheme.settings.color_success.red }}, {{ scheme.settings.color_success.green }}, {{ scheme.settings.color_success.blue }};
+      --color-error: {{ scheme.settings.color_error.red }}, {{ scheme.settings.color_error.green }}, {{ scheme.settings.color_error.blue }};
+    {% endcapture %}
+
+    {% if forloop.index == 1 -%}
+      :root,
+    {%- endif %}
+    .color-{{ scheme.id }} {
+      {{ scheme_colors }}
+    }
+  {% endfor %}
+
+  {{ scheme_classes | prepend: 'body' }} {
+    color: rgba(var(--color-foreground));
+    background: rgb(var(--color-background));
+    background-attachment: fixed;
+  }
+
+  :root {
+    --color-modal-overlay: {{ settings.color_modal_overlay.red }}, {{ settings.color_modal_overlay.green }}, {{ settings.color_modal_overlay.blue }};
+    --color-shadow: 0, 0, 0;
+    --modal-overlay-opacity: 0.25;
+    --modal-overlay-blur: 0.3rem;
+  }
+{% endstyle %}

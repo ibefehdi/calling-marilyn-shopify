@@ -1,0 +1,253 @@
+{% comment %}
+  Main section styles load in <head> of theme.liquid via _template-styles.liquid
+{% endcomment %}
+
+{{ 'component-product-card-horizontal.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-main-product.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'theme-modal.js' | asset_url }}" defer="defer"></script>
+
+{%- assign first_3d_model = product.media | where: 'media_type', 'model' | first -%}
+{%- if first_3d_model -%}
+  {{ 'component-product-model.css' | asset_url | stylesheet_tag }}
+  <link
+    id="ModelViewerStyle"
+    rel="stylesheet"
+    href="https://cdn.shopify.com/shopifycloud/model-viewer-ui/assets/v1.0/model-viewer-ui.css"
+    media="print"
+    onload="this.media='all'"
+  >
+  <link
+    id="ModelViewerOverride"
+    rel="stylesheet"
+    href="{{ 'component-model-viewer-ui.css' | asset_url }}"
+    media="print"
+    onload="this.media='all'"
+  >
+{%- endif -%}
+
+{%- style -%}
+  {% render 'section-padding' %}
+{%- endstyle -%}
+
+<div
+  id="MainProduct-{{ section.id }}"
+  data-section="{{ section.id }}"
+  class="section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} background"
+>
+  <div class="product{% if product.has_only_default_variant %} product--no-variant{% endif %} container">
+    <div class="product__outer">
+      {% comment %}
+        Static blocks are defined using capture to preserve the correct order in the Theme Editor.
+      {% endcomment %}
+
+      {% capture product_block_media_gallery %}
+        {%- content_for 'block',
+          type: '_product-media-gallery',
+          id: 'product-media-gallery',
+          closest.product: product
+        -%}
+      {% endcapture %}
+
+      {% capture product_block_details %}
+        {% content_for 'block',
+          type: '_product-details',
+          id: 'product-details',
+          closest.product: product
+        %}
+      {% endcapture %}
+
+      {% capture product_blocks_under_gallery %}
+        {%- content_for 'block',
+          type: '_product-blocks-under-gallery',
+          id: 'product-blocks-under-gallery',
+          closest.product: product
+        -%}
+      {% endcapture %}
+
+      <div
+        class="product__gallery-container{% if section.settings.desktop_gallery_order == 'after' %} product__gallery-container--desktop-after{% endif %}{% if section.settings.mobile_gallery_order == 'after' %} product__gallery-container--mobile-after{% endif %}"
+      >
+        {{ product_block_media_gallery }}
+
+        {{ product_blocks_under_gallery }}
+      </div>
+
+      {{ product_block_details }}
+    </div>
+  </div>
+
+  {%- content_for 'block',
+    type: '_product-sticky-add-to-cart',
+    id: 'product-sticky-add-to-cart',
+    closest.product: product
+  -%}
+
+  {% comment %} product structured data for SEO {% endcomment %}
+  <script type="application/ld+json">
+    {{ product | structured_data }}
+  </script>
+
+  {% comment %} script for saving recently viewed products {% endcomment %}
+  <script>
+    (function () {
+      const parentElement = document.currentScript.parentElement;
+      const isQuickView = parentElement.closest('quick-view-modal');
+
+      if ('{{ settings.recently_save_quick_view }}' === 'false' && isQuickView) {
+        return;
+      }
+
+      const STORAGE_KEY = '__theme__recently_products';
+      const EXPIRATION_DAYS = {{ settings.recently_product_record_lifetime }};
+      const productId = '{{ product.id }}';
+      const dateNow = Date.now();
+
+      let recentProducts;
+      try {
+        recentProducts = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (error) {
+        recentProducts = [];
+      }
+
+      const expirationTime = EXPIRATION_DAYS * 24 * 60 * 60 * 1000;
+      recentProducts = recentProducts.filter((item) => dateNow - item.timestamp < expirationTime);
+
+      const existingIndex = recentProducts.findIndex((item) => item.productId == productId);
+      if (existingIndex !== -1) {
+        recentProducts[existingIndex].timestamp = dateNow;
+      } else {
+        recentProducts.unshift({ productId, timestamp: dateNow });
+      }
+
+      recentProducts.sort((a, b) => b.timestamp - a.timestamp);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(recentProducts));
+      } catch (error) {
+        // storage is full or blocked (private mode): the list is just not saved
+      }
+    })();
+  </script>
+</div>
+
+{%- if first_3d_model -%}
+  <script type="application/json" id="ProductJSON-{{ section.id }}-{{ product.id }}">
+    {{ product.media | where: 'media_type', 'model' | json }}
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-product.name",
+  "tag": "section",
+  "limit": 1,
+  "class": "product-section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-1",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "select",
+      "id": "desktop_gallery_order",
+      "options": [
+        {
+          "value": "before",
+          "label": "t:sections.main-product.settings.desktop_gallery_order.options__1.label"
+        },
+        {
+          "value": "after",
+          "label": "t:sections.main-product.settings.desktop_gallery_order.options__2.label"
+        }
+      ],
+      "default": "before",
+      "label": "t:sections.main-product.settings.desktop_gallery_order.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_gallery_order",
+      "options": [
+        {
+          "value": "before",
+          "label": "t:sections.main-product.settings.mobile_gallery_order.options__1.label"
+        },
+        {
+          "value": "after",
+          "label": "t:sections.main-product.settings.mobile_gallery_order.options__2.label"
+        }
+      ],
+      "default": "before",
+      "label": "t:sections.main-product.settings.mobile_gallery_order.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-padding.header.content"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "s",
+      "label": "t:sections.all.section-padding.padding_top.label"
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-padding.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-padding.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-padding.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-padding.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-padding.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-padding.options__6.label"
+        }
+      ],
+      "default": "l",
+      "label": "t:sections.all.section-padding.padding_bottom.label"
+    }
+  ]
+}
+{% endschema %}

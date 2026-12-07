@@ -1,0 +1,90 @@
+{%- doc -%}
+  Product features: a framed row of Feature blocks with dividers between them. Three fit a row;
+  more wrap to a new, centred row without dividers between the rows.
+{%- enddoc -%}
+
+{%- if block.blocks.size > 0 -%}
+  <div
+    class="product-features"
+    {% if settings.quickview_show %}
+      data-show-inside-quick-view="true"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    <div class="product-features__list">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-product.blocks.features.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "_product-block-feature"
+    }
+  ],
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:sections.main-product.blocks.features.name",
+      "category": "t:blocks.categories.product",
+      "blocks": [
+        {
+          "type": "_product-block-feature",
+          "settings": {
+            "text": "t:sections.main-product.blocks.features.presets.feature_1"
+          },
+          "blocks": [
+            {
+              "type": "icon",
+              "static": true,
+              "id": "product-feature-icon",
+              "settings": {
+                "icon": "globe",
+                "icon_size": 40
+              }
+            }
+          ]
+        },
+        {
+          "type": "_product-block-feature",
+          "settings": {
+            "text": "t:sections.main-product.blocks.features.presets.feature_2"
+          },
+          "blocks": [
+            {
+              "type": "icon",
+              "static": true,
+              "id": "product-feature-icon",
+              "settings": {
+                "icon": "check",
+                "icon_size": 40
+              }
+            }
+          ]
+        },
+        {
+          "type": "_product-block-feature",
+          "settings": {
+            "text": "t:sections.main-product.blocks.features.presets.feature_3"
+          },
+          "blocks": [
+            {
+              "type": "icon",
+              "static": true,
+              "id": "product-feature-icon",
+              "settings": {
+                "icon": "trust",
+                "icon_size": 40
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

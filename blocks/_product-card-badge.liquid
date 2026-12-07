@@ -1,0 +1,33 @@
+{%- doc -%}
+  Static badge block for the product card. Shows a single product badge driven by
+  the Theme settings > Product card > Badges group (priority: New, Sale, Custom, Sold Out).
+
+  @param {number} [product_number] - Number of the product in forloop (drives the placeholder variety)
+
+  @example
+  {% content_for 'block', type: '_product-card-badge', id: 'product-card-badge' %}
+{%- enddoc -%}
+
+{% liquid
+  assign product_resource = closest.product
+  assign product_number = product_number | default: 1
+%}
+
+{% render 'product-card-badges',
+  product_resource: product_resource,
+  product_number: product_number,
+  block_attributes: block.shopify_attributes
+%}
+
+{% schema %}
+{
+  "name": "t:blocks.product_card_badge.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks.product_card_badge.settings.paragraph.content"
+    }
+  ]
+}
+{% endschema %}

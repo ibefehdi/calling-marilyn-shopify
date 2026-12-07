@@ -1,0 +1,294 @@
+{%- liquid
+  assign block_index = section.blocks | find_index: 'id', block.id | default: 0
+  assign placeholder_index = block_index | modulo: 4 | plus: 1
+  assign placeholder_name = 'collection-apparel-' | append: placeholder_index
+  assign product_number = block_index | plus: 1
+
+  assign card_image = block.settings.image
+  assign card_video = block.settings.video
+
+  assign is_video_card = false
+  if block.settings.media_type == 'video'
+    assign is_video_card = true
+  endif
+
+  assign has_video = false
+  if is_video_card and card_video != blank
+    assign has_video = true
+  endif
+
+  assign has_image = false
+  if block.settings.media_type == 'image' and card_image != blank
+    assign has_image = true
+  endif
+
+  assign has_author = false
+  if block.settings.author_name != blank or block.settings.author_followers != blank
+    assign has_author = true
+  endif
+-%}
+
+<div
+  class="media-testimonials-card section-card-item swiper-slide color-{{ block.settings.color_scheme }} background"
+  {{ block.shopify_attributes }}
+>
+  <div class="media-testimonials-card__media{% if is_video_card %} is-muted is-playing{% endif %}{% if has_video %} js-video-card{% endif %}">
+    {%- if has_video -%}
+      {{
+        card_video
+        | video_tag:
+          image_size: '800x',
+          autoplay: true,
+          loop: true,
+          muted: true,
+          controls: false,
+          class: 'media-testimonials-card__media-item js-video'
+      }}
+    {%- elsif has_image -%}
+      {%- liquid
+        assign settings_aspect_ratio = 0.5625
+        assign calc_ratio = 1
+        if card_image.aspect_ratio > settings_aspect_ratio
+          assign calc_ratio = card_image.aspect_ratio | divided_by: settings_aspect_ratio | round: 2
+        endif
+      -%}
+      {%- capture image_sizes -%}(min-width: 1160px) calc({{ calc_ratio }} * 400px), (min-width: 576px) calc({{ calc_ratio }} * 50vw), calc({{ calc_ratio }} * 100vw){%- endcapture -%}
+      {{
+        card_image
+        | image_url: width: card_image.width
+        | image_tag:
+          loading: 'lazy',
+          widths: '400, 600, 800, 1000, 1200, 1600',
+          sizes: image_sizes,
+          class: 'media-testimonials-card__media-item'
+      }}
+    {%- else -%}
+      {% render 'placeholder-svg',
+        name: placeholder_name,
+        uid: block.id,
+        class: 'placeholder-svg media-testimonials-card__media-item'
+      %}
+    {%- endif -%}
+
+    {%- if is_video_card -%}
+      {% comment %} without a video the controls are only the placeholder's artwork {% endcomment %}
+      <div
+        class="media-testimonials-card__controls"
+        {% unless has_video %}
+          inert
+        {% endunless %}
+      >
+        <button
+          class="media-testimonials-card__control button--unstyled focus-inset js-video-play-pause"
+          type="button"
+        >
+          <span class="visually-hidden media-testimonials-card__control-label--play">
+            {{- 'sections.video-banner.play_video' | t -}}
+          </span>
+          <span class="visually-hidden media-testimonials-card__control-label--pause">
+            {{- 'sections.video-banner.pause_video' | t -}}
+          </span>
+          <span
+            class="media-testimonials-card__control-icon media-testimonials-card__control-icon--play"
+            aria-hidden="true"
+          >
+            {%- render 'icon-video-play' -%}
+          </span>
+          <span
+            class="media-testimonials-card__control-icon media-testimonials-card__control-icon--pause"
+            aria-hidden="true"
+          >
+            {%- render 'icon-video-pause' -%}
+          </span>
+        </button>
+
+        <button
+          class="media-testimonials-card__control button--unstyled focus-inset js-video-sound"
+          type="button"
+        >
+          <span class="visually-hidden media-testimonials-card__control-label--unmute">
+            {{- 'sections.video-banner.unmute_video' | t -}}
+          </span>
+          <span class="visually-hidden media-testimonials-card__control-label--mute">
+            {{- 'sections.video-banner.mute_video' | t -}}
+          </span>
+          <span
+            class="media-testimonials-card__control-icon media-testimonials-card__control-icon--sound-off"
+            aria-hidden="true"
+          >
+            {%- render 'icon-video-sound-off' -%}
+          </span>
+          <span
+            class="media-testimonials-card__control-icon media-testimonials-card__control-icon--sound-on"
+            aria-hidden="true"
+          >
+            {%- render 'icon-video-sound-on' -%}
+          </span>
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="media-testimonials-card__content">
+    <div class="media-testimonials-card__headline">
+      {%- if has_author -%}
+        <div class="media-testimonials-card__author">
+          {%- if block.settings.author_name != blank or block.settings.show_verified_icon -%}
+            <div class="media-testimonials-card__nickname">
+              {%- if block.settings.author_name != blank -%}
+                <span class="media-testimonials-card__name body-lg body-weight-up">
+                  {{- block.settings.author_name -}}
+                </span>
+              {%- endif -%}
+              {%- if block.settings.show_verified_icon -%}
+                {%- render 'icon-verified' -%}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- if block.settings.author_followers != blank -%}
+            <div class="media-testimonials-card__followers body-sm">
+              {{- block.settings.author_followers -}}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if block.settings.text != blank -%}
+        <div class="media-testimonials-card__text rte rte--color-primary rte--size-base">
+          {{- block.settings.text -}}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if block.settings.show_product -%}
+      <div class="media-testimonials-card__product">
+        {% render 'product-card-horizontal',
+          product_resource: block.settings.product,
+          media_ratio: block.settings.product_image_ratio,
+          media_fit: 'cover',
+          color_scheme: block.settings.color_scheme,
+          parent_color_scheme: block.settings.color_scheme,
+          product_number: product_number,
+          uid: block.id
+        %}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.media-testimonials.blocks.card.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-5",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.media-testimonials.blocks.card.settings.header__media.content"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "options": [
+        {
+          "value": "image",
+          "label": "t:sections.all.image.label"
+        },
+        {
+          "value": "video",
+          "label": "t:sections.all.video.video.label"
+        }
+      ],
+      "default": "video",
+      "label": "t:sections.media-testimonials.blocks.card.settings.media_type.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.all.image.label",
+      "visible_if": "{{ block.settings.media_type == 'image' }}"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.all.video.video.label",
+      "visible_if": "{{ block.settings.media_type == 'video' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.media-testimonials.blocks.card.settings.header__author.content"
+    },
+    {
+      "type": "text",
+      "id": "author_name",
+      "label": "t:sections.media-testimonials.blocks.card.settings.author_name.label",
+      "default": "t:sections.media-testimonials.blocks.card.settings.author_name.default"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_verified_icon",
+      "default": true,
+      "label": "t:sections.media-testimonials.blocks.card.settings.show_verified_icon.label"
+    },
+    {
+      "type": "text",
+      "id": "author_followers",
+      "label": "t:sections.media-testimonials.blocks.card.settings.author_followers.label",
+      "default": "t:sections.media-testimonials.blocks.card.settings.author_followers.default"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.all.text.label",
+      "default": "t:sections.media-testimonials.blocks.card.settings.text.default"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.media-testimonials.blocks.card.settings.header__product.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product",
+      "default": true,
+      "label": "t:sections.media-testimonials.blocks.card.settings.show_product.label"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.media-testimonials.blocks.card.settings.product.label"
+    },
+    {
+      "type": "select",
+      "id": "product_image_ratio",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "t:sections.all.card.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.all.card.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.all.card.image_ratio.options__3.label"
+        }
+      ],
+      "default": "square",
+      "label": "t:sections.all.card.image_ratio.label",
+      "visible_if": "{{ block.settings.show_product == true }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.media-testimonials.blocks.card.name"
+    }
+  ]
+}
+{% endschema %}

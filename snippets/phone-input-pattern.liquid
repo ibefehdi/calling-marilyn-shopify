@@ -1,0 +1,24 @@
+{%- doc -%}
+  Returns the regex for a phone input's `pattern` attribute, from the global
+  "Phone number validation" setting.
+
+  Always returns a pattern: an empty `pattern=""` compiles to `^(?:)$` and would
+  reject every non-empty value, so "No validation" returns a catch-all instead.
+  Any unset or unknown value falls back to the international pattern.
+
+  @example
+  <input type="tel" pattern="{% render 'phone-input-pattern' %}">
+{%- enddoc -%}
+{%- capture phone_pattern -%}
+{%- case settings.phone_validation -%}
+  {%- when 'digits_hyphens' -%}
+    [0-9\-]+
+  {%- when 'digits' -%}
+    [0-9]+
+  {%- when 'none' -%}
+    .*
+  {%- else -%}
+    \+?[0-9\s\(\)\.\-\/]+
+{%- endcase -%}
+{%- endcapture -%}
+{{- phone_pattern | strip -}}

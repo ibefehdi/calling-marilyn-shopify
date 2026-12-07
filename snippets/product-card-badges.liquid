@@ -1,0 +1,158 @@
+{% doc %}
+  Renders a single product card badge, driven by the Theme settings > Product card > Badges group.
+  Badge priority (highest first): New, Sale, Custom, Sold Out.
+
+  @param {object} [product_resource] - Product Liquid object (blank renders the placeholder state)
+  @param {number} [product_number] - The number of the product in forloop (drives the placeholder variety)
+  @param {string} [block_attributes] - block.shopify_attributes.
+
+  @example
+  {% render 'product-card-badges', product_resource: product %}
+{% enddoc %}
+
+{% liquid
+  assign product_number = product_number | default: 1
+  assign badge_type = ''
+  assign sale_value = 15
+
+  if product_resource != blank
+    if settings.show_new_badge
+      assign today = 'now' | date: '%s'
+      assign product_published_at = product_resource.published_at | date: '%s'
+      assign days_difference = today | minus: product_published_at
+      assign days_difference_in_days = days_difference | divided_by: 86400
+
+      if days_difference_in_days <= settings.new_badge_days
+        assign badge_type = 'new'
+      endif
+    endif
+
+    assign current_variant = product_resource.selected_or_first_available_variant
+    if badge_type == '' and settings.show_sale_badge and product_resource.available
+      if current_variant.compare_at_price > current_variant.price
+        assign badge_type = 'sale'
+        assign sale_value = current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round
+      endif
+    endif
+
+    if badge_type == '' and settings.show_custom_badges and product_resource.metafields.custom.badges != blank
+      assign badge_type = 'custom'
+      if product_resource.metafields.custom.badges.list?
+        assign custom_badge_label = product_resource.metafields.custom.badges.value | first
+      else
+        assign custom_badge_label = product_resource.metafields.custom.badges
+      endif
+    endif
+
+    if badge_type == '' and settings.show_soldout_badge and product_resource.available == false
+      assign badge_type = 'soldout'
+    endif
+  else
+    # the card previews the same state its placeholder price does
+    capture placeholder_state
+      render 'product-card-placeholder-state', product_number: product_number
+    endcapture
+    assign placeholder_state = placeholder_state | strip
+
+    case placeholder_state
+      when 'sale'
+        if settings.show_sale_badge
+          assign badge_type = 'sale'
+        endif
+      when 'sold-out'
+        if settings.show_soldout_badge
+          assign badge_type = 'soldout'
+        endif
+      else
+        if settings.show_new_badge
+          assign badge_type = 'new'
+        endif
+    endcase
+
+    if badge_type == '' and settings.show_custom_badges
+      assign badge_type = 'custom'
+      assign custom_badge_label = 'products.product.custom_badge_placeholder' | t
+    endif
+  endif
+
+  if badge_type == 'custom'
+    assign custom_badge_label = custom_badge_label | strip
+  endif
+
+  # The sticker is drawn around a short label: a longer one, or one with a word too long for
+  # a line, steps the type down to keep to the same ellipse (thresholds in characters).
+  case badge_type
+    when 'new'
+      assign badge_label = 'products.product.new' | t
+    when 'sale'
+      assign badge_label = 'products.product.on_sale' | t
+      if settings.sale_badge_type != 'sale'
+        assign badge_label = badge_label | append: ' -' | append: sale_value | append: '%'
+      endif
+    when 'custom'
+      assign badge_label = custom_badge_label
+    when 'soldout'
+      assign badge_label = 'products.product.sold' | t
+  endcase
+
+  assign badge_label_text = badge_label | strip_html | strip
+  assign badge_label_length = badge_label_text | size
+  assign badge_word_length = 0
+  assign badge_words = badge_label_text | split: ' '
+  for badge_word in badge_words
+    if badge_word.size > badge_word_length
+      assign badge_word_length = badge_word.size
+    endif
+  endfor
+
+  # a word near the line width only fits the ellipse on a line of its own, so a two-line
+  # label with one steps down further
+  assign badge_long_word_wraps = false
+  if badge_label_length > 12 and badge_word_length > 8
+    assign badge_long_word_wraps = true
+  endif
+
+  assign badge_length_class = ''
+  if badge_label_length > 22
+    assign badge_length_class = ' product-card__badges--longest'
+  elsif badge_label_length > 16 or badge_word_length > 9 or badge_long_word_wraps
+    assign badge_length_class = ' product-card__badges--longer'
+  elsif badge_label_length > 12 or badge_word_length > 8
+    assign badge_length_class = ' product-card__badges--long'
+  endif
+%}
+
+{%- if badge_type != '' -%}
+  <div
+    class="product-card__badges badge-font{{ badge_length_class }}"
+    {% if block_attributes != blank %}
+      {{ block_attributes }}
+    {% endif %}
+  >
+    {%- case badge_type -%}
+      {%- when 'new' -%}
+        <span class="badge badge--new">
+          {{- 'products.product.new' | t -}}
+        </span>
+      {%- when 'sale' -%}
+        <span class="badge badge--sale" aria-hidden="true">
+          {%- if settings.sale_badge_type == 'sale' -%}
+            {{- 'products.product.on_sale' | t -}}
+          {%- else -%}
+            {{- 'products.product.on_sale' | t -}}
+            <span>
+              <bdi>-{{ sale_value }}%</bdi>
+            </span>
+          {%- endif -%}
+        </span>
+      {%- when 'custom' -%}
+        <span class="badge badge--custom" aria-hidden="true">
+          {{- custom_badge_label -}}
+        </span>
+      {%- when 'soldout' -%}
+        <span class="badge badge--sold-out" aria-hidden="true">
+          {{- 'products.product.sold' | t -}}
+        </span>
+    {%- endcase -%}
+  </div>
+{%- endif -%}

@@ -1,0 +1,34 @@
+{% doc %}
+  Renders the round close button shared by the modals, drawers and popups.
+
+  @param {string} [tag] - Element tag. Default: button
+  @param {string} [class] - Extra classes, e.g. the trigger class its modal listens to
+  @param {string} [aria_label] - Accessible name. Default: the Close translation
+  @param {string} [id] - Element id
+  @param {boolean} [is_inside_cart_drawer] - Closes the cart drawer it sits in on click
+  @param {boolean} [is_inside_cart_notification] - Closes the cart notification it sits in on click
+
+  @example
+  {% render 'modal-close-button', class: 'js-search-close-trigger' %}
+{% enddoc %}
+
+<{{ tag | default: 'button' }}
+  class="modal-close-button button--unstyled focus-inset{% if class != blank %} {{ class }}{% endif %}"
+  aria-label="{% if aria_label != blank %}{{ aria_label }}{% else %}{{ 'accessibility.close' | t }}{% endif %}"
+  {% if tag == blank or tag == 'button' %}
+    type="button"
+  {% endif %}
+  {% if id != blank %}
+    id="{{ id }}"
+  {% endif %}
+  {% if is_inside_cart_drawer %}
+    onclick="this.closest('cart-drawer')?.close?.()"
+  {% endif %}
+  {% if is_inside_cart_notification %}
+    onclick="this.closest('cart-notification')?.close?.()"
+  {% endif %}
+>
+  <span class="modal-close-button__inner">
+    {% render 'icon-close' %}
+  </span>
+</{{ tag | default: 'button' }}>

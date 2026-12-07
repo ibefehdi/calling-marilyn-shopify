@@ -1,0 +1,33 @@
+{% doc %}
+  Renders the header search icon: it opens the search modal, or links to the search page when the modal is off.
+
+  @param {object} section - Header section object
+
+  @example
+  {% render 'header-search-trigger', section: section %}
+{% enddoc %}
+
+{%- if section.settings.enable_search -%}
+  {% liquid
+    assign header_search_tag = 'div'
+    if section.settings.enable_search_modal
+      assign header_search_tag = 'header-search'
+    endif
+  %}
+
+  <{{ header_search_tag | default: 'div' }} class="header-search">
+    <a
+      href="{{ routes.search_url }}"
+      class="header-button focus-inset{% if section.settings.enable_search_modal %} js-search-modal-trigger{% endif %}"
+      aria-label="{{- 'general.search.search' | t -}}"
+      {% if section.settings.enable_search_modal -%}
+        aria-haspopup="dialog"
+        aria-controls="header-search-modal"
+        aria-expanded="false"
+        role="button"
+      {%- endif %}
+    >
+      {% render 'icon-search' %}
+    </a>
+  </{{ header_search_tag | default: 'div' }}>
+{%- endif -%}

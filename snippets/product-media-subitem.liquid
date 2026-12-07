@@ -1,0 +1,77 @@
+{% doc %}
+  Renders a product media subitem (thumbnail): the image and a button that shows that media in the main slider.
+
+  @param {object} media - Media object
+  @param {object} product_obj - Product object
+  @param {object} block_obj - Block object
+  @param {number} [index] - Position of the thumbnail in the list, for the button label
+
+  @example
+  {% render 'product-media-subitem', media: media, product_obj: product, block_obj: block, index: 1 %}
+{% enddoc %}
+
+{% if media != blank %}
+  {%- liquid
+    case block_obj.settings.thumbs_aspect_ratio
+      when 'landscape'
+        # 4:3
+        assign settings_aspect_ratio = 1.33
+        assign thumbs_image_style = 'padding-bottom: 75%;'
+      when 'portrait'
+        # 668:880
+        assign settings_aspect_ratio = 0.75
+        assign thumbs_image_style = 'padding-bottom: 133.33%;'
+      when 'square'
+        # 1:1
+        assign settings_aspect_ratio = 1
+        assign thumbs_image_style = 'padding-bottom: 100%;'
+      else
+        # 1:1
+        assign settings_aspect_ratio = 1
+        assign thumbs_image_style = 'padding-bottom: 100%;'
+    endcase
+
+    assign thumbs_image_fit = block_obj.settings.thumbs_image_fit | default: 'cover'
+
+    assign calc_ratio = 1
+    if thumbs_image_fit == 'cover' and media.preview_image.aspect_ratio > settings_aspect_ratio
+      assign calc_ratio = media.preview_image.aspect_ratio | divided_by: settings_aspect_ratio | round: 2
+    endif
+
+    assign widths = '100, 200, 300, 400, 500, 600'
+
+    assign fetch_priority = 'auto'
+    assign loading = 'lazy'
+
+    assign img_alt = media.preview_image.alt | default: product_obj.title
+    assign thumb_index = index | default: media.position
+  -%}
+
+  {%- capture img_sizes -%}
+    calc(130px * {{ calc_ratio }})
+  {%- endcapture -%}
+
+  {%- capture img_style -%}
+    object-fit: {{ thumbs_image_fit }};
+  {%- endcapture -%}
+
+  <div class="product__media-img" style="{{ thumbs_image_style }}">
+    {{
+      media.preview_image
+      | image_url: width: media.preview_image.width
+      | image_tag:
+        loading: loading,
+        fetchpriority: fetch_priority,
+        sizes: img_sizes,
+        widths: widths,
+        style: img_style,
+        alt: img_alt
+    }}
+  </div>
+
+  <button
+    type="button"
+    class="product__media-thumb button--unstyled focus-inset-overlay"
+    aria-label="{{ 'products.product.media.show_media' | t: index: thumb_index }}"
+  ></button>
+{%- endif -%}

@@ -1,0 +1,141 @@
+<div class="block-newsletter-form" {{ block.shopify_attributes }}>
+  {% assign form_id = 'newsletter-form' | append: '-' | append: section.id | append: '-' | append: block.id %}
+  {% form 'customer', class: 'newsletter-form', id: form_id %}
+    <input type="hidden" name="contact[tags]" value="newsletter">
+    <div class="newsletter-form__wrapper field field--newsletter">
+      <div class="newsletter-form__field">
+        <input
+          id="NewsletterForm--{{ block.id }}"
+          type="email"
+          dir="ltr"
+          name="contact[email]"
+          class="field__input "
+          value="{{ form.email }}"
+          aria-required="true"
+          autocorrect="off"
+          autocapitalize="off"
+          autocomplete="email"
+          pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+          {% if form.errors %}
+            autofocus
+            aria-invalid="true"
+            aria-describedby="Newsletter-error--{{ block.id }}"
+          {% elsif form.posted_successfully? %}
+            aria-describedby="Newsletter-success--{{ block.id }}"
+          {% endif %}
+          placeholder="{{- 'sections.newsletter.email_placeholder' | t -}}"
+          required
+        >
+        <label class="visually-hidden" for="NewsletterForm--{{ block.id }}">
+          {{- 'sections.newsletter.email' | t -}}
+        </label>
+      </div>
+
+      {% assign submit_btn_label = 'sections.newsletter.button_label' | t %}
+      {% render 'button',
+        btn_label: submit_btn_label,
+        btn_style: block.settings.button_style,
+        type: 'submit',
+        class: 'newsletter-form__button'
+      %}
+    </div>
+
+    {%- if form.errors -%}
+      <small class="form-message form-message--error" id="Newsletter-error--{{ block.id }}">
+        {%- render 'icon-error' -%}
+        {{- form.errors.translated_fields.email | capitalize }}
+        {{ form.errors.messages.email -}}
+      </small>
+    {%- endif -%}
+    {%- if form.posted_successfully? -%}
+      <small class="form-message form-message--success" id="Newsletter-success--{{ block.id }}" tabindex="-1" autofocus>
+        {% render 'icon-success' -%}
+        {{- 'sections.newsletter.success' | t }}
+      </small>
+    {%- endif -%}
+
+    {%- if block.settings.additional_text != blank -%}
+      <div class="newsletter-form__additional-text body-sm richtext-link-inside-secondary">
+        {{- block.settings.additional_text -}}
+      </div>
+    {%- endif -%}
+
+    {% if block.settings.privacy_policy_consent and shop.privacy_policy != blank %}
+      <div class="field field--checkbox field--with-error">
+        <input
+          type="checkbox"
+          class="focus-inset"
+          name="newsletter_checkbox-{{ block.id }}"
+          id="newsletter_checkbox-{{ block.id }}"
+          required
+          oninvalid="this.classList.add('is-invalid')"
+          onchange="this.classList.remove('is-invalid')"
+        >
+        <label for="newsletter_checkbox-{{ block.id }}">
+          <span class="field__checkbox">{% render 'icon-selected' %}</span>
+          <span class="field__label body-sm richtext-link-inside">
+            {{ 'sections.newsletter.accept_terms' | t }}
+            <a href="{{ shop.privacy_policy.url }}" target="_blank" class="focus-inset">
+              {{- shop.privacy_policy.title -}}
+            </a>
+            {%- # no space before the required asterisk (::after), or it wraps onto a line of its own -%}
+          </span>
+        </label>
+      </div>
+    {% endif %}
+  {% endform %}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.newsletter.blocks.newsletter_form.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks.newsletter_form.settings.paragraph.content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "additional_text",
+      "label": "t:blocks.newsletter_form.settings.additional_text.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "privacy_policy_consent",
+      "default": false,
+      "label": "t:blocks.newsletter_form.settings.privacy_policy_consent.label",
+      "info": "t:blocks.newsletter_form.settings.privacy_policy_consent.info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.button.header_button.content"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.button.button_style.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.button.button_style.options__2.label"
+        },
+        {
+          "value": "tertiary",
+          "label": "t:sections.all.button.button_style.options__3.label"
+        }
+      ],
+      "default": "primary",
+      "label": "t:sections.all.button.button_style.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.newsletter_form.name"
+    }
+  ]
+}
+{% endschema %}

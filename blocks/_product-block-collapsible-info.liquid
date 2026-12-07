@@ -1,0 +1,232 @@
+{%- if block.settings.heading != blank or block.settings.description != blank -%}
+  {%- liquid
+    assign heading_tag = block.settings.heading_tag | default: 'h3'
+    assign expanded = 'false'
+    if block.settings.default_open
+      assign expanded = 'true'
+    endif
+
+    case block.settings.heading_font
+      when 'body'
+        assign heading_class = 'body-base'
+      when 'heading'
+        assign heading_class = block.settings.heading_size
+      else
+        assign heading_class = 'subheading-font'
+    endcase
+  -%}
+  <div
+    class="product-accordion"
+    {% if block.settings.default_open %}
+      data-open="true"
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    {%- capture accordion_toggle -%}
+      <button
+        type="button"
+        class="button button--unstyled product-accordion__toggle focus-inset"
+        {%- if block.settings.description != blank %}
+          aria-expanded="{{ expanded }}"
+          aria-controls="product-accordion-content-{{ block.id }}"
+        {%- endif %}
+      >
+        {%- if block.settings.heading != blank -%}
+          <span class="product-accordion__heading {{ heading_class }}">
+            {{- block.settings.heading | escape -}}
+          </span>
+        {%- endif -%}
+
+        {%- if block.settings.description != blank -%}
+          {% render 'collapsible-toggle', modifier: 'collapsible-toggle--plain' %}
+        {%- endif -%}
+      </button>
+    {%- endcapture -%}
+
+    {%- comment -%} The heading level wraps the button: a heading inside a button loses its role. {%- endcomment -%}
+    {%- if block.settings.heading != blank -%}
+      <{{ heading_tag }} class="product-accordion__title">
+        {{- accordion_toggle -}}
+      </{{ heading_tag }}>
+    {%- else -%}
+      {{- accordion_toggle -}}
+    {%- endif -%}
+
+    {%- if block.settings.description != blank -%}
+      <div id="product-accordion-content-{{ block.id }}" class="product-accordion__content">
+        <div class="product-accordion__content-inner rte rte--color-{{ block.settings.text_color }} rte--size-{{ block.settings.text_size }}">
+          {{- block.settings.description -}}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-product.blocks.collapsible_info.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "default_open",
+      "default": false,
+      "label": "t:sections.main-product.blocks.collapsible_info.settings.default_open.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-product.blocks.collapsible_info.settings.header__heading.content"
+    },
+    {
+      "id": "heading",
+      "type": "text",
+      "label": "t:sections.all.heading.label",
+      "default": "t:sections.main-product.blocks.collapsible_info.settings.heading.default"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "options": [
+        {
+          "value": "heading",
+          "label": "t:sections.all.heading_font.options__1.label"
+        },
+        {
+          "value": "body",
+          "label": "t:sections.all.heading_font.options__2.label"
+        },
+        {
+          "value": "subheading",
+          "label": "t:sections.all.heading_font.options__3.label"
+        }
+      ],
+      "default": "subheading",
+      "label": "t:sections.all.heading_font.label",
+      "visible_if": "{{ block.settings.heading != blank }}"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_size.options__6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_size.options__5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__1.label"
+        }
+      ],
+      "default": "h5",
+      "label": "t:sections.all.heading_size.label",
+      "visible_if": "{{ block.settings.heading != blank and block.settings.heading_font == 'heading' }}"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_tag.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_tag.options__2.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_tag.options__3.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_tag.options__4.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_tag.options__5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_tag.options__6.label"
+        },
+        {
+          "value": "div",
+          "label": "t:sections.all.heading_tag.options__7.label"
+        }
+      ],
+      "default": "div",
+      "label": "t:sections.all.heading_tag.label",
+      "info": "t:sections.all.heading_tag.info",
+      "visible_if": "{{ block.settings.heading != blank }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-product.blocks.collapsible_info.settings.header__content.content"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:sections.all.text.label",
+      "default": "t:sections.main-product.blocks.collapsible_info.settings.description.default"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "options": [
+        {
+          "value": "sm",
+          "label": "t:sections.all.text_size.options__1.label"
+        },
+        {
+          "value": "base",
+          "label": "t:sections.all.text_size.options__2.label"
+        },
+        {
+          "value": "lg",
+          "label": "t:sections.all.text_size.options__3.label"
+        }
+      ],
+      "default": "sm",
+      "label": "t:sections.all.text_size.label_2"
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.text_color.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.text_color.options__2.label"
+        }
+      ],
+      "default": "secondary",
+      "label": "t:sections.all.text_color.label_2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main-product.blocks.collapsible_info.name",
+      "category": "t:blocks.categories.product"
+    }
+  ]
+}
+{% endschema %}

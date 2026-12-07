@@ -1,0 +1,292 @@
+{% doc %}
+  Renders the filtering and sorting of a Collection or Search page: the top panel (the Filter & Sort
+  button with the number of active filters, the product count and, with the Standard layout, the active
+  filters) and the filters themselves in the shared modal: the active filters first, then
+  Sort by as radio options, the list filters and the price range, with Clear all and Show results in its
+  footer. The modal is a card centred over the overlay from 990px and a drawer from the inline start below
+  it; with the Standard layout it is a sidebar from 990px. facets.js applies every change at once.
+
+  @param {object} results - Collection or Search Liquid object.
+  @param {object} section_obj - Section Liquid object. Reads enable_filtering, enable_sorting, desktop_filter_type, enable_default_open and button_style_filters.
+
+  @example
+  {% render 'facets', results: collection, section_obj: section %}
+{% enddoc %}
+
+{%- liquid
+  assign enable_filtering = section_obj.settings.enable_filtering
+  assign enable_sorting = section_obj.settings.enable_sorting
+  assign desktop_filter_type = section_obj.settings.desktop_filter_type | default: 'drawer'
+  assign enable_default_open = section_obj.settings.enable_default_open
+  assign button_style_names = section_obj.settings.button_style_filters | strip | newline_to_br | split: '<br />'
+  assign sort_by = results.sort_by | default: results.default_sort_by
+
+  if results.url
+    assign results_url = results.url
+    if results.sort_by != blank
+      assign results_url = results.url | append: '?sort_by=' | append: results.sort_by
+    endif
+  else
+    assign terms = results.terms | escape
+    assign results_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+  endif
+
+  assign is_standard = false
+  assign facets_layout = 'drawer'
+  if enable_filtering and desktop_filter_type == 'standard'
+    assign is_standard = true
+    assign facets_layout = 'standard'
+  endif
+
+  assign active_facets_count = 0
+  if enable_filtering
+    for filter in results.filters
+      assign active_facets_count = active_facets_count | plus: filter.active_values.size
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign active_facets_count = active_facets_count | plus: 1
+      endif
+    endfor
+  endif
+
+  if enable_filtering and enable_sorting
+    assign button_label = 'templates.collection.facets.filter_and_sort' | t
+  elsif enable_filtering
+    assign button_label = 'templates.collection.facets.filter_button' | t
+  else
+    assign button_label = 'templates.collection.facets.sort_button' | t
+  endif
+
+  if enable_filtering
+    assign modal_title = 'templates.collection.facets.filters' | t
+  else
+    assign modal_title = 'templates.collection.facets.sort_by_label' | t
+  endif
+
+  if results.url
+    assign filtered_count = results.products_count
+  else
+    assign filtered_count = results.results_count
+  endif
+
+  if active_facets_count > 0
+    assign show_results_label = 'templates.collection.facets.show_results_count' | t: count: filtered_count
+  else
+    assign show_results_label = 'templates.collection.facets.show_results' | t
+  endif
+
+  assign modal_id = 'FacetsModal-' | append: section_obj.id
+  # below 990px the filters drawer comes from the inline start on purpose, like the header menu drawer
+  assign modal_modifier = 'facets__modal theme-modal--drawer-start'
+  assign inline_media = ''
+  if is_standard
+    assign modal_modifier = 'facets__modal theme-modal--drawer-start theme-modal--inline-lg'
+    assign inline_media = '(min-width: 990px)'
+  endif
+
+  assign clear_all_label = 'templates.collection.facets.clear_all' | t
+
+  # the button snippet escapes its label, and `t` has escaped it already ("Filter &amp;amp; Sort")
+  assign button_label = button_label | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"'
+  assign show_results_label = show_results_label | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"'
+  assign clear_all_label = clear_all_label | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"'
+-%}
+
+{%- if enable_filtering or enable_sorting -%}
+  {%- capture trigger_attributes -%}
+    data-theme-modal-open="{{ modal_id }}" aria-controls="{{ modal_id }}" aria-haspopup="dialog" aria-expanded="false"
+  {%- endcapture -%}
+
+  <div class="facets-top{% if is_standard %} facets-top--standard{% endif %}">
+    <div class="facets-top__bar">
+      <div class="facets-top__trigger no-js-hidden">
+        {% render 'button',
+          btn_label: button_label,
+          btn_style: 'primary',
+          type: 'button',
+          show_icon: false,
+          class: 'facets-top__button',
+          btn_attributes: trigger_attributes
+        %}
+        <span
+          class="facets-badge facets-top__badge body-xs{% if active_facets_count == 0 %} hidden{% endif %}"
+          data-facets-update="facets-badge-button"
+          aria-hidden="true"
+        >
+          {{- active_facets_count -}}
+        </span>
+      </div>
+
+      <span id="ProductCount" class="facets-top__count body-sm" role="status">
+        {%- if results.performed and results.results_count -%}
+          {{- 'templates.search.results_count' | t: count: results.results_count -}}
+        {%- elsif results.products_count == results.all_products_count -%}
+          {{- 'templates.collection.facets.product_count_simple' | t: count: results.all_products_count -}}
+        {%- else -%}
+          {{-
+            'templates.collection.facets.product_count'
+            | t: product_count: results.products_count, count: results.all_products_count
+          -}}
+        {%- endif -%}
+      </span>
+    </div>
+
+    {%- if is_standard -%}
+      {% render 'active-facets',
+        results: results,
+        results_url: results_url,
+        update_key: 'active-facets-top',
+        show_clear_all: true
+      %}
+    {%- endif -%}
+  </div>
+
+  {%- capture modal_title_html -%}
+    {{- modal_title -}}
+    {%- if enable_filtering -%}
+      <span
+        class="facets-badge facets__title-badge body-font body-xs{% if active_facets_count == 0 %} hidden{% endif %}"
+        data-facets-update="facets-badge-title"
+      >
+        {{- active_facets_count -}}
+      </span>
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- capture modal_body -%}
+    <form id="FacetFiltersForm" class="facets__form">
+      {%- if results.terms -%}
+        <input type="hidden" name="q" value="{{ results.terms | escape }}">
+        <input name="options[prefix]" type="hidden" value="last">
+      {%- endif -%}
+
+      {%- if enable_filtering -%}
+        {% render 'active-facets',
+          results: results,
+          results_url: results_url,
+          update_key: 'active-facets-modal',
+          show_clear_all: false
+        %}
+      {%- endif -%}
+
+      {%- if enable_sorting -%}
+        {%- assign sort_details_id = 'Details-sort-' | append: section_obj.id -%}
+        <div class="facets__filter js-filter" data-index="sort">
+          <details
+            id="{{ sort_details_id }}"
+            class="facets__disclosure facets__disclosure--sort"
+            {% if enable_default_open %}
+              open
+            {% endif %}
+          >
+            <summary class="facets__summary focus-inset">
+              <span class="facets__summary-title subheading-font">
+                {{- 'templates.collection.facets.sort_by_label' | t -}}
+              </span>
+              {% render 'collapsible-toggle', modifier: 'collapsible-toggle--plain' %}
+            </summary>
+
+            <div class="facets__display">
+              <fieldset class="facets__sort">
+                <legend class="visually-hidden">{{ 'templates.collection.facets.sort_by_label' | t }}</legend>
+                {%- for option in results.sort_options -%}
+                  {%- assign sort_input_id = 'SortBy-' | append: section_obj.id | append: '-' | append: forloop.index -%}
+                  <div class="facets__item">
+                    <input
+                      type="radio"
+                      class="facets__input visually-hidden"
+                      name="sort_by"
+                      value="{{ option.value | escape }}"
+                      id="{{ sort_input_id }}"
+                      {% if option.value == sort_by %}
+                        checked
+                      {% endif %}
+                    >
+                    <label for="{{ sort_input_id }}" class="facet-option facet-option--radio">
+                      <span class="facet-option__radio" aria-hidden="true"></span>
+                      <span class="facet-option__label">{{ option.name | escape }}</span>
+                    </label>
+                  </div>
+                {%- endfor -%}
+              </fieldset>
+            </div>
+          </details>
+        </div>
+      {%- endif -%}
+
+      {%- if enable_filtering -%}
+        {%- for filter in results.filters -%}
+          {%- case filter.type -%}
+            {%- when 'boolean', 'list' -%}
+              {%- liquid
+                assign is_button_style = false
+                assign filter_handle = filter.label | handle
+                for name in button_style_names
+                  assign name_handle = name | strip | handle
+                  if name_handle != blank and name_handle == filter_handle
+                    assign is_button_style = true
+                    break
+                  endif
+                endfor
+              -%}
+              {% render 'facet-list',
+                filter: filter,
+                filter_index: forloop.index,
+                section_id: section_obj.id,
+                button_style: is_button_style,
+                open: enable_default_open
+              %}
+            {%- when 'price_range' -%}
+              {%- if filter.range_max != 0 -%}
+                {% render 'facet-price',
+                  filter: filter,
+                  filter_index: forloop.index,
+                  section_id: section_obj.id,
+                  open: enable_default_open
+                %}
+              {%- endif -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      {%- endif -%}
+
+      {%- if results.current_vendor or results.current_type -%}
+        <input type="hidden" name="q" value="{{ results.current_vendor }}{{ results.current_type }}">
+      {%- endif -%}
+    </form>
+  {%- endcapture -%}
+
+  {%- capture modal_footer -%}
+    {%- if active_facets_count > 0 -%}
+      <facet-remove class="facets__clear-all">
+        {% render 'button',
+          btn_label: clear_all_label,
+          btn_link: results_url,
+          btn_style: 'secondary',
+          class: 'facets__clear-all-button'
+        %}
+      </facet-remove>
+    {%- endif -%}
+    {% render 'button',
+      btn_label: show_results_label,
+      btn_style: 'primary',
+      type: 'button',
+      class: 'facets__submit',
+      btn_attributes: 'data-theme-modal-close'
+    %}
+  {%- endcapture -%}
+
+  <facet-filters-form
+    data-filters-form="FacetFiltersForm"
+    class="facets facets--{{ facets_layout }}{% unless enable_filtering %} facets--sort-only{% endunless %}"
+  >
+    {% render 'theme-modal',
+      id: modal_id,
+      title_html: modal_title_html,
+      content: modal_body,
+      footer: modal_footer,
+      footer_attributes: 'data-facets-update="facets-footer"',
+      modifier: modal_modifier,
+      body_class: 'has-vertical-scrollbar',
+      inline_media: inline_media
+    %}
+  </facet-filters-form>
+{%- endif -%}

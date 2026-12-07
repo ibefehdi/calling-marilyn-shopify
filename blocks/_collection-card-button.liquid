@@ -1,0 +1,59 @@
+{%- doc -%}
+  Static block for the collection card call to action. The link is always the
+  card's own collection, so the merchant only picks the label and the style.
+
+  @param {boolean} [compact] - Skips the output in a compact card (image and title only).
+
+  @example
+  {% content_for 'block', type: '_collection-card-button', id: 'collection-card-button' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign collection_resource = closest.collection
+  assign button_link = collection_resource.url
+-%}
+
+{%- if block.settings.button_label != blank and compact != true -%}
+  <div class="block-button" {{ block.shopify_attributes }}>
+    {% render 'button',
+      btn_label: block.settings.button_label,
+      btn_link: button_link,
+      btn_style: block.settings.button_style
+    %}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.collection_card_button.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.all.button.button_label.label",
+      "default": "t:sections.all.button.button_label.default_shop_collection"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.button.button_style.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.button.button_style.options__2.label"
+        },
+        {
+          "value": "tertiary",
+          "label": "t:sections.all.button.button_style.options__3.label"
+        }
+      ],
+      "default": "tertiary",
+      "label": "t:sections.all.button.button_style.label"
+    }
+  ]
+}
+{% endschema %}

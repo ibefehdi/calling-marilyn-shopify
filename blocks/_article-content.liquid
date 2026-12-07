@@ -1,0 +1,55 @@
+{% comment %} Static block that is rendered in main-article.liquid {% endcomment %}
+
+<div
+  class="article-content"
+  {{ block.shopify_attributes }}
+>
+  <div class="rte rte--color-{{ block.settings.text_color }} rte--size-{{ block.settings.text_size }}">
+    {{ article.content }}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-article.blocks.content.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "text_size",
+      "options": [
+        {
+          "value": "sm",
+          "label": "t:sections.all.text_size.options__1.label"
+        },
+        {
+          "value": "base",
+          "label": "t:sections.all.text_size.options__2.label"
+        },
+        {
+          "value": "lg",
+          "label": "t:sections.all.text_size.options__3.label"
+        }
+      ],
+      "default": "base",
+      "label": "t:sections.all.text_size.label"
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.text_color.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.text_color.options__2.label"
+        }
+      ],
+      "default": "primary",
+      "label": "t:sections.all.text_color.label"
+    }
+  ]
+}
+{% endschema %}

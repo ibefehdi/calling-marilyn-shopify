@@ -1,0 +1,571 @@
+{%- doc -%}
+  One column of the Comparison table: the Item heading plus its value per Feature row.
+
+  The row set comes from the section Features, so the block rebuilds the same index list —
+  a Feature left empty drops the row here as well.
+
+  @example
+  {% comment %} listed in the section schema "blocks" array {% endcomment %}
+  { "type": "_comparison-table-item" }
+{%- enddoc -%}
+
+{% liquid
+  assign feature_indexes = ''
+  for i in (1..10)
+    assign feature_key = 'feature_' | append: i
+    assign feature_label = section.settings[feature_key]
+    if feature_label != blank
+      assign feature_indexes = feature_indexes | append: i | append: ','
+    endif
+  endfor
+  assign feature_list = feature_indexes | split: ','
+
+  assign column_classes = 'comparison-table__column comparison-table__column--item'
+  if block.settings.is_active
+    assign column_classes = column_classes | append: ' comparison-table__column--active'
+  endif
+  if block.settings.sticker_text != blank
+    assign column_classes = column_classes | append: ' comparison-table__column--sticker'
+  endif
+
+  # The logo only replaces the heading visually — the heading stays in the markup so the
+  # column keeps its heading tag and its accessible name.
+  assign heading_classes = 'comparison-table__item-heading'
+  if block.settings.logo != blank
+    assign heading_classes = heading_classes | append: ' visually-hidden'
+    assign logo_width = block.settings.logo_width
+    assign logo_width_2x = logo_width | times: 2
+    assign logo_sizes = logo_width | append: 'px'
+    assign logo_widths = logo_width | append: ', ' | append: logo_width_2x
+  endif
+%}
+
+<div class="{{ column_classes }}" {{ block.shopify_attributes }}>
+  {%- if block.settings.sticker_text != blank -%}
+    <div class="block-decor-sticker comparison-table__sticker">
+      {% render 'decor-sticker',
+        text: block.settings.sticker_text,
+        color_type: block.settings.sticker_color_type,
+        form_type: block.settings.sticker_form_type
+      %}
+    </div>
+  {%- endif -%}
+
+  <div
+    class="comparison-table__cell comparison-table__cell--head"
+    {% if block.settings.logo != blank %}
+      style="--comparison-logo-width: {{ logo_width }}px;"
+    {% endif %}
+  >
+    {%- if block.settings.logo != blank -%}
+      {% render 'image-render',
+        image: block.settings.logo,
+        class: 'comparison-table__logo',
+        sizes: logo_sizes,
+        widths: logo_widths
+      %}
+    {%- endif -%}
+
+    {% render 'heading-block',
+      heading: block.settings.heading,
+      heading_size: block.settings.heading_size,
+      heading_tag: block.settings.heading_tag,
+      heading_classes: heading_classes
+    %}
+  </div>
+
+  {%- for feature_index in feature_list -%}
+    {%- liquid
+      assign type_key = 'value_' | append: feature_index | append: '_type'
+      assign boolean_key = 'value_' | append: feature_index | append: '_boolean'
+      assign text_key = 'value_' | append: feature_index | append: '_text'
+      assign value_type = block.settings[type_key]
+    -%}
+    <div class="comparison-table__cell comparison-table__cell--value">
+      {%- if value_type == 'boolean' -%}
+        {%- if block.settings[boolean_key] -%}
+          <span class="comparison-table__mark comparison-table__mark--true">
+            {% render 'icon-pack', icon: 'check' %}
+            <span class="visually-hidden">{{ 'sections.comparison-table.value_yes' | t }}</span>
+          </span>
+        {%- else -%}
+          <span class="comparison-table__mark comparison-table__mark--false">
+            {% render 'icon-pack', icon: 'close' %}
+            <span class="visually-hidden">{{ 'sections.comparison-table.value_no' | t }}</span>
+          </span>
+        {%- endif -%}
+      {%- else -%}
+        <span class="comparison-table__value body-font body-base">{{ block.settings[text_key] }}</span>
+      {%- endif -%}
+    </div>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.comparison-table.blocks.item.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "t:sections.all.heading.label",
+      "default": "t:sections.comparison-table.blocks.item.settings.heading.default"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_size.options__6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_size.options__5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__1.label"
+        }
+      ],
+      "default": "h5",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_tag.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_tag.options__2.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_tag.options__3.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_tag.options__4.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_tag.options__5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_tag.options__6.label"
+        },
+        {
+          "value": "div",
+          "label": "t:sections.all.heading_tag.options__7.label"
+        }
+      ],
+      "default": "h3",
+      "label": "t:sections.all.heading_tag.label",
+      "info": "t:sections.all.heading_tag.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:sections.comparison-table.blocks.item.settings.logo.label",
+      "info": "t:sections.comparison-table.blocks.item.settings.logo.info"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 40,
+      "max": 320,
+      "step": 4,
+      "unit": "px",
+      "default": 160,
+      "label": "t:sections.comparison-table.blocks.item.settings.logo_width.label",
+      "visible_if": "{{ block.settings.logo != blank }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "is_active",
+      "default": false,
+      "label": "t:sections.comparison-table.blocks.item.settings.is_active.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.comparison-table.blocks.item.settings.header__values.content"
+    },
+    {
+      "type": "select",
+      "id": "value_1_type",
+      "options": [
+        {
+          "value": "boolean",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__1.label"
+        },
+        {
+          "value": "text",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__2.label"
+        }
+      ],
+      "default": "text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_1_type.label",
+      "visible_if": "{{ section.settings.feature_1 != blank }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "value_1_boolean",
+      "default": false,
+      "label": "t:sections.comparison-table.blocks.item.settings.value_1.label",
+      "visible_if": "{{ section.settings.feature_1 != blank and block.settings.value_1_type == 'boolean' }}"
+    },
+    {
+      "type": "text",
+      "id": "value_1_text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_1.label",
+      "visible_if": "{{ section.settings.feature_1 != blank and block.settings.value_1_type == 'text' }}",
+      "default": "t:sections.comparison-table.blocks.item.settings.value_1_text.default"
+    },
+    {
+      "type": "select",
+      "id": "value_2_type",
+      "options": [
+        {
+          "value": "boolean",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__1.label"
+        },
+        {
+          "value": "text",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__2.label"
+        }
+      ],
+      "default": "boolean",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_2_type.label",
+      "visible_if": "{{ section.settings.feature_2 != blank }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "value_2_boolean",
+      "default": true,
+      "label": "t:sections.comparison-table.blocks.item.settings.value_2.label",
+      "visible_if": "{{ section.settings.feature_2 != blank and block.settings.value_2_type == 'boolean' }}"
+    },
+    {
+      "type": "text",
+      "id": "value_2_text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_2.label",
+      "visible_if": "{{ section.settings.feature_2 != blank and block.settings.value_2_type == 'text' }}"
+    },
+    {
+      "type": "select",
+      "id": "value_3_type",
+      "options": [
+        {
+          "value": "boolean",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__1.label"
+        },
+        {
+          "value": "text",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__2.label"
+        }
+      ],
+      "default": "boolean",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_3_type.label",
+      "visible_if": "{{ section.settings.feature_3 != blank }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "value_3_boolean",
+      "default": true,
+      "label": "t:sections.comparison-table.blocks.item.settings.value_3.label",
+      "visible_if": "{{ section.settings.feature_3 != blank and block.settings.value_3_type == 'boolean' }}"
+    },
+    {
+      "type": "text",
+      "id": "value_3_text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_3.label",
+      "visible_if": "{{ section.settings.feature_3 != blank and block.settings.value_3_type == 'text' }}"
+    },
+    {
+      "type": "select",
+      "id": "value_4_type",
+      "options": [
+        {
+          "value": "boolean",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__1.label"
+        },
+        {
+          "value": "text",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__2.label"
+        }
+      ],
+      "default": "text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_4_type.label",
+      "visible_if": "{{ section.settings.feature_4 != blank }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "value_4_boolean",
+      "default": false,
+      "label": "t:sections.comparison-table.blocks.item.settings.value_4.label",
+      "visible_if": "{{ section.settings.feature_4 != blank and block.settings.value_4_type == 'boolean' }}"
+    },
+    {
+      "type": "text",
+      "id": "value_4_text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_4.label",
+      "visible_if": "{{ section.settings.feature_4 != blank and block.settings.value_4_type == 'text' }}",
+      "default": "t:sections.comparison-table.blocks.item.settings.value_4_text.default"
+    },
+    {
+      "type": "select",
+      "id": "value_5_type",
+      "options": [
+        {
+          "value": "boolean",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__1.label"
+        },
+        {
+          "value": "text",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__2.label"
+        }
+      ],
+      "default": "text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_5_type.label",
+      "visible_if": "{{ section.settings.feature_5 != blank }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "value_5_boolean",
+      "default": false,
+      "label": "t:sections.comparison-table.blocks.item.settings.value_5.label",
+      "visible_if": "{{ section.settings.feature_5 != blank and block.settings.value_5_type == 'boolean' }}"
+    },
+    {
+      "type": "text",
+      "id": "value_5_text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_5.label",
+      "visible_if": "{{ section.settings.feature_5 != blank and block.settings.value_5_type == 'text' }}"
+    },
+    {
+      "type": "select",
+      "id": "value_6_type",
+      "options": [
+        {
+          "value": "boolean",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__1.label"
+        },
+        {
+          "value": "text",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__2.label"
+        }
+      ],
+      "default": "text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_6_type.label",
+      "visible_if": "{{ section.settings.feature_6 != blank }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "value_6_boolean",
+      "default": false,
+      "label": "t:sections.comparison-table.blocks.item.settings.value_6.label",
+      "visible_if": "{{ section.settings.feature_6 != blank and block.settings.value_6_type == 'boolean' }}"
+    },
+    {
+      "type": "text",
+      "id": "value_6_text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_6.label",
+      "visible_if": "{{ section.settings.feature_6 != blank and block.settings.value_6_type == 'text' }}"
+    },
+    {
+      "type": "select",
+      "id": "value_7_type",
+      "options": [
+        {
+          "value": "boolean",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__1.label"
+        },
+        {
+          "value": "text",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__2.label"
+        }
+      ],
+      "default": "text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_7_type.label",
+      "visible_if": "{{ section.settings.feature_7 != blank }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "value_7_boolean",
+      "default": false,
+      "label": "t:sections.comparison-table.blocks.item.settings.value_7.label",
+      "visible_if": "{{ section.settings.feature_7 != blank and block.settings.value_7_type == 'boolean' }}"
+    },
+    {
+      "type": "text",
+      "id": "value_7_text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_7.label",
+      "visible_if": "{{ section.settings.feature_7 != blank and block.settings.value_7_type == 'text' }}"
+    },
+    {
+      "type": "select",
+      "id": "value_8_type",
+      "options": [
+        {
+          "value": "boolean",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__1.label"
+        },
+        {
+          "value": "text",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__2.label"
+        }
+      ],
+      "default": "text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_8_type.label",
+      "visible_if": "{{ section.settings.feature_8 != blank }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "value_8_boolean",
+      "default": false,
+      "label": "t:sections.comparison-table.blocks.item.settings.value_8.label",
+      "visible_if": "{{ section.settings.feature_8 != blank and block.settings.value_8_type == 'boolean' }}"
+    },
+    {
+      "type": "text",
+      "id": "value_8_text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_8.label",
+      "visible_if": "{{ section.settings.feature_8 != blank and block.settings.value_8_type == 'text' }}"
+    },
+    {
+      "type": "select",
+      "id": "value_9_type",
+      "options": [
+        {
+          "value": "boolean",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__1.label"
+        },
+        {
+          "value": "text",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__2.label"
+        }
+      ],
+      "default": "text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_9_type.label",
+      "visible_if": "{{ section.settings.feature_9 != blank }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "value_9_boolean",
+      "default": false,
+      "label": "t:sections.comparison-table.blocks.item.settings.value_9.label",
+      "visible_if": "{{ section.settings.feature_9 != blank and block.settings.value_9_type == 'boolean' }}"
+    },
+    {
+      "type": "text",
+      "id": "value_9_text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_9.label",
+      "visible_if": "{{ section.settings.feature_9 != blank and block.settings.value_9_type == 'text' }}"
+    },
+    {
+      "type": "select",
+      "id": "value_10_type",
+      "options": [
+        {
+          "value": "boolean",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__1.label"
+        },
+        {
+          "value": "text",
+          "label": "t:sections.comparison-table.blocks.item.settings.value_type.options__2.label"
+        }
+      ],
+      "default": "text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_10_type.label",
+      "visible_if": "{{ section.settings.feature_10 != blank }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "value_10_boolean",
+      "default": false,
+      "label": "t:sections.comparison-table.blocks.item.settings.value_10.label",
+      "visible_if": "{{ section.settings.feature_10 != blank and block.settings.value_10_type == 'boolean' }}"
+    },
+    {
+      "type": "text",
+      "id": "value_10_text",
+      "label": "t:sections.comparison-table.blocks.item.settings.value_10.label",
+      "visible_if": "{{ section.settings.feature_10 != blank and block.settings.value_10_type == 'text' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.comparison-table.blocks.item.settings.header__sticker.content"
+    },
+    {
+      "type": "text",
+      "id": "sticker_text",
+      "label": "t:sections.all.text.label"
+    },
+    {
+      "type": "select",
+      "id": "sticker_color_type",
+      "options": [
+        {
+          "value": "type-1",
+          "label": "t:blocks.decor_sticker.settings.color_type.options__1.label"
+        },
+        {
+          "value": "type-2",
+          "label": "t:blocks.decor_sticker.settings.color_type.options__2.label"
+        },
+        {
+          "value": "type-3",
+          "label": "t:blocks.decor_sticker.settings.color_type.options__3.label"
+        }
+      ],
+      "default": "type-1",
+      "label": "t:blocks.decor_sticker.settings.color_type.label",
+      "visible_if": "{{ block.settings.sticker_text != blank }}"
+    },
+    {
+      "type": "select",
+      "id": "sticker_form_type",
+      "options": [
+        {
+          "value": "wave",
+          "label": "t:blocks.decor_sticker.settings.form_type.options__1.label"
+        },
+        {
+          "value": "ellipse",
+          "label": "t:blocks.decor_sticker.settings.form_type.options__2.label"
+        },
+        {
+          "value": "cloud",
+          "label": "t:blocks.decor_sticker.settings.form_type.options__3.label"
+        }
+      ],
+      "default": "ellipse",
+      "label": "t:blocks.decor_sticker.settings.form_type.label",
+      "visible_if": "{{ block.settings.sticker_text != blank }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.comparison-table.blocks.item.name"
+    }
+  ]
+}
+{% endschema %}

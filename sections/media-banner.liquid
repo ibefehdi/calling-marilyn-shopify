@@ -1,0 +1,807 @@
+{{ 'section-media-banner.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign has_media = false
+  if section.settings.background_type == 'image' or section.settings.background_type == 'video'
+    assign has_media = true
+  endif
+
+  assign has_block_image = false
+  if section.settings.background_type == 'image'
+    if section.settings.image != blank or section.settings.mobile_image != blank
+      assign has_block_image = true
+    endif
+  endif
+
+  if section.settings.mobile_image != blank
+    assign mobile_image = section.settings.mobile_image
+  elsif section.settings.image != blank
+    assign mobile_image = section.settings.image
+  else
+    assign mobile_image = blank
+  endif
+
+  if section.settings.image != blank
+    assign desktop_image = section.settings.image
+  elsif section.settings.mobile_image != blank
+    assign desktop_image = section.settings.mobile_image
+  else
+    assign desktop_image = blank
+  endif
+
+  if section.settings.mobile_video != blank
+    assign mobile_video = section.settings.mobile_video
+  elsif section.settings.video != blank and section.settings.mobile_embed_video_url == blank
+    assign mobile_video = section.settings.video
+  else
+    assign mobile_video = blank
+  endif
+
+  if section.settings.mobile_embed_video_url != blank
+    assign mobile_embed_url = section.settings.mobile_embed_video_url
+  elsif section.settings.embed_video_url != blank and section.settings.mobile_video == blank
+    assign mobile_embed_url = section.settings.embed_video_url
+  else
+    assign mobile_embed_url = blank
+  endif
+
+  if section.settings.video != blank
+    assign desktop_video = section.settings.video
+  elsif section.settings.mobile_video != blank and section.settings.embed_video_url == blank
+    assign desktop_video = section.settings.mobile_video
+  else
+    assign desktop_video = blank
+  endif
+
+  if section.settings.embed_video_url != blank
+    assign desktop_embed_url = section.settings.embed_video_url
+  elsif section.settings.mobile_embed_video_url != blank and section.settings.video == blank
+    assign desktop_embed_url = section.settings.mobile_embed_video_url
+  else
+    assign desktop_embed_url = blank
+  endif
+
+  assign has_block_video = false
+  if section.settings.background_type == 'video'
+    if section.settings.video != blank or section.settings.embed_video_url != blank or section.settings.mobile_video != blank or section.settings.mobile_embed_video_url != blank
+      assign has_block_video = true
+    endif
+  endif
+
+  if section.settings.image_ratio_mobile != 'adapt' and section.settings.image_ratio_mobile != 'adapt-to-content' and section.settings.image_ratio_mobile != 'full_height'
+    assign aspect_ratio_mobile = section.settings.image_ratio_mobile | split: '/'
+    assign temp_mobile = aspect_ratio_mobile[0] | append: '.0'
+    assign padding_bottom_mobile = aspect_ratio_mobile[1] | divided_by: temp_mobile | times: 100 | round: 2
+    assign settings_mobile_aspect_ratio = temp_mobile | divided_by: aspect_ratio_mobile[1] | round: 2
+  elsif section.settings.image_ratio_mobile == 'adapt'
+    if section.settings.background_type == 'video' and mobile_video != blank
+      assign padding_bottom_mobile = 1 | divided_by: mobile_video.aspect_ratio | times: 100 | round: 2
+    elsif section.settings.background_type == 'image' and mobile_image != blank
+      assign padding_bottom_mobile = 1 | divided_by: mobile_image.aspect_ratio | times: 100 | round: 2
+      assign settings_mobile_aspect_ratio = mobile_image.aspect_ratio
+    else
+      assign padding_bottom_mobile = 125
+    endif
+  else
+    assign padding_bottom_mobile = 0
+  endif
+
+  if section.settings.image_ratio_desktop != 'adapt' and section.settings.image_ratio_desktop != 'adapt-to-content' and section.settings.image_ratio_desktop != 'full_height'
+    assign aspect_ratio_desktop = section.settings.image_ratio_desktop | split: '/'
+    assign temp_desktop = aspect_ratio_desktop[0] | append: '.0'
+    assign padding_bottom_desktop = aspect_ratio_desktop[1] | divided_by: temp_desktop | times: 100 | round: 2
+    assign settings_desktop_aspect_ratio = temp_desktop | divided_by: aspect_ratio_desktop[1] | round: 2
+  elsif section.settings.image_ratio_desktop == 'adapt'
+    if section.settings.background_type == 'video' and desktop_video != blank
+      assign padding_bottom_desktop = 1 | divided_by: desktop_video.aspect_ratio | times: 100 | round: 2
+    elsif section.settings.background_type == 'image' and desktop_image != blank
+      assign padding_bottom_desktop = 1 | divided_by: desktop_image.aspect_ratio | times: 100 | round: 2
+      assign settings_desktop_aspect_ratio = desktop_image.aspect_ratio
+    else
+      assign padding_bottom_desktop = 42.86
+    endif
+  else
+    assign padding_bottom_desktop = 0
+  endif
+
+  assign may_be_header_overlay = false
+  if section.settings.enable_header_overlay and section.settings.section_width == 'full'
+    assign may_be_header_overlay = true
+  endif
+%}
+
+{%- style -%}
+  {% render 'section-margin' %}
+
+  .media-banner-{{ section.id }} .media-banner__inner {
+    min-height: auto;
+  }
+  .media-banner-{{ section.id }} .media-banner__inner::before {
+    content: "";
+    display: block;
+    width: 0;
+    padding-bottom: {{ padding_bottom_mobile }}%;
+    min-height: auto;
+  }
+  @media screen and (min-width: 576px) {
+    .media-banner-{{ section.id }} .media-banner__inner {
+      min-height: auto;
+    }
+    .media-banner-{{ section.id }} .media-banner__inner::before {
+      content: "";
+      display: block;
+      width: 0;
+      padding-bottom: {{ padding_bottom_desktop }}%;
+    }
+  }
+{%- endstyle -%}
+
+<div
+  class="media-banner media-banner-{{ section.id }}"
+  {% if may_be_header_overlay -%}
+    data-header-overlay="true"
+    data-color-scheme="{{ section.settings.color_scheme }}"
+  {% endif %}
+>
+  <div class="media-banner__inner{% if section.settings.section_width == 'full' %} media-banner__inner--full-width{% else %} container{% endif %}">
+    <div class="media-banner__wrapper color-{{ section.settings.color_scheme }}{% if has_media == false %} media-banner__wrapper--no-media{% endif %}{% if section.settings.image_ratio_desktop == 'full_height' %} media-banner__wrapper--full-desktop{% endif %}{% if section.settings.image_ratio_mobile == 'full_height' %} media-banner__wrapper--full-mobile{% endif %}">
+      {% content_for 'block', type: '_overlay-link', id: 'media-banner-overlay-link' %}
+
+      <div
+        class="media-banner__content banner-content flex-column-content flex-column-content--horizontal-{{ section.settings.horizontal_content_alignment }} flex-column-content--vertical-{{ section.settings.vertical_content_alignment }}{% if section.settings.section_width == 'full' %} container{% endif %}"
+      >
+        {% content_for 'blocks' %}
+      </div>
+
+      {%- if has_media -%}
+        <div class="media-banner__media">
+          {%- if has_block_video -%}
+            {%- liquid
+              assign has_mobile_video_override = false
+              if section.settings.mobile_video != blank or section.settings.mobile_embed_video_url != blank
+                assign has_mobile_video_override = true
+              endif
+              assign desktop_video_class = 'media-banner__media-item'
+              if has_mobile_video_override
+                assign desktop_video_class = desktop_video_class | append: ' media-banner__media-item--desktop-only'
+              endif
+            -%}
+
+            {%- if desktop_video != blank -%}
+              {{
+                desktop_video
+                | video_tag:
+                  image_size: '1920x',
+                  autoplay: true,
+                  loop: true,
+                  muted: true,
+                  controls: false,
+                  class: desktop_video_class
+              }}
+            {%- elsif desktop_embed_url != blank -%}
+              {%- if desktop_embed_url.type == 'youtube' -%}
+                <iframe
+                  class="media-banner__media-item{% if has_mobile_video_override %} media-banner__media-item--desktop-only{% endif %}"
+                  src="https://www.youtube.com/embed/{{ desktop_embed_url.id }}?enablejsapi=1&autoplay=1&mute=1&playsinline=1&controls=0&loop=1&playlist={{ desktop_embed_url.id }}"
+                  frameborder="0"
+                  allow="autoplay; fullscreen; encrypted-media"
+                  allowfullscreen
+                  title="{{ 'accessibility.background_video' | t }}"
+                  tabindex="-1"
+                  aria-hidden="true"
+                ></iframe>
+              {%- elsif desktop_embed_url.type == 'vimeo' -%}
+                <iframe
+                  class="media-banner__media-item{% if has_mobile_video_override %} media-banner__media-item--desktop-only{% endif %}"
+                  src="https://player.vimeo.com/video/{{ desktop_embed_url.id }}?autoplay=1&muted=1&playsinline=1&controls=0&loop=1&background=1"
+                  frameborder="0"
+                  allow="autoplay; encrypted-media"
+                  allowfullscreen
+                  title="{{ 'accessibility.background_video' | t }}"
+                  tabindex="-1"
+                  aria-hidden="true"
+                ></iframe>
+              {%- endif -%}
+            {%- endif -%}
+
+            {%- if section.settings.mobile_video != blank -%}
+              {{
+                mobile_video
+                | video_tag:
+                  image_size: '1920x',
+                  autoplay: true,
+                  loop: true,
+                  muted: true,
+                  controls: false,
+                  class: 'media-banner__media-item media-banner__media-item--mobile-only'
+              }}
+            {%- elsif section.settings.mobile_embed_video_url != blank -%}
+              {%- if mobile_embed_url.type == 'youtube' -%}
+                <iframe
+                  class="media-banner__media-item media-banner__media-item--mobile-only"
+                  src="https://www.youtube.com/embed/{{ mobile_embed_url.id }}?enablejsapi=1&autoplay=1&mute=1&playsinline=1&controls=0&loop=1&playlist={{ mobile_embed_url.id }}"
+                  frameborder="0"
+                  allow="autoplay; fullscreen; encrypted-media"
+                  allowfullscreen
+                  title="{{ 'accessibility.background_video' | t }}"
+                  tabindex="-1"
+                  aria-hidden="true"
+                ></iframe>
+              {%- elsif mobile_embed_url.type == 'vimeo' -%}
+                <iframe
+                  class="media-banner__media-item media-banner__media-item--mobile-only"
+                  src="https://player.vimeo.com/video/{{ mobile_embed_url.id }}?autoplay=1&muted=1&playsinline=1&controls=0&loop=1&background=1"
+                  frameborder="0"
+                  allow="autoplay; encrypted-media"
+                  allowfullscreen
+                  title="{{ 'accessibility.background_video' | t }}"
+                  tabindex="-1"
+                  aria-hidden="true"
+                ></iframe>
+              {%- endif -%}
+            {%- endif -%}
+          {%- elsif has_block_image -%}
+            {% liquid
+              assign fetch_priority = 'auto'
+              assign image_loading = 'lazy'
+              if section.index == 1
+                assign fetch_priority = 'high'
+                assign image_loading = 'eager'
+              endif
+
+              assign one_image = false
+              if section.settings.image != blank and section.settings.mobile_image == blank
+                assign one_image = true
+                assign section_image = section.settings.image
+              elsif section.settings.image == blank and section.settings.mobile_image != blank
+                assign one_image = true
+                assign section_image = section.settings.mobile_image
+              endif
+
+              assign widths = '360, 540, 720, 990, 1200, 1600, 2000, 2400, 2800, 3200, 3500, 3840, 4200, 4700, 5120'
+              assign widths_arr = widths | split: ', '
+
+              # get mobile calc ratio
+              if section.settings.image_ratio_mobile == 'full_height'
+                # assumed portrait viewport slot (9/16)
+                assign settings_mobile_aspect_ratio = 0.56
+              elsif section.settings.image_ratio_mobile != 'adapt' and section.settings.image_ratio_mobile != 'adapt-to-content'
+                assign aspect_ratio_mobile = section.settings.image_ratio_mobile | split: '/'
+                assign temp = aspect_ratio_mobile[0] | append: '.0'
+                assign settings_mobile_aspect_ratio = temp | divided_by: aspect_ratio_mobile[1] | round: 2
+              elsif section.settings.image_ratio_mobile == 'adapt'
+                assign settings_mobile_aspect_ratio = mobile_image.aspect_ratio
+
+              else
+                assign settings_mobile_aspect_ratio = 1
+              endif
+
+              assign init_calc_ratio_mobile = 1
+              assign init_calc_ratio_tablet = 1
+              if mobile_image.width > mobile_image.height
+                assign init_calc_ratio_mobile = 1.4
+                assign init_calc_ratio_tablet = 1.2
+              endif
+
+              assign calc_ratio_mobile = init_calc_ratio_mobile
+              if mobile_image.aspect_ratio > settings_mobile_aspect_ratio
+                assign calc_ratio_mobile_temp = mobile_image.aspect_ratio | divided_by: settings_mobile_aspect_ratio | round: 2
+                assign calc_ratio_mobile = calc_ratio_mobile_temp | times: init_calc_ratio_mobile | round: 2
+              endif
+
+              # get desktop settings ratio (also used by the tablet calc below)
+              if section.settings.image_ratio_desktop == 'full_height'
+                # assumed landscape viewport slot (4/3) at >= 990px
+                assign settings_desktop_aspect_ratio = 1.33
+              elsif section.settings.image_ratio_desktop != 'adapt' and section.settings.image_ratio_desktop != 'adapt-to-content'
+                assign aspect_ratio_desktop = section.settings.image_ratio_desktop | split: '/'
+                assign temp = aspect_ratio_desktop[0] | append: '.0'
+                assign settings_desktop_aspect_ratio = temp | divided_by: aspect_ratio_desktop[1] | round: 2
+              elsif section.settings.image_ratio_desktop == 'adapt'
+                assign settings_desktop_aspect_ratio = desktop_image.aspect_ratio
+
+              else
+                assign settings_desktop_aspect_ratio = 1
+              endif
+
+              # get tablet calc ratio
+              assign calc_ratio_tablet = init_calc_ratio_tablet
+              if desktop_image.aspect_ratio > settings_desktop_aspect_ratio
+                assign calc_ratio_tablet_temp = desktop_image.aspect_ratio | divided_by: settings_desktop_aspect_ratio | round: 2
+                assign calc_ratio_tablet = calc_ratio_tablet_temp | times: init_calc_ratio_tablet | round: 2
+              endif
+
+              # get desktop calc ratio
+              assign calc_ratio_desktop = 1
+              if desktop_image.aspect_ratio > settings_desktop_aspect_ratio
+                assign calc_ratio_desktop = desktop_image.aspect_ratio | divided_by: settings_desktop_aspect_ratio | round: 2
+              endif
+            %}
+
+            {%- capture sizes -%}(min-width: 990px) calc({{ calc_ratio_desktop }} * 100vw), (min-width: 576px) calc({{ calc_ratio_tablet }} * 100vw), calc({{ calc_ratio_mobile }} * 100vw){%- endcapture -%}
+
+            {%- if one_image -%}
+              {{
+                section_image
+                | image_url: width: section_image.width
+                | image_tag:
+                  class: 'media-banner__media-item',
+                  loading: image_loading,
+                  sizes: sizes,
+                  widths: widths,
+                  fetchpriority: fetch_priority
+              }}
+            {%- else -%}
+              <picture>
+                <source
+                  srcset="{% for width in widths_arr %}{{ section.settings.mobile_image | image_url: width: width }} {{ width }}w{% if forloop.last == false %}, {% endif %}{% endfor %}"
+                  media="(max-width: 575px)"
+                  sizes="{{ sizes }}"
+                >
+                <source
+                  srcset="{% for width in widths_arr %}{{ section.settings.image | image_url: width: width }} {{ width }}w{% if forloop.last == false %}, {% endif %}{% endfor %}"
+                  media="(min-width: 576px)"
+                  sizes="{{ sizes }}"
+                >
+                <img
+                  src="{{ section.settings.image | image_url: width: section.settings.image.width }}"
+                  alt="{{ section.settings.image.alt | escape }}"
+                  width="{{ section.settings.image.width }}"
+                  height="{{ section.settings.image.height }}"
+                  sizes="{{ sizes }}"
+                  class="media-banner__media-item"
+                  loading="{{ image_loading }}"
+                  fetchpriority="{{ fetch_priority }}"
+                  style="--focal_point_desktop: {{ section.settings.image.presentation.focal_point }}; --focal_point_mobile: {{ section.settings.mobile_image.presentation.focal_point }};"
+                >
+              </picture>
+            {%- endif -%}
+          {%- else -%}
+            {% render 'placeholder-svg',
+              name: 'hero-apparel-1',
+              uid: section.id,
+              class: 'placeholder-svg media-banner__media-item'
+            %}
+          {%- endif -%}
+
+          {%- if section.settings.overlay_opacity != 0 -%}
+            {% render 'media-overlay',
+              class: 'media-banner__media-overlay',
+              overlay_opacity: section.settings.overlay_opacity,
+              overlay_style: section.settings.overlay_style,
+              gradient_direction: section.settings.gradient_direction
+            %}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.media-banner.name",
+  "tag": "section",
+  "class": "media-banner-section has-header-overlay",
+  "enabled_on": {
+    "templates": ["*"]
+  },
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "subheading"
+    },
+    {
+      "type": "heading"
+    },
+    {
+      "type": "description"
+    },
+    {
+      "type": "button"
+    },
+    {
+      "type": "countdown-timer"
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_header_overlay",
+      "default": true,
+      "label": "t:sections.all.enable_header_overlay.label",
+      "info": "t:sections.all.enable_header_overlay.info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-3",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "options": [
+        {
+          "value": "standard",
+          "label": "t:sections.all.section_width.options__1.label"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.all.section_width.options__2.label"
+        }
+      ],
+      "default": "full",
+      "label": "t:sections.all.section_width.label"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio_desktop",
+      "options": [
+        {
+          "value": "1/1",
+          "label": "1:1"
+        },
+        {
+          "value": "2/1",
+          "label": "2:1"
+        },
+        {
+          "value": "3/2",
+          "label": "3:2"
+        },
+        {
+          "value": "4/3",
+          "label": "4:3"
+        },
+        {
+          "value": "16/9",
+          "label": "16:9"
+        },
+        {
+          "value": "21/9",
+          "label": "21:9"
+        },
+        {
+          "value": "4/5",
+          "label": "4:5"
+        },
+        {
+          "value": "3/4",
+          "label": "3:4"
+        },
+        {
+          "value": "adapt",
+          "label": "t:sections.all.aspect_ratio.adapt_to_media.label"
+        },
+        {
+          "value": "adapt-to-content",
+          "label": "t:sections.all.aspect_ratio.adapt_to_content.label"
+        },
+        {
+          "value": "full_height",
+          "label": "t:sections.all.aspect_ratio.full_height.label"
+        }
+      ],
+      "default": "full_height",
+      "label": "t:sections.all.aspect_ratio.desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio_mobile",
+      "options": [
+        {
+          "value": "1/1",
+          "label": "1:1"
+        },
+        {
+          "value": "2/1",
+          "label": "2:1"
+        },
+        {
+          "value": "3/2",
+          "label": "3:2"
+        },
+        {
+          "value": "4/3",
+          "label": "4:3"
+        },
+        {
+          "value": "16/9",
+          "label": "16:9"
+        },
+        {
+          "value": "21/9",
+          "label": "21:9"
+        },
+        {
+          "value": "4/5",
+          "label": "4:5"
+        },
+        {
+          "value": "3/4",
+          "label": "3:4"
+        },
+        {
+          "value": "adapt",
+          "label": "t:sections.all.aspect_ratio.adapt_to_media.label"
+        },
+        {
+          "value": "adapt-to-content",
+          "label": "t:sections.all.aspect_ratio.adapt_to_content.label"
+        },
+        {
+          "value": "full_height",
+          "label": "t:sections.all.aspect_ratio.full_height.label"
+        }
+      ],
+      "default": "full_height",
+      "label": "t:sections.all.aspect_ratio.mobile.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.media-banner.settings.header__media.content"
+    },
+    {
+      "type": "select",
+      "id": "background_type",
+      "options": [
+        {
+          "value": "color",
+          "label": "t:sections.all.background_type.options__1.label"
+        },
+        {
+          "value": "image",
+          "label": "t:sections.all.background_type.options__2.label"
+        },
+        {
+          "value": "video",
+          "label": "t:sections.all.background_type.options__3.label"
+        }
+      ],
+      "default": "image",
+      "label": "t:sections.all.background_type.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.all.image.label",
+      "visible_if": "{{ section.settings.background_type == 'image' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "t:sections.all.mobile_image.label",
+      "visible_if": "{{ section.settings.background_type == 'image' }}"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.all.video.video.label",
+      "visible_if": "{{ section.settings.background_type == 'video' }}"
+    },
+    {
+      "type": "video_url",
+      "id": "embed_video_url",
+      "accept": ["youtube", "vimeo"],
+      "label": "t:sections.all.video.video_url.label",
+      "info": "t:sections.all.video.video_url.info",
+      "visible_if": "{{ section.settings.background_type == 'video' and section.settings.video == blank }}"
+    },
+    {
+      "type": "video",
+      "id": "mobile_video",
+      "label": "t:sections.all.video.mobile_video.label",
+      "visible_if": "{{ section.settings.background_type == 'video' }}"
+    },
+    {
+      "type": "video_url",
+      "id": "mobile_embed_video_url",
+      "accept": ["youtube", "vimeo"],
+      "label": "t:sections.all.video.mobile_embed_video_url.label",
+      "info": "t:sections.all.video.mobile_embed_video_url.info",
+      "visible_if": "{{ section.settings.background_type == 'video' and section.settings.mobile_video == blank }}"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "t:sections.all.overlay_opacity.label",
+      "default": 20,
+      "visible_if": "{{ section.settings.background_type == 'image' or section.settings.background_type == 'video' }}"
+    },
+    {
+      "type": "select",
+      "id": "overlay_style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "t:sections.all.overlay_style.options__1.label"
+        },
+        {
+          "value": "gradient",
+          "label": "t:sections.all.overlay_style.options__2.label"
+        }
+      ],
+      "default": "solid",
+      "label": "t:sections.all.overlay_style.label",
+      "visible_if": "{{ section.settings.background_type == 'image' or section.settings.background_type == 'video' }}"
+    },
+    {
+      "type": "select",
+      "id": "gradient_direction",
+      "options": [
+        {
+          "value": "up",
+          "label": "t:sections.all.gradient_direction.options__1.label"
+        },
+        {
+          "value": "down",
+          "label": "t:sections.all.gradient_direction.options__2.label"
+        }
+      ],
+      "default": "up",
+      "label": "t:sections.all.gradient_direction.label",
+      "visible_if": "{{ section.settings.background_type != 'color' and section.settings.overlay_style == 'gradient' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.media-banner.settings.header__alignment.content"
+    },
+    {
+      "type": "text_alignment",
+      "id": "horizontal_content_alignment",
+      "default": "center",
+      "label": "t:sections.all.horizontal_content_alignment.label"
+    },
+    {
+      "type": "select",
+      "id": "vertical_content_alignment",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:sections.all.vertical_content_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.all.vertical_content_alignment.options__2.label"
+        },
+        {
+          "value": "bottom",
+          "label": "t:sections.all.vertical_content_alignment.options__3.label"
+        },
+        {
+          "value": "stretch",
+          "label": "t:sections.all.vertical_content_alignment.options__5.label"
+        }
+      ],
+      "default": "center",
+      "label": "t:sections.all.vertical_content_alignment.label",
+      "visible_if": "{{ section.settings.image_ratio_desktop != 'adapt-to-content' or section.settings.image_ratio_mobile != 'adapt-to-content' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.section-margin.header.content"
+    },
+    {
+      "type": "select",
+      "id": "margin_top",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_top.label"
+    },
+    {
+      "type": "select",
+      "id": "margin_bottom",
+      "options": [
+        {
+          "value": "no-indent",
+          "label": "t:sections.all.section-margin.options__1.label"
+        },
+        {
+          "value": "xs",
+          "label": "t:sections.all.section-margin.options__2.label"
+        },
+        {
+          "value": "s",
+          "label": "t:sections.all.section-margin.options__3.label"
+        },
+        {
+          "value": "m",
+          "label": "t:sections.all.section-margin.options__4.label"
+        },
+        {
+          "value": "l",
+          "label": "t:sections.all.section-margin.options__5.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.section-margin.options__6.label"
+        }
+      ],
+      "default": "no-indent",
+      "label": "t:sections.all.section-margin.margin_bottom.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.media-banner.name",
+      "category": "t:sections.categories.banners",
+      "settings": {
+        "enable_header_overlay": true,
+        "color_scheme": "background-3",
+        "section_width": "full",
+        "image_ratio_desktop": "full_height",
+        "image_ratio_mobile": "full_height",
+        "background_type": "image",
+        "overlay_opacity": 20,
+        "overlay_style": "solid",
+        "horizontal_content_alignment": "center",
+        "vertical_content_alignment": "center",
+        "margin_top": "no-indent",
+        "margin_bottom": "no-indent"
+      },
+      "blocks": [
+        {
+          "type": "_overlay-link",
+          "static": true,
+          "id": "media-banner-overlay-link"
+        },
+        {
+          "type": "subheading",
+          "settings": {
+            "text": "t:sections.media-banner.settings.subheading.default",
+            "text_color": "primary"
+          }
+        },
+        {
+          "type": "heading",
+          "settings": {
+            "heading": "t:sections.media-banner.settings.heading.default",
+            "heading_size": "h1",
+            "heading_tag": "h2",
+            "enable_creative_appearance": true
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "button_style": "primary",
+            "button_label": "t:sections.all.button.button_label.default_view_products"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

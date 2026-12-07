@@ -1,0 +1,74 @@
+{% doc %}
+  Renders product b2b elements (volume pricing table and quantity rules).
+
+  @param {object} product_resource - Product Liquid object
+  @param {boolean} has_volume_pricing - Flag for volume pricing. Default: false
+  @param {boolean} has_price_rules - Flag for price rules. Default: false
+
+  @example
+  {% render 'product-quantity-pricing-elements', product_resource: product %}
+{% enddoc %}
+
+<div class="product-b2b-elements">
+  {% assign current_variant = product_resource.selected_or_first_available_variant %}
+  {%- if has_volume_pricing -%}
+    <table class="volume-pricing body-xs">
+      <caption class="hidden">
+        {{- 'products.product.price.volume_pricing' | t -}}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{{- 'products.product.quantity.label' | t -}}</th>
+          <th scope="col">{{- 'products.product.price.price' | t -}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{ current_variant.quantity_rule.min }}+</td>
+          <td>
+            {%- liquid
+              assign variant_price = current_variant.price | money | strip
+              if settings.currency_code_enabled_product_pages
+                assign variant_price = current_variant.price | money_with_currency | strip
+              endif
+            -%}
+            <bdi>{{ variant_price }}</bdi>/{{ 'products.product.price.each' | t -}}
+          </td>
+        </tr>
+        {%- for price_break in current_variant.quantity_price_breaks -%}
+          <tr>
+            <td>{{ price_break.minimum_quantity }}+</td>
+            <td>
+              {%- liquid
+                assign price_break_price = price_break.price | money | strip
+                if settings.currency_code_enabled_product_pages
+                  assign price_break_price = price_break.price | money_with_currency | strip
+                endif
+              -%}
+              <bdi>{{ price_break_price }}</bdi>/{{ 'products.product.price.each' | t -}}
+            </td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+  {%- endif -%}
+  {%- if has_price_rules -%}
+    <div class="quantity-rules body-xs">
+      {%- if current_variant.quantity_rule.increment > 1 -%}
+        <span class="quantity-rules__item">
+          {{- 'products.product.quantity.multiples_of' | t: quantity: current_variant.quantity_rule.increment -}}
+        </span>
+      {%- endif -%}
+      {%- if current_variant.quantity_rule.min > 1 -%}
+        <span class="quantity-rules__item">
+          {{- 'products.product.quantity.minimum_of' | t: quantity: current_variant.quantity_rule.min -}}
+        </span>
+      {%- endif -%}
+      {%- if current_variant.quantity_rule.max != null -%}
+        <span class="quantity-rules__item">
+          {{- 'products.product.quantity.maximum_of' | t: quantity: current_variant.quantity_rule.max -}}
+        </span>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>

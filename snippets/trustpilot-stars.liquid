@@ -1,0 +1,74 @@
+{% doc %}
+  Renders the Trustpilot star row: five 20x20 cells, 2px apart, filled in half steps.
+
+  Pass `rating` to let the snippet derive the filled cells AND the Trustpilot rating colour;
+  pass `full_stars`/`has_half`/`color` to drive the cells directly.
+
+  @param {number} [rating] - Rating from 1 to 5; derives the cells and the scale colour.
+  @param {number} [full_stars] - Number of fully filled cells (0-5); ignored when rating is given.
+  @param {number} [has_half] - 1 when the cell after the filled ones is half filled.
+  @param {string} [color] - Fill for the rated cells; overrides the scale colour.
+
+  @example
+  {% render 'trustpilot-stars', rating: block.settings.rating %}
+{% enddoc %}
+
+{%- liquid
+  assign cells_full = full_stars
+  assign cells_half = has_half
+  assign star_color = color
+
+  comment
+    Trustpilot's rating colour scale. rating_half is the rating in half-star steps (2 = 1.0
+    star, 10 = 5.0), so it also covers the values between the published bands.
+  endcomment
+  if rating != blank
+    assign rating_half = rating | times: 2 | round
+    assign cells_full = rating_half | divided_by: 2
+    assign cells_half = rating_half | modulo: 2
+
+    assign scale_color = '#219653'
+    if rating_half <= 3
+      assign scale_color = '#FF3722'
+    elsif rating_half <= 5
+      assign scale_color = '#FF8622'
+    elsif rating_half <= 7
+      assign scale_color = '#FFCE00'
+    elsif rating_half <= 8
+      assign scale_color = '#73CF11'
+    endif
+
+    assign star_color = star_color | default: scale_color
+  endif
+
+  assign star_color = star_color | default: '#219653'
+
+  assign half_index = 0
+  if cells_half == 1
+    assign half_index = cells_full | plus: 1
+  endif
+-%}
+<svg
+  class="trustpilot-stars"
+  width="108"
+  height="20"
+  viewBox="0 0 108 20"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  {%- for star_index in (1..5) -%}
+    {%- assign offset = forloop.index0 | times: 22 -%}
+    <g transform="translate({{ offset }})">
+      {%- if star_index <= cells_full -%}
+        <rect width="20" height="20" fill="{{ star_color }}"/>
+      {%- elsif star_index == half_index -%}
+        <rect width="10" height="20" fill="{{ star_color }}"/>
+        <rect x="10" width="10" height="20" fill="#D9D9D9"/>
+      {%- else -%}
+        <rect width="20" height="20" fill="#D9D9D9"/>
+      {%- endif -%}
+      <path d="M10 13.6761L13.0417 12.8616L14.3125 17L10 13.6761ZM17 8.32704H11.6458L10 3L8.35417 8.32704H3L7.33334 11.6289L5.6875 16.956L10.0208 13.6541L12.6875 11.6289L17 8.32704Z" fill="white"/>
+    </g>
+  {%- endfor -%}
+</svg>

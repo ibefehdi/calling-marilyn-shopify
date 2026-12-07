@@ -1,0 +1,127 @@
+{% doc %}
+  Renders search form with predictive search.
+
+  Predictive search is only available in the search modal inside the Header section.
+  Everywhere else (search page, 404) the form renders without it — pass false.
+
+  @param {string} input_id - Input element ID.
+  @param {boolean} enable_predictive_search - Flag to enable predictive search.
+  @param {boolean} show_submit_button - Whether to show the submit button.
+  @param {string} [submit_button_style] - The style of the submit button.
+  @param {boolean} [show_submit_icon] - Renders the search icon at the field's end as an icon-only submit button.
+
+  @example
+  {% render 'search-form', input_id: 'Search-In-Modal', show_submit_button: true, enable_predictive_search: true %}
+{% enddoc %}
+
+{% liquid
+  assign input_id = input_id | default: 'Search-Input'
+  assign show_submit_button = show_submit_button | default: false
+  assign show_submit_icon = show_submit_icon | default: false
+  assign search_label = 'general.search.search' | t
+  assign reset_label = 'general.search.reset_search' | t
+
+  assign submit_button_style = submit_button_style | default: 'primary'
+%}
+
+{% comment %}
+  Predictive search is not supported in many languages, see documentation https://shopify.dev/docs/api/ajax/reference/predictive-search#requirements-and-limitations
+{% endcomment %}
+{% assign client_language_code = request.locale.iso_code | split: '-' | first | downcase %}
+{%- capture is_support_predictive_search -%}
+  {%- case client_language_code -%}
+    {%- when
+      'af' or 'sq' or 'hy' or 'bs' or 'bg' or 'ca' or 'hr' or 'cs' or 'da' or 'nl' or 'en' or 'et' or 'fo' or 'fi' or 'fr' or 'gd' or 'de' or 'el' or 'hu' or 'is' or 'id' or 'it' or 'la' or 'lv' or 'lt' or 'mk' or 'mo' or 'no' or 'nb' or 'nn' or 'pl' or 'pt' or 'pt-br' or 'pt-pt' or 'ro' or 'ru' or 'sr' or 'sh' or 'sk' or 'sl' or 'es' or 'sv' or 'tr' or 'uk' or 'vi' or 'cy'
+    -%}
+      true
+    {%- else -%}
+      false
+  {%- endcase -%}
+{%- endcapture -%}
+
+{%- if enable_predictive_search and is_support_predictive_search == 'true' -%}
+  <predictive-search
+    class="search-form"
+    data-loading-text="{{- 'accessibility.loading' | t -}}"
+    data-results-limit="{{ settings.predictive_search_results_limit }}"
+  >
+{%- else -%}
+  <search-form class="search-form">
+{%- endif -%}
+
+<form action="{{ routes.search_url }}" method="get" role="search" class="search-form__form">
+  <div class="search-form__top">
+    <div class="search-input">
+      <div class="search-input__field field">
+        {%- unless show_submit_icon -%}
+          {% render 'icon-search-input' %}
+        {%- endunless -%}
+
+        <input
+          class="search-input__field-input focus-inset"
+          id="{{ input_id }}"
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'general.search.placeholder' | t }}"
+          autocomplete="off"
+          {% if input_id != 'Search-In-Modal' %}
+            autofocus
+          {% endif %}
+          {% if enable_predictive_search and is_support_predictive_search == 'true' %}
+            role="combobox"
+            aria-expanded="false"
+            aria-owns="predictive-search-results"
+            aria-controls="predictive-search-results"
+            aria-haspopup="listbox"
+            aria-autocomplete="list"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+          {% endif %}
+        >
+        <label class="visually-hidden" for="{{ input_id }}">{{ search_label }}</label>
+        <input name="options[prefix]" type="hidden" value="last">
+
+        {% render 'button',
+          type: 'reset',
+          btn_label: reset_label,
+          btn_style: 'tertiary',
+          show_icon: false,
+          class: 'search-input__field-reset js-search-input-reset'
+        %}
+
+        {%- if show_submit_icon -%}
+          <button
+            type="submit"
+            class="search-input__field-submit button--unstyled focus-inset"
+            aria-label="{{ search_label }}"
+          >
+            {%- render 'icon-search' -%}
+          </button>
+        {%- endif -%}
+      </div>
+
+      {%- if show_submit_button -%}
+        <div class="search-input__submit">
+          {% render 'button', type: 'submit', btn_label: search_label, btn_style: submit_button_style %}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if enable_predictive_search and is_support_predictive_search == 'true' -%}
+    <div class="predictive-search" tabindex="-1" data-predictive-search>
+      <div class="predictive-search__loading" aria-hidden="true">
+        {% render 'icon-loading' %}
+      </div>
+
+      <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+    </div>
+  {%- endif -%}
+</form>
+{%- if enable_predictive_search and is_support_predictive_search == 'true' -%}
+  </predictive-search>
+{%- else -%}
+  </search-form>
+{%- endif -%}

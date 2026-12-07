@@ -1,0 +1,149 @@
+{%- liquid
+  # Heading takes its font from the size class itself (h0…h6); there is no heading-font role class.
+  case block.settings.text_type
+    when 'subheading'
+      assign text_class = 'subheading-font'
+    when 'heading'
+      assign text_class = block.settings.heading_size
+    else
+      assign text_class = 'body-font body-' | append: block.settings.text_size
+  endcase
+-%}
+
+{%- if block.settings.text != blank -%}
+  <div
+    class="block-inline-text {{ text_class }} richtext-link-inside{% if block.settings.text_color == 'secondary' %}-secondary{% endif %}"
+    style="color: {% if block.settings.text_color == 'primary' %}rgb(var(--color-foreground));{% elsif block.settings.text_color == 'primary_overlay' %}rgba(var(--color-foreground), 0.8);{% else %}rgb(var(--color-foreground-secondary));{% endif %}"
+    {{ block.shopify_attributes }}
+  >
+    {{- block.settings.text -}}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.inline_text.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:sections.all.text.label",
+      "default": "t:sections.all.text.default"
+    },
+    {
+      "type": "select",
+      "id": "text_type",
+      "options": [
+        {
+          "value": "body",
+          "label": "t:sections.all.text_type.options__1.label"
+        },
+        {
+          "value": "subheading",
+          "label": "t:sections.all.text_type.options__2.label"
+        },
+        {
+          "value": "heading",
+          "label": "t:sections.all.text_type.options__3.label"
+        }
+      ],
+      "default": "body",
+      "label": "t:sections.all.text_type.label",
+      "info": "t:sections.all.text_type.info"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "options": [
+        {
+          "value": "xs",
+          "label": "t:sections.all.text_size.options__4.label"
+        },
+        {
+          "value": "sm",
+          "label": "t:sections.all.text_size.options__1.label"
+        },
+        {
+          "value": "base",
+          "label": "t:sections.all.text_size.options__2.label"
+        },
+        {
+          "value": "lg",
+          "label": "t:sections.all.text_size.options__3.label"
+        },
+        {
+          "value": "xl",
+          "label": "t:sections.all.text_size.options__5.label"
+        }
+      ],
+      "default": "sm",
+      "label": "t:sections.all.text_size.label",
+      "visible_if": "{{ block.settings.text_type == 'body' }}"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_size.options__6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_size.options__5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__8.label"
+        }
+      ],
+      "default": "h5",
+      "label": "t:sections.all.text_size.label",
+      "visible_if": "{{ block.settings.text_type == 'heading' }}"
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "options": [
+        {
+          "value": "primary",
+          "label": "t:sections.all.text_color.options__1.label"
+        },
+        {
+          "value": "secondary",
+          "label": "t:sections.all.text_color.options__2.label"
+        },
+        {
+          "value": "primary_overlay",
+          "label": "t:sections.all.text_color.options__3.label"
+        }
+      ],
+      "default": "primary",
+      "label": "t:sections.all.text_color.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.inline_text.name",
+      "category": "t:blocks.categories.basic"
+    }
+  ]
+}
+{% endschema %}

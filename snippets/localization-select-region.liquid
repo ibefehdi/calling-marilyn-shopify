@@ -1,0 +1,103 @@
+{% doc %}
+  Renders select for change region and currency.
+
+  @param {string} unique_id - Unique ID for the localization form
+  @param {boolean} [show_label] - Whether to show the label
+  @param {boolean} [inside_form] - Rendered inside a shared localization form: picking an option only selects it, the form's submit button applies it
+  @param {boolean} [show_country_flag] - Whether to show the country flag
+
+  @example
+  {% render 'localization-select-region', unique_id: 'HeaderCountry' %}
+{% enddoc %}
+
+{% liquid
+  assign form_id = unique_id | append: 'Form' | default: 'LocalizationCurrencyForm'
+  assign list_id = unique_id | append: 'List' | default: 'LocalizationCurrencyList'
+  assign label_id = unique_id | append: 'Label' | default: 'LocalizationCurrencyLabel'
+%}
+
+<div class="localization-select localization-select--region">
+  {%- if show_label -%}
+    <div class="subheading-font" id="{{ label_id }}">
+      {{- 'general.localization.country_label' | t -}}
+    </div>
+  {%- endif -%}
+
+  <localization-form
+    class="no-js-hidden"
+    {% if inside_form %}
+      data-submit="manual"
+    {% endif %}
+  >
+    {%- capture select_content -%}
+      <button
+        type="button"
+        class="localization-select__button focus-inset"
+        aria-expanded="false"
+        aria-controls="{{ list_id }}"
+      >
+        <span class="localization-select__button-inner">
+          {%- if show_country_flag -%}
+            <span class="localization-select__flag" aria-hidden="true">
+              {{- localization.country | image_url: width: 64 | image_tag: class: 'localization-select__flag-item' -}}
+            </span>
+          {%- endif -%}
+
+          <span class="body-base localization-select__value">
+            {{ localization.country.name }} (
+            {{- localization.country.currency.iso_code }}
+            {{ localization.country.currency.symbol -}}
+            )
+          </span>
+        </span>
+        {% render 'icon-chevron' %}
+      </button>
+      <ul
+        id="{{ list_id }}"
+        class="localization-select__list list-unstyled has-vertical-scrollbar"
+        data-lenis-prevent
+        hidden
+      >
+        {%- for country in localization.available_countries -%}
+          <li class="localization-select__item" tabindex="-1">
+            <a
+              class="localization-select__link {% if country.iso_code == localization.country.iso_code %} localization-select__link--active{% endif %} focus-inset"
+              href="#"
+              {% if country.iso_code == localization.country.iso_code %}
+                aria-current="true"
+              {% endif %}
+              data-value="{{ country.iso_code }}"
+            >
+              {%- if show_country_flag -%}
+                <div class="localization-select__flag" aria-hidden="true">
+                  {{-
+                    country
+                    | image_url: width: 64
+                    | image_tag: loading: 'lazy', class: 'localization-select__flag-item'
+                  -}}
+                </div>
+              {%- endif -%}
+
+              <span class="body-base localization-select__label">
+                {{ country.name }} (
+                {{- country.currency.iso_code }}
+                {{ country.currency.symbol -}}
+                )
+              </span>
+              {% render 'icon-check' %}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+    {%- endcapture -%}
+
+    {%- if inside_form -%}
+      <div class="localization-select__form">{{ select_content }}</div>
+    {%- else -%}
+      {%- form 'localization', id: form_id, class: 'localization-select__form' -%}
+        {{ select_content }}
+      {%- endform -%}
+    {%- endif -%}
+  </localization-form>
+</div>

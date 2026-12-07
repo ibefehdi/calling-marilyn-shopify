@@ -1,235 +1,208 @@
 {% doc %}
   Renders gift card recipient form.
 
-  @param {object} product - The product object.
-  @param {object} form - The product form object.
-  @param {object} section - The section object to which this snippet belongs.
-  @param {block} block - The block object, used for element IDs, editor attributes, and recipient form / input custom styling.
+  @param {object} product - Product Liquid object
+  @param {object} form_obj - Form Liquid object
+  @param {string} section_id - Section ID
+
+  @example
+  {% render 'gift-card-recipient-form', product: product, form_obj: form, section_id: section.id %}
 {% enddoc %}
 
-<script
-  src="{{ 'gift-card-recipient-form.js' | asset_url }}"
-  type="module"
-  fetchpriority="low"
-></script>
+<script src="{{ 'recipient-form.js' | asset_url }}" defer="defer"></script>
+{{ 'component-recipient-form.css' | asset_url | stylesheet_tag }}
 
-<gift-card-recipient-form
+{%- assign gift_card_recipient_control_flag = 'properties[__shopify_send_gift_card_to_recipient]' -%}
+<recipient-form
   class="recipient-form"
-  style="
-    {% if block.settings.input_style == 'custom' %}
-      {% render 'input-custom-styles', block_settings: block.settings %}
-      --style-border-width-inputs: {{ block.settings.border_width }}px;
-      --style-border-radius-inputs: {{ block.settings.border_radius }}px;
-    {% endif %}
-    {% if block.settings.recipient_button_style == 'custom' or block.settings.selected_recipient_button_style == 'custom' %}
-      {% render 'gift-card-recipient-button-custom-styles', block_settings: block.settings %}
-    {% endif %}
-  "
-  data-section-id="{{ section.id }}"
+  data-section-id="{{ section_id }}"
   data-product-variant-id="{{ product.selected_or_first_available_variant.id }}"
 >
-  <fieldset
-    class="gift-card-form-option"
+  <input
+    id="Recipient-checkbox-{{ section_id }}"
+    type="checkbox"
+    name="{{ gift_card_recipient_control_flag }}"
+    disabled
   >
-    <legend class="recipient-form__send-to">
-      {{ 'content.recipient_form_send_to' | t }}
-    </legend>
-    <label class="gift-card-form-option__button-label">
-      <input
-        type="radio"
-        id="My-email-button-{{ block.id }}"
-        name="gift-card-delivery-{{ block.id }}"
-        ref="myEmailButton"
-        on:change="/toggleRecipientForm/self"
-        value="self"
-        checked
-        aria-controls="recipient-fields"
-      >
-      <span>{{- 'content.recipient_form_email_label_my_email' | t -}}</span>
-    </label>
-    <label class="gift-card-form-option__button-label">
-      <input
-        type="radio"
-        id="Recipient-email-button-{{ block.id }}"
-        name="gift-card-delivery-{{ block.id }}"
-        ref="recipientEmailButton"
-        on:change="/toggleRecipientForm/recipient_form"
-        value="recipient_form"
-        aria-controls="recipient-fields"
-      >
-      <span>{{ 'content.recipient_form_email_label' | t }}</span>
-    </label>
-  </fieldset>
+  <label class="recipient-checkbox" for="Recipient-checkbox-{{ section_id }}">
+    <span class="field__checkbox">{% render 'icon-selected' %}</span>
+    <span>{{- 'gift_cards.recipient_form.checkbox' | t -}}</span>
+  </label>
+
   <div
-    ref="recipientFields"
-    class="recipient-fields"
-    hidden
+    class="product-form__recipient-error-message-wrapper"
+    role="alert"
+    {% unless form_obj.errors %}
+      hidden
+    {% endunless %}
   >
-    <div>
+    <div class="form-message form-message--error" tabindex="-1">
+      {%- render 'icon-error' -%}
+      <span class="error-message">{{ 'templates.contact.form.error_heading' | t }}</span>
+    </div>
+
+    <ul class="form-message-list body-xs">
+      {%- if form_obj.errors -%}
+        {%- for field in form_obj.errors -%}
+          <li>
+            {{ form_obj.errors.messages[field] }}
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+  <div class="recipient-fields">
+    <hr>
+    <div class="recipient-fields__field">
       <div class="field">
         <input
-          ref="recipientEmail"
-          class="recipient-fields__input"
-          id="Recipient-email-{{ block.id }}"
+          class="field__input"
+          id="Recipient-email-{{ section_id }}"
+          dir="ltr"
           type="email"
-          placeholder="{{ 'content.recipient_form_email_address' | t }}"
+          placeholder="{{ 'gift_cards.recipient_form.email' | t }}"
           name="properties[Recipient email]"
-          autocorrect="off"
-          autocapitalize="off"
-          autocomplete="email"
+          value="{{ form_obj.email }}"
           pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
-          value="{{ form.email }}"
-          {% if form.errors contains 'email' %}
+          {% if form_obj.errors contains 'email' %}
             aria-invalid="true"
-            aria-describedby="RecipientForm-email-error-{{ block.id }}"
+            aria-describedby="RecipientForm-email-error-{{ section_id }}"
           {% endif %}
         >
-      </div>
-
-      <div
-        ref="emailError"
-        class="recipient-form__message{% unless form.errors contains 'email' %} hidden{% endunless %}"
-      >
-        {{- 'icon-error.svg' | inline_asset_content -}}
-        <span>
-          {%- if form.errors contains 'email' -%}
-            {{ form.errors.messages.email }}.
-          {%- endif -%}
-        </span>
-      </div>
-    </div>
-
-    <div>
-      <div class="field">
-        <input
-          ref="recipientName"
-          class="recipient-fields__input"
-          autocomplete="name"
-          type="text"
-          id="Recipient-name-{{ block.id }}"
-          name="properties[Recipient name]"
-          placeholder="{{ 'content.recipient_form_name_label' | t }}"
-          value="{{ form.name }}"
-          maxlength="100"
-          {% if form.errors contains 'name' %}
-            aria-invalid="true"
-            aria-describedby="RecipientForm-name-error-{{ block.id }}"
-          {% endif %}
-        >
-      </div>
-
-      <div
-        ref="nameError"
-        class="recipient-form__message{% unless form.errors contains 'name' %} hidden{% endunless %}"
-      >
-        {{- 'icon-error.svg' | inline_asset_content -}}
-        <span>
-          {%- if form.errors contains 'name' -%}
-            {{ form.errors.messages.name }}.
-          {%- endif -%}
-        </span>
-      </div>
-    </div>
-
-    <div>
-      {%- assign max_chars_message = 200 -%}
-      {%- assign current_chars = form.message | size -%}
-      {%- assign max_chars_message_rendered = 'content.recipient_form_characters_used'
-        | t: used_chars: current_chars, max_chars: max_chars_message
-      -%}
-      {%- assign message_label_rendered = 'content.recipient_form_message' | t -%}
-      <div class="field">
-        <textarea
-          ref="recipientMessage"
-          rows="10"
-          id="Recipient-message-{{ block.id }}"
-          class="recipient-fields__input recipient-fields__textarea"
-          name="properties[Message]"
-          maxlength="{{ max_chars_message }}"
-          placeholder="{{ 'content.recipient_form_message' | t }}"
-          aria-label="{{ message_label_rendered }} {{ max_chars_message_rendered }}"
-          {% if form.errors contains 'message' %}
-            aria-invalid="true"
-            aria-describedby="RecipientForm-message-error-{{ block.id }}"
-          {% endif %}
-        >{{ form.message }}</textarea>
-
-        <label
-          for="Recipient-message-{{ block.id }}"
-          class="recipient-form-field-label"
-        >
-          <span
-            ref="characterCount"
-            data-template="{{ 'content.recipient_form_characters_used' | t: used_chars: '[current]', max_chars: '[max]' }}"
-            data-max="{{ max_chars_message }}"
-          >
-            {{- max_chars_message_rendered -}}
-          </span>
+        <label for="Recipient-email-{{ section_id }}" class="subheading-font">
+          {{- 'gift_cards.recipient_form.email_label' | t -}}
         </label>
       </div>
 
       <div
-        ref="messageError"
-        class="recipient-form__message{% unless form.errors contains 'message' %} hidden{% endunless %}"
+        id="RecipientForm-email-error-{{ section_id }}"
+        class="form-message form-message--error {% unless form_obj.errors contains 'email' %} hidden{% endunless %}"
       >
-        {{- 'icon-error.svg' | inline_asset_content -}}
-        <span>
-          {%- if form.errors contains 'message' -%}
-            {{ form.errors.messages.message }}.
+        {%- render 'icon-error' -%}
+        <span class="error-message">
+          {%- if form_obj.errors contains 'email' -%}
+            {{ form_obj.errors.messages.email }}.
           {%- endif -%}
         </span>
       </div>
     </div>
 
-    <div>
-      <div class="field field--send-on">
-        <div for="Recipient-send-on-{{ block.id }}">
-          {{ 'content.recipient_form_send_on_label' | t }}
-        </div>
+    <div class="recipient-fields__field">
+      <div class="field">
         <input
-          ref="recipientSendOn"
-          class="recipient-fields__input"
-          autocomplete="send_on"
-          type="date"
-          id="Recipient-send-on-{{ block.id }}"
-          name="properties[Send on]"
-          placeholder="{{ 'content.recipient_form_send_on_label' | t }}"
-          pattern="\d{4}-\d{2}-\d{2}"
-          value="{{ form.send_on }}"
-          {% if form.errors contains 'send_on' %}
+          class="field__input"
+          autocomplete="name"
+          type="text"
+          id="Recipient-name-{{ section_id }}"
+          name="properties[Recipient name]"
+          placeholder="{{ 'gift_cards.recipient_form.name' | t }}"
+          value="{{ form_obj.name }}"
+          {% if form_obj.errors contains 'name' %}
             aria-invalid="true"
-            aria-describedby="RecipientForm-send_on-error-{{ block.id }}"
+            aria-describedby="RecipientForm-name-error-{{ section_id }}"
           {% endif %}
         >
+        <label for="Recipient-name-{{ section_id }}" class="subheading-font">
+          {{- 'gift_cards.recipient_form.name_label' | t -}}
+        </label>
       </div>
+
       <div
-        ref="sendOnError"
-        class="recipient-form__message{% unless form.errors contains 'send_on' %} hidden{% endunless %}"
+        id="RecipientForm-name-error-{{ section_id }}"
+        class="form-message form-message--error {% unless form_obj.errors contains 'name' %} hidden{% endunless %}"
       >
-        {{- 'icon-error.svg' | inline_asset_content -}}
-        <span>
-          {%- if form.errors contains 'send_on' -%}
-            {{ form.errors.messages.send_on }}.
+        {%- render 'icon-error' -%}
+        <span class="error-message">
+          {%- if form_obj.errors contains 'name' -%}
+            {{ form_obj.errors.messages.name }}.
+          {%- endif -%}
+        </span>
+      </div>
+    </div>
+
+    <div class="recipient-fields__field">
+      {%- assign max_chars_msg = 200 -%}
+      {%- assign max_chars_msg_rendered = 'gift_cards.recipient_form.max_characters' | t: max_chars: max_chars_msg -%}
+      {%- assign message_label_rendered = 'gift_cards.recipient_form.message_label' | t -%}
+      <div class="field">
+        <textarea
+          rows="10"
+          id="Recipient-message-{{ section_id }}"
+          class="text-area field__input"
+          name="properties[Message]"
+          maxlength="{{ max_chars_msg }}"
+          placeholder="{{ 'gift_cards.recipient_form.message' | t }}"
+          aria-label="{{ message_label_rendered }} {{ max_chars_msg_rendered }}"
+          {% if form_obj.errors contains 'message' %}
+            aria-invalid="true"
+            aria-describedby="RecipientForm-message-error-{{ section_id }}"
+          {% endif %}
+        >{{ form_obj.message }}</textarea>
+        <label for="Recipient-message-{{ section_id }}" class="subheading-font">
+          {{- message_label_rendered -}}
+        </label>
+      </div>
+      <div class="recipient-fields__field-help body-xs">{{ max_chars_msg_rendered }}.</div>
+
+      <div
+        id="RecipientForm-message-error-{{ section_id }}"
+        class="form-message form-message--error {% unless form_obj.errors contains 'message' %} hidden{% endunless %}"
+      >
+        {%- render 'icon-error' -%}
+        <span class="error-message">
+          {%- if form_obj.errors contains 'message' -%}
+            {{ form_obj.errors.messages.message }}.
+          {%- endif -%}
+        </span>
+      </div>
+    </div>
+
+    <div class="recipient-fields__field">
+      <div class="field">
+        <input
+          class="field__input"
+          autocomplete="send_on"
+          type="date"
+          id="Recipient-send-on-{{ section_id }}"
+          dir="ltr"
+          name="properties[Send on]"
+          placeholder="{{ 'gift_cards.recipient_form.send_on' | t }}"
+          pattern="\d{4}-\d{2}-\d{2}"
+          value="{{ form_obj.send_on }}"
+          {% if form_obj.errors contains 'send_on' %}
+            aria-invalid="true"
+            aria-describedby="RecipientForm-send_on-error-{{ section_id }}"
+          {% endif %}
+        >
+        <label for="Recipient-send-on-{{ section_id }}" class="subheading-font">
+          {{ 'gift_cards.recipient_form.send_on_label' | t }}
+        </label>
+      </div>
+
+      <div
+        id="RecipientForm-send_on-error-{{ section_id }}"
+        class="form-message form-message--error {% unless form_obj.errors contains 'send_on' %} hidden{% endunless %}"
+      >
+        {%- render 'icon-error' -%}
+        <span class="error-message">
+          {%- if form_obj.errors contains 'send_on' -%}
+            {{ form_obj.errors.messages.send_on }}.
           {%- endif -%}
         </span>
       </div>
     </div>
   </div>
   <input
-    ref="timezoneOffset"
+    type="hidden"
+    name="{{ gift_card_recipient_control_flag }}"
+    value="if_present"
+    id="Recipient-control-{{ section_id }}"
+  >
+  <input
     type="hidden"
     name="properties[__shopify_offset]"
     value=""
-    id="Recipient-timezone-offset-{{ block.id }}"
+    id="Recipient-timezone-offset-{{ section_id }}"
     disabled
   >
-  <div
-    ref="liveRegion"
-    role="status"
-    aria-atomic="true"
-    aria-live="assertive"
-    class="visually-hidden"
-  ></div>
-</gift-card-recipient-form>
-
-{% render 'gift-card-recipient-form-styles' %}
+</recipient-form>

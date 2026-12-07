@@ -1,0 +1,242 @@
+{%- liquid
+  assign has_link = false
+  if section.settings.link_label != blank and section.settings.link != blank
+    assign has_link = true
+  endif
+
+  # The ticker texts share one animation, so they are collected into a single
+  # list. A delimiter that cannot appear in the rendered output keeps the three
+  # settings separable, and blank entries are skipped when looping.
+  assign ticker_divider = '<!-- @announcement-ticker-divider -->'
+  assign ticker_texts = section.settings.text
+  assign ticker_texts = ticker_texts | append: ticker_divider | append: section.settings.ticker_text_2
+  assign ticker_texts = ticker_texts | append: ticker_divider | append: section.settings.ticker_text_3
+  assign ticker_texts = ticker_texts | split: ticker_divider
+-%}
+
+<script src="{{ 'section-announcement-bar.js' | asset_url }}" defer></script>
+{%- if section.settings.enable_ticker -%}
+  <script src="{{ 'marquee-ticker.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+<style>
+  :root {
+    --announcement-height: {{ section.settings.height_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    :root {
+      --announcement-height: {{ section.settings.height }}px;
+    }
+  }
+</style>
+
+<div class="announcement-bar color-{{ section.settings.color_scheme }} background">
+  {%- if section.settings.enable_ticker -%}
+    {%- liquid
+      assign marquee_direction = 'normal'
+      if section.settings.ticker_direction == 'ltr'
+        assign marquee_direction = 'reverse'
+      endif
+    -%}
+
+    <marquee-ticker
+      class="announcement-bar__ticker{% if section.settings.ticker_enable_shadows %} marquee-ticker--shadows{% endif %}"
+      data-speed="{{ section.settings.ticker_speed }}"
+      data-stop-on-hover="{{ section.settings.ticker_stop_on_hover }}"
+      data-pause-target=".announcement-bar"
+      data-constant-pace="true"
+      style="--marquee-direction: {{ marquee_direction }};"
+    >
+      <div class="marquee__wrapper">
+        <div class="marquee__content">
+          <div class="marquee__items">
+            {%- for ticker_text in ticker_texts -%}
+              {%- if ticker_text == blank -%}
+                {%- continue -%}
+              {%- endif -%}
+              <span class="announcement-bar__text body-xs">
+                {{- ticker_text -}}
+              </span>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </marquee-ticker>
+  {%- elsif section.settings.text != blank or has_link -%}
+    <div class="announcement-bar__wrapper container">
+      {%- if section.settings.text != blank -%}
+        <div class="announcement-bar__message">
+          <div class="announcement-bar__text body-xs">
+            {{- section.settings.text -}}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if has_link -%}
+        <a
+          class="announcement-bar__link body-xs body-weight-up hover-underlined-link"
+          href="{{ section.settings.link }}"
+          {% if settings.links_blank and section.settings.link.type == 'external_link' %}
+            target="_blank"
+            rel="noopener noreferrer"
+          {% endif %}
+        >
+          {{- section.settings.link_label -}}
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.overlay_link != blank -%}
+        <a
+          class="announcement-bar__overlay-link"
+          href="{{ section.settings.overlay_link }}"
+          tabindex="-1"
+          aria-hidden="true"
+          {% if settings.links_blank and section.settings.overlay_link.type == 'external_link' %}
+            target="_blank"
+            rel="noopener noreferrer"
+          {% endif %}
+        ></a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.overlay_link != blank -%}
+    <a
+      class="announcement-bar__overlay-link focus-inset-overlay"
+      href="{{ section.settings.overlay_link }}"
+      aria-label="{{ "accessibility.link" | t }} {{ section.settings.text | strip_html | escape_once }}"
+      {% if settings.links_blank and section.settings.overlay_link.type == 'external_link' %}
+        target="_blank"
+        rel="noopener noreferrer"
+      {% endif %}
+    ></a>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.announcement-bar.name",
+  "tag": "section",
+  "limit": 1,
+  "class": "announcement-section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "range",
+      "id": "height",
+      "min": 46,
+      "max": 100,
+      "step": 2,
+      "default": 46,
+      "label": "t:sections.announcement-bar.settings.height.label"
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "min": 46,
+      "max": 100,
+      "step": 2,
+      "default": 46,
+      "label": "t:sections.announcement-bar.settings.height_mobile.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-5",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:sections.announcement-bar.settings.text.label",
+      "default": "t:sections.announcement-bar.settings.text.default"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:sections.announcement-bar.settings.link_label.label",
+      "default": "t:sections.all.button.button_label.default_shop_now",
+      "visible_if": "{{ section.settings.enable_ticker == false }}"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:sections.all.link.label",
+      "visible_if": "{{ section.settings.enable_ticker == false }}"
+    },
+    {
+      "type": "url",
+      "id": "overlay_link",
+      "label": "t:sections.all.overlay_link.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.announcement-bar.settings.header__ticker.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_ticker",
+      "label": "t:sections.announcement-bar.settings.enable_ticker.label",
+      "default": false
+    },
+    {
+      "type": "inline_richtext",
+      "id": "ticker_text_2",
+      "label": "t:sections.announcement-bar.settings.ticker_text_2.label",
+      "visible_if": "{{ section.settings.enable_ticker == true }}"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "ticker_text_3",
+      "label": "t:sections.announcement-bar.settings.ticker_text_3.label",
+      "visible_if": "{{ section.settings.enable_ticker == true }}"
+    },
+    {
+      "type": "select",
+      "id": "ticker_direction",
+      "options": [
+        {
+          "label": "t:sections.all.slider.direction.options__1.label",
+          "value": "ltr"
+        },
+        {
+          "label": "t:sections.all.slider.direction.options__2.label",
+          "value": "rtl"
+        }
+      ],
+      "default": "rtl",
+      "label": "t:sections.all.slider.direction.label",
+      "visible_if": "{{ section.settings.enable_ticker == true }}"
+    },
+    {
+      "type": "range",
+      "id": "ticker_speed",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "default": 15,
+      "unit": "x",
+      "label": "t:sections.all.slider.speed.label",
+      "visible_if": "{{ section.settings.enable_ticker == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "ticker_stop_on_hover",
+      "label": "t:sections.all.slider.autoplay_pause_on_hover.label",
+      "default": true,
+      "visible_if": "{{ section.settings.enable_ticker == true }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "ticker_enable_shadows",
+      "label": "t:sections.all.slider.enable_shadows.label",
+      "info": "t:sections.all.slider.enable_shadows.info",
+      "default": true,
+      "visible_if": "{{ section.settings.enable_ticker == true }}"
+    }
+  ]
+}
+{% endschema %}

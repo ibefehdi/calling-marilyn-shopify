@@ -1,0 +1,21 @@
+<div class="main-cart__note" {{ block.shopify_attributes }}>
+  {% render 'cart-note',
+    cart: cart,
+    form_id: 'MainCart-Form',
+    has_label: true,
+    label_class: 'body-base body-weight-up'
+  %}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-cart.blocks.cart_note.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-cart.settings.blocks_info.content"
+    }
+  ]
+}
+{% endschema %}

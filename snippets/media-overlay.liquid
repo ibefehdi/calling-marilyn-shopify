@@ -1,0 +1,41 @@
+{% doc %}
+  Renders media overlay element with configurable style.
+
+  @param {string} class - CSS class for overlay element
+  @param {number} overlay_opacity - Overlay opacity in range 0-100
+  @param {string} [overlay_style] - Overlay style (solid or gradient). Default: solid
+  @param {string} [gradient_direction] - Gradient direction (up or down). Default: up
+
+  @example
+  {% render 'media-overlay', class: 'slideshow-slide__media-overlay', overlay_opacity: block.settings.overlay_opacity, overlay_style: block.settings.overlay_style, gradient_direction: block.settings.gradient_direction %}
+{% enddoc %}
+
+{%- liquid
+  assign overlay_style = overlay_style | default: 'solid'
+  assign gradient_direction = gradient_direction | default: 'up'
+  assign overlay_opacity_decimal = overlay_opacity | divided_by: 100.0
+
+  if overlay_style == 'gradient'
+    if gradient_direction == 'down'
+      capture overlay_css
+        echo 'background: linear-gradient(to bottom, rgba(var(--color-overlay), '
+        echo overlay_opacity_decimal
+        echo ') 0%, rgba(var(--color-overlay), 0) 100%);'
+      endcapture
+    else
+      capture overlay_css
+        echo 'background: linear-gradient(to top, rgba(var(--color-overlay), '
+        echo overlay_opacity_decimal
+        echo ') 0%, rgba(var(--color-overlay), 0) 100%);'
+      endcapture
+    endif
+  else
+    capture overlay_css
+      echo 'background: rgba(var(--color-overlay), '
+      echo overlay_opacity_decimal
+      echo ');'
+    endcapture
+  endif
+-%}
+
+<span class="{{ class }}" style="position: absolute; inset: 0; width: 100%; height: 100%; {{ overlay_css }}"></span>

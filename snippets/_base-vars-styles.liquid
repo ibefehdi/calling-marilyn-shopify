@@ -1,0 +1,195 @@
+{% style %}
+  :root {
+    --announcement-height: 0px;
+    --ann-height: 0px;
+    --header-height: 64px;
+    --breadcrumbs-height: 0px;
+    --browser-scrollbar-width: 0px;
+    --duration-short: 100ms;
+    --duration-default: 300ms;
+    --duration-long: 500ms;
+    --image-hover-easing: cubic-bezier(0.215, 0.61, 0.355, 1);
+    --image-hover-transition: transform 300ms var(--image-hover-easing);
+    --hover-opacity: 0.7;
+    --border-radius-product: {{ settings.product_card_border_radius }}px;
+    --border-radius-button: {{ settings.button_border_radius }}px;
+    --border-radius-block: {{ settings.blocks_border_radius }}px;
+    --border-radius-block-small: {{ settings.small_blocks_border_radius }}px;
+    --border-radius-input: {{ settings.inputs_border_radius }}px;
+    --border-radius-badge: {{ settings.badge_border_radius }}px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  {% comment %}
+    Scrolling stays native (`scroll-behavior: auto`): smooth scrolling is Lenis' job
+    (src/js/smooth-scroll.js). A CSS `smooth` here also animates the scroll resets GSAP
+    ScrollTrigger performs while measuring, which silently offsets every pinned section.
+  {% endcomment %}
+  html {
+    font-size: 10px;
+    height: 100%;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    scrollbar-gutter: stable;
+    {%- if settings.enable_mobile_tap_highlight -%}
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    {%- endif -%}
+  }
+
+  body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    font-family: var(--font-body-family);
+    font-size: calc(var(--font-body-scale) * 2rem);
+    font-weight: var(--font-body-weight);
+    line-height: var(--font-body-line-height);
+    letter-spacing: var(--font-body-letter-spacing);
+    font-style: var(--font-body-style);
+  }
+
+  #MainContent {
+    flex-grow: 1;
+  }
+
+  p,
+  ul,
+  ol,
+  li,
+  dl,
+  dd,
+  hr,
+  pre,
+  form,
+  table,
+  video,
+  figure,
+  figcaption,
+  blockquote {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  img,
+  svg {
+    display: block;
+  }
+
+  button {
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    padding: 0;
+  }
+
+  input {
+    outline: none;
+    border: none;
+    margin: 0;
+  }
+
+  input,
+  button,
+  select,
+  textarea {
+    font: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  label {
+    display: block;
+  }
+
+  ::selection {
+    text-shadow: none;
+    background-color: rgba(var(--color-foreground), 0.2);
+  }
+
+  mark {
+    background-color: rgb(var(--color-background-secondary));
+  }
+
+  small {
+    font-size: 80%;
+  }
+
+  hr {
+    width: 100%;
+    height: 1px;
+    border: none;
+  }
+
+  sub,
+  sup {
+    position: relative;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  a {
+    text-decoration: none;
+    cursor: pointer;
+    display: inline;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-style: normal;
+    margin: 0;
+  }
+
+  svg.icon {
+    display: block;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .modal {
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility var(--duration-default) ease-in-out;
+  }
+
+  .modal[open] {
+    visibility: visible;
+    pointer-events: all;
+  }
+
+  /* Remove all animations and transitions for people that prefer not to see them */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+{% endstyle %}

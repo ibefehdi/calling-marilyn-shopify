@@ -1,0 +1,588 @@
+{%- liquid
+  assign block_index = section.blocks | find_index: 'id', block.id | default: 0
+  assign cards_per_row = section.settings.cards_per_row
+  assign background_type = block.settings.media_type | default: 'image'
+  assign feature_media_type = block.settings.feature_media_type | default: 'image'
+
+  assign has_feature_image = false
+  if block.settings.enable_feature_media and feature_media_type == 'image' and block.settings.feature_image != blank
+    assign has_feature_image = true
+  endif
+
+  assign has_feature_hosted_video = false
+  if block.settings.enable_feature_media and feature_media_type == 'video' and block.settings.feature_video != blank
+    assign has_feature_hosted_video = true
+  endif
+
+  assign has_feature_embed_video = false
+  if block.settings.enable_feature_media and feature_media_type == 'video' and block.settings.feature_video_url != blank
+    assign has_feature_embed_video = true
+  endif
+
+  assign has_feature_image_1 = false
+  if block.settings.feature_image_1 != blank
+    assign has_feature_image_1 = true
+  endif
+
+  assign has_feature_image_2 = false
+  if block.settings.feature_image_2 != blank
+    assign has_feature_image_2 = true
+  endif
+
+  assign has_feature_image_3 = false
+  if block.settings.feature_image_3 != blank
+    assign has_feature_image_3 = true
+  endif
+
+  assign has_feature_image_4 = false
+  if block.settings.feature_image_4 != blank
+    assign has_feature_image_4 = true
+  endif
+
+  assign has_feature_image_5 = false
+  if block.settings.feature_image_5 != blank
+    assign has_feature_image_5 = true
+  endif
+
+  assign feature_image_list_count = 0
+  if has_feature_image_1
+    assign feature_image_list_count = feature_image_list_count | plus: 1
+  endif
+  if has_feature_image_2
+    assign feature_image_list_count = feature_image_list_count | plus: 1
+  endif
+  if has_feature_image_3
+    assign feature_image_list_count = feature_image_list_count | plus: 1
+  endif
+  if has_feature_image_4
+    assign feature_image_list_count = feature_image_list_count | plus: 1
+  endif
+  if has_feature_image_5
+    assign feature_image_list_count = feature_image_list_count | plus: 1
+  endif
+
+  assign has_feature_image_list = false
+  if block.settings.enable_feature_media and feature_media_type == 'image_list' and feature_image_list_count > 0
+    assign has_feature_image_list = true
+  endif
+
+  assign has_feature_image_list_ticker = false
+  if has_feature_image_list and feature_image_list_count > 1
+    assign has_feature_image_list_ticker = true
+  endif
+
+  assign image_ratio = section.settings.image_ratio
+  if image_ratio == 'landscape'
+    # 4 : 3
+    assign media_padding_bottom = '75%'
+    assign settings_aspect_ratio = 1.33
+  elsif image_ratio == 'portrait'
+    # 3 : 4
+    assign media_padding_bottom = '133.33%'
+    assign settings_aspect_ratio = 0.75
+  else
+    # 1 : 1
+    assign media_padding_bottom = '100%'
+    assign settings_aspect_ratio = 1.0
+  endif
+-%}
+
+<div
+  class="feature-card section-card-item{% if section.settings.section_layout == 'slider' %} swiper-slide{% endif %}"
+  {{ block.shopify_attributes }}
+>
+  {% content_for 'block', type: '_overlay-link', id: 'feature-card-overlay-link' %}
+
+  <div
+    class="feature-card__media feature-card__media--{{ background_type }} color-{{ block.settings.media_color_scheme }}"
+    style="--media-padding-bottom: {{ media_padding_bottom }};"
+  >
+    {%- if background_type == 'image' -%}
+      {%- if block.settings.image != blank -%}
+        {%- liquid
+          assign image_loading = 'lazy'
+          if section.index == 1 and block_index < cards_per_row
+            assign image_loading = 'eager'
+          endif
+
+          assign calc_ratio = 1
+          if block.settings.image.aspect_ratio > settings_aspect_ratio
+            assign calc_ratio = block.settings.image.aspect_ratio | divided_by: settings_aspect_ratio | round: 2
+          endif
+        -%}
+        {%- capture media_sizes -%}
+          {%- if cards_per_row == 4 -%}
+            (min-width: 1200px) calc({{ calc_ratio }} * (100vw - 40px) / 4),
+          {%- endif -%}
+          {%- if cards_per_row >= 3 -%}
+            (min-width: 990px) calc({{ calc_ratio }} * (100vw - 40px) / 3),
+          {%- endif -%}
+          {%- if cards_per_row >= 2 -%}
+            (min-width: 576px) calc({{ calc_ratio }} * (100vw - 40px) / 2),
+          {%- endif -%}
+          calc({{ calc_ratio }} * (100vw - 40px))
+        {%- endcapture -%}
+        {{
+          block.settings.image
+          | image_url: width: block.settings.image.width
+          | image_tag:
+            loading: image_loading,
+            class: 'feature-card__media-image',
+            widths: '360, 540, 720, 990, 1200, 1600, 2000, 2400, 2800, 3200',
+            sizes: media_sizes
+        }}
+      {%- else -%}
+        {%- liquid
+          assign placeholder_index = block_index | modulo: 4 | plus: 1
+          assign placeholder_name = 'collection-apparel-' | append: placeholder_index
+          assign placeholder_uid = block.id | append: '-media'
+        -%}
+        {% render 'placeholder-svg',
+          name: placeholder_name,
+          uid: placeholder_uid,
+          class: 'placeholder-svg feature-card__media-image'
+        %}
+      {%- endif -%}
+    {%- elsif background_type == 'video' -%}
+      {%- if block.settings.video != blank -%}
+        {{
+          block.settings.video
+          | video_tag:
+            autoplay: true,
+            loop: true,
+            muted: true,
+            controls: false,
+            class: 'feature-card__media-video',
+            image_size: '800x'
+        }}
+      {%- elsif block.settings.video_url != blank -%}
+        {%- if block.settings.video_url.type == 'youtube' -%}
+          <iframe
+            class="feature-card__media-video"
+            src="https://www.youtube.com/embed/{{ block.settings.video_url.id }}?autoplay=1&mute=1&rel=0&playsinline=1&controls=0&loop=1&playlist={{ block.settings.video_url.id }}"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+            title="{{ 'accessibility.background_video' | t }}"
+            tabindex="-1"
+            aria-hidden="true"
+          ></iframe>
+        {%- elsif block.settings.video_url.type == 'vimeo' -%}
+          <iframe
+            class="feature-card__media-video"
+            src="https://player.vimeo.com/video/{{ block.settings.video_url.id }}?autoplay=1&muted=1&playsinline=1&controls=0&loop=1&background=1"
+            frameborder="0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+            title="{{ 'accessibility.background_video' | t }}"
+            tabindex="-1"
+            aria-hidden="true"
+          ></iframe>
+        {%- endif -%}
+      {%- else -%}
+        {%- liquid
+          assign placeholder_index = block_index | modulo: 4 | plus: 1
+          assign placeholder_name = 'collection-apparel-' | append: placeholder_index
+          assign placeholder_uid = block.id | append: '-media'
+        -%}
+        {% render 'placeholder-svg',
+          name: placeholder_name,
+          uid: placeholder_uid,
+          class: 'placeholder-svg feature-card__media-image'
+        %}
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if background_type != 'color' and block.settings.overlay_opacity != 0 -%}
+      {% render 'media-overlay', class: 'feature-card__overlay', overlay_opacity: block.settings.overlay_opacity %}
+    {%- endif -%}
+
+    {%- if block.settings.enable_feature_media -%}
+      <div class="feature-card__feature-media{% if block.settings.feature_media_over_background %} feature-card__feature-media--over-background{% endif %} feature-card__feature-media--{{ feature_media_type }}{% if has_feature_image_list_ticker %} feature-card__feature-media--is-ticker{% endif %}">
+        {%- liquid
+          # slot ratio 7/4 (see &__feature-media in section-feature-cards.scss); over-background fills the card ratio
+          assign fm_slot_ratio = 1.75
+          if block.settings.feature_media_over_background
+            assign fm_slot_ratio = settings_aspect_ratio
+          endif
+        -%}
+        {%- if has_feature_image -%}
+          {%- liquid
+            assign fm_calc_ratio = 1
+            if block.settings.feature_image.aspect_ratio > fm_slot_ratio
+              assign fm_calc_ratio = block.settings.feature_image.aspect_ratio | divided_by: fm_slot_ratio | round: 2
+            endif
+          -%}
+          {%- capture fm_sizes -%}(min-width: 990px) calc({{ fm_calc_ratio }} * 28vw), calc({{ fm_calc_ratio }} * 62vw){%- endcapture -%}
+          {{
+            block.settings.feature_image
+            | image_url: width: block.settings.feature_image.width
+            | image_tag:
+              class: 'feature-card__feature-media-image',
+              loading: 'lazy',
+              widths: '360, 540, 720, 990, 1200, 1600, 2000',
+              sizes: fm_sizes
+          }}
+        {%- elsif has_feature_image_list -%}
+          <div class="feature-card__feature-media-list{% if has_feature_image_list_ticker %} js-feature-card-media-ticker swiper feature-card__feature-media-list--ticker{% endif %}">
+            <div class="feature-card__feature-media-list-track{% if has_feature_image_list_ticker %} js-feature-card-media-ticker-wrapper swiper-wrapper{% endif %}">
+              {%- if has_feature_image_1 -%}
+                <div class="feature-card__feature-media-list-item{% if has_feature_image_list_ticker %} swiper-slide{% endif %}">
+                  {%- liquid
+                    assign fm_calc_ratio = 1
+                    if block.settings.feature_image_1.aspect_ratio > fm_slot_ratio
+                      assign fm_calc_ratio = block.settings.feature_image_1.aspect_ratio | divided_by: fm_slot_ratio | round: 2
+                    endif
+                  -%}
+                  {%- capture fm_sizes -%}(min-width: 990px) calc({{ fm_calc_ratio }} * 28vw), calc({{ fm_calc_ratio }} * 62vw){%- endcapture -%}
+                  {{
+                    block.settings.feature_image_1
+                    | image_url: width: block.settings.feature_image_1.width
+                    | image_tag:
+                      class: 'feature-card__feature-media-image',
+                      loading: 'lazy',
+                      widths: '360, 540, 720, 990, 1200, 1600, 2000',
+                      sizes: fm_sizes
+                  }}
+                </div>
+              {%- endif -%}
+
+              {%- if has_feature_image_2 -%}
+                <div class="feature-card__feature-media-list-item{% if has_feature_image_list_ticker %} swiper-slide{% endif %}">
+                  {%- liquid
+                    assign fm_calc_ratio = 1
+                    if block.settings.feature_image_2.aspect_ratio > fm_slot_ratio
+                      assign fm_calc_ratio = block.settings.feature_image_2.aspect_ratio | divided_by: fm_slot_ratio | round: 2
+                    endif
+                  -%}
+                  {%- capture fm_sizes -%}(min-width: 990px) calc({{ fm_calc_ratio }} * 28vw), calc({{ fm_calc_ratio }} * 62vw){%- endcapture -%}
+                  {{
+                    block.settings.feature_image_2
+                    | image_url: width: block.settings.feature_image_2.width
+                    | image_tag:
+                      class: 'feature-card__feature-media-image',
+                      loading: 'lazy',
+                      widths: '360, 540, 720, 990, 1200, 1600, 2000',
+                      sizes: fm_sizes
+                  }}
+                </div>
+              {%- endif -%}
+
+              {%- if has_feature_image_3 -%}
+                <div class="feature-card__feature-media-list-item{% if has_feature_image_list_ticker %} swiper-slide{% endif %}">
+                  {%- liquid
+                    assign fm_calc_ratio = 1
+                    if block.settings.feature_image_3.aspect_ratio > fm_slot_ratio
+                      assign fm_calc_ratio = block.settings.feature_image_3.aspect_ratio | divided_by: fm_slot_ratio | round: 2
+                    endif
+                  -%}
+                  {%- capture fm_sizes -%}(min-width: 990px) calc({{ fm_calc_ratio }} * 28vw), calc({{ fm_calc_ratio }} * 62vw){%- endcapture -%}
+                  {{
+                    block.settings.feature_image_3
+                    | image_url: width: block.settings.feature_image_3.width
+                    | image_tag:
+                      class: 'feature-card__feature-media-image',
+                      loading: 'lazy',
+                      widths: '360, 540, 720, 990, 1200, 1600, 2000',
+                      sizes: fm_sizes
+                  }}
+                </div>
+              {%- endif -%}
+
+              {%- if has_feature_image_4 -%}
+                <div class="feature-card__feature-media-list-item{% if has_feature_image_list_ticker %} swiper-slide{% endif %}">
+                  {%- liquid
+                    assign fm_calc_ratio = 1
+                    if block.settings.feature_image_4.aspect_ratio > fm_slot_ratio
+                      assign fm_calc_ratio = block.settings.feature_image_4.aspect_ratio | divided_by: fm_slot_ratio | round: 2
+                    endif
+                  -%}
+                  {%- capture fm_sizes -%}(min-width: 990px) calc({{ fm_calc_ratio }} * 28vw), calc({{ fm_calc_ratio }} * 62vw){%- endcapture -%}
+                  {{
+                    block.settings.feature_image_4
+                    | image_url: width: block.settings.feature_image_4.width
+                    | image_tag:
+                      class: 'feature-card__feature-media-image',
+                      loading: 'lazy',
+                      widths: '360, 540, 720, 990, 1200, 1600, 2000',
+                      sizes: fm_sizes
+                  }}
+                </div>
+              {%- endif -%}
+
+              {%- if has_feature_image_5 -%}
+                <div class="feature-card__feature-media-list-item{% if has_feature_image_list_ticker %} swiper-slide{% endif %}">
+                  {%- liquid
+                    assign fm_calc_ratio = 1
+                    if block.settings.feature_image_5.aspect_ratio > fm_slot_ratio
+                      assign fm_calc_ratio = block.settings.feature_image_5.aspect_ratio | divided_by: fm_slot_ratio | round: 2
+                    endif
+                  -%}
+                  {%- capture fm_sizes -%}(min-width: 990px) calc({{ fm_calc_ratio }} * 28vw), calc({{ fm_calc_ratio }} * 62vw){%- endcapture -%}
+                  {{
+                    block.settings.feature_image_5
+                    | image_url: width: block.settings.feature_image_5.width
+                    | image_tag:
+                      class: 'feature-card__feature-media-image',
+                      loading: 'lazy',
+                      widths: '360, 540, 720, 990, 1200, 1600, 2000',
+                      sizes: fm_sizes
+                  }}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- elsif has_feature_hosted_video -%}
+          {{
+            block.settings.feature_video
+            | video_tag:
+              image_size: '800x',
+              autoplay: true,
+              loop: true,
+              muted: true,
+              playsinline: true,
+              controls: false,
+              class: 'feature-card__feature-media-video'
+          }}
+        {%- elsif has_feature_embed_video -%}
+          {%- if block.settings.feature_video_url.type == 'youtube' -%}
+            <iframe
+              class="feature-card__feature-media-video feature-card__feature-media-video--iframe"
+              src="https://www.youtube.com/embed/{{ block.settings.feature_video_url.id }}?autoplay=1&mute=1&rel=0&playsinline=1&controls=0&loop=1&playlist={{ block.settings.feature_video_url.id }}"
+              frameborder="0"
+              allow="autoplay; encrypted-media"
+              allowfullscreen
+              title="{{ 'accessibility.background_video' | t }}"
+              tabindex="-1"
+              aria-hidden="true"
+            ></iframe>
+          {%- elsif block.settings.feature_video_url.type == 'vimeo' -%}
+            <iframe
+              class="feature-card__feature-media-video feature-card__feature-media-video--iframe"
+              src="https://player.vimeo.com/video/{{ block.settings.feature_video_url.id }}?autoplay=1&muted=1&loop=1&controls=0&background=1"
+              allow="autoplay; encrypted-media"
+              allowfullscreen
+              title="{{ 'accessibility.background_video' | t }}"
+              tabindex="-1"
+              aria-hidden="true"
+            ></iframe>
+          {%- endif -%}
+        {%- else -%}
+          {%- liquid
+            assign feature_placeholder_index = block_index | modulo: 3 | plus: 1
+            assign feature_placeholder_name = 'hero-apparel-' | append: feature_placeholder_index
+            assign feature_placeholder_uid = block.id | append: '-feature'
+          -%}
+          {% render 'placeholder-svg',
+            name: feature_placeholder_name,
+            uid: feature_placeholder_uid,
+            class: 'placeholder-svg feature-card__feature-media-image'
+          %}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="feature-card__content flex-column-content--horizontal-{{ section.settings.horizontal_content_alignment }}">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.feature-cards.blocks.card.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.feature-cards.blocks.card.settings.header__media.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "media_color_scheme",
+      "default": "background-3",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "options": [
+        {
+          "value": "color",
+          "label": "t:sections.all.background_type.options__1.label"
+        },
+        {
+          "value": "image",
+          "label": "t:sections.all.background_type.options__2.label"
+        },
+        {
+          "value": "video",
+          "label": "t:sections.all.background_type.options__3.label"
+        }
+      ],
+      "default": "image",
+      "label": "t:sections.feature-cards.blocks.card.settings.media_type.label"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "unit": "%",
+      "label": "t:sections.all.overlay_opacity.label",
+      "visible_if": "{{ block.settings.media_type == 'image' or block.settings.media_type == 'video' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.all.image.label",
+      "visible_if": "{{ block.settings.media_type == 'image' }}"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.all.video.video.label",
+      "visible_if": "{{ block.settings.media_type == 'video' }}"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "accept": ["youtube", "vimeo"],
+      "label": "t:sections.all.video.video_url.label",
+      "info": "t:sections.all.video.video_url.info",
+      "visible_if": "{{ block.settings.media_type == 'video' and block.settings.video == blank }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.feature-cards.blocks.card.settings.header__feature_media.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_feature_media",
+      "label": "t:sections.feature-cards.blocks.card.settings.show_featured_media.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "feature_media_over_background",
+      "label": "t:sections.feature-cards.blocks.card.settings.feature_media_over_background.label",
+      "default": false,
+      "visible_if": "{{ block.settings.enable_feature_media }}"
+    },
+    {
+      "type": "select",
+      "id": "feature_media_type",
+      "options": [
+        {
+          "value": "image",
+          "label": "t:sections.all.background_type.options__2.label"
+        },
+        {
+          "value": "video",
+          "label": "t:sections.all.background_type.options__3.label"
+        },
+        {
+          "value": "image_list",
+          "label": "t:sections.all.background_type.options__4.label"
+        }
+      ],
+      "default": "image",
+      "label": "t:sections.feature-cards.blocks.card.settings.feature_media_type.label",
+      "visible_if": "{{ block.settings.enable_feature_media }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_image",
+      "label": "t:sections.feature-cards.blocks.card.settings.feature_image.label",
+      "visible_if": "{{ block.settings.enable_feature_media and block.settings.feature_media_type == 'image' }}"
+    },
+    {
+      "type": "video",
+      "id": "feature_video",
+      "label": "t:sections.feature-cards.blocks.card.settings.feature_video.label",
+      "visible_if": "{{ block.settings.enable_feature_media and block.settings.feature_media_type == 'video' }}"
+    },
+    {
+      "type": "video_url",
+      "id": "feature_video_url",
+      "accept": ["youtube", "vimeo"],
+      "label": "t:sections.all.video.video_url.label",
+      "info": "t:sections.all.video.video_url.info",
+      "visible_if": "{{ block.settings.enable_feature_media and block.settings.feature_media_type == 'video' and block.settings.feature_video == blank }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_image_1",
+      "label": "t:sections.feature-cards.blocks.card.settings.feature_image_1.label",
+      "visible_if": "{{ block.settings.enable_feature_media and block.settings.feature_media_type == 'image_list' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_image_2",
+      "label": "t:sections.feature-cards.blocks.card.settings.feature_image_2.label",
+      "visible_if": "{{ block.settings.enable_feature_media and block.settings.feature_media_type == 'image_list' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_image_3",
+      "label": "t:sections.feature-cards.blocks.card.settings.feature_image_3.label",
+      "visible_if": "{{ block.settings.enable_feature_media and block.settings.feature_media_type == 'image_list' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_image_4",
+      "label": "t:sections.feature-cards.blocks.card.settings.feature_image_4.label",
+      "visible_if": "{{ block.settings.enable_feature_media and block.settings.feature_media_type == 'image_list' }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_image_5",
+      "label": "t:sections.feature-cards.blocks.card.settings.feature_image_5.label",
+      "visible_if": "{{ block.settings.enable_feature_media and block.settings.feature_media_type == 'image_list' }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "subheading"
+    },
+    {
+      "type": "icon"
+    },
+    {
+      "type": "heading"
+    },
+    {
+      "type": "description"
+    },
+    {
+      "type": "button"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.feature-cards.blocks.card.name",
+      "blocks": [
+        {
+          "type": "heading",
+          "settings": {
+            "heading": "t:sections.feature-cards.blocks.card.settings.heading.default",
+            "heading_size": "h4",
+            "heading_tag": "h3"
+          }
+        },
+        {
+          "type": "description",
+          "settings": {
+            "text": "t:sections.feature-cards.blocks.card.settings.description.default"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

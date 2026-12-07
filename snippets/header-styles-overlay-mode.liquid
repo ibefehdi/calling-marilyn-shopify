@@ -1,0 +1,125 @@
+{% comment %}
+  When the 'Enable overlay mode' setting is turned on in the Header, the 'Media banner', 'Slideshow', 'Showcase slideshow' and 'Promo banner' sections will be shifted underneath the header if they are the first section inside the <main> element. "First" counts sections only (:nth-child(1 of .shopify-section)): an element a browser extension such as WAVE injects at the top of <main> must not switch the mode off. :is() keeps :first-child as the fallback where "of" is not supported.
+
+  The styles are applied immediately after the page loads. Then, in header.js, the initHeaderOverlay script checks if the Header is the last section in the Header group and verifies the order of sections in <main>. It also applies the appropriate color scheme to the breadcrumbs. If these JS checks fail, the .not-mode class is added to the header, and the .not-margin class is added to the section.
+{% endcomment %}
+
+{%- liquid
+  assign header_selector = '.shopify-section-header:not(.not-mode)'
+  assign header_not_sticky_selector = '.shopify-section-header:not(.shopify-section-header-sticky):not(.not-mode)'
+  assign first_section_selector = '.has-header-overlay:is(:first-child, :nth-child(1 of .shopify-section)):not(.not-margin) [data-header-overlay]'
+
+  assign overlay_scheme = section.settings.color_scheme_overlay_mode
+  assign first_scheme = section.settings.header_color_scheme
+
+  # The overlay logo replaces the default one while the header is transparent over the first section.
+  assign show_overlay_logo = false
+  if section.settings.show_logo and section.settings.logo != blank and section.settings.logo_overlay != blank
+    assign show_overlay_logo = true
+  endif
+-%}
+
+{%- capture base_header_wrapper_selector -%}
+  body:has(main > {{ first_section_selector }}) {{ header_not_sticky_selector }} .header-wrapper
+{%- endcapture -%}
+
+<style>
+  {% comment %} --- styles for header --- {% endcomment %}
+  body:has(main > {{ first_section_selector }}) {{ header_not_sticky_selector }} {
+    background: transparent;
+  }
+  {{ base_header_wrapper_selector }} {
+    background: transparent;
+    --color-background: {{ overlay_scheme.settings.color_background.red }},{{ overlay_scheme.settings.color_background.green }},{{ overlay_scheme.settings.color_background.blue }};
+    --color-background-secondary: {{ overlay_scheme.settings.color_background_secondary.red }},{{ overlay_scheme.settings.color_background_secondary.green }},{{ overlay_scheme.settings.color_background_secondary.blue }};
+    --color-foreground: {{ overlay_scheme.settings.color_foreground.red }},{{ overlay_scheme.settings.color_foreground.green }},{{ overlay_scheme.settings.color_foreground.blue }};
+    --color-foreground-secondary: {{ overlay_scheme.settings.color_foreground_secondary.red }}, {{ overlay_scheme.settings.color_foreground_secondary.green }}, {{ overlay_scheme.settings.color_foreground_secondary.blue }};
+    --color-border: {{ overlay_scheme.settings.color_border.red }},{{ overlay_scheme.settings.color_border.green }},{{ overlay_scheme.settings.color_border.blue }};
+    --color-account-icon: {{ overlay_scheme.settings.color_foreground.red }},{{ overlay_scheme.settings.color_foreground.green }},{{ overlay_scheme.settings.color_foreground.blue }};
+    --primary-button-color-label: {{ overlay_scheme.settings.primary_button_color_label.red }},{{ overlay_scheme.settings.primary_button_color_label.green }},{{ overlay_scheme.settings.primary_button_color_label.blue }};
+    --primary-button-color-bg: {{ overlay_scheme.settings.primary_button_color_background.red }},{{ overlay_scheme.settings.primary_button_color_background.green }},{{ overlay_scheme.settings.primary_button_color_background.blue }};
+    --primary-button-color-label-hover: {{ overlay_scheme.settings.primary_button_color_label_hover.red }},{{ overlay_scheme.settings.primary_button_color_label_hover.green }},{{ overlay_scheme.settings.primary_button_color_label_hover.blue }};
+    --primary-button-color-bg-hover: {{ overlay_scheme.settings.primary_button_color_background_hover.red }},{{ overlay_scheme.settings.primary_button_color_background_hover.green }},{{ overlay_scheme.settings.primary_button_color_background_hover.blue }};
+  }
+  {% comment %} change logo on overlay {% endcomment %}
+  {%- if show_overlay_logo -%}
+    {{ base_header_wrapper_selector }} .header-logo:not(.header-logo--in-drawer) .header-logo__img {
+      opacity: 0;
+      visibility: hidden;
+    }
+    {{ base_header_wrapper_selector }} .header-logo:not(.header-logo--in-drawer) .header-logo__img--overlay {
+      opacity: 1;
+      visibility: visible;
+    }
+  {%- endif -%}
+  {% comment %} variable reassignment on hover {% endcomment %}
+  @media (min-width: 1160px) and (hover: hover) {
+    {{ base_header_wrapper_selector }}.header-hover-triggered {
+      background: rgb(var(--color-background));
+      --color-background: {{ first_scheme.settings.color_background.red }},{{ first_scheme.settings.color_background.green }},{{ first_scheme.settings.color_background.blue }};
+      --color-background-secondary: {{ first_scheme.settings.color_background_secondary.red }},{{ first_scheme.settings.color_background_secondary.green }},{{ first_scheme.settings.color_background_secondary.blue }};
+      --color-foreground: {{ first_scheme.settings.color_foreground.red }},{{ first_scheme.settings.color_foreground.green }},{{ first_scheme.settings.color_foreground.blue }};
+      --color-foreground-secondary: {{ first_scheme.settings.color_foreground_secondary.red }}, {{ first_scheme.settings.color_foreground_secondary.green }}, {{ first_scheme.settings.color_foreground_secondary.blue }};
+      --color-border: {{ first_scheme.settings.color_border.red }},{{ first_scheme.settings.color_border.green }},{{ first_scheme.settings.color_border.blue }};
+      --color-account-icon: {{ first_scheme.settings.color_foreground.red }},{{ first_scheme.settings.color_foreground.green }},{{ first_scheme.settings.color_foreground.blue }};
+      --primary-button-color-label: {{ first_scheme.settings.primary_button_color_label.red }},{{ first_scheme.settings.primary_button_color_label.green }},{{ first_scheme.settings.primary_button_color_label.blue }};
+      --primary-button-color-bg: {{ first_scheme.settings.primary_button_color_background.red }},{{ first_scheme.settings.primary_button_color_background.green }},{{ first_scheme.settings.primary_button_color_background.blue }};
+      --primary-button-color-label-hover: {{ first_scheme.settings.primary_button_color_label_hover.red }},{{ first_scheme.settings.primary_button_color_label_hover.green }},{{ first_scheme.settings.primary_button_color_label_hover.blue }};
+      --primary-button-color-bg-hover: {{ first_scheme.settings.primary_button_color_background_hover.red }},{{ first_scheme.settings.primary_button_color_background_hover.green }},{{ first_scheme.settings.primary_button_color_background_hover.blue }};
+    }
+    {%- if show_overlay_logo -%}
+      {{ base_header_wrapper_selector }}.header-hover-triggered .header-logo:not(.header-logo--in-drawer) .header-logo__img {
+        opacity: 1;
+        visibility: visible;
+      }
+      {{ base_header_wrapper_selector }}.header-hover-triggered .header-logo:not(.header-logo--in-drawer) .header-logo__img--overlay {
+        opacity: 0;
+        visibility: hidden;
+      }
+    {%- endif -%}
+  }
+  {% comment %} transition animations on hover {% endcomment %}
+  .header-wrapper.header-hover-animate {
+    transition: background-color var(--duration-default) ease-in-out;
+  }
+  .header-wrapper.header-hover-animate .header::after {
+    transition:
+      background-color var(--duration-default) ease-in-out,
+      box-shadow var(--duration-default) ease-in-out;
+  }
+
+  {% comment %} --- styles for first section in main --- {% endcomment %}
+  {% comment %} margin top (section-margin padding) is forced off while the overlay is active {% endcomment %}
+  {{ header_selector }} ~ main > .has-header-overlay:is(:first-child, :nth-child(1 of .shopify-section)):not(.not-margin):has([data-header-overlay]) {
+    padding-top: 0 !important;
+  }
+  {% comment %} the top section spacer is drawn in that margin band, so it goes with it {% endcomment %}
+  {{ header_selector }} ~ main > .has-header-overlay:is(:first-child, :nth-child(1 of .shopify-section)):not(.not-margin):has([data-header-overlay]) > .section-spacer--top {
+    display: none;
+  }
+  {{ header_selector }} ~ main > {{ first_section_selector }} {
+    margin-top: calc(-1 * (var(--header-height) + var(--breadcrumbs-height))) !important;
+  }
+  {{ header_selector }} ~ main > {{ first_section_selector}} .media-banner__wrapper,
+  {{ header_selector }} ~ main > {{ first_section_selector}} .slideshow-slide__wrapper {
+    padding-top: calc((var(--header-height) + var(--breadcrumbs-height))) !important;
+  }
+  {% comment %} Showcase slideshow: every stacked slide starts its layout below the header {% endcomment %}
+  {{ header_selector }} ~ main > {{ first_section_selector }}.showcase-slideshow .image-with-text__group-inner {
+    padding-top: calc(var(--header-height) + var(--breadcrumbs-height)) !important;
+  }
+  @media screen and (max-width: 575.99px) {
+    {{ header_selector }} ~ main > {{ first_section_selector }} .media-banner__wrapper--full-mobile,
+    {{ header_selector }} ~ main > {{ first_section_selector }} .slideshow-slide--full-mobile {
+      min-height: calc((var(--vh, 1vh) * 100) - var(--announcement-height)) !important;
+      min-height: calc(100svh - var(--announcement-height)) !important;
+    }
+  }
+  @media screen and (min-width: 576px) {
+    {{ header_selector }} ~ main > {{ first_section_selector }} .media-banner__wrapper--full-desktop,
+    {{ header_selector }} ~ main > {{ first_section_selector }} .slideshow-slide--full-desktop {
+      min-height: calc((var(--vh, 1vh) * 100) - var(--announcement-height)) !important;
+      min-height: calc(100svh - var(--announcement-height)) !important;
+    }
+  }
+</style>

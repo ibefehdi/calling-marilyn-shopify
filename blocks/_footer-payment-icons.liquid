@@ -1,0 +1,27 @@
+{%- if shop.enabled_payment_types != blank -%}
+  <ul class="footer-list-payment list-unstyled" {{ block.shopify_attributes }}>
+    {%- for type in shop.enabled_payment_types -%}
+      <li class="footer-list-payment__item">
+        {{ type | payment_type_svg_tag: class: 'icon' }}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.footer.blocks.payment_icons.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.footer.settings.payment_enable.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.footer.blocks.payment_icons.name"
+    }
+  ]
+}
+{% endschema %}

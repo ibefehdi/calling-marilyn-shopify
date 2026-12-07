@@ -1,0 +1,19 @@
+{% doc %}
+  Renders a collection card placeholder: the same shell and child blocks as the
+  real card, each block in its own placeholder state.
+
+  @param {object} settings - Block or Section Settings Liquid object.
+  @param {string} [color_scheme] - Card color scheme id; overrides settings.color_scheme.
+  @param {string} blocks_html - HTML of the card child blocks (shaped image, title, description, button).
+  @param {string} [block_attributes] - block.shopify_attributes.
+
+  @example
+  {% render 'collection-card-placeholder', settings: block.settings, blocks_html: blocks_html %}
+{% enddoc %}
+
+{% render 'collection-card',
+  settings: settings,
+  color_scheme: color_scheme,
+  blocks_html: blocks_html,
+  block_attributes: block_attributes
+%}

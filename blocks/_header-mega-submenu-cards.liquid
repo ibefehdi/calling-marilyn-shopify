@@ -1,0 +1,140 @@
+{% doc %}
+  Mega submenu with promo cards: bound to a top-level item of the Header menu by its title, it opens like the
+  Mega submenu and shows Banner grid cards three in a row (one column in its mobile drawer level). More cards
+  wrap to new rows and the panel scrolls. A Bottom bar renders under the cards. A dynamic block of the Header
+  section.
+{% enddoc %}
+
+{%- capture cards_html -%}{% content_for 'blocks' %}{%- endcapture -%}
+{%- capture bottom_bar_html -%}
+  {% content_for 'block', type: '_header-bottom-bar', id: 'header-mega-cards-bottom-bar' %}
+{%- endcapture -%}
+
+{%- liquid
+  assign panel_id = 'HeaderMegaCards-' | append: block.id
+  assign cards_html = cards_html | strip
+
+  assign trigger_handle = block.settings.trigger | handle
+  assign title = block.settings.trigger
+  if trigger_handle != blank and section.settings.menu != blank
+    for link in section.settings.menu.links
+      assign link_title_handle = link.title | handle
+      if link.handle == trigger_handle or link_title_handle == trigger_handle
+        assign title = link.title
+        break
+      endif
+    endfor
+  endif
+-%}
+
+{%- if trigger_handle != blank -%}
+  <!-- header-mega|{{ trigger_handle }}|submenu|{{ panel_id }} -->
+{%- endif -%}
+
+<header-mega-panel
+  id="{{ panel_id }}"
+  class="mega-panel mega-submenu mega-cards color-{{ section.settings.header_color_scheme }}"
+  data-kind="submenu"
+  {{ block.shopify_attributes }}
+>
+  <div id="{{ panel_id }}-level" class="mega-panel__surface mega-level">
+    <div class="mega-level__top">
+      <button type="button" class="mega-level__back button--unstyled focus-inset" data-mega-level-back>
+        {%- render 'icon-chevron' -%}
+        <span class="mega-level__back-title menu-font">{{- title | escape -}}</span>
+      </button>
+    </div>
+
+    <div class="mega-panel__body mega-level__body has-vertical-scrollbar has-hidden-scrollbar-desktop">
+      <div class="mega-cards__grid container">
+        {{ cards_html }}
+      </div>
+    </div>
+
+    {{ bottom_bar_html }}
+  </div>
+</header-mega-panel>
+
+{% schema %}
+{
+  "name": "t:sections.header.blocks.mega_submenu_cards.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.header.blocks.mega_submenu.settings.info.content"
+    },
+    {
+      "type": "text",
+      "id": "trigger",
+      "label": "t:sections.header.blocks.mega_submenu.settings.mega_submenu_trigger.label",
+      "info": "t:sections.header.blocks.mega_submenu.settings.mega_submenu_trigger.info"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_banner-grid-card"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.header.blocks.mega_submenu_cards.name",
+      "blocks": [
+        {
+          "type": "_banner-grid-card",
+          "settings": {
+            "color_scheme": "background-4"
+          },
+          "blocks": [
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "t:sections.banner-grid.blocks.card.settings.heading.default",
+                "heading_size": "h5",
+                "heading_tag": "div"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_banner-grid-card",
+          "settings": {
+            "color_scheme": "background-4"
+          },
+          "blocks": [
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "t:sections.banner-grid.blocks.card.settings.heading.default",
+                "heading_size": "h5",
+                "heading_tag": "div"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_banner-grid-card",
+          "settings": {
+            "color_scheme": "background-4"
+          },
+          "blocks": [
+            {
+              "type": "heading",
+              "settings": {
+                "heading": "t:sections.banner-grid.blocks.card.settings.heading.default",
+                "heading_size": "h5",
+                "heading_tag": "div"
+              }
+            }
+          ]
+        },
+        {
+          "type": "_header-bottom-bar",
+          "static": true,
+          "id": "header-mega-cards-bottom-bar"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

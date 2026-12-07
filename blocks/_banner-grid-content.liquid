@@ -1,0 +1,30 @@
+{%- doc -%}
+  Static block for the content under the Banner grid cards. The content comes from
+  nested theme blocks; the section renders the block below the card grid / slider.
+
+  @example
+  {% content_for 'block', type: '_banner-grid-content', id: 'banner-grid-content' %}
+{%- enddoc -%}
+
+{%- capture content_html -%}{% content_for 'blocks' %}{%- endcapture -%}
+
+{%- assign content_html = content_html | strip -%}
+
+{%- if content_html != blank -%}
+  <div class="section-blocks-bottom" {{ block.shopify_attributes }}>
+    {{ content_html }}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.banner-grid.blocks.content.name",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "@theme"
+    }
+  ],
+  "settings": []
+}
+{% endschema %}

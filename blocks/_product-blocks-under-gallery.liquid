@@ -1,0 +1,37 @@
+{% comment %} Static block that is rendered in main-product.liquid {% endcomment %}
+
+{%- if block.blocks.size > 0 -%}
+  <div
+    class="product__gallery-blocks"
+    {{ block.shopify_attributes }}
+  >
+    {%- content_for 'blocks' -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-product.blocks.blocks_under_gallery.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-product.blocks.blocks_under_gallery.settings.paragraph__1.content"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    },
+    {
+      "type": "_product-block-share"
+    },
+    {
+      "type": "_product-block-collapsible-info"
+    }
+  ]
+}
+{% endschema %}

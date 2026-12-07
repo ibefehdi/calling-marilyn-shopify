@@ -1,0 +1,544 @@
+{% comment %} get date and time {% endcomment %}
+{% liquid
+  # get settings end date
+  assign end_year = block.settings.end_year
+  assign end_month = block.settings.end_month
+  assign end_day = block.settings.end_day
+  assign end_date = end_year | append: '-' | append: end_month | append: '-' | append: end_day
+
+  # get settings end time
+  assign end_hour = block.settings.end_hour
+  assign end_minute = block.settings.end_minute
+  assign end_time = end_hour | append: ':' | append: end_minute
+
+  # The end is store time; its UTC offset on that date (DST included) lets JS count to the same moment for every visitor.
+  assign end_offset = end_date | append: ' ' | append: end_time | date: '%z'
+  assign end_offset_hours = end_offset | slice: 0, 3
+  assign end_offset_minutes = end_offset | slice: 3, 2
+  assign end_offset = end_offset_hours | append: ':' | append: end_offset_minutes
+
+  assign date_merge = end_date | append: '-' | append: end_time | append: ':00'
+  assign date_now = 'now' | date: '%s' | minus: 0
+  assign date_settings = date_merge | date: '%s' | minus: 0
+
+  if date_now < date_settings
+    assign distance = date_settings | minus: date_now
+    assign days = distance | divided_by: 3600 | divided_by: 24 | floor | append: ''
+    assign hours = distance | modulo: 86400 | divided_by: 3600 | floor | append: ''
+    assign minutes = distance | modulo: 3600 | divided_by: 60 | floor | append: ''
+    assign seconds = distance | modulo: 60 | floor | append: ''
+  else
+    assign days = '00'
+    assign hours = '00'
+    assign minutes = '00'
+    assign seconds = '00'
+  endif
+
+  # get mock datetime if mock timer is enabled
+  if block.settings.enable_mock_timer
+    assign mock_end_day = block.settings.mock_end_day | minus: 0
+    assign mock_end_hour = block.settings.mock_end_hour | minus: 0
+
+    if mock_end_day < 10
+      assign mock_days = mock_end_day | append: '' | prepend: '0'
+    else
+      assign mock_days = mock_end_day | append: ''
+    endif
+
+    if mock_end_hour == 0
+      assign mock_hours = '23'
+      if mock_end_day < 11
+        assign mock_days = mock_end_day | minus: 1 | append: '' | prepend: '0'
+      else
+        assign mock_days = mock_end_day | minus: 1 | append: ''
+      endif
+    elsif mock_end_hour < 11
+      assign mock_hours = mock_end_hour | minus: 1 | append: '' | prepend: '0'
+    else
+      assign mock_hours = mock_end_hour | minus: 1 | append: ''
+    endif
+
+    assign current_seconds = date_now | date: '%S' | plus: 0
+    assign mock_seconds_temp = 60 | minus: current_seconds
+
+    if mock_seconds_temp < 10
+      assign mock_seconds = '0' | append: mock_seconds_temp
+    else
+      assign mock_seconds = mock_seconds_temp | append: ''
+    endif
+
+    assign days = mock_days
+    assign hours = mock_hours
+    assign minutes = '59'
+    assign seconds = mock_seconds
+  endif
+
+  assign hide_timer = false
+  if hours == '00' and days == '00' and minutes == '00' and seconds == '00' and block.settings.enable_mock_timer == false
+    assign hide_timer = true
+  endif
+
+  assign timer_font_size = block.settings.timer_font_size | default: 'h4'
+%}
+
+{%- comment -%}
+  The divider is only used by this block, so its icon stays local instead of joining the icon pack.
+{%- endcomment -%}
+{%- capture timer_divider -%}
+  <span class="countdown-timer__divider" aria-hidden="true">
+    <svg
+      class="countdown-timer__divider-icon"
+      viewBox="0 0 16 40"
+      xmlns="http://www.w3.org/2000/svg"
+      focusable="false"
+    >
+      <circle cx="8" cy="8" r="8" fill="currentColor" />
+      <circle cx="8" cy="32" r="8" fill="currentColor" />
+    </svg>
+  </span>
+{%- endcapture -%}
+
+<div
+  class="block-countdown-timer"
+  {% if block.settings.timer_complete_behavior == 'hide_block' and hide_timer %}
+    style="display: none;"
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  <countdown-timer
+    class="countdown-timer"
+    {% if block.settings.enable_mock_timer %}
+      data-enable-mock-timer="{{ block.settings.enable_mock_timer }}"
+      data-mock-end-day="{{ block.settings.mock_end_day | default: 2 }}"
+      data-mock-end-hour="{{ block.settings.mock_end_hour | default: 3 }}"
+    {% else %}
+      data-end-date="{{ end_date }}"
+      data-end-time="{{ end_time }}"
+      data-end-offset="{{ end_offset }}"
+      data-complete-behavior="{{ block.settings.timer_complete_behavior }}"
+    {% endif %}
+  >
+    <div class="countdown-timer__wrapper">
+      <div
+        class="countdown-timer__timer {{ timer_font_size }}"
+        {% if hide_timer %}
+          style="display: none;"
+        {% endif %}
+      >
+        <div class="countdown-timer__slots">
+          <div class="countdown-timer__block">
+            <span class="countdown-timer__number countdown-timer__number--days js-countdown-timer-days">
+              {%- if days.size > 1 -%}
+                {{- days -}}
+              {%- else -%}
+                {{- 0 | append: days -}}
+              {%- endif -%}
+            </span>
+
+            {%- if block.settings.show_timer_units -%}
+              <span class="countdown-timer__label subheading-font">
+                {{- 'sections.countdown.days' | t -}}
+              </span>
+            {%- endif -%}
+          </div>
+          {{ timer_divider }}
+          <div class="countdown-timer__block">
+            <span class="countdown-timer__number countdown-timer__number--hours js-countdown-timer-hours">
+              {%- if hours.size > 1 -%}
+                {{- hours -}}
+              {%- else -%}
+                {{- 0 | append: hours -}}
+              {%- endif -%}
+            </span>
+
+            {%- if block.settings.show_timer_units -%}
+              <span class="countdown-timer__label subheading-font">
+                {{- 'sections.countdown.hours' | t -}}
+              </span>
+            {%- endif -%}
+          </div>
+          {{ timer_divider }}
+          <div class="countdown-timer__block">
+            <span class="countdown-timer__number countdown-timer__number--minutes js-countdown-timer-minutes">
+              {%- if minutes.size > 1 -%}
+                {{- minutes -}}
+              {%- else -%}
+                {{- 0 | append: minutes -}}
+              {%- endif -%}
+            </span>
+
+            {%- if block.settings.show_timer_units -%}
+              <span class="countdown-timer__label subheading-font">
+                {{- 'sections.countdown.minutes' | t -}}
+              </span>
+            {%- endif -%}
+          </div>
+          {{ timer_divider }}
+          <div class="countdown-timer__block">
+            <span class="countdown-timer__number countdown-timer__number--seconds js-countdown-timer-seconds">
+              {%- if seconds.size > 1 -%}
+                {{- seconds -}}
+              {%- else -%}
+                {{- 0 | append: seconds -}}
+              {%- endif -%}
+            </span>
+
+            {%- if block.settings.show_timer_units -%}
+              <span class="countdown-timer__label subheading-font">
+                {{- 'sections.countdown.seconds' | t -}}
+              </span>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+
+      {%- if block.settings.timer_complete_behavior == 'show_message'
+        and block.settings.timer_complete_message != blank
+      -%}
+        <div
+          class="countdown-timer__end"
+          style="{% if hide_timer %}display: flex;{% else %}display: none;{% endif %}"
+        >
+          <span class="countdown-timer__end-text {{ timer_font_size }} richtext-link-inside">
+            {{- block.settings.timer_complete_message -}}
+          </span>
+        </div>
+      {%- endif -%}
+    </div>
+  </countdown-timer>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.countdown_timer.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_mock_timer",
+      "default": true,
+      "label": "t:blocks.countdown_timer.settings.enable_mock_timer.label",
+      "info": "t:blocks.countdown_timer.settings.enable_mock_timer.info"
+    },
+    {
+      "type": "select",
+      "id": "mock_end_day",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" },
+        { "value": "6", "label": "6" },
+        { "value": "7", "label": "7" },
+        { "value": "8", "label": "8" },
+        { "value": "9", "label": "9" },
+        { "value": "10", "label": "10" },
+        { "value": "11", "label": "11" },
+        { "value": "12", "label": "12" },
+        { "value": "13", "label": "13" },
+        { "value": "14", "label": "14" },
+        { "value": "15", "label": "15" },
+        { "value": "16", "label": "16" },
+        { "value": "17", "label": "17" },
+        { "value": "18", "label": "18" },
+        { "value": "19", "label": "19" },
+        { "value": "20", "label": "20" },
+        { "value": "21", "label": "21" },
+        { "value": "22", "label": "22" },
+        { "value": "23", "label": "23" },
+        { "value": "24", "label": "24" },
+        { "value": "25", "label": "25" },
+        { "value": "26", "label": "26" },
+        { "value": "27", "label": "27" },
+        { "value": "28", "label": "28" },
+        { "value": "29", "label": "29" },
+        { "value": "30", "label": "30" },
+        { "value": "31", "label": "31" }
+      ],
+      "default": "2",
+      "label": "t:blocks.countdown_timer.settings.mock_end_day.label",
+      "visible_if": "{{ block.settings.enable_mock_timer }}"
+    },
+    {
+      "type": "select",
+      "id": "mock_end_hour",
+      "options": [
+        { "value": "0", "label": "12AM" },
+        { "value": "1", "label": "01AM" },
+        { "value": "2", "label": "02AM" },
+        { "value": "3", "label": "03AM" },
+        { "value": "4", "label": "04AM" },
+        { "value": "5", "label": "05AM" },
+        { "value": "6", "label": "06AM" },
+        { "value": "7", "label": "07AM" },
+        { "value": "8", "label": "08AM" },
+        { "value": "9", "label": "09AM" },
+        { "value": "10", "label": "10AM" },
+        { "value": "11", "label": "11AM" },
+        { "value": "12", "label": "12PM" },
+        { "value": "13", "label": "01PM" },
+        { "value": "14", "label": "02PM" },
+        { "value": "15", "label": "03PM" },
+        { "value": "16", "label": "04PM" },
+        { "value": "17", "label": "05PM" },
+        { "value": "18", "label": "06PM" },
+        { "value": "19", "label": "07PM" },
+        { "value": "20", "label": "08PM" },
+        { "value": "21", "label": "09PM" },
+        { "value": "22", "label": "10PM" },
+        { "value": "23", "label": "11PM" }
+      ],
+      "default": "3",
+      "label": "t:blocks.countdown_timer.settings.mock_end_hour.label",
+      "visible_if": "{{ block.settings.enable_mock_timer }}"
+    },
+    {
+      "type": "select",
+      "id": "end_year",
+      "options": [
+        { "value": "2026", "label": "2026" },
+        { "value": "2027", "label": "2027" },
+        { "value": "2028", "label": "2028" },
+        { "value": "2029", "label": "2029" },
+        { "value": "2030", "label": "2030" },
+        { "value": "2031", "label": "2031" },
+        { "value": "2032", "label": "2032" },
+        { "value": "2033", "label": "2033" },
+        { "value": "2034", "label": "2034" },
+        { "value": "2035", "label": "2035" }
+      ],
+      "default": "2027",
+      "label": "t:blocks.countdown_timer.settings.end_year.label",
+      "visible_if": "{{ block.settings.enable_mock_timer == false }}"
+    },
+    {
+      "type": "select",
+      "id": "end_month",
+      "options": [
+        { "value": "01", "label": "t:blocks.countdown_timer.settings.end_month.options__1.label" },
+        { "value": "02", "label": "t:blocks.countdown_timer.settings.end_month.options__2.label" },
+        { "value": "03", "label": "t:blocks.countdown_timer.settings.end_month.options__3.label" },
+        { "value": "04", "label": "t:blocks.countdown_timer.settings.end_month.options__4.label" },
+        { "value": "05", "label": "t:blocks.countdown_timer.settings.end_month.options__5.label" },
+        { "value": "06", "label": "t:blocks.countdown_timer.settings.end_month.options__6.label" },
+        { "value": "07", "label": "t:blocks.countdown_timer.settings.end_month.options__7.label" },
+        { "value": "08", "label": "t:blocks.countdown_timer.settings.end_month.options__8.label" },
+        { "value": "09", "label": "t:blocks.countdown_timer.settings.end_month.options__9.label" },
+        { "value": "10", "label": "t:blocks.countdown_timer.settings.end_month.options__10.label" },
+        { "value": "11", "label": "t:blocks.countdown_timer.settings.end_month.options__11.label" },
+        { "value": "12", "label": "t:blocks.countdown_timer.settings.end_month.options__12.label" }
+      ],
+      "default": "02",
+      "label": "t:blocks.countdown_timer.settings.end_month.label",
+      "visible_if": "{{ block.settings.enable_mock_timer == false }}"
+    },
+    {
+      "type": "select",
+      "id": "end_day",
+      "options": [
+        { "value": "01", "label": "01" },
+        { "value": "02", "label": "02" },
+        { "value": "03", "label": "03" },
+        { "value": "04", "label": "04" },
+        { "value": "05", "label": "05" },
+        { "value": "06", "label": "06" },
+        { "value": "07", "label": "07" },
+        { "value": "08", "label": "08" },
+        { "value": "09", "label": "09" },
+        { "value": "10", "label": "10" },
+        { "value": "11", "label": "11" },
+        { "value": "12", "label": "12" },
+        { "value": "13", "label": "13" },
+        { "value": "14", "label": "14" },
+        { "value": "15", "label": "15" },
+        { "value": "16", "label": "16" },
+        { "value": "17", "label": "17" },
+        { "value": "18", "label": "18" },
+        { "value": "19", "label": "19" },
+        { "value": "20", "label": "20" },
+        { "value": "21", "label": "21" },
+        { "value": "22", "label": "22" },
+        { "value": "23", "label": "23" },
+        { "value": "24", "label": "24" },
+        { "value": "25", "label": "25" },
+        { "value": "26", "label": "26" },
+        { "value": "27", "label": "27" },
+        { "value": "28", "label": "28" },
+        { "value": "29", "label": "29" },
+        { "value": "30", "label": "30" },
+        { "value": "31", "label": "31" }
+      ],
+      "default": "14",
+      "label": "t:blocks.countdown_timer.settings.end_day.label",
+      "visible_if": "{{ block.settings.enable_mock_timer == false }}"
+    },
+    {
+      "type": "select",
+      "id": "end_hour",
+      "options": [
+        { "value": "00", "label": "12AM" },
+        { "value": "01", "label": "1AM" },
+        { "value": "02", "label": "2AM" },
+        { "value": "03", "label": "3AM" },
+        { "value": "04", "label": "4AM" },
+        { "value": "05", "label": "5AM" },
+        { "value": "06", "label": "6AM" },
+        { "value": "07", "label": "7AM" },
+        { "value": "08", "label": "8AM" },
+        { "value": "09", "label": "9AM" },
+        { "value": "10", "label": "10AM" },
+        { "value": "11", "label": "11AM" },
+        { "value": "12", "label": "12PM" },
+        { "value": "13", "label": "1PM" },
+        { "value": "14", "label": "2PM" },
+        { "value": "15", "label": "3PM" },
+        { "value": "16", "label": "4PM" },
+        { "value": "17", "label": "5PM" },
+        { "value": "18", "label": "6PM" },
+        { "value": "19", "label": "7PM" },
+        { "value": "20", "label": "8PM" },
+        { "value": "21", "label": "9PM" },
+        { "value": "22", "label": "10PM" },
+        { "value": "23", "label": "11PM" }
+      ],
+      "default": "00",
+      "label": "t:blocks.countdown_timer.settings.end_hour.label",
+      "visible_if": "{{ block.settings.enable_mock_timer == false }}"
+    },
+    {
+      "type": "select",
+      "id": "end_minute",
+      "options": [
+        { "value": "00", "label": "0" },
+        { "value": "01", "label": "1" },
+        { "value": "02", "label": "2" },
+        { "value": "03", "label": "3" },
+        { "value": "04", "label": "4" },
+        { "value": "05", "label": "5" },
+        { "value": "06", "label": "6" },
+        { "value": "07", "label": "7" },
+        { "value": "08", "label": "8" },
+        { "value": "09", "label": "9" },
+        { "value": "10", "label": "10" },
+        { "value": "11", "label": "11" },
+        { "value": "12", "label": "12" },
+        { "value": "13", "label": "13" },
+        { "value": "14", "label": "14" },
+        { "value": "15", "label": "15" },
+        { "value": "16", "label": "16" },
+        { "value": "17", "label": "17" },
+        { "value": "18", "label": "18" },
+        { "value": "19", "label": "19" },
+        { "value": "20", "label": "20" },
+        { "value": "21", "label": "21" },
+        { "value": "22", "label": "22" },
+        { "value": "23", "label": "23" },
+        { "value": "24", "label": "24" },
+        { "value": "25", "label": "25" },
+        { "value": "26", "label": "26" },
+        { "value": "27", "label": "27" },
+        { "value": "28", "label": "28" },
+        { "value": "29", "label": "29" },
+        { "value": "30", "label": "30" },
+        { "value": "31", "label": "31" },
+        { "value": "32", "label": "32" },
+        { "value": "33", "label": "33" },
+        { "value": "34", "label": "34" },
+        { "value": "35", "label": "35" },
+        { "value": "36", "label": "36" },
+        { "value": "37", "label": "37" },
+        { "value": "38", "label": "38" },
+        { "value": "39", "label": "39" },
+        { "value": "40", "label": "40" },
+        { "value": "41", "label": "41" },
+        { "value": "42", "label": "42" },
+        { "value": "43", "label": "43" },
+        { "value": "44", "label": "44" },
+        { "value": "45", "label": "45" },
+        { "value": "46", "label": "46" },
+        { "value": "47", "label": "47" },
+        { "value": "48", "label": "48" },
+        { "value": "49", "label": "49" },
+        { "value": "50", "label": "50" },
+        { "value": "51", "label": "51" },
+        { "value": "52", "label": "52" },
+        { "value": "53", "label": "53" },
+        { "value": "54", "label": "54" },
+        { "value": "55", "label": "55" },
+        { "value": "56", "label": "56" },
+        { "value": "57", "label": "57" },
+        { "value": "58", "label": "58" },
+        { "value": "59", "label": "59" }
+      ],
+      "default": "00",
+      "label": "t:blocks.countdown_timer.settings.end_minute.label",
+      "visible_if": "{{ block.settings.enable_mock_timer == false }}"
+    },
+    {
+      "type": "select",
+      "id": "timer_font_size",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_size.options__6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_size.options__5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__2.label"
+        }
+      ],
+      "default": "h4",
+      "label": "t:blocks.countdown_timer.settings.timer_font_size.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_timer_units",
+      "default": true,
+      "label": "t:blocks.countdown_timer.settings.show_timer_units.label"
+    },
+    {
+      "type": "select",
+      "id": "timer_complete_behavior",
+      "options": [
+        {
+          "value": "hide_block",
+          "label": "t:blocks.countdown_timer.settings.timer_complete_behavior.options_1.label"
+        },
+        {
+          "value": "show_message",
+          "label": "t:blocks.countdown_timer.settings.timer_complete_behavior.options_2.label"
+        }
+      ],
+      "default": "show_message",
+      "label": "t:blocks.countdown_timer.settings.timer_complete_behavior.label",
+      "visible_if": "{{ block.settings.enable_mock_timer == false }}"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "timer_complete_message",
+      "label": "t:blocks.countdown_timer.settings.timer_complete_message.label",
+      "default": "t:blocks.countdown_timer.settings.timer_complete_message.default",
+      "visible_if": "{{ block.settings.enable_mock_timer == false and block.settings.timer_complete_behavior == 'show_message' }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.countdown_timer.name",
+      "category": "t:blocks.categories.basic"
+    }
+  ]
+}
+{% endschema %}

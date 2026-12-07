@@ -1,0 +1,38 @@
+{% doc %}
+  Renders a decorative sticker — a shape-masked badge that pops in when it reaches the
+  middle of the viewport, or when the slide it lives in becomes active.
+
+  @param {string} [text] - Sticker label. Nothing renders when blank.
+  @param {string} [color_type] - Decor badge colour role: type-1, type-2, type-3. Default: type-1.
+  @param {string} [form_type] - Shape: wave, ellipse, cloud. Default: wave.
+  @param {string} [sticker_classes] - Extra classes for the sticker element.
+  @param {string} [sticker_styles] - Extra inline custom properties for the sticker element.
+  @param {string} [block_attributes] - block.shopify_attributes.
+
+  @example
+  {% render 'decor-sticker', text: block.settings.text, color_type: 'type-2', form_type: 'cloud' %}
+{% enddoc %}
+
+{% liquid
+  assign sticker_color = color_type | default: 'type-1'
+  assign sticker_form = form_type | default: 'wave'
+  assign sticker_class = 'decor-sticker decor-sticker--' | append: sticker_form | append: ' decor-sticker--' | append: sticker_color
+  if sticker_classes != blank
+    assign sticker_class = sticker_class | append: ' ' | append: sticker_classes
+  endif
+%}
+
+{%- if text != blank -%}
+  <decor-sticker
+    class="{{ sticker_class }}"
+    {% if sticker_styles != blank %}
+      style="{{ sticker_styles }}"
+    {% endif %}
+    {% if block_attributes != blank %}
+      {{ block_attributes }}
+    {% endif %}
+  >
+    <span class="decor-sticker__shape" aria-hidden="true"></span>
+    <span class="decor-sticker__text badge-font">{{ text }}</span>
+  </decor-sticker>
+{%- endif -%}

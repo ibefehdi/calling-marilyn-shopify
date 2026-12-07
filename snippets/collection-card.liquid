@@ -1,208 +1,42 @@
-{%- doc -%}
-  This snippet is used to render a collection card.
-  To be used inside a block to inherit the block object settings.
+{% doc %}
+  Renders the shared card shell. The whole card is clickable through the overlay
+  link — the collection url, or the `overlay_html` a card without a collection
+  passes in; the content comes from the card's child blocks.
 
-  @param {string} card_image - The image to display in the collection card
-  @param {string} children - The content to render inside the collection card
-  @param {object} collection - The collection to render the card for
-  @param {object} block - The block object
-  @param {object} section - The section object
+  @param {object} [collection_resource] - Collection Liquid object. Blank renders the placeholder state.
+  @param {object} settings - Block or Section Settings Liquid object.
+  @param {string} [color_scheme] - Card color scheme id; overrides settings.color_scheme.
+  @param {string} blocks_html - HTML of the card child blocks (shaped image, title, description, button).
+  @param {string} [overlay_html] - Overlay link markup for a card without a collection (Banner grid).
+  @param {string} [block_attributes] - block.shopify_attributes.
 
   @example
-  {% render 'collection-card',
-    card_image: card_image,
-    children: children,
-    block: block,
-    collection: collection,
-    section: section
-  %}
-{%- enddoc -%}
+  {% render 'collection-card', collection_resource: collection, settings: block.settings, blocks_html: blocks_html %}
+{% enddoc %}
 
-{% style %}
-  {% if request.visual_preview_mode %}
-    .collection-card {
-      min-width: 250px;
-    }
-  {% endif %}
-{% endstyle %}
-
-{% liquid
-  assign onboarding = false
-  assign block_settings = block.settings
-
-  if collection == blank
-    assign onboarding = true
-  endif
-
-  if block_settings.background_color != blank
-    render 'contrast-override', background_color: block_settings.background_color, section_id: block.id
-  endif
-%}
+{%- liquid
+  assign card_scheme = color_scheme | default: settings.color_scheme | default: 'background-5'
+-%}
 
 <div
-  class="
-    collection-card
-    border-style
-    {% if block_settings.placement == 'on_image' %}collection-card--image-bg{% endif %}
-    {% if section.settings.layout_type == 'bento' %}collection-card--image-height-fixed{% endif %}
-    {% if section.settings.layout_type == 'editorial' %}collection-card--flexible-aspect-ratio{% endif %}
-    {% if block_settings.background_color != blank %} color-custom-{{ block.id }}{% endif %}
-  "
-  data-block-id="{{ block.id }}"
-  {% if onboarding %}
-    data-placeholder="true"
+  class="collection-card color-{{ card_scheme }} background"
+  {% if block_attributes != blank %}
+    {{ block_attributes }}
   {% endif %}
-  style="
-    {% render 'border-override', settings: block_settings %}
-    --horizontal-alignment: {{ block_settings.horizontal_alignment }};
-    --vertical-alignment: {{ block_settings.vertical_alignment }};
-    --gap: {{ block_settings.collection_card_gap }}px;
-  "
-  {{- block.shopify_attributes -}}
 >
-  <a
-    class="collection-card__link"
-    {% unless onboarding %}
-      href="{{ collection.url }}"
-    {% endunless %}
-  >
-    <span class="visually-hidden">{{ collection.title }}</span>
-  </a>
-  <div class="collection-card__inner">
-    {{ card_image }}
-    <div class="collection-card__content layout-panel-flex--column">
-      {{ children }}
-    </div>
+  {%- if collection_resource.url != blank -%}
+    {% comment %} Pointer-only twin of the title link, so the card is one Tab stop {% endcomment %}
+    <a
+      class="collection-card__overlay-link focus-inset-overlay"
+      href="{{ collection_resource.url }}"
+      tabindex="-1"
+      aria-hidden="true"
+    ></a>
+  {%- elsif overlay_html != blank -%}
+    {{ overlay_html }}
+  {%- endif -%}
+
+  <div class="collection-card__content flex-column-content--horizontal-{{ settings.content_alignment | default: 'center' }}">
+    {{ blocks_html }}
   </div>
 </div>
-
-{% stylesheet %}
-  .collection-card {
-    --fixed-card-height: var(--height-small);
-
-    width: 100%;
-    position: relative;
-    height: 100%;
-    flex: 1 1 var(--card-width-small);
-  }
-
-  .collection-card > svg {
-    height: 100%;
-    width: 100%;
-    aspect-ratio: var(--ratio);
-  }
-
-  .collection-card--image-bg .collection-card__inner {
-    height: 100%;
-  }
-
-  .collection-card__link {
-    position: absolute;
-    inset: 0;
-
-    /* allows focus outline to have radius in supported browsers */
-    border-radius: var(--border-radius);
-  }
-
-  .collection-card__inner {
-    width: 100%;
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    z-index: var(--layer-flat);
-    pointer-events: none;
-    gap: var(--gap);
-
-    a,
-    button {
-      pointer-events: auto;
-    }
-  }
-
-  /* allow all blocks to be selectable in editor preview */
-  .shopify-design-mode .collection-card__content * {
-    pointer-events: auto;
-  }
-
-  .collection-card__content {
-    --flex-wrap: wrap;
-
-    display: flex;
-    position: relative;
-    height: 100%;
-    width: 100%;
-    max-width: 100%;
-    gap: var(--gap);
-  }
-
-  /* Nested image block rules */
-
-  .collection-card.collection-card--image-bg {
-    aspect-ratio: var(--ratio);
-  }
-
-  .collection-card.collection-card--image-bg .collection-card__content {
-    padding: var(--padding-lg);
-  }
-
-  .collection-card--image-height-fixed {
-    height: 100%;
-  }
-
-  /* Bento layout rules */
-  .collection-card--image-height-fixed .collection-card__image {
-    height: var(--fixed-card-height);
-    width: 100%;
-  }
-
-  .collection-card--image-height-fixed.collection-card--image-bg {
-    height: var(--fixed-card-height);
-    aspect-ratio: unset;
-  }
-
-  .collection-card__image .resource-image__image {
-    object-fit: cover;
-    width: 100%;
-    height: 100%;
-    max-width: 100%;
-  }
-
-  .collection-card--image-bg .collection-card__image {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-  }
-
-  .collection-card__image svg {
-    height: 100%;
-    width: 100%;
-  }
-
-  /* Editorial layout */
-  .resource-list:not(.hidden--desktop) .collection-card--flexible-aspect-ratio {
-    .collection-card__image {
-      aspect-ratio: 99;
-      height: 100%;
-    }
-
-    .collection-card__inner {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .collection-card__content {
-      flex-shrink: 0;
-    }
-
-    &:not(.collection-card--image-bg) .collection-card__content {
-      height: auto;
-    }
-
-    &.collection-card.collection-card--image-bg,
-    &.collection-card .placeholder-svg {
-      aspect-ratio: 99;
-    }
-  }
-{% endstylesheet %}

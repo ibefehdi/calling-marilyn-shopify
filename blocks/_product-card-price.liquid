@@ -1,0 +1,61 @@
+{%- liquid
+  assign product_resource = closest.product
+  assign current_variant = product_resource.selected_or_first_available_variant
+
+  assign is_placeholder = false
+  if product_resource == blank
+    assign is_placeholder = true
+  endif
+
+  assign show_sale_badge = false
+  assign is_placeholder_sale_price = false
+  assign sale_value = 15
+  if block.settings.show_sale_badge
+    if current_variant.compare_at_price > current_variant.price and current_variant.available
+      assign show_sale_badge = true
+      assign sale_value = current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round
+    endif
+
+    if is_placeholder
+      assign show_sale_badge = true
+      assign is_placeholder_sale_price = true
+    endif
+  endif
+-%}
+
+<div class="product-card__price" {{ block.shopify_attributes }}>
+  {% render 'price',
+    product: product_resource,
+    is_placeholder: is_placeholder,
+    is_placeholder_sale_price: is_placeholder_sale_price,
+    display_mode_variant_prices: settings.display_mode_variant_prices,
+    is_product_card: true
+  %}
+
+  {%- if show_sale_badge -%}
+    <span class="product-card__offer-badge body-xs" aria-hidden="true">
+      {{- 'products.product.save_percent_html' | t: percent: sale_value -}}
+    </span>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.product_card_price.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_sale_badge",
+      "default": true,
+      "label": "t:settings_schema.product_card.settings.show_sale_badge.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.product_card_price.name",
+      "category": "t:blocks.categories.product"
+    }
+  ]
+}
+{% endschema %}

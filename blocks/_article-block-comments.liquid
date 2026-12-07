@@ -1,0 +1,284 @@
+{% assign blog = closest.blog %}
+{% assign article = closest.article %}
+
+{%- if blog.comments_enabled? -%}
+  <div
+    class="article-comments color-{{ block.settings.color_scheme }} background"
+    {{ block.shopify_attributes }}
+  >
+    <div class="article-comments__wrapper">
+      {%- if article.comments_count > 0 -%}
+        {%- assign anchor_id = '#Comments-' | append: article.id -%}
+        <{{ block.settings.heading_tag | default: 'h2' }}
+          class="{{ block.settings.heading_size | default: 'h4' }}"
+          id="Comments-{{ article.id }}"
+        >
+          {{- 'templates.article.comments' | t: count: article.comments_count -}}
+        </{{ block.settings.heading_tag | default: 'h2' }}>
+
+        <div class="article-comments__list">
+          {% paginate article.comments by 8 %}
+            {%- for comment in article.comments -%}
+              <div class="article-comments__item">
+                {{ comment.content }}
+                <div class="article-comments__meta">
+                  <span class="body-sm">
+                    {{- comment.author -}}
+                  </span>
+                  <span class="body-sm" dir="auto">
+                    {{- comment.created_at | time_tag: '%-d %b, %Y', datetime: '%Y-%m-%d' -}}
+                  </span>
+                </div>
+              </div>
+            {%- endfor -%}
+
+            {% render 'pagination', paginate: paginate, anchor: anchor_id %}
+          {% endpaginate %}
+        </div>
+      {%- endif -%}
+
+      {% form 'new_comment', article, class: 'article-comments__form' %}
+        {%- liquid
+          assign post_message = 'templates.article.success'
+          # theme-check-disable UndefinedObject
+          # disable for moderated comment object
+          if blog.moderated? and comment.status == 'unapproved'
+            assign post_message = 'templates.article.success_moderated'
+          endif
+          # theme-check-enable UndefinedObject
+        -%}
+        <{{ block.settings.heading_tag | default: 'h2' }}
+          class="{{ block.settings.heading_size | default: 'h4' }}"
+          id="CommentForm-{{ article.id }}"
+        >
+          {{- 'templates.article.comment_form_title' | t -}}
+        </{{ block.settings.heading_tag | default: 'h2' }}>
+        {%- if form.errors -%}
+          <div class="form-message form-message--error" role="alert" tabindex="-1" autofocus>
+            {% render 'icon-error' %}
+            {{ 'templates.contact.form.error_heading' | t }}
+          </div>
+          <ul class="form-message-list body-xs">
+            {%- for field in form.errors -%}
+              <li>
+                <a href="#CommentForm-{{ field }}" class="underlined-link">
+                  {%- if form.errors.translated_fields[field] contains 'author' -%}
+                    {{- 'templates.article.name' | t }}
+                  {%- elsif form.errors.translated_fields[field] contains 'body' -%}
+                    {{- 'templates.article.message' | t }}
+                  {%- else -%}
+                    {{- form.errors.translated_fields[field] }}
+                  {%- endif -%}
+                  {{ form.errors.messages[field] -}}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- elsif form.posted_successfully? -%}
+          <div class="form-message form-message--success" role="status" tabindex="-1" autofocus>
+            {% render 'icon-success' %}
+            {{ post_message | t }}
+          </div>
+        {%- endif -%}
+
+        <div class="article-comments__fields">
+          <div class="article-comments__fields-row">
+            <div class="field field--with-error">
+              <input
+                type="text"
+                name="comment[author]"
+                id="CommentForm-author"
+                class="field__input"
+                autocomplete="name"
+                value="{{ form.author }}"
+                aria-required="true"
+                required
+                {% if form.errors contains 'author' %}
+                  aria-invalid="true"
+                  aria-describedby="CommentForm-author-error"
+                {% endif %}
+                placeholder="{{ 'templates.article.name' | t }}"
+              >
+              <label for="CommentForm-author" class="subheading-font visually-hidden">
+                {{- 'templates.article.name' | t -}}
+              </label>
+              {%- if form.errors contains 'author' -%}
+                <small id="CommentForm-author-error">
+                  <span class="form-message">
+                    {{- 'templates.article.name' | t }}
+                    {{ form.errors.messages.author }}
+                  </span>
+                </small>
+              {%- endif -%}
+            </div>
+            <div class="field field--with-error">
+              <input
+                type="email"
+                dir="ltr"
+                name="comment[email]"
+                id="CommentForm-email"
+                class="field__input"
+                autocomplete="email"
+                value="{{ form.email }}"
+                autocorrect="off"
+                autocapitalize="off"
+                aria-required="true"
+                pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                required
+                {% if form.errors contains 'email' %}
+                  aria-invalid="true"
+                  aria-describedby="CommentForm-email-error"
+                {% endif %}
+                placeholder="{{ 'templates.article.email' | t }}"
+              >
+              <label for="CommentForm-email" class="subheading-font visually-hidden">
+                {{- 'templates.article.email' | t -}}
+              </label>
+              {%- if form.errors contains 'email' -%}
+                <small id="CommentForm-email-error">
+                  <span class="form-message">
+                    {{- 'templates.article.email' | t }}
+                    {{ form.errors.messages.email }}
+                  </span>
+                </small>
+              {%- endif -%}
+            </div>
+          </div>
+          <div class="field field--with-error">
+            <textarea
+              rows="5"
+              name="comment[body]"
+              id="CommentForm-body"
+              class="text-area field__input"
+              aria-required="true"
+              required
+              {% if form.errors contains 'body' %}
+                aria-invalid="true"
+                aria-describedby="CommentForm-body-error"
+              {% endif %}
+              placeholder="{{ 'templates.article.message' | t }}"
+            >{{ form.body }}</textarea>
+            <label for="CommentForm-body" class="subheading-font visually-hidden">
+              {{- 'templates.article.message' | t -}}
+            </label>
+            {%- if form.errors contains 'body' -%}
+              <small id="CommentForm-body-error">
+                <span class="form-message">
+                  {{- 'templates.article.message' | t }}
+                  {{ form.errors.messages.body }}
+                </span>
+              </small>
+            {%- endif -%}
+          </div>
+        </div>
+        {%- if blog.moderated? -%}
+          <p class="article-comments__warning body-sm">
+            {{- 'templates.article.moderated' | t -}}
+          </p>
+        {%- endif -%}
+
+        {% assign comment_submit_btn_label = 'templates.article.post_comment' | t %}
+        {% render 'button',
+          type: 'submit',
+          btn_label: comment_submit_btn_label,
+          btn_style: 'primary',
+          class: 'article-comments__submit-btn'
+        %}
+      {% endform %}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.main-article.blocks.comments.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-article.blocks.comments.settings.paragraph__1.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "default": "background-2",
+      "label": "t:sections.all.color_scheme.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_size.options__6.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_size.options__5.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__1.label"
+        }
+      ],
+      "default": "h4",
+      "label": "t:sections.all.heading_size.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_tag.options__1.label"
+        },
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_tag.options__2.label"
+        },
+        {
+          "value": "h3",
+          "label": "t:sections.all.heading_tag.options__3.label"
+        },
+        {
+          "value": "h4",
+          "label": "t:sections.all.heading_tag.options__4.label"
+        },
+        {
+          "value": "h5",
+          "label": "t:sections.all.heading_tag.options__5.label"
+        },
+        {
+          "value": "h6",
+          "label": "t:sections.all.heading_tag.options__6.label"
+        },
+        {
+          "value": "div",
+          "label": "t:sections.all.heading_tag.options__7.label"
+        }
+      ],
+      "default": "h2",
+      "label": "t:sections.all.heading_tag.label",
+      "info": "t:sections.all.heading_tag.info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main-article.blocks.comments.name",
+      "category": "t:blocks.categories.article"
+    }
+  ]
+}
+{% endschema %}
