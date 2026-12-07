@@ -13,6 +13,7 @@
   "sections": {
     "announcement-bar": {
       "type": "announcement-bar",
+      "disabled": true,
       "settings": {
         "height": 46,
         "height_mobile": 46,
@@ -100,7 +101,7 @@
         }
       },
       "settings": {
-        "header_color_scheme": "",
+        "header_color_scheme": "background-1",
         "color_scheme_overlay_mode": "",
         "menu": "",
         "layout": "logo-center-menu-left",
@@ -127,5 +128,8 @@
       }
     }
   },
-  "order": ["announcement-bar", "header"]
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
 }

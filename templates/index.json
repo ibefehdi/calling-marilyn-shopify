@@ -15,72 +15,30 @@
         "m1": {
           "type": "magnet",
           "settings": {
-            "product": "marble-moment-magnet",
+            "product": "",
             "show_info": true,
-            "alt": "Marble Moment Magnet",
-            "rotation": 5
+            "alt": "Hearts magnet",
+            "link": "",
+            "rotation": -4
           }
         },
         "m2": {
           "type": "magnet",
           "settings": {
-            "product": "picnic-moment-magnet",
+            "product": "",
             "show_info": true,
-            "alt": "Picnic Moment Magnet",
-            "rotation": -2
+            "alt": "Harlequin magnet",
+            "link": "",
+            "rotation": 5
           }
         },
         "m3": {
           "type": "magnet",
           "settings": {
-            "product": "gold-stars-moment-magnet",
+            "product": "",
             "show_info": true,
-            "alt": "Gold Stars Moment Magnet",
-            "rotation": -4
-          }
-        },
-        "m4": {
-          "type": "magnet",
-          "settings": {
-            "product": "chrome-moment-magnet",
-            "show_info": true,
-            "alt": "Chrome Moment Magnet",
-            "rotation": 5
-          }
-        },
-        "m5": {
-          "type": "magnet",
-          "settings": {
-            "product": "night-stars-moment-magnet",
-            "show_info": true,
-            "alt": "Night Stars Moment Magnet",
-            "rotation": -2
-          }
-        },
-        "m6": {
-          "type": "magnet",
-          "settings": {
-            "product": "cream-stars-moment-magnet",
-            "show_info": true,
-            "alt": "Cream Stars Moment Magnet",
-            "rotation": -4
-          }
-        },
-        "m7": {
-          "type": "magnet",
-          "settings": {
-            "product": "hearts-moment-magnet",
-            "show_info": true,
-            "alt": "Hearts Moment Magnet",
-            "rotation": 5
-          }
-        },
-        "m8": {
-          "type": "magnet",
-          "settings": {
-            "product": "harlequin-moment-magnet",
-            "show_info": true,
-            "alt": "Harlequin Moment Magnet",
+            "alt": "Marble magnet",
+            "link": "",
             "rotation": -2
           }
         }
@@ -88,14 +46,21 @@
       "block_order": [
         "m1",
         "m2",
-        "m3",
-        "m4",
-        "m5",
-        "m6",
-        "m7",
-        "m8"
+        "m3"
       ],
       "settings": {
+        "font": "anton_n4",
+        "font_everywhere": false,
+        "custom_heading_font": false,
+        "heading_font": "fraunces_n9",
+        "custom_sub_font": false,
+        "sub_font": "fraunces_n9",
+        "custom_button_font": false,
+        "button_font": "fraunces_n9",
+        "custom_shop_font": false,
+        "shop_font": "fraunces_n9",
+        "custom_card_font": false,
+        "card_font": "fraunces_n9",
         "heading": "Photos worth keeping.",
         "heading_size": 128,
         "heading_size_mobile": 44,
@@ -120,12 +85,12 @@
         "shop_heading": "Shop Moment Magnets",
         "shop_heading_size": 64,
         "shop_heading_size_mobile": 34,
-        "text_color": "#7a0c30",
-        "page_color": "#fcf1de",
-        "hero_bg": "#fbe48a",
-        "shop_bg": "#b1ddb8",
+        "text_color": "#06cfcc",
+        "page_color": "#520b30",
+        "hero_bg": "#FBF6E3",
+        "shop_bg": "#9ae1ff",
         "card_bg": "#fcf1de",
-        "button_bg": "#7a0c30",
+        "button_bg": "#670525",
         "button_text": "#fcf1de"
       }
     }
